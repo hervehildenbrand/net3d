@@ -50,6 +50,7 @@ const RACKS: SiteRack[] = [
         model: 'mx304',
         manufacturer: 'Juniper',
         isFullDepth: true,
+        status: 'active',
       },
     ],
   },
