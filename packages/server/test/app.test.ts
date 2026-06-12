@@ -17,8 +17,10 @@ const SITES: NetBoxSite[] = [
 ]
 
 const CIRCUITS: SiteCircuit[] = [
-  { id: '315', cid: 'FRA1-PAR1-001', provider: 'acme', siteA: 'fra1', siteZ: 'par1' },
-  { id: '9', cid: 'FRA1-PAR1-010', provider: 'acme', siteA: 'par1', siteZ: 'fra1' },
+  { id: '315', cid: 'FRA1-PAR1-001', provider: 'acme', siteA: 'fra1', siteZ: 'par1',
+    commitRate: 100_000_000, status: 'active', description: null },
+  { id: '9', cid: 'FRA1-PAR1-010', provider: 'acme', siteA: 'par1', siteZ: 'fra1',
+    commitRate: 10_000_000, status: 'active', description: null },
 ]
 
 const RACKS: SiteRack[] = [
@@ -187,7 +189,14 @@ describe('GET /api/circuits', () => {
     const res = await app.inject({ method: 'GET', url: '/api/circuits' })
     expect(res.statusCode).toBe(200)
     expect(res.json()).toEqual([
-      { siteA: 'fra1', siteZ: 'par1', count: 2, circuitIds: ['315', '9'] },
+      {
+        siteA: 'fra1',
+        siteZ: 'par1',
+        count: 2,
+        circuitIds: ['315', '9'],
+        circuits: CIRCUITS,
+        maxCommitRate: 100_000_000,
+      },
     ])
   })
 
