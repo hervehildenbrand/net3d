@@ -68,8 +68,8 @@ const CABLES: SiteCable[] = [
     type: 'cat6',
     status: 'CONNECTED',
     color: '',
-    a: { kind: 'device', name: 'eth1', deviceName: 'srv-c06-01', rackName: 'rack-c06' },
-    b: { kind: 'device', name: 'Te0/1', deviceName: 'mgmt-sw1', rackName: 'rack-c06' },
+    a: { kind: 'device', name: 'eth1', deviceName: 'srv-c06-01', rackName: 'rack-c06', ifaceType: '25gbase-x-sfp28' },
+    b: { kind: 'device', name: 'Te0/1', deviceName: 'mgmt-sw1', rackName: 'rack-c06', ifaceType: '25gbase-x-sfp28' },
   },
 ]
 
