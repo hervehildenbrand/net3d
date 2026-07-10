@@ -71,3 +71,45 @@ describe('lldpToSegments', () => {
     expect(byIf.get('et-0/1/1')?.remoteRackId).toBeNull()
   })
 })
+
+describe('lldpToSegments prefixed-FQDN remotes (site/pod naming)', () => {
+  // Typical fabric shape: NetBox names the device 'lf901' but LLDP reports
+  // 'site1-pod1-lf901.example.net'. The remote must still resolve.
+  const fabricLocations = {
+    lf901: { rackId: 'rack_a', rackName: 'RACK_A' },
+    sp901: { rackId: 'rack_b', rackName: 'RACK_B' },
+  }
+
+  test('remote FQDN with site/pod prefix resolves to the NetBox device', () => {
+    const segs = lldpToSegments(
+      { sp901: { 'Ethernet3/1/1': [{ hostname: 'site1-pod1-lf901.example.net', port: 'Ethernet49/1' }] } },
+      fabricLocations,
+      [],
+    )
+    expect(segs).toHaveLength(1)
+    expect(segs[0]!.remoteDeviceName).toBe('lf901')
+    expect(segs[0]!.scope).toBe('inter-rack')
+    expect(segs[0]!.remoteRackId).toBe('rack_a')
+  })
+
+  test('both ends reporting with prefixed names still collapse to one segment', () => {
+    const segs = lldpToSegments(
+      {
+        sp901: { 'Ethernet3/1/1': [{ hostname: 'site1-pod1-lf901.example.net', port: 'Ethernet49/1' }] },
+        lf901: { 'Ethernet49/1': [{ hostname: 'site1-pod2-sp901.example.net', port: 'Ethernet3/1/1' }] },
+      },
+      fabricLocations,
+      [],
+    )
+    expect(segs).toHaveLength(1)
+  })
+
+  test('unrelated hostname sharing a suffix-like tail stays external', () => {
+    const segs = lldpToSegments(
+      { sp901: { 'Ethernet3/9/1': [{ hostname: 'corp-shelf901.other.net', port: 'ge-0/0/0' }] } },
+      fabricLocations,
+      [],
+    )
+    expect(segs[0]!.scope).toBe('external')
+  })
+})
