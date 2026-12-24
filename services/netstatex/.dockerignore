@@ -1,0 +1,22 @@
+.git
+.github
+docs
+specs
+testdata
+examples
+*.md
+# everything .gitignore lists, translated to Docker's root-anchored patterns
+# (cmd/netstatex/dockerignore_test.go keeps the two in step)
+netstatex
+bin
+dist
+**/coverage.out
+**/*.test
+**/.DS_Store
+**/.idea
+**/.vscode
+# local secrets and lab captures that are not sanitized
+**/*.secret
+**/.pwd
+# the operator's working config
+netstatex.yaml

@@ -1,0 +1,17 @@
+# binaries
+/netstatex
+/bin/
+/dist/
+# test / coverage artifacts
+coverage.out
+*.test
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+# local secrets and lab captures that are not sanitized
+*.secret
+.pwd
+# the working config the README tells you to create: real addresses and
+# credential paths belong to the operator, not to the repository
+/netstatex.yaml

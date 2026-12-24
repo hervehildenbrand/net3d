@@ -1,0 +1,1673 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036120590721985",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Chassis"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0001"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JNP204 [MX204]"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2020-03-15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0001"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120591473264",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Routing Engine0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Routing Engine0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CONTROLLER_CARD"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "BUILTIN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Routing Engine0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RE-S-1600x8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1970-01-01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "23.4R2-S8.13"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "BUILTIN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "BUILTIN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "decimalVal": {
+              "digits": "460",
+              "precision": 1
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "available"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "17179869184"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "utilized"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3435134976"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120592162071",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "LINECARD"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "BUILTIN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "MPC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2016-06-17"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PC Bios"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Version 23.4R2-S8.13 by builder on 2026-09-11 03:03:40 UTC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "BUILTIN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "BUILTIN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "decimalVal": {
+              "precision": 1
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "available"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3321888768"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "utilized"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "862978048"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120905120050",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PEM0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PEM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "POWER_SUPPLY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PEM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JPSU-650W-AC-AO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2019-06-13"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 04"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "740-070749"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120905409142",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PEM1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PEM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "POWER_SUPPLY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PEM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JPSU-650W-AC-AO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2019-06-04"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 04"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "740-070749"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120905702720",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JNP-PWR1600-AC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1970-01-01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120905989132",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JNP-PWR1600-AC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1970-01-01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036120906262305",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 2"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JNP-PWR1600-AC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1970-01-01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

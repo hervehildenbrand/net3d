@@ -20,6 +20,7 @@ export interface RawSite {
   role: Val<string>
   racks: Count
   devices: Count
+  active_devices: Count
 }
 
 export interface RawManufacturer {

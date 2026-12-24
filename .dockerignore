@@ -7,6 +7,8 @@
 *.log
 specs/
 showcase/
+# the telemetry collector has its own image
+services/
 Dockerfile
 docker-compose.yml
 .dockerignore
@@ -23,4 +25,11 @@ coverage/
 tmp/
 # self-host telemetry files (README "Live telemetry"): runtime-only, never baked in
 collector.yaml
+collector-certs/
+# fiber paths are mounted at run time, never baked in
+routes/
+**/*.kmz
+**/*.kml
+collector.example.yaml
+prometheus.example.yml
 docker-compose.override.yml

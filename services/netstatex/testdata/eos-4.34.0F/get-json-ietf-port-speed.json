@@ -1,0 +1,15 @@
+[
+  {
+    "source": "192.0.2.1:6030",
+    "timestamp": 1788298611141638362,
+    "time": "2026-09-01T23:36:51.141638362+02:00",
+    "updates": [
+      {
+        "Path": "interfaces/interface[name=Management1]/ethernet/state/port-speed",
+        "values": {
+          "interfaces/interface/ethernet/state/port-speed": "openconfig-if-ethernet:SPEED_1GB"
+        }
+      }
+    ]
+  }
+]

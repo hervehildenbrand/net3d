@@ -1,9 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   snapToGrid,
-  snapPointToGrid,
   rotatedFootprint,
-  clampToBounds,
 } from '../src/snap'
 
 describe('snapToGrid', () => {
@@ -29,12 +27,6 @@ describe('snapToGrid', () => {
   })
 })
 
-describe('snapPointToGrid', () => {
-  test('snaps both coordinates independently', () => {
-    expect(snapPointToGrid(0.13, 0.62, 0.25)).toEqual({ x: 0.25, z: 0.5 })
-  })
-})
-
 describe('rotatedFootprint', () => {
   test('0 and 180 degrees keep the original dimensions', () => {
     expect(rotatedFootprint(0.6, 1.2, 0)).toEqual({ width: 0.6, depth: 1.2 })
@@ -49,24 +41,5 @@ describe('rotatedFootprint', () => {
   test('normalizes negative and large angles', () => {
     expect(rotatedFootprint(0.6, 1.2, -90)).toEqual({ width: 1.2, depth: 0.6 })
     expect(rotatedFootprint(0.6, 1.2, 450)).toEqual({ width: 1.2, depth: 0.6 })
-  })
-})
-
-describe('clampToBounds', () => {
-  const bounds = { minX: 0, maxX: 10, minZ: 0, maxZ: 10 }
-
-  test('leaves a placement that is inside unchanged', () => {
-    expect(clampToBounds(5, 5, 0.6, 1.2, 0, bounds)).toEqual({ x: 5, z: 5 })
-  })
-
-  test('clamps a placement that is outside to keep its footprint within bounds', () => {
-    const result = clampToBounds(-1, 11, 0.6, 1.2, 0, bounds)
-    expect(result.x).toBeCloseTo(0.3, 6) // minX + halfWidth (0.6/2)
-    expect(result.z).toBeCloseTo(9.4, 6) // maxZ - halfDepth (1.2/2)
-  })
-
-  test('accounts for rotation when clamping (footprint swaps at 90deg)', () => {
-    const result = clampToBounds(0, 5, 0.6, 1.2, 90, bounds)
-    expect(result.x).toBeCloseTo(0.6, 6) // halfWidth is now 1.2/2
   })
 })

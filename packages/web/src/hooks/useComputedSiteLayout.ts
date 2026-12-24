@@ -6,7 +6,7 @@ import { useAppStore } from '../store/useAppStore'
 
 export function useComputedSiteLayout(racks: SiteRack[] | undefined) {
   const siteName = useAppStore((s) => s.selectedSiteName)
-  const { data: layout } = useSiteLayoutQuery(siteName)
+  const { data: layout, isFetched: layoutFetched } = useSiteLayoutQuery(siteName)
   return useMemo(() => {
     const applied = applyLayoutOverrides(
       (racks ?? []).map((r) => ({
@@ -17,6 +17,12 @@ export function useComputedSiteLayout(racks: SiteRack[] | undefined) {
       })),
       layout ?? null,
     )
-    return { placements: applied.placements, bounds: applied.bounds, rooms: applied.rooms }
-  }, [racks, layout])
+    return {
+      placements: applied.placements,
+      bounds: applied.bounds,
+      rooms: applied.rooms,
+      layoutFetched,
+      hasSavedLayout: layout !== null && layout !== undefined,
+    }
+  }, [racks, layout, layoutFetched])
 }

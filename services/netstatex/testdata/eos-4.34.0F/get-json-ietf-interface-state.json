@@ -1,0 +1,43 @@
+[
+  {
+    "source": "192.0.2.1:6030",
+    "timestamp": 1788298610965239034,
+    "time": "2026-09-01T23:36:50.965239034+02:00",
+    "updates": [
+      {
+        "Path": "interfaces/interface[name=Management1]/state",
+        "values": {
+          "interfaces/interface/state": {
+            "arista-intf-augments:inactive": false,
+            "openconfig-interfaces:admin-status": "UP",
+            "openconfig-interfaces:counters": {
+              "carrier-transitions": "8",
+              "in-broadcast-pkts": "277873",
+              "in-discards": "0",
+              "in-errors": "0",
+              "in-fcs-errors": "0",
+              "in-multicast-pkts": "8221432",
+              "in-octets": "762114604",
+              "in-pkts": "17203474",
+              "in-unicast-pkts": "8704169",
+              "out-broadcast-pkts": "10",
+              "out-discards": "0",
+              "out-errors": "0",
+              "out-multicast-pkts": "496503",
+              "out-octets": "112157102",
+              "out-pkts": "1100113",
+              "out-unicast-pkts": "603600"
+            },
+            "openconfig-interfaces:ifindex": 999001,
+            "openconfig-interfaces:last-change": "1773403206301369428",
+            "openconfig-interfaces:management": true,
+            "openconfig-interfaces:mtu": 0,
+            "openconfig-interfaces:name": "Management1",
+            "openconfig-interfaces:oper-status": "UP",
+            "openconfig-interfaces:type": "iana-if-type:ethernetCsmacd"
+          }
+        }
+      }
+    ]
+  }
+]

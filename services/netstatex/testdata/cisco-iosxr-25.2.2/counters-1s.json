@@ -1,0 +1,1895 @@
+[
+ {
+  "update": {
+   "timestamp": "1788435225064055993",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435197876000000",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7846597721"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8981271787366"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10684389"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7835913331"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "167250771"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "12285998639"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10681139"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "156569630"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1788435197876"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435225066529186",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435225071246127",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ },
+ {
+  "update": {
+   "timestamp": "1788435197876000000",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7846597721"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8981271787366"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10684389"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7835913331"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "167250771"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "12285998639"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10681139"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "156569630"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1788435197876"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435226067565796",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435226067544287",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435226072265557",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435197876000000",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7846597721"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8981271787366"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10684389"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7835913331"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "167250771"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "12285998639"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10681139"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "156569630"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1788435197876"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435227066416965",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435227068813149",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435227073293214",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435197876000000",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7846597721"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8981271787366"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10684389"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7835913331"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unknown-protos"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "167250771"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "12285998639"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10681139"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "156569630"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-read-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1788435197876"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435228067068364",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ }
+]

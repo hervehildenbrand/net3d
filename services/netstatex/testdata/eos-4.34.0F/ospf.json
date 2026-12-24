@@ -1,0 +1,1559 @@
+[
+  {
+    "update": {
+      "timestamp": "1796727973817715968",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Shark"
+          },
+          {
+            "name": "routing"
+          },
+          {
+            "name": "ospf"
+          },
+          {
+            "name": "ospfExport"
+          },
+          {
+            "name": "default"
+          },
+          {
+            "name": "instanceStatus",
+            "key": {
+              "instanceId": "1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "instanceId"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "routerId"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.10"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "abr"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "asbr"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "intraAreaRoutePreference"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "110"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interAreaRoutePreference"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "110"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "externalRoutePreference"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "110"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "autoCostReferenceBandwidth"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "500000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ecmpMaximumNexthops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "64"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxLsa"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "teRouterId"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tunnelRoutesEnabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "adjacencyExchangeStartThreshold"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "20"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "floodPacing"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsaRetransmissionThreshold"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "10"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "numBackboneNeighbors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "spfStartInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "spfHoldInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "200"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "spfMaxWaitInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsaArrivalInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsaStartInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsaHoldInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "200"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsaMaxWaitInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "numNormalAreas"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "numStubAreas"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "numNssaAreas"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsaCount"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "88"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "asExternalLsaCount"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "asExternalCksumSum"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "spfCurrHoldInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "400"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lastSpf"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 1796307154.958392
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "nextSpf"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricExternalLsaCost"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16711680"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricIncStub"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricOnStartUpTime"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "600"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricWaitBgp"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricActive"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricSummaryLsaCost"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16711680"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricUnsetReason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "maxMetricNotSet"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricDuration"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "maxMetricUnsetTimeStamp"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grRestartInterval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "180"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grLastReason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "grReasonUnknown"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grSpeakerLastExitReason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "grSpkrExitNone"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grState"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "grNone"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grLastExitTime"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grExpiryAt"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grLastDuration"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "countersLastReset"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "opaqueLsaRcvd"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "selfOrigLsaRcvd"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "selfOrigLsaRcvdUpdated"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "selfOrigLsaRcvdDeleted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "spfCount"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5653"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796727973817715968",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Shark"
+          },
+          {
+            "name": "routing"
+          },
+          {
+            "name": "ospf"
+          },
+          {
+            "name": "ospfExport"
+          },
+          {
+            "name": "default"
+          },
+          {
+            "name": "instanceStatus",
+            "key": {
+              "instanceId": "1"
+            }
+          },
+          {
+            "name": "area",
+            "key": {
+              "areaId": "0.0.0.0"
+            }
+          },
+          {
+            "name": "intf",
+            "key": {
+              "intfId": "Ethernet49/1"
+            }
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "nbrId": "198.51.100.11"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "nbrId"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.11"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "neighborIpAddress"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.11"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "drIpAddr"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bdrIpAddr"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "adjacencyState"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "full"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "numOfStateChanges"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "7"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfdState"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "adminDown"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "externalRoutingCapability"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "multicastCapability"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "nssaCapability"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "linkLocalSignaling"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "demandCircuitsSupport"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "opaqueLsaSupport"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "doNotUseInRouteCalc"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grAttempts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grExitReason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "grNgbExitNone"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grLastRestartTime"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grHelperTimerExpireTime"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "countersLastReset"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "databaseDescriptionSent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsRequestSent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsAcknowledgementSent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "databaseDescriptionReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsRequestReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "unicastLsUpdateReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "unicastLsAcknowledgementReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "multicastLsAcknowledgementReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1312"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796727973817715968",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Shark"
+          },
+          {
+            "name": "routing"
+          },
+          {
+            "name": "ospf"
+          },
+          {
+            "name": "ospfExport"
+          },
+          {
+            "name": "default"
+          },
+          {
+            "name": "instanceStatus",
+            "key": {
+              "instanceId": "1"
+            }
+          },
+          {
+            "name": "area",
+            "key": {
+              "areaId": "0.0.0.0"
+            }
+          },
+          {
+            "name": "intf",
+            "key": {
+              "intfId": "Ethernet50/1"
+            }
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "nbrId": "198.51.100.12"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "nbrId"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.12"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "neighborIpAddress"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.12"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "drIpAddr"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bdrIpAddr"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "adjacencyState"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "full"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "numOfStateChanges"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "7"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfdState"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "adminDown"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "externalRoutingCapability"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "multicastCapability"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "nssaCapability"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "linkLocalSignaling"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "demandCircuitsSupport"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "opaqueLsaSupport"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "doNotUseInRouteCalc"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grAttempts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grExitReason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "grNgbExitNone"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grLastRestartTime"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "grHelperTimerExpireTime"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "countersLastReset"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "databaseDescriptionSent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsRequestSent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsAcknowledgementSent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "databaseDescriptionReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lsRequestReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "unicastLsUpdateReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "unicastLsAcknowledgementReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "multicastLsAcknowledgementReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "951"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796727999146238464",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Shark"
+          },
+          {
+            "name": "routing"
+          },
+          {
+            "name": "ospf"
+          },
+          {
+            "name": "ospfExport"
+          },
+          {
+            "name": "default"
+          },
+          {
+            "name": "instanceStatus",
+            "key": {
+              "instanceId": "1"
+            }
+          },
+          {
+            "name": "area",
+            "key": {
+              "areaId": "0.0.0.0"
+            }
+          },
+          {
+            "name": "intf",
+            "key": {
+              "intfId": "Ethernet49/1"
+            }
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "nbrId": "198.51.100.11"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "multicastLsUpdateReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "103645"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796727999146238464",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Shark"
+          },
+          {
+            "name": "routing"
+          },
+          {
+            "name": "ospf"
+          },
+          {
+            "name": "ospfExport"
+          },
+          {
+            "name": "default"
+          },
+          {
+            "name": "instanceStatus",
+            "key": {
+              "instanceId": "1"
+            }
+          },
+          {
+            "name": "area",
+            "key": {
+              "areaId": "0.0.0.0"
+            }
+          },
+          {
+            "name": "intf",
+            "key": {
+              "intfId": "Ethernet50/1"
+            }
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "nbrId": "198.51.100.12"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "multicastLsUpdateReceived"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "82666"
+          }
+        }
+      ]
+    }
+  }
+]

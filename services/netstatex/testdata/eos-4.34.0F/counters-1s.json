@@ -1,0 +1,3371 @@
+[
+ {
+  "update": {
+   "timestamp": "1788298999159271452",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "496516"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298988145040875",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "277886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539671774233",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299000160298020",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8221647"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "762427057"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "17204661"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8705128"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "112586388"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1100803"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "604277"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539389302593",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Ethernet1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ },
+ {
+  "update": {
+   "timestamp": "1788298999159271452",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "496516"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298988145040875",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "277886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539671774233",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299000160298020",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8221647"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299001161454878",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "762428691"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "17204678"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8705145"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "112588918"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1100816"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "604290"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539389302593",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Ethernet1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539671774233",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299002162268245",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8221649"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "762429484"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "17204687"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8705152"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "112590806"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1100820"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "604294"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298999159271452",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "496516"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298988145040875",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "277886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539389302593",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Ethernet1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298988145040875",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "277886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539671774233",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299002162268245",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8221649"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299003162704843",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "762429794"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "17204691"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8705156"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "112592529"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1100823"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "604297"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298999159271452",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "496516"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539389302593",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Ethernet1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298988145040875",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "277886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539671774233",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299004163609531",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8221650"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "762430168"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "17204697"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8705161"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "112594347"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1100826"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "604300"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298999159271452",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "496516"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539389302593",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Ethernet1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298988145040875",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "277886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539671774233",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299004163609531",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8221650"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299005163945998",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "762430408"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "17204700"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8705164"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "112596070"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1100829"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "604303"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298999159271452",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "496516"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539389302593",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Ethernet1"
+      }
+     },
+     {
+      "name": "state"
+     },
+     {
+      "name": "counters"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-fcs-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "in-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-broadcast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-discards"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-multicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "out-unicast-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ }
+]

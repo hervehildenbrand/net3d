@@ -1,0 +1,583 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036204024331460"
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036205031520763",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "et-0/1/7.0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "et-0/1/7.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "et-0/1/7.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "203.0.113.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "300"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "300"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enable-per-member-link"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036205031683746",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "et-0/1/7.0"
+            }
+          },
+          {
+            "name": "peers"
+          },
+          {
+            "name": "peer",
+            "key": {
+              "local-discriminator": "16"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "16"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "203.0.113.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "203.0.113.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "subscribed-protocols"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "ISIS L2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-failure-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "failure-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "16"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1100043309"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-minimum-receive-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "demand-mode-requested"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-authentication-enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-control-plane-independent"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036205031733571",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "et-0/2/7.0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "et-0/2/7.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "et-0/2/7.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "203.0.113.3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "300"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "300"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enable-per-member-link"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

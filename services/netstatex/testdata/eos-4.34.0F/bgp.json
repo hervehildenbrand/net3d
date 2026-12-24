@@ -1,0 +1,3876 @@
+[
+  {
+    "update": {
+      "timestamp": "1796728133595557857",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-as"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "65001"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133595557857",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-as"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "65001"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133608523929",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "INTERNAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133608523929",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "INTERNAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133624553758",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-group"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PG_FABRIC_1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133624553758",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-group"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PG_FABRIC_1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133639878991",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ESTABLISHED"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133639878991",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ESTABLISHED"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133650115506",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-established"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794348067792643308"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133650115506",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-established"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794960563671694993"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133666776841",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "established-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133666776841",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "established-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684164376",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "received"
+              },
+              {
+                "name": "NOTIFICATION"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684167571",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "received"
+              },
+              {
+                "name": "UPDATE"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30179879"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684168560",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "NOTIFICATION"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684169138",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "UPDATE"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6074"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684169655",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.10"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "last-notification-error-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-bgp-types:HOLD_TIMER_EXPIRED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "last-notification-error-subcode"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-bgp-types:UNSPECIFIC"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684182270",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "last-notification-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794298923884113788"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684182828",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "received"
+              },
+              {
+                "name": "NOTIFICATION"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684183382",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "received"
+              },
+              {
+                "name": "UPDATE"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30190879"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684183958",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "NOTIFICATION"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684184518",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "UPDATE"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6090"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684185164",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.11"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "last-notification-error-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-bgp-types:HOLD_TIMER_EXPIRED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "last-notification-error-subcode"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-bgp-types:UNSPECIFIC"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133684164376",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "messages"
+              },
+              {
+                "name": "sent"
+              },
+              {
+                "name": "last-notification-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794900890955711841"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133704581926",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.10"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queues"
+              },
+              {
+                "name": "input"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queues"
+              },
+              {
+                "name": "output"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133704581926",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.11"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queues"
+              },
+              {
+                "name": "input"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queues"
+              },
+              {
+                "name": "output"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133723321206",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "timers"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "negotiated-hold-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "180"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133723321206",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "timers"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "negotiated-hold-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "180"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737567961",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_MULTICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737570540",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV6_MULTICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737571862",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737572417",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV6_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737573032",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "L2VPN_EVPN"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737573534",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_MULTICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737574122",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV6_MULTICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737574649",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737575286",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV6_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133737567961",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "L2VPN_EVPN"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749116223",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.10"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "IPV4_UNICAST"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-ecmp-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received-pre-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749136132",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.10"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "IPV6_UNICAST"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-ecmp-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received-pre-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749138629",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.10"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "L2VPN_EVPN"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-ecmp-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "119447"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "141532"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749139765",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.10"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "L2VPN_EVPN"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received-pre-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749141179",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.10"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "L2VPN_EVPN"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "713"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749141557",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.11"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "IPV4_UNICAST"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-ecmp-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received-pre-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749143794",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.11"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "IPV6_UNICAST"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-ecmp-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received-pre-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749247653",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.11"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "L2VPN_EVPN"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-ecmp-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "22085"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "best-paths"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "141532"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749248609",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "default"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "192.0.2.11"
+            }
+          },
+          {
+            "name": "afi-safis"
+          },
+          {
+            "name": "afi-safi",
+            "key": {
+              "afi-safi-name": "L2VPN_EVPN"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received-pre-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12000"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133749116223",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "neighbors"
+              },
+              {
+                "name": "neighbor",
+                "key": {
+                  "neighbor-address": "192.0.2.11"
+                }
+              },
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "L2VPN_EVPN"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "713"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133755258591",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "default"
+                }
+              },
+              {
+                "name": "protocols"
+              },
+              {
+                "name": "protocol",
+                "key": {
+                  "identifier": "BGP",
+                  "name": "BGP"
+                }
+              },
+              {
+                "name": "bgp"
+              },
+              {
+                "name": "peer-groups"
+              },
+              {
+                "name": "peer-group",
+                "key": {
+                  "peer-group-name": "PG_FABRIC_1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-as"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "65001"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133755359561",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_TENANT_1"
+                }
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Vlan1061"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vlan1061"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133755362617",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_TENANT_2"
+                }
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Management1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Management1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133755363332",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_TENANT_3"
+                }
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Vlan653"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vlan653"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133755363738",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_TENANT_4"
+                }
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Vlan1041"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vlan1041"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728133755364113",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_TENANT_5"
+                }
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Vlan1583"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vlan1583"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728000000000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "VRF_TENANT_1"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "BGP",
+              "name": "BGP"
+            }
+          },
+          {
+            "name": "bgp"
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "neighbor-address": "198.51.100.50"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-as"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "65200"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "EXTERNAL"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "peer-group"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PG_TENANT_1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ESTABLISHED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-established"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794313462900937557"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "established-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "timers"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "negotiated-hold-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "180"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "42"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "installed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "42"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "IPV4_UNICAST"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "prefixes"
+              },
+              {
+                "name": "sent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "afi-safis"
+              },
+              {
+                "name": "afi-safi",
+                "key": {
+                  "afi-safi-name": "L2VPN_EVPN"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  }
+]

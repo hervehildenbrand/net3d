@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { apiUrl } from '../lib/api'
+import { apiFetch, apiUrl } from '../lib/api'
+import { retryWhileFailed } from '../lib/retryWhileFailed'
 import { useAppStore } from '../store/useAppStore'
 
 export interface Site {
@@ -14,6 +15,8 @@ export interface Site {
   role: 'compute' | 'pop' | null
   rackCount: number | null
   deviceCount: number | null
+  /** Has at least one active device; null when the server could not tell. */
+  hasActiveDevices: boolean | null
 }
 
 export function useSites() {
@@ -21,10 +24,11 @@ export function useSites() {
   return useQuery<Site[]>({
     queryKey: ['sites', backend],
     queryFn: async () => {
-      const res = await fetch(apiUrl(backend, '/sites'))
+      const res = await apiFetch(apiUrl(backend, '/sites'))
       if (!res.ok) throw new Error(`sites: HTTP ${res.status}`)
       return res.json()
     },
     staleTime: 300_000,
+    refetchInterval: retryWhileFailed,
   })
 }

@@ -26,14 +26,75 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Lint
+        run: pnpm lint
+
       - name: Test
         run: pnpm test:coverage
 
       - name: Showcase telemetry simulator tests
-        run: node --test showcase/telemetry-sim/model.test.mjs showcase/telemetry-sim/sim.test.mjs
+        run: node --test showcase/telemetry-sim/model.test.mjs showcase/telemetry-sim/sim.test.mjs showcase/telemetry-sim/demo-check.test.mjs
 
       - name: Showcase port-planner tests
         run: python3 showcase/seed/test_circuit_ports.py
 
+      - name: KMZ converter tests
+        run: python3 scripts/kmz-routes/test_kmz_routes.py
+
+      - name: Showcase cable path tests
+        run: python3 showcase/routes/test_demo_kmz.py
+
       - name: Production build
         run: pnpm build
+
+  collector:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/netstatex
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: services/netstatex/go.mod
+          cache-dependency-path: services/netstatex/go.sum
+
+      - name: Format
+        run: test -z "$(gofmt -l .)"
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test -race ./...
+
+      - name: Build
+        run: go build ./cmd/netstatex
+
+      - name: Known vulnerabilities
+        run: make vuln
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: net3d image
+        run: docker build -t net3d:ci .
+
+      - name: Collector image
+        run: docker build -t netstatex:ci ./services/netstatex
+
+      - name: The example collector configuration is valid
+        run: >-
+          docker run --rm -e NETSTATEX_DEVICE_PASSWORD=ci
+          -v "$PWD/collector.example.yaml:/etc/netstatex/netstatex.yaml:ro"
+          netstatex:ci check-config -config /etc/netstatex/netstatex.yaml
+
+      - name: The Compose file is valid
+        run: docker compose --profile telemetry config --quiet
+        env:
+          NETBOX_URL: http://netbox.example.com
+          NETBOX_TOKEN: ci

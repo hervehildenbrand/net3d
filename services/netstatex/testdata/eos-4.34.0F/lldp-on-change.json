@@ -1,0 +1,1278 @@
+[
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "9",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "32962"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "9",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "9"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "32962",
+       "oui-subtype": "9",
+       "type": "127"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "32962"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "9"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "AQAAAABkAAAAAAAAAAAAAAAAAAAA"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "9",
+         "type": "127"
+        }
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "11",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "32962"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "11",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "11"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "32962",
+       "oui-subtype": "11",
+       "type": "127"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "32962"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "11"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "CAA="
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "11",
+         "type": "127"
+        }
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "10",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "32962"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "10",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "10"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "32962",
+       "oui-subtype": "10",
+       "type": "127"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "32962"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "AAAAAABkAAAAAAAAAAAAAAAAAAAA"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "32962",
+         "oui-subtype": "10",
+         "type": "127"
+        }
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "322",
+         "oui-subtype": "1",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "322"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "322",
+         "oui-subtype": "1",
+         "type": "127"
+        }
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "322",
+       "oui-subtype": "1",
+       "type": "127"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "322"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "AQ=="
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "custom-tlvs"
+       },
+       {
+        "name": "tlv",
+        "key": {
+         "oui": "322",
+         "oui-subtype": "1",
+         "type": "127"
+        }
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "3"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:55"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "3"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788299001676606977",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "neighbors"
+       },
+       {
+        "name": "neighbor",
+        "key": {
+         "id": "3"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1788299001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Management1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:55"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "AFAll802"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-arista"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Ethernet1/21"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "registration-time"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1773403205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Cisco Nexus Operating System (NX-OS) Software 9.3(7)\nTAC support: http://www.cisco.com/tac\nCopyright (c) 2002-2021, Cisco Systems, Inc. All rights reserved."
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "oob-switch01.example.net"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

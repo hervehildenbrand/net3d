@@ -1,0 +1,1274 @@
+[
+  {
+    "update": {
+      "timestamp": "1796728027211687459",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "403"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211690571",
+      "prefix": {
+        "elem": [
+          {
+            "name": "arista"
+          },
+          {
+            "name": "eos"
+          },
+          {
+            "name": "evpn"
+          },
+          {
+            "name": "evpn-instances"
+          },
+          {
+            "name": "evpn-instance",
+            "key": {
+              "name": "403"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "redistribute"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "LEARNED"
+                },
+                {
+                  "stringVal": "ROUTER_MAC"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.10:403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211691660",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "403"
+                }
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211692096",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "403"
+                }
+              },
+              {
+                "name": "route-target"
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "export"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "3:403"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211692543",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "403"
+                }
+              },
+              {
+                "name": "route-target"
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "import"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "3:403"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211692893",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "403"
+                }
+              },
+              {
+                "name": "vlans"
+              },
+              {
+                "name": "vlan",
+                "key": {
+                  "vlan-id": "403"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "vlan-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211693315",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "403"
+                }
+              },
+              {
+                "name": "vlans"
+              },
+              {
+                "name": "vlan",
+                "key": {
+                  "vlan-id": "403"
+                }
+              },
+              {
+                "name": "vlan-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211693943",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "503"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "503"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211694532",
+      "prefix": {
+        "elem": [
+          {
+            "name": "arista"
+          },
+          {
+            "name": "eos"
+          },
+          {
+            "name": "evpn"
+          },
+          {
+            "name": "evpn-instances"
+          },
+          {
+            "name": "evpn-instance",
+            "key": {
+              "name": "503"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "redistribute"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "LEARNED"
+                },
+                {
+                  "stringVal": "ROUTER_MAC"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.10:503"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211695296",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "503"
+                }
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "503"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211699547",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "503"
+                }
+              },
+              {
+                "name": "route-target"
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "export"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "3:503"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211700778",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "503"
+                }
+              },
+              {
+                "name": "route-target"
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "import"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "3:503"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211701161",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "503"
+                }
+              },
+              {
+                "name": "vlans"
+              },
+              {
+                "name": "vlan",
+                "key": {
+                  "vlan-id": "503"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "vlan-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "503"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211701535",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "503"
+                }
+              },
+              {
+                "name": "vlans"
+              },
+              {
+                "name": "vlan",
+                "key": {
+                  "vlan-id": "503"
+                }
+              },
+              {
+                "name": "vlan-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "503"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211701896",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "523"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "523"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211702250",
+      "prefix": {
+        "elem": [
+          {
+            "name": "arista"
+          },
+          {
+            "name": "eos"
+          },
+          {
+            "name": "evpn"
+          },
+          {
+            "name": "evpn-instances"
+          },
+          {
+            "name": "evpn-instance",
+            "key": {
+              "name": "523"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "redistribute"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "LEARNED"
+                },
+                {
+                  "stringVal": "ROUTER_MAC"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "198.51.100.10:523"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211703027",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "523"
+                }
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "523"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211704884",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "523"
+                }
+              },
+              {
+                "name": "route-target"
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "export"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "3:523"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211705529",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "523"
+                }
+              },
+              {
+                "name": "route-target"
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "import"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "3:523"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211705876",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "523"
+                }
+              },
+              {
+                "name": "vlans"
+              },
+              {
+                "name": "vlan",
+                "key": {
+                  "vlan-id": "523"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "vlan-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "523"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027211706327",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "arista"
+              },
+              {
+                "name": "eos"
+              },
+              {
+                "name": "evpn"
+              },
+              {
+                "name": "evpn-instances"
+              },
+              {
+                "name": "evpn-instance",
+                "key": {
+                  "name": "523"
+                }
+              },
+              {
+                "name": "vlans"
+              },
+              {
+                "name": "vlan",
+                "key": {
+                  "vlan-id": "523"
+                }
+              },
+              {
+                "name": "vlan-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "523"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027488666434",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "evpn"
+          },
+          {
+            "name": "status"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dciGateway"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "igmpProxyEnabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "installUmr"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "localEtreeLeafLabel"
+              },
+              {
+                "name": "storage"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mldProxyEnabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mplsEnabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "status"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "wanInterconnectEsEnabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "vxlanEnabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "controlWordPresent"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027489847595",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "evpn"
+          },
+          {
+            "name": "status"
+          },
+          {
+            "name": "imetLabel"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "503"
+              },
+              {
+                "name": "storage"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16807719"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "523"
+              },
+              {
+                "name": "storage"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16807739"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "403"
+              },
+              {
+                "name": "storage"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16807619"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027488819972",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "evpn"
+          },
+          {
+            "name": "status"
+          },
+          {
+            "name": "brIdToL3VrfName"
+          },
+          {
+            "name": "ipv4"
+          },
+          {
+            "name": "l3VrfName"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "16778001"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6IlZSRl9URU5BTlRfMSJ9"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "16778002"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6IlZSRl9URU5BTlRfMiJ9"
+          }
+        }
+      ]
+    }
+  }
+]

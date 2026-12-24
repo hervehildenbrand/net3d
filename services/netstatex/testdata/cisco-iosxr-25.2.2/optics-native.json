@@ -1,0 +1,1232 @@
+[
+  {
+    "update": {
+      "timestamp": "1796144369157884178",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-controller-optics-oper",
+        "elem": [
+          {
+            "name": "optics-oper"
+          },
+          {
+            "name": "optics-ports"
+          },
+          {
+            "name": "optics-port",
+            "key": {
+              "name": "Optics0/0/0/0"
+            }
+          },
+          {
+            "name": "optics-info"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-present"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "derived-optics-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Unavailable"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-low-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-high-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-low-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-high-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-alarm-info"
+              },
+              {
+                "name": "rx-los"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-alarm-info"
+              },
+              {
+                "name": "tx-fault"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-low-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-high-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-low-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-high-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144369158075454",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-controller-optics-oper",
+        "elem": [
+          {
+            "name": "optics-oper"
+          },
+          {
+            "name": "optics-ports"
+          },
+          {
+            "name": "optics-port",
+            "key": {
+              "name": "Optics0/0/0/3"
+            }
+          },
+          {
+            "name": "optics-info"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-present"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "derived-optics-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "10G SFP+ SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-low-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-139"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-high-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "20"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-low-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-113"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-high-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "16"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-index"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "laser-bias-current-milli-amps"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "624"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "transmit-power"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-218"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "receive-power"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-278"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "high-rx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "low-rx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "high-tx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "low-tx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "high-lbc"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "form-factor"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "sfp-plus"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-alarm-info"
+              },
+              {
+                "name": "rx-los"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-alarm-info"
+              },
+              {
+                "name": "tx-fault"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "200910"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-vendor-rev"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "G4.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-vendor-part"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFBR-709SMZ-CS1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP+ 10G SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "vendor-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CISCO-AVAGO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "oui-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "00.17.6a"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-pid"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP-10G-SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-vid"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V03"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-hw-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-low-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-99"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-high-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-10"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-low-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-73"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-high-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-13"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-type-str"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP+ 10G SR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144369158204214",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-controller-optics-oper",
+        "elem": [
+          {
+            "name": "optics-oper"
+          },
+          {
+            "name": "optics-ports"
+          },
+          {
+            "name": "optics-port",
+            "key": {
+              "name": "Optics0/0/0/5"
+            }
+          },
+          {
+            "name": "optics-info"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-present"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "derived-optics-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "10G SFP+ SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-low-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-139"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-high-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "20"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-low-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-113"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-high-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "16"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-index"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "laser-bias-current-milli-amps"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "transmit-power"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-4000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "receive-power"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-4000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "high-rx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "low-rx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "high-tx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "low-tx-power"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lane-data"
+              },
+              {
+                "name": "lane-alarm-info"
+              },
+              {
+                "name": "high-lbc"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "form-factor"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "sfp-plus"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-alarm-info"
+              },
+              {
+                "name": "rx-los"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-alarm-info"
+              },
+              {
+                "name": "tx-fault"
+              },
+              {
+                "name": "is-detected"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "200910"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-vendor-rev"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "G4.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00006"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-vendor-part"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFBR-709SMZ-CS1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP+ 10G SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "vendor-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CISCO-AVAGO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "oui-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "00.17.6a"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-pid"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP-10G-SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-vid"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V03"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transceiver-info"
+              },
+              {
+                "name": "optics-hw-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-low-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-99"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-high-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-10"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-low-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-73"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-high-warning-threshold"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-13"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "optics-type-str"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP+ 10G SR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

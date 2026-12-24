@@ -1,11 +1,13 @@
 const overlay: React.CSSProperties = {
   position: 'absolute',
-  top: 80,
+  top: 112,
   left: 16,
-  zIndex: 20, // above the R3F canvas (zIndex 2)
+  zIndex: 25, // above the R3F canvas (zIndex 2) and standard HUD (zIndex 20)
   width: 340,
-  maxHeight: 'calc(100vh - 160px)',
+  maxWidth: 'calc(100vw - 32px)',
+  maxHeight: 'calc(100vh - 196px)',
   overflowY: 'auto',
+  boxSizing: 'border-box',
   background: 'rgba(255,255,255,0.98)',
   border: '1px solid #cbd5e1',
   borderRadius: 8,
@@ -46,9 +48,25 @@ const closeBtn: React.CSSProperties = {
  * In-editor help card explaining units, the room/rack workflow, and shortcuts.
  * Dismissible; toggled from the EditToolbar "?" button.
  */
-export function EditHelpPanel({ onClose }: { onClose: () => void }) {
+export function EditHelpPanel({
+  onClose,
+  leftOffset = 16,
+  authHudOffset = 0,
+}: {
+  onClose: () => void
+  leftOffset?: number
+  authHudOffset?: number
+}) {
   return (
-    <div style={overlay}>
+    <div
+      style={{
+        ...overlay,
+        left: leftOffset,
+        top: 112 + authHudOffset,
+        maxWidth: `calc(100vw - ${leftOffset + 16}px)`,
+        maxHeight: `calc(100vh - ${196 + authHudOffset}px)`,
+      }}
+    >
       <div style={head}>
         <strong>Floor-plan editor</strong>
         <button style={closeBtn} onClick={onClose} title="Close help">

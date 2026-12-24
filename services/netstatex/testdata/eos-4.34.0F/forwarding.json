@@ -1,0 +1,95 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662183656391828",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_A"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1:1586"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662183656397655",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_B"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1:1541"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662183656398962",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "network-instances"
+              },
+              {
+                "name": "network-instance",
+                "key": {
+                  "name": "VRF_C"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1:1268"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,277 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036103542829948",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "aggregation"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lag-speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103542831216",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "aggregation"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lag-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "LACP"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103542837024",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "aggregation"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "fallback-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "fallbackStateMonitoring"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103542837380",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "aggregation"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lag-speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50000"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103542837733",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "aggregation"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lag-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "LACP"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103717498868",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Ethernet2"
+                }
+              },
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "aggregate-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103717506875",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Ethernet11"
+                }
+              },
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "aggregate-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103717507517",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Ethernet12"
+                }
+              },
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "aggregate-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

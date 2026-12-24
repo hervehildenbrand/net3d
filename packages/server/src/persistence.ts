@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { readdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, readdirSync, readFileSync, renameSync, statSync } from 'node:fs'
 import { mkdir, rename, unlink, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 
 /**
  * On-disk NetBox cache: write-through persistence so the in-memory TtlCache
@@ -12,7 +12,7 @@ import { join } from 'node:path'
  * Bump CACHE_VERSION whenever the persisted value shape changes — older records
  * are then discarded on load instead of being served as garbage.
  */
-export const CACHE_VERSION = 1
+export const CACHE_VERSION = 3
 
 /** Canonical form so trailing slashes / host casing don't fork the cache dir. */
 function normalize(url: string): string {
@@ -145,5 +145,20 @@ export function createDiskCacheStore({
       }
       return out
     },
+  }
+}
+
+/**
+ * Keep a history file that could not be read (move) or only in part (copy) as `<file>.bad-<its own
+ * time>`, before the next save replaces it. Never throws; returns what happened, for the log line.
+ */
+export function setAside(path: string, how: 'move' | 'copy'): string {
+  try {
+    const target = `${path}.bad-${statSync(path).mtime.toISOString().replace(/[:.]/g, '-')}`
+    if (how === 'move') renameSync(path, target)
+    else copyFileSync(path, target)
+    return `kept as ${basename(target)}`
+  } catch (err) {
+    return `it could not be kept: ${(err as Error).message}`
   }
 }

@@ -9,18 +9,26 @@
     "dev:showcase": "pnpm --parallel --filter @net3d/server --filter @net3d/web dev:showcase",
     "dev:showcase-infrahub": "pnpm --parallel --filter @net3d/server --filter @net3d/web dev:showcase-infrahub",
     "dev:showcase-dual": "pnpm --filter @net3d/web dev & pnpm --filter @net3d/server dev:showcase & PORT=3002 pnpm --filter @net3d/server dev:showcase-infrahub & wait",
-    "dev:showcase-live": "NETSTATEX_URL=http://127.0.0.1:8090 pnpm dev:showcase & pnpm sim:telemetry & wait",
+    "dev:showcase-dual-live": "pnpm --filter @net3d/web dev & NETSTATEX_URL=http://127.0.0.1:8090 PROMETHEUS_URL=http://127.0.0.1:8090/prom pnpm --filter @net3d/server dev:showcase & NETSTATEX_URL=http://127.0.0.1:8091 PROMETHEUS_URL=http://127.0.0.1:8091/prom RELIABILITY_DIR=.data/net3d-layouts/reliability-infrahub OUTAGE_HISTORY_DIR=.data/net3d-layouts/outages-infrahub PORT=3002 pnpm --filter @net3d/server dev:showcase-infrahub & pnpm sim:telemetry & NET3D_URLS=http://127.0.0.1:3002 PORT=8091 pnpm sim:telemetry & wait",
+    "dev:showcase-live": "NETSTATEX_URL=http://127.0.0.1:8090 PROMETHEUS_URL=http://127.0.0.1:8090/prom pnpm dev:showcase & pnpm sim:telemetry & wait",
     "sim:telemetry": "node showcase/telemetry-sim/sim.mjs",
     "build": "pnpm --filter @net3d/web build",
     "start": "pnpm --filter @net3d/server start:prod",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "typecheck": "pnpm -r exec tsc --noEmit"
+    "typecheck": "pnpm -r exec tsc --noEmit",
+    "lint": "eslint packages",
+    "perf:bundle": "node scripts/perf/bundle-report.mjs",
+    "perf:runtime": "node scripts/perf/runtime-bench.mjs",
+    "perf:parity": "node scripts/perf/visual-parity.mjs"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "3.2.6",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "5.2.0",
     "typescript": "^5.5.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "^3.2.0"
   },
   "packageManager": "pnpm@11.6.0",

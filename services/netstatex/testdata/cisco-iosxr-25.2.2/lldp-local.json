@@ -1,0 +1,59 @@
+[
+  {
+    "update": {
+      "timestamp": "1796144343204368691",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "lldp"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "xr-mpls-1.example.net"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "chassis-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0011.2233.4455"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "chassis-id-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "MAC_ADDRESS"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

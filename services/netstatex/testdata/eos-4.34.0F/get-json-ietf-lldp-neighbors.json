@@ -1,0 +1,83 @@
+[
+  {
+    "source": "192.0.2.1:6030",
+    "timestamp": 1788298611406310375,
+    "time": "2026-09-01T23:36:51.406310375+02:00",
+    "updates": [
+      {
+        "Path": "lldp/interfaces/interface[name=Management1]/neighbors",
+        "values": {
+          "lldp/interfaces/interface/neighbors": {
+            "openconfig-lldp:neighbor": [
+              {
+                "custom-tlvs": {
+                  "tlv": [
+                    {
+                      "oui": "32962",
+                      "oui-subtype": "9",
+                      "state": {
+                        "oui": "32962",
+                        "oui-subtype": "9",
+                        "type": 127,
+                        "value": "AQAAAABkAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      "type": 127
+                    },
+                    {
+                      "oui": "32962",
+                      "oui-subtype": "11",
+                      "state": {
+                        "oui": "32962",
+                        "oui-subtype": "11",
+                        "type": 127,
+                        "value": "CAA="
+                      },
+                      "type": 127
+                    },
+                    {
+                      "oui": "32962",
+                      "oui-subtype": "10",
+                      "state": {
+                        "oui": "32962",
+                        "oui-subtype": "10",
+                        "type": 127,
+                        "value": "AAAAAABkAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      "type": 127
+                    },
+                    {
+                      "oui": "322",
+                      "oui-subtype": "1",
+                      "state": {
+                        "oui": "322",
+                        "oui-subtype": "1",
+                        "type": 127,
+                        "value": "AQ=="
+                      },
+                      "type": 127
+                    }
+                  ]
+                },
+                "id": "3",
+                "state": {
+                  "arista-lldp-augments:last-update-time": "1788298581",
+                  "arista-lldp-augments:registration-time": "1773403205",
+                  "chassis-id": "00:11:22:33:44:55",
+                  "chassis-id-type": "MAC_ADDRESS",
+                  "id": "3",
+                  "management-address": "00:11:22:33:44:55",
+                  "management-address-type": "AFAll802",
+                  "port-description": "lab-arista",
+                  "port-id": "Ethernet1/21",
+                  "port-id-type": "INTERFACE_NAME",
+                  "system-description": "Cisco Nexus Operating System (NX-OS) Software 9.3(7)\nTAC support: http://www.cisco.com/tac\nCopyright (c) 2002-2021, Cisco Systems, Inc. All rights reserved.",
+                  "system-name": "oob-switch01.example.net"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

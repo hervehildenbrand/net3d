@@ -18,15 +18,22 @@ function siteFilter(site: string, version: NetBoxMajor): string {
   return version >= 4 ? `filters: {site: {name: {exact: "${site}"}}}` : `site: "${site}"`
 }
 
-export function siteRacksQuery(site: string, version: NetBoxMajor): string {
+/**
+ * Every site with the statuses needed to tell whether it has an active device.
+ * 3.x returns all nested rows; 4.x caps nested lists at 1000, so ask for one active row.
+ */
+export function activeDevicesQuery(version: NetBoxMajor): string {
+  const devices =
+    version >= 4 ? `devices(filters: {status: {exact: STATUS_ACTIVE}}, pagination: {limit: 1})` : 'devices'
   return `{
-  rack_list(${siteFilter(site, version)}) {
+  site_list {
     id
-    name
-    u_height
-    location { name }
-    devices {
-      id
+    ${devices} { status }
+  }
+}`
+}
+
+const DEVICE_FIELDS = `id
       name
       position
       face
@@ -38,8 +45,39 @@ export function siteRacksQuery(site: string, version: NetBoxMajor): string {
       primary_ip4 { address }
       oob_ip { address }
       role { name color }
-      device_type { u_height model is_full_depth manufacturer { name } custom_fields }
+      device_type { u_height model is_full_depth manufacturer { name } custom_fields }`
+
+export function siteRacksQuery(site: string, version: NetBoxMajor): string {
+  return `{
+  rack_list(${siteFilter(site, version)}) {
+    id
+    name
+    u_height
+    location { name }
+    devices {
+      ${DEVICE_FIELDS}
     }
+  }
+}`
+}
+
+/**
+ * Devices belonging to a site, selecting `rack { id }` so unracked rows
+ * (`rack == null`) can be filtered client-side across both NetBox 3.x and 4.x.
+ * On 4.x, accepts offset pagination so dense sites (>1000 devices) never truncate.
+ */
+export function siteUnrackedDevicesQuery(
+  site: string,
+  version: NetBoxMajor,
+  page?: CablePage,
+): string {
+  const filters = siteFilter(site, version)
+  const args =
+    version >= 4 && page ? `${filters}, pagination: {offset: ${page.offset}, limit: ${page.limit}}` : filters
+  return `{
+  device_list(${args}) {
+      rack { id }
+      ${DEVICE_FIELDS}
   }
 }`
 }

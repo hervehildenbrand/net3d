@@ -1,0 +1,2334 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036105479680266",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet53/1"
+            }
+          },
+          {
+            "name": "peers"
+          },
+          {
+            "name": "peer",
+            "key": {
+              "local-discriminator": "2470678214"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2470678214"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "subscribed-protocols"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "openconfig-policy-types:ISIS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-failure-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "failure-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "up-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2470678214"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "48"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-minimum-receive-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "300"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "demand-mode-requested"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-authentication-enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-control-plane-independent"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479801589",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet54/1"
+            }
+          },
+          {
+            "name": "peers"
+          },
+          {
+            "name": "peer",
+            "key": {
+              "local-discriminator": "599627298"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "599627298"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "subscribed-protocols"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "openconfig-policy-types:ISIS"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-failure-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "failure-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "up-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "599627298"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "55"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-minimum-receive-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "300"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "demand-mode-requested"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-authentication-enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-control-plane-independent"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479867658",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet49/1"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet49/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479870888",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfd"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Ethernet49/1"
+                }
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet49/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479871363",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet49/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet49/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479872047",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet49/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet49/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479872612",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet49/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet49/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479873810",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet50/1"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet50/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479875018",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfd"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Ethernet50/1"
+                }
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet50/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479875294",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet50/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet50/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479875975",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet50/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet50/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479876662",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet50/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet50/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479877832",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet53/1"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet53/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479879007",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfd"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Ethernet53/1"
+                }
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet53/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479879346",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet53/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet53/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479879941",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet53/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet53/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479880517",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet53/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet53/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479881764",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet54/1"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet54/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479883095",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfd"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Ethernet54/1"
+                }
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet54/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479883381",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet54/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet54/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479883976",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet54/1"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet54/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479884582",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Ethernet54/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet54/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479885681",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Loopback0"
+            }
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Loopback0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479886793",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "bfd"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "id": "Loopback0"
+                }
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Loopback0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479887065",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Loopback0"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "config"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Loopback0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479887602",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Loopback0"
+            }
+          },
+          {
+            "name": "interface-ref"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Loopback0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "subinterface"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036105479888149",
+      "prefix": {
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "Loopback0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "desired-minimum-tx-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "detection-multiplier"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Loopback0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "required-minimum-receive"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

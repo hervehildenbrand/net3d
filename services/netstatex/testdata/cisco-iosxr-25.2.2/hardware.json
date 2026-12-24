@@ -1,0 +1,4301 @@
+[
+  {
+    "update": {
+      "timestamp": "1796144351568854550",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Rack 0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Rack 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:CHASSIS"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "8384513"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Rack 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NCS 540 Series 24x1/10GE, 8x10/25GE, 2x100GE Fixed Chassis"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cisco Systems, Inc."
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V02"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "25.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00001"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N540-24Z8Q2C-M"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8384513"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351575289336",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/RP0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:CONTROLLER_CARD"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cisco NCS 540 Series Fixed Router 24x10G, 8x25G, 2x100G"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cisco Systems, Inc."
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V02"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "25.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N540-24Z8Q2C-M"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Rack 0-RouteProcessor Slot 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "250"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351575357275",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/RP0-Control Sensor"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0-Control Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1108"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Temperature Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 33
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 33
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 33
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 33
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144351575344941"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144351575344941"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1108"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351576873503",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/RP0-Slice 0 Die Temp"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0-Slice 0 Die Temp"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2601"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Temperature Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0-Slice 0 Die TMP421 Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 45
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 45
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 45
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 46
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144145094088872"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144104720812697"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2601"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351577182067",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TenGigE0/0/0/3"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TenGigE0/0/0/3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:TRANSCEIVER"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1896449"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TenGigE0/0/0/3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cisco SFP+ 10G SR Pluggable Optics Module"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CISCO-AVAGO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V03"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SFP-10G-SR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0-SFP bay 3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "7"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1896449"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351577284841",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TenGigE0/0/0/3-Module Temp"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TenGigE0/0/0/3-Module Temp"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1896838"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TenGigE0/0/0/3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Temperature Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TenGigE0/0/0/3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 29
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 29
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 29
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 29
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144230155261064"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144230155261064"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1896838"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351606032030",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/FT0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:FAN_TRAY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "20481"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NCS 540 Fan"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "25.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N540-FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Rack 0-Fan Tray Slot 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "20"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "20481"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351606095372",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/FT0-FAN_0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0-FAN_0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "23490"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Module"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "23490"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351606140825",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/FT0-FAN_0 speed"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0-FAN_0 speed"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "23491"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Speed Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/FT0-FAN_0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "23491"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630513956",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:POWER_SUPPLY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4097"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NCS 540 400W AC power supply"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cisco Systems, Inc."
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V02"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "25.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00004"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N540-PWR400-A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Rack 0-Power Module Slot 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "115"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4097"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630575247",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-FAN_0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-FAN_0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4946"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Module"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4946"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630634799",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-FAN_0 Speed"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-FAN_0 Speed"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "5046"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Speed Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-FAN_0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5046"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630791002",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Output Power"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-Output Power"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4361"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Power Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "used-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "60"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4361"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630832867",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Hotspot Temperature"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-Hotspot Temperature"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4362"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Temperature Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 44
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 44
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 44
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 44
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144203686838494"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144203686838494"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4362"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630871333",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Input Voltage"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-Input Voltage"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4356"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Voltage Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4356"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351630908040",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Output Voltage"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0-Output Voltage"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4357"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Voltage Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4357"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351638387262",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:POWER_SUPPLY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "8193"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NCS 540 400W AC power supply"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cisco Systems, Inc."
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "V02"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "25.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "XRTEST00005"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N540-PWR400-A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Rack 0-Power Module Slot 1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "115"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8193"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351638689877",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Output Power"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1-Output Power"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "8457"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Power Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "used-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "55"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8457"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351638734821",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Hotspot Temperature"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1-Hotspot Temperature"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "8458"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Temperature Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 43
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 43
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 43
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 43
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144203693366899"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796144203693366899"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8458"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351638775704",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Input Voltage"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1-Input Voltage"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "8452"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Voltage Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8452"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144351638815736",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Output Voltage"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1-Output Voltage"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "8453"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Voltage Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8453"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552696337",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "capacity"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q8gAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552748321",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Output Power"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QnAAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552761921",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Input Voltage"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q24AAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552774532",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-Output Voltage"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QUAAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552787604",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "capacity"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q8gAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552837985",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Output Power"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QlwAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552857113",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Input Voltage"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q28AAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144354552876948",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM1-Output Voltage"
+            }
+          },
+          {
+            "name": "power-supply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QUAAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144356583011973",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/FT0-FAN_0 speed"
+            }
+          },
+          {
+            "name": "fan"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "13235"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144356583065542",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "0/PM0-FAN_0 Speed"
+            }
+          },
+          {
+            "name": "fan"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3232"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

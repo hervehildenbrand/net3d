@@ -17,6 +17,8 @@ export interface DeviceIndexEntry {
   roleColor: string
   model: string
   status: string
+  /** True for site-scoped devices that have no rack assigned in the SoT. */
+  unracked?: boolean
 }
 
 /**
@@ -46,6 +48,21 @@ export function buildDeviceIndex(details: Map<string, SiteDetail>): DeviceIndexE
           status: d.status,
         })
       }
+    }
+    for (const d of detail.unrackedDevices ?? []) {
+      index.push({
+        id: d.id,
+        name: d.name,
+        siteName,
+        rackId: '',
+        rackName: '',
+        position: d.position,
+        roleName: d.roleName,
+        roleColor: d.roleColor,
+        model: d.model,
+        status: d.status,
+        unracked: true,
+      })
     }
   }
   return index

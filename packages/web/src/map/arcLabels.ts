@@ -17,15 +17,6 @@ const LABEL_HEIGHT = 18 + BORDER * 2 + MARGIN * 2 // pill + border + margin
 /** Screen radius kept clear around each site marker (visible dot 7 px + 2 px stroke + 1 px margin). */
 export const MARKER_RADIUS = 10
 
-/** Pre-placed obstacle box (e.g. pill bounding box) that labels must avoid. */
-export interface ObstacleBox {
-  at: [number, number]
-  dx: number
-  dy: number
-  w: number
-  h: number
-}
-
 export interface LabelBox {
   key: string
   x: number // top-left x (center-anchored: computed from input cx)
@@ -40,6 +31,27 @@ export interface SlidingLabel {
   key: string
   priority: number
   candidates: LabelBox[] // same key/priority on every candidate; x/y = top-left
+  /** Optional lazy candidate count & evaluator so dense KMZ routes only project tested vertices. */
+  candidateCount?: number
+  getCandidate?: (index: number) => LabelBox
+}
+
+/** Memory of previously placed label candidate indices across polls (cleared on zoom/pan). */
+export interface PlacementMemory {
+  prevSlots: ReadonlyMap<string, number>
+}
+
+/** Minimum priority floor (1 Mbps) used for sticky ordering so sub-Mbps control-plane jitter cannot flip label slots. */
+const LOW_BPS_PRIORITY_FLOOR = 1_000_000
+/** Priority hysteresis multiplier given to previously placed labels so rivals must meaningfully overtake to evict them. */
+const STICKY_PRIORITY_MULTIPLIER = 1.5
+
+/**
+ * Pad integer rate labels ("10 Mbps" → "10.0 Mbps") for collision-box width computation ONLY,
+ * so formatBps ".0"-stripping boundary flips ("10 Mbps" ↔ "10.1 Mbps") never change box width and evict neighbors.
+ */
+export function stableRateBoxText(text: string): string {
+  return /^\d+\s+[A-Za-z]+$/.test(text) ? text.replace(/^(\d+)(\s+)/, '$1.0$2') : text
 }
 
 /**
@@ -110,27 +122,49 @@ function hitsMarker(box: LabelBox, m: MarkerCircle): boolean {
 /**
  * Greedy placement, busiest first (stable for ties): each label takes its FIRST candidate that overlaps no site
  * marker, no blocked box, and no already-placed label; labels with no free candidate are dropped.
+ * When `memory` is supplied from the previous poll (same viewport), previously placed labels receive a sticky
+ * priority floor + multiplier and try their prior candidate index first so minor bps jitter never evicts or hops labels.
  * Returns key -> index of the chosen candidate.
  */
 export function placeSlidingLabels(
   labels: SlidingLabel[],
   markers: MarkerCircle[] = [],
   blocked: LabelBox[] = [],
+  memory?: PlacementMemory,
 ): Map<string, number> {
+  const prevSlots = memory?.prevSlots
+  const hasMemory = Boolean(prevSlots && prevSlots.size > 0)
+
+  const effectivePriority = (l: SlidingLabel): number => {
+    if (!hasMemory || !prevSlots) return l.priority
+    const base = Math.max(l.priority, LOW_BPS_PRIORITY_FLOOR)
+    return prevSlots.has(l.key) ? base * STICKY_PRIORITY_MULTIPLIER : base
+  }
+
   const sorted = labels
-    .map((l, i) => ({ ...l, idx: i }))
-    .sort((a, b) => b.priority - a.priority || a.idx - b.idx)
+    .map((l, i) => ({ ...l, idx: i, effPriority: effectivePriority(l) }))
+    .sort((a, b) => b.effPriority - a.effPriority || a.idx - b.idx)
   const kept: LabelBox[] = [...blocked]
   const result = new Map<string, number>()
 
   for (const label of sorted) {
-    for (let i = 0; i < label.candidates.length; i++) {
-      const box = label.candidates[i]!
-      if (markers.some((m) => hitsMarker(box, m))) continue
-      if (kept.some((k) => overlaps(box, k))) continue
+    const count = label.candidateCount ?? label.candidates.length
+    const getBox = label.getCandidate ?? ((i: number) => label.candidates[i]!)
+    const prevIdx = prevSlots?.get(label.key)
+    const tryIndex = (i: number): boolean => {
+      const box = getBox(i)
+      if (markers.some((m) => hitsMarker(box, m))) return false
+      if (kept.some((k) => overlaps(box, k))) return false
       kept.push(box)
       result.set(label.key, i)
-      break
+      return true
+    }
+    if (prevIdx !== undefined && prevIdx >= 0 && prevIdx < count && tryIndex(prevIdx)) {
+      continue
+    }
+    for (let i = 0; i < count; i++) {
+      if (i === prevIdx) continue
+      if (tryIndex(i)) break
     }
   }
 
@@ -156,4 +190,20 @@ export function circlesClearOfBoxes(circles: KeyedCircle[], boxes: LabelBox[]): 
     if (!overlaps) clear.add(c.key)
   }
   return clear
+}
+
+/**
+ * A label beside a line's end, pushed `gap` px away from the line so it never covers the link:
+ * the offset from the end point, plus the CSS translate that keeps the label box on that side.
+ */
+export function outwardLabel(
+  end: { x: number; y: number },
+  inner: { x: number; y: number },
+  gap = 14,
+): { dx: number; dy: number; tx: string; ty: string } {
+  const len = Math.hypot(end.x - inner.x, end.y - inner.y)
+  // no direction on screen (both points on one dot): put it above
+  const [ux, uy] = len ? [(end.x - inner.x) / len, (end.y - inner.y) / len] : [0, -1]
+  const align = (u: number) => (u > 0.38 ? '0%' : u < -0.38 ? '-100%' : '-50%')
+  return { dx: ux * gap, dy: uy * gap, tx: align(ux), ty: align(uy) }
 }

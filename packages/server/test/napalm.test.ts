@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { buildApp } from '../src/app'
-import { NapalmUnreachableError } from '../src/netbox'
+import { createNetBoxClient, NapalmUnreachableError } from '../src/netbox'
+import { NapalmMethodError } from '../src/sot/errors'
 import type { NetBoxClient } from '../src/netbox'
 
 function fakeNetbox(overrides: Partial<NetBoxClient> = {}): NetBoxClient {
@@ -16,7 +17,43 @@ function fakeNetbox(overrides: Partial<NetBoxClient> = {}): NetBoxClient {
   }
 }
 
+describe('createNetBoxClient napalm', () => {
+  const client = (body: unknown) => createNetBoxClient('http://nb', 't', { fetch: async () => Response.json(body) })
+
+  test('test_napalm_errorInsideOkAnswer_throwsNapalmMethodError', async () => {
+    const nb = client({ get_lldp_neighbors: { error: 'Method get_lldp_neighbors failed: timed out' } })
+    await expect(nb.napalm(1, 'get_lldp_neighbors')).rejects.toBeInstanceOf(NapalmMethodError)
+  })
+
+  test('test_napalm_interfaceNamedError_isStillAnAnswer', async () => {
+    const body = { get_lldp_neighbors: { error: [{ hostname: 'r2', port: 'et-0' }] } }
+    await expect(client(body).napalm(1, 'get_lldp_neighbors')).resolves.toEqual(body)
+  })
+})
+
 describe('GET /api/devices/:id/napalm/:method', () => {
+  test('test_napalmRoute_inheritedMethodOrBadId_answers400AndNeverReachesNetBox', async () => {
+    const calls: string[] = []
+    const app = buildApp({
+      netbox: fakeNetbox({ napalm: async (id, method) => { calls.push(`${id}/${method}`); return {} } }),
+    })
+    const codes: number[] = []
+    for (const path of ['1/napalm/constructor', '1/napalm/toString', 'abc/napalm/get_facts']) {
+      codes.push((await app.inject({ method: 'GET', url: `/api/devices/${path}` })).statusCode)
+    }
+    expect(codes).toEqual([400, 400, 400])
+    expect(calls).toEqual([])
+  })
+
+  test('test_napalmRoute_methodError_answers502WithoutDeviceDetail', async () => {
+    const app = buildApp({
+      netbox: fakeNetbox({ napalm: async () => { throw new NapalmMethodError('failed on 192.0.2.20') } }),
+    })
+    const res = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_facts' })
+    expect(res.statusCode).toBe(502)
+    expect(res.body).not.toContain('192.0.2.20')
+  })
+
   test('proxies an allowlisted method', async () => {
     const app = buildApp({ netbox: fakeNetbox() })
     const res = await app.inject({ method: 'GET', url: '/api/devices/1771/napalm/get_facts' })
@@ -73,7 +110,7 @@ describe('GET /api/devices/:id/napalm/:method', () => {
     expect(res.statusCode).toBe(502)
   })
 
-  test('sheds load with 429 when too many NAPALM calls queue up', async () => {
+  function gatedApp(extra: Record<string, unknown>) {
     let release!: () => void
     const gate = new Promise<void>((r) => (release = r))
     const app = buildApp({
@@ -83,18 +120,73 @@ describe('GET /api/devices/:id/napalm/:method', () => {
           return { get_facts: {} }
         },
       }),
-      napalmMaxQueue: 2,
+      ...extra,
     })
-    const p1 = app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_facts' })
-    const p2 = app.inject({ method: 'GET', url: '/api/devices/2/napalm/get_facts' })
-    // give the first two time to occupy the queue
+    return { app, release }
+  }
+  const get = (app: ReturnType<typeof buildApp>, id: number) =>
+    app.inject({ method: 'GET', url: `/api/devices/${id}/napalm/get_facts` })
+
+  test('a request over capacity waits for a free slot instead of failing', async () => {
+    const { app, release } = gatedApp({ napalmConcurrency: 1 })
+    const p1 = get(app, 1)
+    const p2 = get(app, 2)
     await new Promise((r) => setTimeout(r, 20))
-    const res3 = await app.inject({ method: 'GET', url: '/api/devices/3/napalm/get_facts' })
-    expect(res3.statusCode).toBe(429)
     release()
     const [r1, r2] = await Promise.all([p1, p2])
-    expect(r1.statusCode).toBe(200)
-    expect(r2.statusCode).toBe(200)
+    expect([r1.statusCode, r2.statusCode]).toEqual([200, 200])
+  })
+
+  test('a request that waits longer than napalmWaitMs gets 429', async () => {
+    const { app, release } = gatedApp({ napalmConcurrency: 1, napalmWaitMs: 50 })
+    const p1 = get(app, 1)
+    await new Promise((r) => setTimeout(r, 20))
+    const res2 = await get(app, 2)
+    expect(res2.statusCode).toBe(429)
+    expect(res2.json()).toEqual({ error: 'napalm_busy' })
+    release()
+    expect((await p1).statusCode).toBe(200)
+  })
+
+  test('an unreachable device is not re-dialled for 60 s', async () => {
+    let calls = 0
+    const app = buildApp({
+      netbox: fakeNetbox({
+        napalm: async () => {
+          calls++
+          throw new NapalmUnreachableError('cannot connect to 10.0.0.1')
+        },
+      }),
+    })
+    const r1 = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_facts' })
+    const r2 = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_lldp_neighbors' })
+    expect([r1.statusCode, r2.statusCode]).toEqual([503, 503])
+    expect(calls).toBe(1)
+  })
+
+  test('test_fetchNapalm_methodTimeout_backsOffSameMethodOnlyWithoutBlockingOthers', async () => {
+    const calls: string[] = []
+    const app = buildApp({
+      netbox: fakeNetbox({
+        napalm: async (_id, method) => {
+          calls.push(method)
+          if (method === 'get_environment') {
+            throw Object.assign(new Error('timed out'), { name: 'TimeoutError' })
+          }
+          return { [method]: { ok: true } }
+        },
+      }),
+    })
+    const r1 = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_environment' })
+    const r2 = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_environment' })
+    const r3 = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_facts' })
+    const r4 = await app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_lldp_neighbors' })
+    expect(r1.statusCode).toBe(502)
+    expect(r2.statusCode).toBe(503)
+    expect(r3.statusCode).toBe(200)
+    expect(r4.statusCode).toBe(200)
+    // get_environment was backed off for 60 s, while get_facts and get_lldp_neighbors still ran
+    expect(calls).toEqual(['get_environment', 'get_facts', 'get_lldp_neighbors'])
   })
 
   test('test_napalm_concurrent_duplicates_coalesce_before_admission', async () => {
@@ -109,7 +201,7 @@ describe('GET /api/devices/:id/napalm/:method', () => {
           return { get_facts: { ok: true } }
         },
       }),
-      napalmMaxQueue: 1,
+      napalmConcurrency: 1,
     })
 
     const first = app.inject({ method: 'GET', url: '/api/devices/1/napalm/get_facts' })
@@ -120,5 +212,6 @@ describe('GET /api/devices/:id/napalm/:method', () => {
     const responses = await Promise.all([first, duplicate])
     expect(responses.map((response) => response.statusCode)).toEqual([200, 200])
     expect(responses[0].json()).toEqual(responses[1].json())
+    expect(calls).toBe(1)
   })
 })

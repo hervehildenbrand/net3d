@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { memo, useMemo } from 'react'
 import { Billboard, Instance, Instances, Line, Text } from '@react-three/drei'
 import type { RackPlacement } from '@net3d/shared'
 import type { SiteCable, SitePower, SiteRack } from '../hooks/useSiteDetail'
@@ -13,12 +13,13 @@ import {
 } from '../lib/powerOverlay'
 
 const EMPTY_POWER: SitePower = { panels: [], feeds: [] }
+const NOOP_RAYCAST = () => null
 
 /**
  * Rack view: the two vertical PDU rails (rear corners, A left / B right) and one
  * A/B-colored power cord per device PSU. Cords dim unless their device is focused.
  */
-export function RackPower({
+function RackPowerInner({
   rack,
   placement,
   cables,
@@ -35,7 +36,7 @@ export function RackPower({
   return (
     <>
       {rails.map((r, i) => (
-        <mesh key={`rail-${i}`} position={r.position} raycast={() => null}>
+        <mesh key={`rail-${i}`} position={r.position} raycast={NOOP_RAYCAST}>
           <boxGeometry args={r.scale} />
           <meshStandardMaterial color={r.color} emissive={r.color} emissiveIntensity={0.45} toneMapped={false} />
         </mesh>
@@ -61,11 +62,13 @@ export function RackPower({
   )
 }
 
+export const RackPower = memo(RackPowerInner)
+
 /**
  * Room view: a thin A/B strip down each dual-fed rack (so the redundancy reads
  * across the whole hall) plus two labelled power-panel nodes at the room edges.
  */
-export function RoomPower({
+function RoomPowerInner({
   racks,
   placements,
   power,
@@ -97,7 +100,7 @@ export function RoomPower({
   return (
     <>
       {byColor.map(([color, group]) => (
-        <Instances key={color} limit={group.length} raycast={() => null}>
+        <Instances key={color} limit={group.length} raycast={NOOP_RAYCAST}>
           <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.6} toneMapped={false} />
           {group.map((s, i) => (
@@ -151,3 +154,5 @@ export function RoomPower({
     </>
   )
 }
+
+export const RoomPower = memo(RoomPowerInner)

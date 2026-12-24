@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { normalizeRawRacks, type RawRack } from '../src/netbox'
+import { normalizeRawRacks, normalizeRawUnrackedDevices, type RawRack, type RawSiteDevice } from '../src/netbox'
 
 const device = (over: Partial<RawRack['devices'][number]> = {}): RawRack['devices'][number] => ({
   id: '1771',
@@ -164,5 +164,66 @@ describe('normalizeRawRacks', () => {
     expect(d.roleName).toBe('unknown')
     expect(d.roleColor).toBe('888888')
     expect(d.manufacturer).toBe('unknown')
+  })
+
+  test('test_normalizeRawRacks_zeroUHeight_preservesZeroAndFallsBackOnInvalid', () => {
+    const [r] = normalizeRawRacks([
+      rack({
+        devices: [
+          device({
+            id: '1',
+            name: 'con601',
+            position: null,
+            device_type: { u_height: 0, model: 'airconsole_4t', is_full_depth: false, manufacturer: { name: 'getairconsole' } },
+          }),
+          device({
+            id: '2',
+            name: 'con655',
+            position: null,
+            device_type: { u_height: '0.0', model: 'airconsole_8t', is_full_depth: false, manufacturer: { name: 'getairconsole' } },
+          }),
+          device({
+            id: '3',
+            name: 'bad-empty',
+            position: 1,
+            device_type: { u_height: '', model: 'x', is_full_depth: false, manufacturer: null },
+          }),
+          device({
+            id: '4',
+            name: 'bad-nan',
+            position: 2,
+            device_type: { u_height: 'abc', model: 'x', is_full_depth: false, manufacturer: null },
+          }),
+          device({
+            id: '5',
+            name: 'bad-neg',
+            position: 3,
+            device_type: { u_height: -1, model: 'x', is_full_depth: false, manufacturer: null },
+          }),
+          device({
+            id: '6',
+            name: 'bad-spaces',
+            position: 4,
+            device_type: { u_height: '   ', model: 'x', is_full_depth: false, manufacturer: null },
+          }),
+        ],
+      }),
+    ])
+    expect(r!.devices.map((d) => d.uHeight)).toEqual([0, 0, 1, 1, 1, 1])
+  })
+})
+
+describe('normalizeRawUnrackedDevices', () => {
+  test('test_normalizeRawUnrackedDevices_keepsOnlyActiveUnrackedDevices', () => {
+    const raw: RawSiteDevice[] = [
+      { ...device({ id: '1', name: 'rtr-pe-bru02', position: null, face: null, status: 'ACTIVE' }), rack: null },
+      { ...device({ id: '2', name: 'racked-dev', position: 10, status: 'ACTIVE' }), rack: { id: '99' } },
+      { ...device({ id: '3', name: 'retired-dev', position: null, status: 'DECOMMISSIONING' }), rack: null },
+    ]
+    const out = normalizeRawUnrackedDevices(raw)
+    expect(out).toHaveLength(1)
+    expect(out[0]!.name).toBe('rtr-pe-bru02')
+    expect(out[0]!.position).toBeNull()
+    expect(out[0]!.status).toBe('active')
   })
 })

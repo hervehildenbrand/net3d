@@ -31,6 +31,8 @@ export const theme = {
     border: '#cbd5e1',
     shadow: '0 1px 3px rgba(15, 23, 42, 0.1)',
     accent: '#0891b2',
+    /** Darker cyan for >= 4.5:1 WCAG AA text on light and tinted HUD surfaces. */
+    accentText: '#0e7490',
   },
   // A/B redundant power: feed A = amber (the power-cable hue), feed B = blue for
   // a clear two-side contrast; PDU rails share their feed's color.
@@ -81,5 +83,39 @@ export const theme = {
     spine: '#f97316',  // orange
     leaf: '#22c55e',   // green
     end: '#64748b',    // slate
+  },
+  // Swimlanes protocol layers: the view's paths and the Layers panel toggles (its legend)
+  swimlane: {
+    isis: '#8b5cf6',
+    ospf: '#16a34a',
+    evpnBgp: '#9333ea',
+    borderBgp: '#ea580c',
+    vxlan: '#06b6d4',
+  },
+  // Two-tier link alert palette: crimson strictly for DOWN outages, warm amber-orange for
+  // active errors / BFD DOWN / critical optics / active DDoS scrubbing, static amber for warnings.
+  alert: {
+    down: '#dc2626',
+    downDark: '#b91c1c',
+    downBg: '#fef2f2',
+    downBorder: '#fca5a5',
+    error: '#ea580c',
+    errorGlow: '#f97316',
+    errorDark: '#c2410c',
+    errorBg: '#fff7ed',
+    errorBorder: '#fdba74',
+    warn: '#d97706',
+    warnDark: '#b45309',
+    warnBg: '#fffbeb',
+  },
+  // Backbone link reliability SLA grading palette
+  reliability: {
+    fourNines: '#16a34a',
+    threeNines: '#0d9488',
+    degraded: '#d97706',
+    poor: '#ea580c',
+    critical: '#dc2626',
+    noData: '#94a3b8',
+    maint: '#64748b',
   },
 } as const

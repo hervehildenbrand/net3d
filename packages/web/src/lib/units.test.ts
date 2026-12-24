@@ -3,6 +3,7 @@ import {
   areaLabel,
   formatArea,
   formatLength,
+  formatWatts,
   fromMeters,
   loadUnitPreference,
   METERS_PER_FOOT,
@@ -113,5 +114,17 @@ describe('preference persistence', () => {
     saveUnitPreference('ft')
     store['net3d-length-unit'] = 'parsecs'
     expect(loadUnitPreference()).toBe('m')
+  })
+})
+
+describe('formatWatts', () => {
+  test('formats watts and kilowatts', () => {
+    expect(formatWatts(0)).toBe('0 W')
+    expect(formatWatts(999.4)).toBe('999 W')
+    expect(formatWatts(1000)).toBe('1.0 kW')
+    expect(formatWatts(12_345)).toBe('12.3 kW')
+  })
+  test('shows a dash for a missing reading', () => {
+    expect(formatWatts(Number.NaN)).toBe('—')
   })
 })

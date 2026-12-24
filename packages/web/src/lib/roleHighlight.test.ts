@@ -98,6 +98,17 @@ describe('collectSiteRoles', () => {
     ]
     expect(collectSiteRoles(racks).map((r) => r.name)).toEqual(['leaf', 'unknown'])
   })
+
+  test('test_collectSiteRoles_includesZeroUConsoleServerButOmitsZeroUPduAndLock', () => {
+    const racks = [
+      rack('r1', [
+        dev({ id: '1', name: 'con601', roleName: 'console_server', roleColor: '03a9f4', position: null }),
+        dev({ id: '2', name: 'pdu601', roleName: 'pdu', roleColor: 'ff66ff', position: null }),
+        dev({ id: '3', name: 'sl601', roleName: 'lock', roleColor: '999999', position: null }),
+      ]),
+    ]
+    expect(collectSiteRoles(racks)).toEqual([{ name: 'console_server', color: '03a9f4', count: 1 }])
+  })
 })
 
 describe('racksWithRole', () => {
@@ -123,6 +134,14 @@ describe('racksWithRole', () => {
       rack('r3', [dev({ roleName: 'server' })]),
     ]
     expect([...racksWithRole(racks, new Set(['leaf', 'spine']))].sort()).toEqual(['r1', 'r2'])
+  })
+
+  test('test_racksWithRole_matchesRackHoldingZeroUConsoleServer', () => {
+    const racks = [
+      rack('r1', [dev({ id: 'c1', roleName: 'console_server', position: null })]),
+      rack('r2', [dev({ id: 'p1', roleName: 'pdu', position: null })]),
+    ]
+    expect([...racksWithRole(racks, new Set(['console_server']))]).toEqual(['r1'])
   })
 })
 
@@ -169,5 +188,22 @@ describe('buildRoleMarkers', () => {
   test('skips placements with no matching rack without throwing', () => {
     const racks = [rack('r1', [dev({ roleName: 'leaf' })])]
     expect(buildRoleMarkers(racks, [placement({ rackId: 'ghost' })], new Set(['leaf']))).toEqual([])
+  })
+
+  test('test_buildRoleMarkers_zeroUConsoleServer_placesCompactRearTopMarkerWithoutDuplicatingPositioned', () => {
+    const p = placement({ rackId: 'r1' })
+    const racks = [
+      rack('r1', [
+        dev({ id: 'c1', name: 'gcac-1u', roleName: 'console_server', roleColor: '03a9f4', position: 40, uHeight: 1 }),
+        dev({ id: 'c0', name: 'con601', roleName: 'console_server', roleColor: '03a9f4', position: null, uHeight: 0 }),
+      ]),
+    ]
+    const markers = buildRoleMarkers(racks, [p], new Set(['console_server']))
+    expect(markers).toHaveLength(2)
+    const belt = markers.find((m) => m.position[1] < p.height)!
+    const pod = markers.find((m) => m.position[1] > p.height)!
+    expect(belt.scale[0]).toBeCloseTo(0.65, 5)
+    expect(pod.scale[0]).toBeCloseTo(0.21, 5)
+    expect(pod.color).toBe('#03a9f4')
   })
 })

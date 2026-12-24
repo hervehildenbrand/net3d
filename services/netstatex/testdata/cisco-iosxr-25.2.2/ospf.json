@@ -1,0 +1,457 @@
+[
+  {
+    "update": {
+      "timestamp": "1796144360295712638",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "DEFAULT"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "OSPF",
+              "name": "10"
+            }
+          },
+          {
+            "name": "ospfv2"
+          },
+          {
+            "name": "areas"
+          },
+          {
+            "name": "area",
+            "key": {
+              "identifier": "10"
+            }
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "TenGigE0/0/0/3"
+            }
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "router-id": "192.0.2.5"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "router-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "metric"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dead-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "designated-router"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "backup-designated-router"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "optional-capabilities"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "01010010"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-established-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "277"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "adjacency-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FULL"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "state-changes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "retransmission-queue-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "444"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144360295916754",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "DEFAULT"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "identifier": "OSPF",
+              "name": "10"
+            }
+          },
+          {
+            "name": "ospfv2"
+          },
+          {
+            "name": "areas"
+          },
+          {
+            "name": "area",
+            "key": {
+              "identifier": "10"
+            }
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "TenGigE0/0/0/14.3001"
+            }
+          },
+          {
+            "name": "neighbors"
+          },
+          {
+            "name": "neighbor",
+            "key": {
+              "router-id": "192.0.2.6"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "router-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "metric"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dead-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "designated-router"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "backup-designated-router"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0.0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "optional-capabilities"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "01010010"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-established-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "14506772"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "adjacency-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FULL"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "state-changes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "retransmission-queue-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "78"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

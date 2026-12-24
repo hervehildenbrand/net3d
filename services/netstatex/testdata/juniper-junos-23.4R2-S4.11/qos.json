@@ -1,0 +1,198 @@
+[
+  {
+    "update": {
+      "timestamp": "1796661999984000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "qos"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "interface-id": "et-0/0/1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "et-0/0/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface-ref"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "et-0/0/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796661999984000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "qos"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "interface-id": "et-0/0/1"
+            }
+          },
+          {
+            "name": "output"
+          },
+          {
+            "name": "queues"
+          },
+          {
+            "name": "queue",
+            "key": {
+              "name": "0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "transmit-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "46812130"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "transmit-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4241514639"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "avg-queue-len"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-queue-len"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1191182336"
+          }
+        }
+      ]
+    }
+  }
+]

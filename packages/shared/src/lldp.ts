@@ -1,6 +1,21 @@
+import { shortName } from './devices'
+import { canonicalPortName, resolveRemote } from './lldpcables'
+
 export interface LldpNeighbor {
   hostname: string
   port: string
+}
+
+/** GET /api/sites/:site/lldp — a whole site's LLDP in one answer. */
+export interface SiteLldp {
+  /** Answers keyed by device NAME (matches cable terminations). */
+  devices: Record<string, Record<string, LldpNeighbor[]>>
+  /** Device ids still being fetched via NAPALM. */
+  pending: string[]
+  /** Device ids whose NAPALM fetch failed recently. */
+  failed: string[]
+  /** Number of target devices. */
+  total: number
 }
 
 interface CableSide {
@@ -42,9 +57,11 @@ export interface LldpDiffResult {
 /** Console/power runs never show up in LLDP — exclude from the audit. (mgmt ports DO speak LLDP.) */
 const NON_LLDP_INTERFACE = /^(console|con\d|aux|power|psu)/i
 
-const shortName = (h: string) => h.split('.')[0]!.toLowerCase()
-
-/** Compare LLDP-discovered neighbors against NetBox-documented cables for one device. */
+/**
+ * Compare LLDP-discovered neighbors against NetBox-documented cables for one device. Port and device
+ * names follow the same rules as the site-wide cabling (lldpToSegments): NetBox `ethernet49` is the
+ * switch's `Ethernet49/1`, and a neighbour reporting `<site>-<pod>-lf901` is NetBox `lf901`.
+ */
 export function lldpDiff(
   lldp: Record<string, LldpNeighbor[]>,
   cables: CableLike[],
@@ -52,15 +69,21 @@ export function lldpDiff(
 ): LldpDiffResult {
   const matches: LldpMatch[] = []
   const cableOnly: CableOnly[] = []
-  const matchedLocalIfs = new Set<string>()
+  const neighborsByPort = new Map<string, LldpNeighbor[]>()
+  for (const [port, neighbors] of Object.entries(lldp)) {
+    const key = canonicalPortName(port)
+    neighborsByPort.set(key, [...(neighborsByPort.get(key) ?? []), ...neighbors])
+  }
 
   for (const c of cables) {
     const local = [c.a, c.b].find((s) => s?.deviceName === deviceName)
     if (!local || NON_LLDP_INTERFACE.test(local.name)) continue
     const remote = c.a === local ? c.b : c.a
-    const neighbors = lldp[local.name] ?? []
-    const hit = remote?.deviceName
-      ? neighbors.find((n) => shortName(n.hostname) === shortName(remote.deviceName!))
+    const remoteName = remote?.deviceName ? shortName(remote.deviceName) : null
+    const hit = remoteName
+      ? neighborsByPort
+          .get(canonicalPortName(local.name))
+          ?.find((n) => resolveRemote(n.hostname, { [remoteName]: true }) === remoteName)
       : undefined
     if (hit) {
       matches.push({
@@ -69,7 +92,6 @@ export function lldpDiff(
         neighbor: hit.hostname,
         neighborPort: hit.port,
       })
-      matchedLocalIfs.add(local.name)
     } else {
       cableOnly.push({
         cableId: c.id,
@@ -84,7 +106,9 @@ export function lldpDiff(
   for (const [localInterface, neighbors] of Object.entries(lldp)) {
     for (const n of neighbors) {
       const documented = matches.some(
-        (m) => m.localInterface === localInterface && shortName(m.neighbor) === shortName(n.hostname),
+        (m) =>
+          canonicalPortName(m.localInterface) === canonicalPortName(localInterface) &&
+          shortName(m.neighbor) === shortName(n.hostname),
       )
       if (!documented) {
         lldpOnly.push({ localInterface, neighbor: n.hostname, neighborPort: n.port })

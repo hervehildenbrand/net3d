@@ -129,4 +129,36 @@ describe('buildDeviceIndex', () => {
       { id: 'b', siteName: 'lon1' },
     ])
   })
+
+  test('test_buildDeviceIndex_includesUnrackedSiteDevices', () => {
+    const details = new Map<string, SiteDetail>([
+      [
+        'bru',
+        {
+          racks: [],
+          cables: [],
+          power: { panels: [], feeds: [] },
+          unrackedDevices: [
+            device({ id: '900', name: 'rtr-pe-bru02', position: null, face: null, roleName: 'router_pe', model: 'n540-24z8q2c-m' }),
+          ],
+        },
+      ],
+    ])
+    const index = buildDeviceIndex(details)
+    expect(index).toEqual<DeviceIndexEntry[]>([
+      {
+        id: '900',
+        name: 'rtr-pe-bru02',
+        siteName: 'bru',
+        rackId: '',
+        rackName: '',
+        position: null,
+        roleName: 'router_pe',
+        roleColor: '9c27b0',
+        model: 'n540-24z8q2c-m',
+        status: 'active',
+        unracked: true,
+      },
+    ])
+  })
 })

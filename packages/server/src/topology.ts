@@ -2,7 +2,17 @@
  * Server-side topology join: resolves system-ids and router-ids to device names
  * and emits flat TopologyFact[]. No id, chassis or IP ever leaves this module.
  */
-import { baseInterface, safeName, type TopologyFact, type TopologyCable, type CollectorTopology } from '@net3d/shared'
+import {
+  buildDeviceNameIndex,
+  canonicalPortName,
+  resolveDeviceName,
+  safeName,
+  shortName,
+  type TopologyFact,
+  type TopologyCable,
+  type CollectorTopology,
+} from '@net3d/shared'
+import { redactIpAddresses } from './netstatex-metrics'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Collector DTO types (private to this module)
@@ -30,6 +40,7 @@ interface IsisAdjacencyDTO {
   system_id: string
   state: string
   neighbor_hostname: string | null
+  up_since?: string | null
   telemetry_state: string
 }
 
@@ -84,9 +95,13 @@ interface IsisTopologyDTO {
 
 interface OspfAdjacencyDTO {
   device: string
+  network_instance?: string
   interface: string
   area: string
   neighbor_router_id: string
+  remote_address?: string | null
+  designated_router?: string | null
+  backup_designated_router?: string | null
   state: string
   telemetry_state: string
 }
@@ -106,11 +121,79 @@ interface IdMapEntry {
   candidates: Set<string>
 }
 
+interface SystemNameIndex {
+  knownDevices: Set<string>
+  sysNameToDevices: Map<string, Set<string>>
+}
+
+/**
+ * Index canonical collector device names and their LLDP-advertised short system names.
+ * On EOS switches, inventory / netstatex uses short names (e.g. `bl411`) while LLDP
+ * and the IS-IS Dynamic Hostname TLV advertise `<site>-<pod>-bl411`.
+ */
+function buildSystemNameIndex(
+  links: LinkDTO[],
+  isisAdjacencies: IsisAdjacencyDTO[],
+): SystemNameIndex {
+  const knownDevices = new Set<string>()
+  const sysNameToDevices = new Map<string, Set<string>>()
+
+  for (const link of links) {
+    if (link.state !== 'PRESENT') continue
+    for (const end of [link.a, link.b]) {
+      if (!end.device) continue
+      knownDevices.add(end.device)
+      if (end.system_name) {
+        const key = shortName(end.system_name)
+        let set = sysNameToDevices.get(key)
+        if (!set) {
+          set = new Set()
+          sysNameToDevices.set(key, set)
+        }
+        set.add(end.device)
+      }
+    }
+  }
+  for (const adj of isisAdjacencies) {
+    knownDevices.add(adj.device)
+  }
+
+  return { knownDevices, sysNameToDevices }
+}
+
+/**
+ * Map an LSDB Dynamic Hostname TLV to its canonical monitored collector device name when
+ * uniquely identified by a monitored device's own LLDP system_name or exact short name.
+ */
+function canonicalLsdbHostname(
+  hostname: string | null,
+  index: SystemNameIndex,
+): string | null {
+  if (!hostname) return null
+  if (index.knownDevices.has(hostname)) return hostname
+
+  const key = shortName(hostname)
+  const bySysName = index.sysNameToDevices.get(key)
+  if (bySysName && bySysName.size === 1) {
+    return [...bySysName][0]!
+  }
+
+  let ciMatch: string | null = null
+  for (const dev of index.knownDevices) {
+    if (dev.toLowerCase() === key) {
+      if (ciMatch !== null) return hostname
+      ciMatch = dev
+    }
+  }
+  return ciMatch ?? hostname
+}
+
 function buildIdMap(
   links: LinkDTO[],
   isisAdjacencies: IsisAdjacencyDTO[],
   lsdbNodes: IsisLsdbNodeDTO[],
   lsdbLive: boolean,
+  nameIndex: SystemNameIndex,
 ): Map<string, IdMapEntry> {
   const idMap = new Map<string, IdMapEntry>()
 
@@ -124,28 +207,28 @@ function buildIdMap(
   }
 
   // Build indices for LLDP coincidence check
-  // linkIndex: (device, baseIface) -> array of links on that port
+  // linkIndex: (device, canonicalPortName) -> array of links on that port
   const linkIndex = new Map<string, LinkDTO[]>()
   for (const link of links) {
     if (link.state !== 'PRESENT') continue
     if (link.a.device) {
-      const key = `${link.a.device}|${baseInterface(link.a.interface ?? '')}`
+      const key = `${link.a.device}|${canonicalPortName(link.a.interface ?? '')}`
       const arr = linkIndex.get(key) ?? []
       arr.push(link)
       linkIndex.set(key, arr)
     }
     if (link.b.device) {
-      const key = `${link.b.device}|${baseInterface(link.b.interface ?? '')}`
+      const key = `${link.b.device}|${canonicalPortName(link.b.interface ?? '')}`
       const arr = linkIndex.get(key) ?? []
       arr.push(link)
       linkIndex.set(key, arr)
     }
   }
 
-  // adjIndex: (device, baseIface) -> array of neighbour system_ids
+  // adjIndex: (device, canonicalPortName) -> array of neighbour system_ids
   const adjIndex = new Map<string, Set<string>>()
   for (const adj of isisAdjacencies) {
-    const key = `${adj.device}|${baseInterface(adj.interface)}`
+    const key = `${adj.device}|${canonicalPortName(adj.interface)}`
     const set = adjIndex.get(key) ?? new Set()
     set.add(adj.system_id)
     adjIndex.set(key, set)
@@ -155,7 +238,7 @@ function buildIdMap(
   // with a monitored far end, exactly one distinct neighbour id across its units,
   // and the far port carries an adjacency itself.
   for (const adj of isisAdjacencies) {
-    const portKey = `${adj.device}|${baseInterface(adj.interface)}`
+    const portKey = `${adj.device}|${canonicalPortName(adj.interface)}`
     const linksOnPort = linkIndex.get(portKey) ?? []
     const monitoredLinks = linksOnPort.filter(l => {
       // Find the "other" end of the link from this device's perspective
@@ -178,7 +261,7 @@ function buildIdMap(
     const farIface = isASide ? link.b.interface : link.a.interface
     if (!farDevice || !farIface) continue
 
-    const farPortKey = `${farDevice}|${baseInterface(farIface)}`
+    const farPortKey = `${farDevice}|${canonicalPortName(farIface)}`
     const farAdjs = adjIndex.get(farPortKey)
     if (!farAdjs || farAdjs.size === 0) continue
 
@@ -189,9 +272,19 @@ function buildIdMap(
   // LSDB hostname resolution (only when live)
   if (lsdbLive) {
     for (const node of lsdbNodes) {
-      if (node.hostname) {
-        addCandidate(node.system_id, node.hostname)
+      if (!node.hostname) continue
+      let resolved = canonicalLsdbHostname(node.hostname, nameIndex) ?? node.hostname
+      // If LLDP coincidence already identified a single monitored device `d` for this
+      // system_id and the LSDB dynamic hostname is `<prefix>-<d>` (even without LLDP
+      // system_name), reconcile instead of flagging a false conflict.
+      const existing = idMap.get(node.system_id)
+      if (existing && existing.candidates.size === 1) {
+        const [lldpDev] = existing.candidates
+        if (lldpDev && shortName(resolved).endsWith(`-${lldpDev.toLowerCase()}`)) {
+          resolved = lldpDev
+        }
       }
+      addCandidate(node.system_id, resolved)
     }
   }
 
@@ -241,7 +334,7 @@ function farName(
 
 /**
  * Join collector LLDP, IS-IS, OSPF and SR data into flat TopologyFacts.
- * Returns { facts, nodeSids } (circuits is added by Task 5's scopeTopology).
+ * Returns { facts, nodeSids } (circuits is added by scopeTopology).
  */
 export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, 'facts' | 'nodeSids'> {
   const facts: TopologyFact[] = []
@@ -250,8 +343,9 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
   const { links, isisAdjacencies, isisTopology, ospfAdjacencies } = raw
   const lsdbLive = isisTopology.sources.some(s => s.telemetry_state === 'LIVE')
 
-  // Build id map for system-id resolution
-  const idMap = buildIdMap(links, isisAdjacencies, isisTopology.nodes, lsdbLive)
+  // Build system-name index & id map for system-id -> canonical collector device resolution
+  const nameIndex = buildSystemNameIndex(links, isisAdjacencies)
+  const idMap = buildIdMap(links, isisAdjacencies, isisTopology.nodes, lsdbLive, nameIndex)
 
   // Track chassis ids for distinct far-end naming
   // Sort links by (a.device, a.interface, chassis_id) for deterministic ordering
@@ -266,6 +360,20 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
   // Maps for tracking distinct chassis with same system_name
   const chassisToName = new Map<string, string>()
   const nameCounts = new Map<string, number>()
+
+  // Per-(device, canonicalPort) LLDP peers used by Phase 4 to resolve P2P OSPF remotes.
+  const lldpPeersByPort = new Map<string, Map<string, string | null>>()
+  const recordLldpPeer = (device: string, iface: string, peer: string, peerIface: string | null) => {
+    const key = `${device}|${canonicalPortName(iface)}`
+    let peers = lldpPeersByPort.get(key)
+    if (!peers) {
+      peers = new Map()
+      lldpPeersByPort.set(key, peers)
+    }
+    const prev = peers.get(peer)
+    if (prev === undefined) peers.set(peer, peerIface)
+    else if (prev !== peerIface) peers.set(peer, null)
+  }
 
   // ─────────────────────────────────────────────────────────────────────────
   // Phase 1: Physical links from collector /links
@@ -284,6 +392,22 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
         remoteIface = safeName(link.b.port_id)
       }
 
+      if (link.b.device || safeName(link.b.system_name) !== null) {
+        recordLldpPeer(link.a.device, link.a.interface, remote, remoteIface)
+      } else {
+        // Unnamed / IP-only LLDP peer still shares the physical port and must trigger
+        // multi-peer ambiguity if a named peer also appears on the same port.
+        recordLldpPeer(
+          link.a.device,
+          link.a.interface,
+          `\0unnamed:${link.b.chassis_id || link.b.port_id || '?'}`,
+          null,
+        )
+      }
+      if (link.b.device && link.b.interface) {
+        recordLldpPeer(link.b.device, link.b.interface, link.a.device, link.a.interface)
+      }
+
       facts.push({
         layer: 'physical',
         device: link.a.device,
@@ -292,7 +416,29 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
         remoteIface,
         up: true, // PRESENT -> up
         label: '',
+        ...(link.b.device && link.confirmed === false ? { unconfirmed: true } : {}),
       })
+    }
+  }
+
+  // The metric each router advertises toward a neighbour, from a LIVE LSDB (L2 over L1).
+  // Junos keeps one neighbour entry per router pair, so parallel links share one metric.
+  const metricOf = new Map<string, { metric: number; level: number }>()
+  const oneWayOf = new Set<string>()
+  if (lsdbLive) {
+    for (const link of isisTopology.links) {
+      const a = resolveSystemId(link.a.system_id, idMap) ?? canonicalLsdbHostname(link.a.hostname, nameIndex)
+      const b = resolveSystemId(link.b.system_id, idMap) ?? canonicalLsdbHostname(link.b.hostname, nameIndex)
+      if (!a || !b) continue
+      if (link.two_way === false) {
+        oneWayOf.add(`${a}>${b}`)
+        oneWayOf.add(`${b}>${a}`)
+      }
+      for (const [from, to, metric] of [[a, b, link.a.metric], [b, a, link.b.metric]] as const) {
+        const prev = metricOf.get(`${from}>${to}`)
+        if (metric === null || (prev && prev.level >= link.level)) continue
+        metricOf.set(`${from}>${to}`, { metric, level: link.level })
+      }
     }
   }
 
@@ -303,13 +449,16 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
     if (adj.state === 'REMOVED') continue
 
     const remote = resolveSystemId(adj.system_id, idMap)
-    const up = adj.state === 'UP' && adj.telemetry_state !== 'STALE'
+    const stale = adj.telemetry_state === 'STALE'
+    const down = adj.state !== 'UP'
+    const up = !down && !stale
     const level = `L${adj.level}`
     let label = `${level} ${adj.state}`
-    if (adj.telemetry_state === 'STALE') {
+    if (stale) {
       label += ' stale'
     }
 
+    const pairKey = remote ? `${adj.device}>${remote}` : ''
     facts.push({
       layer: 'isis',
       device: adj.device,
@@ -317,7 +466,12 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
       remote,
       remoteIface: null,
       up,
+      ...(down ? { down: true } : {}),
+      ...(stale ? { stale: true } : {}),
       label,
+      metric: remote ? (metricOf.get(pairKey)?.metric ?? null) : null,
+      ...(adj.up_since ? { upSince: adj.up_since } : {}),
+      ...(remote && oneWayOf.has(pairKey) ? { oneWay: true } : {}),
     })
   }
 
@@ -327,7 +481,7 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
   if (lsdbLive) {
     // Node SIDs: NODE prefix SID, algorithm 0, lowest prefix, non-null label
     for (const node of isisTopology.nodes) {
-      const hostname = node.hostname
+      const hostname = resolveSystemId(node.system_id, idMap) ?? canonicalLsdbHostname(node.hostname, nameIndex)
       if (!hostname) continue
 
       const nodePrefixSid = node.prefix_sids
@@ -344,8 +498,8 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
     const pairFacts = new Map<string, { a: string; b: string; adjSidA: number; adjSidB: number; level: number }>()
 
     for (const link of isisTopology.links) {
-      const aHostname = link.a.hostname
-      const bHostname = link.b.hostname
+      const aHostname = resolveSystemId(link.a.system_id, idMap) ?? canonicalLsdbHostname(link.a.hostname, nameIndex)
+      const bHostname = resolveSystemId(link.b.system_id, idMap) ?? canonicalLsdbHostname(link.b.hostname, nameIndex)
       if (!aHostname || !bHostname) continue
 
       const pairKey = aHostname < bHostname ? `${aHostname}~${bHostname}` : `${bHostname}~${aHostname}`
@@ -385,17 +539,46 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
   // ─────────────────────────────────────────────────────────────────────────
   // Phase 4: OSPF adjacencies
   // ─────────────────────────────────────────────────────────────────────────
+  const ospfNeighborsByIface = new Map<string, Set<string>>()
+  for (const adj of ospfAdjacencies) {
+    if (adj.state === 'REMOVED') continue
+    const key = `${adj.device}|${adj.interface}`
+    let set = ospfNeighborsByIface.get(key)
+    if (!set) {
+      set = new Set()
+      ospfNeighborsByIface.set(key, set)
+    }
+    set.add(adj.neighbor_router_id)
+  }
+
   for (const adj of ospfAdjacencies) {
     if (adj.state === 'REMOVED') continue
 
-    // OSPF has no hostname - remote stays unresolved (null)
-    const remote: string | null = null
-    const up = (adj.state === 'FULL' || adj.state === 'TWO_WAY') && adj.telemetry_state !== 'STALE'
+    // Resolve remote via unambiguous physical LLDP only on non-subinterface P2P ports
+    // with a single OSPF neighbor and a single LLDP peer. VLAN subinterfaces (e.g.
+    // TenGigE0/0/0/14.3001) and SVIs (e.g. Vlan4093) traverse L2 switches and must stay unresolved (null).
+    let remote: string | null = null
+    let remoteIface: string | null = null
+    const isLogicalOrSubinterface =
+      /\.\d+$/.test(adj.interface) || /^(?:vlan|irb|bvi|loopback|lo(?:\d|$)|null)/i.test(adj.interface)
+    if (!isLogicalOrSubinterface && ospfNeighborsByIface.get(`${adj.device}|${adj.interface}`)?.size === 1) {
+      const peers = lldpPeersByPort.get(`${adj.device}|${canonicalPortName(adj.interface)}`)
+      if (peers && peers.size === 1) {
+        const entry = peers.entries().next().value
+        if (entry && !entry[0].startsWith('\0unnamed:')) {
+          ;[remote, remoteIface] = entry
+        }
+      }
+    }
+
+    const stale = adj.telemetry_state === 'STALE'
+    const down = adj.state !== 'FULL' && adj.state !== 'TWO_WAY'
+    const up = !down && !stale
 
     // Convert dotted-quad area to integer
     let areaLabel: string
     if (adj.area.includes('.')) {
-      // Dotted-quad format: "0.0.0.33" -> 33
+      // Dotted-quad format: "0.0.0.10" -> 10
       const parts = adj.area.split('.').map(p => parseInt(p, 10))
       const areaInt = parts.reduce((acc, p) => acc * 256 + p, 0)
       areaLabel = String(areaInt)
@@ -403,8 +586,10 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
       areaLabel = adj.area
     }
 
-    let label = `area ${areaLabel} ${adj.state}`
-    if (adj.telemetry_state === 'STALE') {
+    const vrfRaw = adj.network_instance?.trim()
+    const vrf = vrfRaw && vrfRaw.toUpperCase() !== 'DEFAULT' ? redactIpAddresses(vrfRaw) : null
+    let label = `area ${areaLabel} ${adj.state}${vrf ? ` (${vrf})` : ''}`
+    if (stale) {
       label += ' stale'
     }
 
@@ -413,16 +598,18 @@ export function resolveTopology(raw: RawTopologyData): Pick<CollectorTopology, '
       device: adj.device,
       iface: adj.interface,
       remote,
-      remoteIface: null,
+      remoteIface,
       up,
+      ...(down ? { down: true } : {}),
+      ...(stale ? { stale: true } : {}),
       label,
     })
   }
 
   // Sort facts for deterministic output (constraint: pure functions are deterministic)
   facts.sort((a, b) => {
-    const ka = `${a.layer}|${a.device}|${a.iface ?? ''}|${a.remote ?? ''}|${a.remoteIface ?? ''}`
-    const kb = `${b.layer}|${b.device}|${b.iface ?? ''}|${b.remote ?? ''}|${b.remoteIface ?? ''}`
+    const ka = `${a.layer}|${a.device}|${a.iface ?? ''}|${a.remote ?? ''}|${a.remoteIface ?? ''}|${a.label}`
+    const kb = `${b.layer}|${b.device}|${b.iface ?? ''}|${b.remote ?? ''}|${b.remoteIface ?? ''}|${b.label}`
     return ka.localeCompare(kb)
   })
 
@@ -447,6 +634,9 @@ export function scopeTopology(
   site: string | null,
 ): CollectorTopology {
   const { facts, nodeSids } = topology
+  const nameIndex = buildDeviceNameIndex(Object.entries(deviceSite))
+  const resolveRemoteDevice = (remote: string | null): string | null =>
+    remote ? resolveDeviceName(remote, nameIndex, null) : null
 
   let scopedFacts: TopologyFact[]
   let scopedCircuits: TopologyCable[]
@@ -456,7 +646,8 @@ export function scopeTopology(
     // Site scope: keep facts touching the site
     scopedFacts = facts.filter(f => {
       const deviceInSite = deviceSite[f.device] === site
-      const remoteInSite = f.remote !== null && deviceSite[f.remote] === site
+      const remoteDev = resolveRemoteDevice(f.remote)
+      const remoteInSite = remoteDev !== null && deviceSite[remoteDev] === site
       return deviceInSite || remoteInSite
     })
 
@@ -472,16 +663,18 @@ export function scopeTopology(
       if (nodeSids[f.device] !== undefined) {
         scopedSids[f.device] = nodeSids[f.device]!
       }
-      if (f.remote && nodeSids[f.remote] !== undefined) {
-        scopedSids[f.remote] = nodeSids[f.remote]!
+      const remoteDev = resolveRemoteDevice(f.remote)
+      if (remoteDev && nodeSids[remoteDev] !== undefined) {
+        scopedSids[remoteDev] = nodeSids[remoteDev]!
       }
     }
   } else {
     // Backbone scope: keep facts where both ends are known and in different sites
     scopedFacts = facts.filter(f => {
-      if (f.remote === null) return false
+      const remoteDev = resolveRemoteDevice(f.remote)
+      if (remoteDev === null) return false
       const deviceSiteName = deviceSite[f.device]
-      const remoteSiteName = deviceSite[f.remote]
+      const remoteSiteName = deviceSite[remoteDev]
       // Both must be known and in different sites
       return deviceSiteName !== undefined && remoteSiteName !== undefined && deviceSiteName !== remoteSiteName
     })
@@ -494,8 +687,9 @@ export function scopeTopology(
       if (nodeSids[f.device] !== undefined) {
         scopedSids[f.device] = nodeSids[f.device]!
       }
-      if (f.remote && nodeSids[f.remote] !== undefined) {
-        scopedSids[f.remote] = nodeSids[f.remote]!
+      const remoteDev = resolveRemoteDevice(f.remote)
+      if (remoteDev && nodeSids[remoteDev] !== undefined) {
+        scopedSids[remoteDev] = nodeSids[remoteDev]!
       }
     }
   }

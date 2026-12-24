@@ -1,10 +1,12 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { buildApp } from '../src/app'
 import type { NetBoxClient, SiteRack } from '../src/netbox'
-import { createDiskCacheStore } from '../src/persistence'
+import type { NetstatexClient } from '../src/netstatex'
+import { createDiskCacheStore, type DiskCacheStore } from '../src/persistence'
+import { createReliabilityStore } from '../src/reliability-store'
 
 const SITE_META = {
   region: null,
@@ -14,6 +16,7 @@ const SITE_META = {
   role: null,
   rackCount: null,
   deviceCount: null,
+  hasActiveDevices: null,
 } as const
 
 function rack(name: string): SiteRack {
@@ -94,5 +97,64 @@ describe('cache persistence across restarts', () => {
     expect(second.counts.racks).toBe(1) // had to fetch — A's cache was correctly invisible
     await app2.close()
     await store2.flush()
+  })
+})
+
+describe('NAPALM persistence', () => {
+  test('LLDP answers are written through to disk; other NAPALM methods are not', async () => {
+    const real = createDiskCacheStore({ baseDir, netboxUrl: URL })
+    const keys: string[] = []
+    const persist: DiskCacheStore = {
+      write: (k, v, e) => (keys.push(k), real.write(k, v, e)),
+      loadAllSync: () => real.loadAllSync(),
+      flush: () => real.flush(),
+    }
+    const { netbox } = countingNetbox('R')
+    const app = buildApp({ netbox, persist })
+    for (const m of ['get_lldp_neighbors', 'get_facts']) {
+      await app.inject({ method: 'GET', url: `/api/devices/7/napalm/${m}` })
+    }
+    await persist.flush()
+    expect(keys.filter((k) => k.startsWith('napalm'))).toEqual(['napalm:7:get_lldp_neighbors'])
+    await app.close()
+  })
+
+  test('after a restart, LLDP is served from disk within its TTL without dialling the device', async () => {
+    let calls = 0
+    const { netbox } = countingNetbox('R')
+    netbox.napalm = async () => (calls++, { eth0: [] })
+    const store1 = createDiskCacheStore({ baseDir, netboxUrl: URL })
+    const app1 = buildApp({ netbox, persist: store1 })
+    await app1.inject({ method: 'GET', url: '/api/devices/7/napalm/get_lldp_neighbors' })
+    await store1.flush()
+    await app1.close()
+
+    const store2 = createDiskCacheStore({ baseDir, netboxUrl: URL })
+    const app2 = buildApp({ netbox, persist: store2 })
+    const r = await app2.inject({ method: 'GET', url: '/api/devices/7/napalm/get_lldp_neighbors' })
+    expect(r.statusCode).toBe(200)
+    expect(calls).toBe(1)
+    await app2.close()
+  })
+})
+
+describe('shutdown', () => {
+  test('test_close_withOpenSseClient_finishesUnderOneSecondAndFlushes', async () => {
+    const reliabilityStore = createReliabilityStore()
+    const flush = vi.spyOn(reliabilityStore, 'flush')
+    const app = buildApp({
+      netbox: countingNetbox('R').netbox,
+      netstatex: { deviceNames: async () => [] } as unknown as NetstatexClient,
+      reliabilityStore,
+      webhookSecret: 'sec',
+    })
+    const base = await app.listen({ port: 0, host: '127.0.0.1' })
+    const browser = await fetch(`${base}/api/events`)
+    expect(browser.status).toBe(200)
+    const started = Date.now()
+    await app.close()
+    expect(Date.now() - started).toBeLessThan(1_000)
+    expect(flush).toHaveBeenCalled()
+    await browser.body!.cancel().catch(() => {})
   })
 })

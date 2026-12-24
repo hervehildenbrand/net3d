@@ -18,7 +18,8 @@ Everything here is fake; no production data is used.
 
 > Want to demo the **Infrahub** backend instead? A parallel stack with the same fabric
 > lives in [`infrahub/`](infrahub/) — see [`infrahub/README.md`](infrahub/README.md) and
-> run the app with `pnpm dev:showcase-infrahub`.
+> run the app with `pnpm dev:showcase-infrahub`. With both seeded,
+> `pnpm dev:showcase-dual-live` runs both with live data and a button to switch.
 
 ## Prerequisites
 
@@ -128,6 +129,23 @@ pnpm dev:showcase-live   # pnpm dev:showcase with NETSTATEX_URL=http://127.0.0.1
 In a site or rack, pick **Cables → live** in the Layers panel. See
 [`telemetry-sim/README.md`](telemetry-sim/README.md) for the rate model, the
 dual-backend setup and its limits.
+
+## 6. Fiber paths on the map (optional)
+
+[`routes/demo_kmz.py`](routes/demo_kmz.py) writes a KMZ with a path for nearly every showcase
+circuit, along an **invented** cable network: no operator's real cable. The converter from the main
+README ("Real fiber paths") turns it into map routes, exactly as it does with a carrier's file. With
+the showcase running:
+
+```bash
+python3 showcase/routes/demo_kmz.py --net3d http://localhost:3001 --out demo.kmz
+python3 scripts/kmz-routes/kmz_routes.py demo.kmz --net3d http://localhost:3001
+```
+
+Then start net3d with `CIRCUIT_ROUTES_FILE` set to the absolute path of `routes/routes.json`. One
+circuit in twenty has no path on purpose, and some have a gap or an end short of the site, so the map
+shows every line style. `routes/inland.json`, used by the tests only, is derived from
+[Natural Earth](https://www.naturalearthdata.com/) (public domain).
 
 ## Teardown
 

@@ -20,6 +20,13 @@ beforeEach(() => {
 })
 
 describe('useEditStore', () => {
+  test('test_enterEditMode_recordsSite_andExitClearsIt', () => {
+    useEditStore.getState().enterEditMode('AMS1', [], [], null, null)
+    expect(useEditStore.getState().siteName).toBe('AMS1')
+    useEditStore.getState().exitEditMode()
+    expect(useEditStore.getState().siteName).toBeNull()
+  })
+
   test('starts inactive with an empty working copy', () => {
     const s = useEditStore.getState()
     expect(s.editModeActive).toBe(false)
@@ -29,7 +36,7 @@ describe('useEditStore', () => {
   })
 
   test('enterEditMode activates, copies placements, and suppresses navigation', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 1, 2)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 1, 2)])
     const s = useEditStore.getState()
     expect(s.editModeActive).toBe(true)
     expect(s.workingPlacements).toHaveLength(1)
@@ -38,7 +45,7 @@ describe('useEditStore', () => {
   })
 
   test('exitEditMode deactivates, clears the working copy, and restores navigation', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().selectRack('A1')
     useEditStore.getState().exitEditMode()
     const s = useEditStore.getState()
@@ -49,13 +56,13 @@ describe('useEditStore', () => {
   })
 
   test('selectRack sets the selection', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().selectRack('A1')
     expect(useEditStore.getState().selectedRackId).toBe('A1')
   })
 
   test('updateRackPosition moves the rack and marks the layout dirty', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().setGridSnap(0)
     useEditStore.getState().updateRackPosition('A1', 3.3, 4.4)
     const p = useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
@@ -65,7 +72,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRackPosition snaps to the active grid', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().setGridSnap(0.5)
     useEditStore.getState().updateRackPosition('A1', 0.13, 0.62)
     const p = useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
@@ -74,7 +81,7 @@ describe('useEditStore', () => {
   })
 
   test('rotateSelected cycles the selected rack 0->90->180->270->0 and swaps the footprint', () => {
-    useEditStore.getState().enterEditMode([placement('A1')]) // width 0.6, depth 1.2
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')]) // width 0.6, depth 1.2
     useEditStore.getState().selectRack('A1')
     const rot = () => useEditStore.getState().rotateSelected()
     const get = () => useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
@@ -101,17 +108,17 @@ describe('useEditStore', () => {
   })
 
   test('rotateSelected is a no-op when nothing is selected', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().rotateSelected()
     expect(useEditStore.getState().workingPlacements[0]!.rotationDeg ?? 0).toBe(0)
     expect(useEditStore.getState().dirty).toBe(false)
   })
 
   test('markSaved clears the dirty flag', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().updateRackPosition('A1', 1, 1)
     expect(useEditStore.getState().dirty).toBe(true)
-    useEditStore.getState().markSaved()
+    useEditStore.getState().markSaved('2026-11-14T10:00:00.000Z')
     expect(useEditStore.getState().dirty).toBe(false)
   })
 
@@ -122,7 +129,7 @@ describe('useEditStore', () => {
   })
 
   test('buildLayoutPayload emits a rack override per working placement', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 1, 2), placement('A2', 3, 4)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 1, 2), placement('A2', 3, 4)])
     const payload = useEditStore.getState().buildLayoutPayload()
     expect(payload.racks).toEqual([
       { rackId: 'A1', x: 1, z: 2, rotationDeg: 0 },
@@ -133,7 +140,7 @@ describe('useEditStore', () => {
   })
 
   test('commitRoom adds a named room, exits add-room mode, and marks dirty', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().setAddRoomMode(true)
     useEditStore.getState().commitRoom({ x: 2, z: 3, width: 4, depth: 5 })
     const rooms = useEditStore.getState().workingRooms
@@ -146,7 +153,7 @@ describe('useEditStore', () => {
   })
 
   test('deleteSelectedRoom removes the selected room', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     const id = useEditStore.getState().workingRooms[0]!.id
     useEditStore.getState().selectRoom(id)
@@ -156,7 +163,7 @@ describe('useEditStore', () => {
   })
 
   test('setFloor sets and clears explicit floor dimensions', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().setFloor({ width: 30, depth: 20 })
     expect(useEditStore.getState().floor).toEqual({ width: 30, depth: 20 })
     expect(useEditStore.getState().buildLayoutPayload().floor).toEqual({ width: 30, depth: 20 })
@@ -168,6 +175,7 @@ describe('useEditStore', () => {
     useEditStore
       .getState()
       .enterEditMode(
+        'AMS1',
         [placement('A1')],
         [{ id: 'r1', name: 'Cage', bounds: { x: 1, z: 1, width: 2, depth: 2 } }],
         { width: 40, depth: 25 },
@@ -176,8 +184,28 @@ describe('useEditStore', () => {
     expect(useEditStore.getState().floor).toEqual({ width: 40, depth: 25 })
   })
 
+  test('enterEditMode keeps the base version it was entered with (null when nothing was saved)', () => {
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')], [], null, '2026-11-14T09:00:00.000Z')
+    expect(useEditStore.getState().baseUpdatedAt).toBe('2026-11-14T09:00:00.000Z')
+    useEditStore.getState().updateRackPosition('A1', 3, 3)
+    useEditStore.getState().revert()
+    expect(useEditStore.getState().baseUpdatedAt).toBe('2026-11-14T09:00:00.000Z')
+
+    useEditStore.getState().exitEditMode()
+    expect(useEditStore.getState().baseUpdatedAt).toBeNull()
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
+    expect(useEditStore.getState().baseUpdatedAt).toBeNull()
+  })
+
+  test('markSaved advances the base version to the server-stamped one', () => {
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')], [], null, '2026-11-14T09:00:00.000Z')
+    useEditStore.getState().updateRackPosition('A1', 3, 3)
+    useEditStore.getState().markSaved('2026-11-14T10:00:00.000Z')
+    expect(useEditStore.getState().baseUpdatedAt).toBe('2026-11-14T10:00:00.000Z')
+  })
+
   test('revert restores the working copy to the seed and clears dirty', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().updateRackPosition('A1', 5, 5)
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     useEditStore.getState().setFloor({ width: 9, depth: 9 })
@@ -191,9 +219,9 @@ describe('useEditStore', () => {
   })
 
   test('revert returns to the last saved baseline, not the original', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().updateRackPosition('A1', 5, 5)
-    useEditStore.getState().markSaved()
+    useEditStore.getState().markSaved('2026-11-14T10:00:00.000Z')
     useEditStore.getState().updateRackPosition('A1', 7, 7)
     useEditStore.getState().revert()
     const p = useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
@@ -202,7 +230,7 @@ describe('useEditStore', () => {
   })
 
   test('importLayout overlays imported overrides onto the current racks', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 1, 1), placement('A2', 2, 2)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 1, 1), placement('A2', 2, 2)])
     useEditStore.getState().importLayout({
       version: SITE_LAYOUT_VERSION,
       updatedAt: '2026-06-21T00:00:00.000Z',
@@ -222,7 +250,7 @@ describe('useEditStore', () => {
   })
 
   test('setAddRoomMode(true) switches to the top-down view for easy drawing', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     expect(useEditStore.getState().topDownView).toBe(false)
     useEditStore.getState().setAddRoomMode(true)
     expect(useEditStore.getState().addRoomMode).toBe(true)
@@ -230,7 +258,7 @@ describe('useEditStore', () => {
   })
 
   test('setAddRoomMode(false) leaves the top-down view unchanged (no jarring snap-back)', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().setAddRoomMode(true) // turns top-down on
     useEditStore.getState().setAddRoomMode(false)
     expect(useEditStore.getState().addRoomMode).toBe(false)
@@ -238,7 +266,7 @@ describe('useEditStore', () => {
   })
 
   test('exitEditMode clears room and floor working state', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     useEditStore.getState().setFloor({ width: 10, depth: 10 })
     useEditStore.getState().exitEditMode()
@@ -249,19 +277,19 @@ describe('useEditStore', () => {
   })
 
   test('enterEditMode defaults the display unit to meters', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     expect(useEditStore.getState().lengthUnit).toBe('m')
   })
 
   test('setLengthUnit switches the display unit without dirtying the layout', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().setLengthUnit('ft')
     expect(useEditStore.getState().lengthUnit).toBe('ft')
     expect(useEditStore.getState().dirty).toBe(false)
   })
 
   test('updateRoom edits name and color and marks dirty', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     const id = useEditStore.getState().workingRooms[0]!.id
     useEditStore.getState().updateRoom(id, { name: 'Server Hall', color: '#ff0000' })
@@ -272,7 +300,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRoom sets exact bounds, ignoring the active grid snap', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().setGridSnap(0.5)
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     const id = useEditStore.getState().workingRooms[0]!.id
@@ -283,7 +311,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRoom merges a partial bounds patch onto the existing room', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     const id = useEditStore.getState().workingRooms[0]!.id
     useEditStore.getState().updateRoom(id, { bounds: { width: 5 } })
@@ -294,7 +322,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRoom rejects a sub-minimum width (leaves the room unchanged)', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     const id = useEditStore.getState().workingRooms[0]!.id
     useEditStore.getState().updateRoom(id, { bounds: { width: 0.3 } })
@@ -302,7 +330,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRoom rejects non-finite bounds (leaves the room unchanged)', () => {
-    useEditStore.getState().enterEditMode([placement('A1')])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1')])
     useEditStore.getState().commitRoom({ x: 0, z: 0, width: 2, depth: 2 })
     const id = useEditStore.getState().workingRooms[0]!.id
     useEditStore.getState().updateRoom(id, { bounds: { x: NaN } })
@@ -310,7 +338,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRackPrecise sets exact coordinates, ignoring the active grid snap', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().setGridSnap(0.5)
     useEditStore.getState().updateRackPrecise('A1', 1.23, 4.56)
     const p = useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
@@ -320,7 +348,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRackPrecise applies a rotation and swaps the footprint', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)]) // 0.6 x 1.2
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)]) // 0.6 x 1.2
     useEditStore.getState().updateRackPrecise('A1', 1, 1, 90)
     const p = useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
     expect(p.rotationDeg).toBe(90)
@@ -329,7 +357,7 @@ describe('useEditStore', () => {
   })
 
   test('updateRackPrecise rejects non-finite coordinates (leaves the rack unchanged)', () => {
-    useEditStore.getState().enterEditMode([placement('A1', 0, 0)])
+    useEditStore.getState().enterEditMode('AMS1', [placement('A1', 0, 0)])
     useEditStore.getState().updateRackPrecise('A1', NaN, 1)
     const p = useEditStore.getState().workingPlacements.find((p) => p.rackId === 'A1')!
     expect(p.x).toBeCloseTo(0, 6)

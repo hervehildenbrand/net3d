@@ -1,12 +1,13 @@
 /**
- * Real-shape fixtures for site diagram layout testing.
- * Uses buildLogicalGraph with realistic AMS1 and PoP structures.
+ * Fixtures for site diagram layout testing: a large site (AMS1) and a PoP,
+ * built with buildLogicalGraph.
  */
 import {
   buildLogicalGraph,
   type GraphDevice,
   type GraphInput,
   type LogicalGraph,
+  type LogicalRulesInput,
   type TopologyCable,
   type TopologyFact,
   type CollectorTopology,
@@ -79,12 +80,12 @@ function srFact(device: string, remote: string, label: string): TopologyFact {
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Generate the AMS1 real-shape fixture.
+ * Generate the AMS1 fixture.
  * Network: 2 cores, 8 spines, 2 oob-aggs in NET-01..04.
  * Server: 46 racks (SRV-01..46), each with leaf-1, leaf-2, oob, pdu-A/B, pp-1, srv-01..18.
  * Peers: 6 remote sites with IS-IS and SR adjacencies.
  */
-export function ams1Fixture(): SiteFixture {
+export function ams1Fixture(rules: LogicalRulesInput | null = null): SiteFixture {
   const site = 'AMS1'
   const devices: GraphDevice[] = []
   const links: TopologyCable[] = []
@@ -328,7 +329,7 @@ export function ams1Fixture(): SiteFixture {
     topology,
   }
 
-  const graph = buildLogicalGraph(input, site)
+  const graph = buildLogicalGraph(input, site, rules)
   return { graph, racks }
 }
 
@@ -339,7 +340,7 @@ export function ams1Fixture(): SiteFixture {
 /**
  * Generate a PoP fixture with 6 server racks (3+3 in two locations).
  */
-export function popFixture(): SiteFixture {
+export function popFixture(rules: LogicalRulesInput | null = null): SiteFixture {
   const site = 'DXB1'
   const devices: GraphDevice[] = []
   const links: TopologyCable[] = []
@@ -457,6 +458,211 @@ export function popFixture(): SiteFixture {
     topology,
   }
 
-  const graph = buildLogicalGraph(input, site)
+  const graph = buildLogicalGraph(input, site, rules)
   return { graph, racks }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Fabric Fixture
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Generate a border-leaf fabric with snake_case composite role names and
+ * generic device, rack and site names.
+ * Border leafs, spines, OOB gear and firewalls share the four network racks
+ * (NET-01..04); the core routers belong to another site, so they are peers.
+ */
+export function fabricFixture(rules: LogicalRulesInput | null = null): SiteFixture {
+  const site = 'DC1'
+  const rackRoles: Record<string, Record<string, string>> = {
+    'NET-01': {
+      'spine-01': 'switch_spine',
+      'bleaf-01': 'switch_border_leaf',
+      'bleaf-02': 'switch_border_leaf',
+      'oob-agg-01': 'switch_oob_agg',
+      'oob-con-01': 'switch_oob_console',
+      'oob-pwr-01': 'switch_oob_power',
+      'console-01': 'console_server',
+    },
+    'NET-02': {
+      'spine-02': 'switch_spine',
+      'bleaf-03': 'switch_border_leaf',
+      'bleaf-04': 'switch_border_leaf',
+      'oob-agg-02': 'switch_oob_agg',
+      'oob-con-02': 'switch_oob_console',
+      'oob-pwr-02': 'switch_oob_power',
+    },
+    'NET-03': {
+      'bleaf-05': 'switch_border_leaf',
+      'fw-back-01': 'firewall_dmz',
+      'fw-inet-01': 'firewall_internet',
+      'fw-vpn-01': 'firewall_vpn',
+      'fw-oob-01': 'firewall_oob',
+      'leaf-e1': 'switch_leaf',
+      'rtr-oob-01': 'router_oob',
+      'oob-tor-e1': 'switch_tor_oob',
+    },
+    'NET-04': {
+      'bleaf-06': 'switch_border_leaf',
+      'fw-back-02': 'firewall_dmz',
+      'fw-inet-02': 'firewall_internet',
+      'fw-vpn-02': 'firewall_vpn',
+      'leaf-e2': 'switch_leaf',
+      'rtr-oob-02': 'router_oob',
+      'oob-tor-e2': 'switch_tor_oob',
+    },
+    'SRV-01': { 'leaf-c1': 'switch_leaf', 'oob-tor-c1': 'switch_tor_oob', 'fx-c1a': 'switch_blade', 'fx-c1b': 'switch_blade' },
+    'SRV-02': { 'leaf-c2': 'switch_leaf', 'oob-tor-c2': 'switch_tor_oob', 'fx-c2a': 'switch_blade', 'fx-c2b': 'switch_blade' },
+  }
+
+  const devices: GraphDevice[] = [
+    device('core-01', 'router_core', 'BB1'),
+    device('core-02', 'router_core', 'BB1'),
+  ]
+  const racks: RackInput[] = []
+  for (const [rackName, roles] of Object.entries(rackRoles)) {
+    const rackDevices = Object.entries(roles).map(([name, roleName]) => device(name, roleName, site))
+    devices.push(...rackDevices)
+    racks.push({
+      id: `${site.toLowerCase()}-${rackName.toLowerCase()}-rack`,
+      name: rackName,
+      location: 'hall-a',
+      devices: rackDevices.map(d => ({ id: d.id, roleName: d.roleName })),
+    })
+  }
+
+  const links: TopologyCable[] = []
+  const cable = (a: string, b: string) => links.push(link(a, `p${links.length}`, b, `p${links.length}`))
+  const local = (name: string) => `${site}-${name}`
+  const spines = ['spine-01', 'spine-02'].map(local)
+
+  // 12 border-spine
+  for (let i = 1; i <= 6; i++) for (const s of spines) cable(local(`bleaf-0${i}`), s)
+  // 4 peer-border: only the last border-leaf pair has documented core uplinks
+  for (const p of ['BB1-core-01', 'BB1-core-02']) for (const b of ['bleaf-05', 'bleaf-06']) cable(p, local(b))
+  for (const r of ['e1', 'e2', 'c1', 'c2']) {
+    // 8 leaf-spine
+    for (const s of spines) cable(local(`leaf-${r}`), s)
+    // 4 OOB fan-out, cross-rack
+    cable(local(`oob-tor-${r}`), local('oob-agg-01'))
+  }
+  // 1 firewall-leaf in the same rack, 1 end-device link
+  cable(local('fw-back-01'), local('leaf-e1'))
+  cable(local('console-01'), local('oob-con-01'))
+
+  const graph = buildLogicalGraph({ devices, links, circuits: [], circuitSites: {}, lldp: {} }, site, rules)
+  return { graph, racks }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Row Fixture (generic bus-geometry tests)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Generate a row fixture for bus-geometry tests.
+ * Site DC9; racks R-01 ... R-NN in one location, each with two switch_leaf linked
+ * to both spines and to each other; rack NET holds spine-01 and spine-02, borderLeafs
+ * border-leaf devices, and cores core-tier devices; peers devices of site BB1 linked
+ * to the last two border leafs, and to both spines when peersOnSpines.
+ */
+export function rowFixture(opts: {
+  racks?: number
+  borderLeafs?: number
+  peers?: number
+  cores?: number
+  peersOnSpines?: boolean
+  rules?: LogicalRulesInput | null
+} = {}): SiteFixture {
+  const {
+    racks: nRacks = 36,
+    borderLeafs = 6,
+    peers: nPeers = 2,
+    cores = 0,
+    peersOnSpines = false,
+    rules = null,
+  } = opts
+  const site = 'DC9'
+  const devices: GraphDevice[] = []
+  const links: TopologyCable[] = []
+  const rackInputs: RackInput[] = []
+
+  // NET rack: spines, border leafs, cores
+  const netDevices: { id: string; roleName: string }[] = []
+
+  // Two spines
+  const spine1 = device('spine-01', 'switch_spine', site)
+  const spine2 = device('spine-02', 'switch_spine', site)
+  devices.push(spine1, spine2)
+  netDevices.push({ id: spine1.id, roleName: 'switch_spine' }, { id: spine2.id, roleName: 'switch_spine' })
+
+  // Border leafs
+  for (let i = 1; i <= borderLeafs; i++) {
+    const name = `bleaf-${String(i).padStart(2, '0')}`
+    const d = device(name, 'switch_border_leaf', site)
+    devices.push(d)
+    netDevices.push({ id: d.id, roleName: 'switch_border_leaf' })
+    // Link to both spines
+    links.push(link(d.name, 'e1', spine1.name, `e${i}`))
+    links.push(link(d.name, 'e2', spine2.name, `e${i}`))
+  }
+
+  // Cores
+  for (let i = 1; i <= cores; i++) {
+    const name = `core-${String(i).padStart(2, '0')}`
+    const d = device(name, 'router_core', site)
+    devices.push(d)
+    netDevices.push({ id: d.id, roleName: 'router_core' })
+    // Link to both spines
+    links.push(link(d.name, 'e1', spine1.name, `c${i}`))
+    links.push(link(d.name, 'e2', spine2.name, `c${i}`))
+  }
+
+  rackInputs.push({ id: `${site.toLowerCase()}-net-rack`, name: 'NET', location: 'hall-a', devices: netDevices })
+
+  // Peer devices (site BB1)
+  for (let i = 1; i <= nPeers; i++) {
+    const name = `core-${String(i).padStart(2, '0')}`
+    const d = device(name, 'router_core', 'BB1')
+    devices.push(d)
+    // Link to last two border leafs
+    const bleafIdx1 = borderLeafs - 1
+    const bleafIdx2 = borderLeafs
+    if (bleafIdx1 >= 1) {
+      const bleafName1 = `${site}-bleaf-${String(bleafIdx1).padStart(2, '0')}`
+      links.push(link(d.name, `p${i}a`, bleafName1, `p${i}`))
+    }
+    if (bleafIdx2 >= 1) {
+      const bleafName2 = `${site}-bleaf-${String(bleafIdx2).padStart(2, '0')}`
+      links.push(link(d.name, `p${i}b`, bleafName2, `p${i}`))
+    }
+    // Link to spines if peersOnSpines
+    if (peersOnSpines) {
+      links.push(link(d.name, 's1', spine1.name, `p${i}`))
+      links.push(link(d.name, 's2', spine2.name, `p${i}`))
+    }
+  }
+
+  // Rack columns: R-01 ... R-NN
+  for (let i = 1; i <= nRacks; i++) {
+    const rackName = `R-${String(i).padStart(2, '0')}`
+    const leaf1 = device(`${rackName}-leaf-1`, 'switch_leaf', site)
+    const leaf2 = device(`${rackName}-leaf-2`, 'switch_leaf', site)
+    devices.push(leaf1, leaf2)
+    // Link each leaf to both spines
+    links.push(link(leaf1.name, 'u1', spine1.name, `r${i}a`))
+    links.push(link(leaf1.name, 'u2', spine2.name, `r${i}a`))
+    links.push(link(leaf2.name, 'u1', spine1.name, `r${i}b`))
+    links.push(link(leaf2.name, 'u2', spine2.name, `r${i}b`))
+    // Leaf-to-leaf MLAG
+    links.push(link(leaf1.name, 'mlag', leaf2.name, 'mlag'))
+    rackInputs.push({
+      id: `${site.toLowerCase()}-${rackName.toLowerCase()}-rack`,
+      name: rackName,
+      location: 'hall-a',
+      devices: [{ id: leaf1.id, roleName: 'switch_leaf' }, { id: leaf2.id, roleName: 'switch_leaf' }],
+    })
+  }
+
+  const graph = buildLogicalGraph({ devices, links, circuits: [], circuitSites: {}, lldp: {} }, site, rules)
+  return { graph, racks: rackInputs }
 }

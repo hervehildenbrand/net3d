@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { classifyCableKind, getCablesForDevice, type DeviceCableEnd } from '../src/devicecables'
+import { classifyCableKind, getCablesForDevice, portLive, type DeviceCableEnd } from '../src/devicecables'
+import type { SiteTelemetry, LiveIface } from '../src/livestatus'
 
 interface TestCable {
   id: string
@@ -53,6 +54,18 @@ describe('getCablesForDevice', () => {
     expect(names).toEqual(['eth0', 'eth1', 'mgmt0'])
   })
 
+  test('natural port order: Ethernet1, Ethernet2, Ethernet5/1, Ethernet10, ethernet49', () => {
+    const cables: TestCable[] = [
+      { id: 'c1', a: end('dev-1', 'Ethernet10'), b: end('x', 'x') },
+      { id: 'c2', a: end('dev-1', 'Ethernet2'), b: end('x', 'x') },
+      { id: 'c3', a: end('dev-1', 'ethernet49'), b: end('x', 'x') },
+      { id: 'c4', a: end('dev-1', 'Ethernet1'), b: end('x', 'x') },
+      { id: 'c5', a: end('dev-1', 'Ethernet5/1'), b: end('x', 'x') },
+    ]
+    const names = getCablesForDevice(cables, 'dev-1').map((l) => l.interfaceName)
+    expect(names).toEqual(['Ethernet1', 'Ethernet2', 'Ethernet5/1', 'Ethernet10', 'ethernet49'])
+  })
+
   test('unknown device or dangling ends yield no links', () => {
     expect(getCablesForDevice(CABLES, 'nope')).toEqual([])
   })
@@ -89,4 +102,88 @@ describe('getCablesForDevice — remoteRackName', () => {
     const cables = [{ id: 'c4', a: dev('et-0/0/0', 'leaf-1', 'R1'), b: null }]
     expect(getCablesForDevice(cables, 'leaf-1')[0]!.remoteRackName).toBe(null)
   })
+})
+
+describe('portLive', () => {
+  // Telemetry fixture
+  const telemetry: SiteTelemetry = {
+    devices: {
+      'leaf-1': {
+        Ethernet1: { rxBps: 2e9, txBps: 5e9, capacityBps: 25e9, stale: false },
+        'Ethernet49/1': { rxBps: 1e9, txBps: 3e9, capacityBps: 100e9, stale: false },
+        Ethernet6: { rxBps: null, txBps: null, capacityBps: 25e9, stale: true },
+      },
+      'srv-09': {
+        eth0: { rxBps: 1e6, txBps: 2e6, capacityBps: 1e9, stale: false },
+      },
+    },
+  }
+
+  test('own port wins', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-1', remoteInterfaceName: 'Ethernet1' }
+    expect(portLive(telemetry, 'srv-09', link)).toEqual({
+      rxBps: 1e6,
+      txBps: 2e6,
+      capacityBps: 1e9,
+      stale: false,
+    })
+  })
+
+  test('own stale reading wins over a fresh peer', () => {
+    const staleReading: LiveIface = { rxBps: null, txBps: null, capacityBps: null, stale: true }
+    const t: SiteTelemetry = {
+      devices: {
+        ...telemetry.devices,
+        'srv-09': { eth0: staleReading },
+      },
+    }
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-1', remoteInterfaceName: 'Ethernet1' }
+    expect(portLive(t, 'srv-09', link)).toBe(staleReading) // same object
+  })
+
+  test('mirrored: unmonitored device gets peer rates swapped', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-1', remoteInterfaceName: 'Ethernet1' }
+    expect(portLive(telemetry, 'srv-01', link)).toEqual({
+      rxBps: 5e9,
+      txBps: 2e9,
+      capacityBps: 25e9,
+      stale: false,
+    })
+  })
+
+  test('mirrored through the lane rule: ethernet49 matches Ethernet49/1', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-1', remoteInterfaceName: 'ethernet49' }
+    expect(portLive(telemetry, 'srv-01', link)).toEqual({
+      rxBps: 3e9,
+      txBps: 1e9,
+      capacityBps: 100e9,
+      stale: false,
+    })
+  })
+
+  test('stale peer reading is mirrored', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-1', remoteInterfaceName: 'Ethernet6' }
+    expect(portLive(telemetry, 'srv-01', link)).toEqual({
+      rxBps: null,
+      txBps: null,
+      capacityBps: 25e9,
+      stale: true,
+    })
+  })
+
+  test('undefined when telemetry is undefined', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-1', remoteInterfaceName: 'Ethernet1' }
+    expect(portLive(undefined, 'srv-01', link)).toBe(undefined)
+  })
+
+  test('undefined when remoteDeviceName is null (circuit end)', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: null, remoteInterfaceName: null }
+    expect(portLive(telemetry, 'srv-01', link)).toBe(undefined)
+  })
+
+  test('undefined when neither end monitored', () => {
+    const link = { interfaceName: 'eth0', remoteDeviceName: 'leaf-9', remoteInterfaceName: 'Ethernet1' }
+    expect(portLive(telemetry, 'srv-01', link)).toBe(undefined)
+  })
+
 })

@@ -1,0 +1,1772 @@
+[
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539430447049",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet2"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539440250893",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet3"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539437271322",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet4"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539440664283",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet5"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539443197054",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet6"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539425677887",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet7"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539427009828",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet8"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539433002060",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet9"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539445315855",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet10"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539441915314",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet11"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539430017719",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet12"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539444882155",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet13"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539441491503",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet14"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539439384303",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet15"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539435580321",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet16"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539432577220",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet17"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539431737820",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet18"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539442340014",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet19"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539431309170",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet20"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539446156965",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet21"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539428728119",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet22"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438966942",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet23"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539441075823",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet24"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539447390586",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet25"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424404277",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet26"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539425249527",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet27"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539446994906",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet28"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539432160720",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet29"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539433846781",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet30"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539444062744",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet31"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438538372",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet32"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539447818706",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet33"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539426121068",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet34"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539428303848",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet35"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539427442248",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet36"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539436450412",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet37"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539435158211",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet38"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539442751454",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet39"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539434284851",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet40"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539433421410",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet41"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539430882429",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet42"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539437696192",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet43"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539445733365",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet44"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539429149189",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet45"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539427860008",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet46"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539444470505",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet47"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539443631844",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet48"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539434726731",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet49/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539439836723",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet50/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539429587309",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet51/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539423961787",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet52/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539436875132",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet53/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539446574895",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet54/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539436034771",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet55/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539426566328",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet56/1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NOT_PRESENT"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

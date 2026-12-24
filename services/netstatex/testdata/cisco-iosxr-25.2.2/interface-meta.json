@@ -1,0 +1,80 @@
+[
+  {
+    "update": {
+      "timestamp": "1788542650321779380",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "TenGigE0/0/0/11"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "iana-if-type:ethernetCsmacd"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mtu"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "9216"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "descr-placeholder"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "counters"
+              },
+              {
+                "name": "carrier-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

@@ -11,6 +11,16 @@ export interface GetOrSetOptions {
    * Entries are kept past expiry; a failed refresh keeps the stale value.
    */
   staleWhileRevalidate?: boolean
+  /**
+   * On foreground refresh failure, serve the expired entry if age past expiry <= staleOnErrorMs.
+   * Unlike staleWhileRevalidate, refreshes run in the foreground without the MAX_BACKGROUND_REFRESHES cap.
+   */
+  staleOnErrorMs?: number
+  /**
+   * After a failed load with no stored value to serve, reject with the same error for this long
+   * instead of asking a struggling backend again for every caller. Not combined with staleOnErrorMs.
+   */
+  failureTtlMs?: number
 }
 
 export interface TtlCacheOptions {
@@ -28,6 +38,7 @@ export class TtlCache {
   private store = new Map<string, Entry>()
   private loading = new Map<string, Promise<unknown>>()
   private generations = new Map<string, number>()
+  private failures = new Map<string, { error: unknown; until: number }>()
   private readonly persist?: DiskCacheStore
   private readonly shouldPersist: (key: string) => boolean
   private backgroundRefreshes = 0
@@ -51,26 +62,24 @@ export class TtlCache {
 
   get<T>(key: string): T | undefined {
     const entry = this.store.get(key)
-    if (!entry) return undefined
-    if (Date.now() > entry.expiresAt) {
-      this.store.delete(key)
-      return undefined
-    }
+    // An expired entry stays: staleOnErrorMs readers of the same key may still need it, and
+    // sweepExpired() clears it later.
+    if (!entry || Date.now() > entry.expiresAt) return undefined
     return entry.value as T
   }
 
-  /** Like get(), but returns expired entries instead of evicting them. */
-  private getStale<T>(key: string): { value: T; fresh: boolean } | undefined {
+  /** Like get(), but returns expired entries too. */
+  private getStale<T>(key: string): { value: T; fresh: boolean; expiresAt: number } | undefined {
     const entry = this.store.get(key)
     if (!entry) return undefined
-    return { value: entry.value as T, fresh: Date.now() <= entry.expiresAt }
+    return { value: entry.value as T, fresh: Date.now() <= entry.expiresAt, expiresAt: entry.expiresAt }
   }
 
   /**
    * Read a value without enforcing its TTL or triggering a refresh: returns the
-   * stored value even when stale, and never evicts. For assembling a derived
+   * stored value even when stale. For assembling a derived
    * view (e.g. the device index) from whatever the prewarm loop has warmed —
-   * get()'s hard-TTL eviction would punch sites out of the result between
+   * get()'s hard TTL would punch sites out of the result between
    * refreshes; staleness is acceptable for an index the prewarm keeps current.
    */
   peek<T>(key: string): T | undefined {
@@ -87,10 +96,36 @@ export class TtlCache {
   /** Force-expire a key so the next getOrSet fetches fresh (no SWR stale-serve). */
   delete(key: string): void {
     this.store.delete(key)
+    this.failures.delete(key)
     this.generations.set(key, (this.generations.get(key) ?? 0) + 1)
     this.loading.delete(key)
     // ponytail: persisted disk copy left in place — rehydrate happens only at
     // boot and SWR revalidates it immediately; next set() overwrites the file.
+  }
+
+  /** Mark a key stale without removing its value, so peek() and SWR keep serving stale while refreshing. */
+  expire(key: string): void {
+    const entry = this.store.get(key)
+    if (entry) entry.expiresAt = 0
+    this.failures.delete(key)
+    this.generations.set(key, (this.generations.get(key) ?? 0) + 1)
+    this.loading.delete(key)
+  }
+
+  /**
+   * Drop expired volatile entries older than `graceMs` without growing `generations`.
+   * Preserves keys matched by `keep` (e.g. persisted site topology) and keys with a load in flight.
+   */
+  sweepExpired(graceMs: number, keep: (key: string) => boolean): number {
+    const now = Date.now()
+    let removed = 0
+    for (const [key, entry] of this.store) {
+      if (entry.expiresAt + graceMs < now && !keep(key) && !this.loading.has(key)) {
+        this.store.delete(key)
+        removed++
+      }
+    }
+    return removed
   }
 
   *keys(): IterableIterator<string> {
@@ -137,10 +172,29 @@ export class TtlCache {
         }
         return entry.value
       }
+    } else if (opts?.staleOnErrorMs) {
+      const entry = this.getStale<T>(key)
+      if (entry?.fresh) return entry.value
+      try {
+        return await this.refresh(key, ttlMs, fn)
+      } catch (err) {
+        if (entry && Date.now() - entry.expiresAt <= opts.staleOnErrorMs) return entry.value
+        throw err
+      }
     } else {
       const hit = this.get<T>(key)
       if (hit !== undefined) return hit
     }
-    return this.refresh(key, ttlMs, fn)
+    if (!opts?.failureTtlMs) return this.refresh(key, ttlMs, fn)
+
+    const failure = this.failures.get(key)
+    if (failure && Date.now() < failure.until) throw failure.error
+    this.failures.delete(key)
+    try {
+      return await this.refresh(key, ttlMs, fn)
+    } catch (error) {
+      this.failures.set(key, { error, until: Date.now() + opts.failureTtlMs })
+      throw error
+    }
   }
 }

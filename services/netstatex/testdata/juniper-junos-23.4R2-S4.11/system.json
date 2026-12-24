@@ -1,0 +1,102 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036110688164077",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "hostname"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "lab-mx204-1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "domain-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "lab.example.net"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "login-banner"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Authorized access only."
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "motd-banner"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Authorized access only."
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-configuration-timestamp"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794846720533739789"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

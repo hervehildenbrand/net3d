@@ -1,0 +1,1319 @@
+[
+  {
+    "update": {
+      "timestamp": "1796144358645752626",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "TenGigE0/0/0/14.3001"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-failure-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1795123994"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "failure-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2147487792"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2147487823"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-minimum-receive-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "demand-mode-requested"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-authentication-enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-control-plane-independent"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "up-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1795124003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1795124003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "85"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "127"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487792"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "up-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796144358645904630",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "bfd"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "id": "TenGigE0/0/0/3"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-session-state"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UP"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-failure-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "failure-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2147487745"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-discriminator"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2147488171"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "local-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-diagnostic-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "NO_DIAGNOSTIC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-minimum-receive-interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "demand-mode-requested"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-authentication-enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "remote-control-plane-independent"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "echo"
+              },
+              {
+                "name": "up-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-transmitted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1780617507"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "last-packet-received"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1780617507"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "transmitted-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "received-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "7"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "peers"
+              },
+              {
+                "name": "peer",
+                "key": {
+                  "local-discriminator": "2147487745"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "async"
+              },
+              {
+                "name": "up-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

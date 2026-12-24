@@ -1,0 +1,16 @@
+# Prometheus for the bundled telemetry stack (docker compose --profile telemetry).
+# It keeps the collector's counters, which net3d reads for its traffic and power history.
+global:
+  scrape_interval: 30s # history charts need at least two samples per 5 minutes
+
+scrape_configs:
+  - job_name: netstatex
+    scrape_timeout: 20s
+    static_configs:
+      - targets: ["netstatex:8080"]
+
+  # Power of Linux servers, from node_exporter's hwmon sensors. The host part of each
+  # target must be the server's name in NetBox or Infrahub.
+  # - job_name: node
+  #   static_configs:
+  #     - targets: ["server-01.example.net:9100"]

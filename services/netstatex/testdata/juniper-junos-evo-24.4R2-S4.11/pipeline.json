@@ -1,0 +1,865 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662136277618982",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:NPU0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-route"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-label"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-nexthop"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "invalid-packet"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "307"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "forwarding-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "incorrect-software-state"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "rate-limit"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "fragment-total-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lookup-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16319"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "acl-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662136277688239",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC1:NPU1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-route"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-label"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-nexthop"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "invalid-packet"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "75"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "forwarding-policy"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "incorrect-software-state"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "rate-limit"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "fragment-total-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lookup-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2263"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "acl-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662154477818974",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "control-plane-traffic"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "queued-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "993280870"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "control-plane-traffic"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "queued-bytes-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "218391619627"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "control-plane-traffic"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "959"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "control-plane-traffic"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-bytes-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1266323"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662166046635030",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:NPU0"
+            }
+          },
+          {
+            "name": "integrated-circuit"
+          },
+          {
+            "name": "utilization"
+          },
+          {
+            "name": "resources"
+          },
+          {
+            "name": "resource",
+            "key": {
+              "name": "flt-vfilter"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "flt-vfilter"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "flt-vfilter"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "used"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "free"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4094"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-limit"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4096"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "committed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-percent"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796662166046553059"
+          }
+        }
+      ]
+    }
+  }
+]

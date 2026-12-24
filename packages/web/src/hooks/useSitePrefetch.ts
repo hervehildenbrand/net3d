@@ -1,8 +1,9 @@
 import { useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { apiUrl } from '../lib/api'
 import { useAppStore } from '../store/useAppStore'
 import { preloadSiteScene, preloadSiteDiagram } from '../scene/lazySiteScene'
+import { logicalRulesQueryOptions } from './useLogicalRules'
+import { siteDetailQueryOptions } from './useSiteDetail'
 
 /**
  * Warm the site-detail query before the user commits to entering a site
@@ -22,19 +23,12 @@ export function useSitePrefetch() {
       // Preload the right chunk based on view mode
       if (viewMode === 'logical') {
         void preloadSiteDiagram()
+        // Also prefetch the logical rules so the diagram doesn't flash built-in rows
+        void queryClient.prefetchQuery(logicalRulesQueryOptions())
       } else {
         void preloadSiteScene()
       }
-      void queryClient.prefetchQuery({
-        // must match useSiteDetail's key so the map→site transition is a cache hit
-        queryKey: ['site', backend, siteName],
-        queryFn: async () => {
-          const res = await fetch(apiUrl(backend, `/sites/${encodeURIComponent(siteName)}`))
-          if (!res.ok) throw new Error(`site ${siteName}: HTTP ${res.status}`)
-          return res.json()
-        },
-        staleTime: 300_000,
-      })
+      void queryClient.prefetchQuery(siteDetailQueryOptions(backend, siteName))
     },
     [queryClient, backend, viewMode],
   )

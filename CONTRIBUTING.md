@@ -32,6 +32,7 @@ All of these run in CI, so run them locally first:
 ```sh
 pnpm test                # vitest across every package
 pnpm typecheck           # tsc --noEmit across every package
+pnpm lint                # dropped promises and broken React hooks; warnings do not fail
 ```
 
 ## Local dev notes
@@ -56,7 +57,14 @@ packages/
 ├── server/   Fastify proxy: pluggable source-of-truth seam (sot/ → NetBox | Infrahub),
 │             GraphQL queries, cable normalization, caches, NAPALM
 └── web/      Vite + React 19 + react-leaflet + react-three-fiber + zustand
+services/
+└── netstatex/  gNMI telemetry collector (Go)
 ```
+
+The collector is a separate Go program with its own
+[contributing guide](services/netstatex/CONTRIBUTING.md): run `make check` in
+`services/netstatex`. If you change a field of its API that net3d reads, change both in the
+same pull request.
 
 The `packages/server/src/sot/` directory holds the backend seam: `client.ts` defines the
 `SoTClient` interface, `factory.ts` picks NetBox or Infrahub from `SOT_BACKEND`, and each
@@ -74,7 +82,7 @@ must never be exposed to the browser.
   (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`). Keep commits atomic and each one a
   working state.
 - Keep diffs focused — one logical change per PR.
-- Write tests first where practical, and make sure `pnpm test` and `pnpm typecheck` are
+- Write tests first where practical, and make sure `pnpm test`, `pnpm typecheck` and `pnpm lint` are
   green before opening the PR.
 
 ## Reporting issues

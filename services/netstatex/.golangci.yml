@@ -1,0 +1,19 @@
+version: "2"
+
+# Defaults everywhere, with one errcheck exclusion: a CLI cannot report that it
+# failed to write to its own stdout, and every command here writes with fmt.Fprint*.
+# Everything else errcheck finds is fixed at the call site, so that a deliberately
+# discarded error reads as deliberate rather than as an omission.
+linters:
+  settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+
+# Report everything. The defaults cap repeats of the same message at three, which
+# makes a clean run mean "no more than three of these", not "none of these".
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

@@ -1,3 +1,6 @@
+import { naturalCompare } from './layout'
+import { liveIface, type LiveIface, type SiteTelemetry } from './livestatus'
+
 /** Structural subset of a cable termination (server and web SiteCable both satisfy it). */
 export interface DeviceCableEnd {
   kind: string
@@ -46,5 +49,25 @@ export function getCablesForDevice(
       cableId: c.id,
     })
   }
-  return links.sort((x, y) => x.interfaceName.localeCompare(y.interfaceName))
+  return links.sort((x, y) => naturalCompare(x.interfaceName, y.interfaceName))
+}
+
+/** Live rates of one of a device's links, seen from the device (rx = into this port): the port's own reading as is, else the cabled peer's reading mirrored (this port's rx is the peer's tx). */
+export function portLive(
+  telemetry: SiteTelemetry | undefined,
+  deviceName: string,
+  link: Pick<DeviceLink, 'interfaceName' | 'remoteDeviceName' | 'remoteInterfaceName'>,
+): LiveIface | undefined {
+  if (!telemetry) return undefined
+  const own = liveIface(telemetry.devices[deviceName], link.interfaceName)
+  if (own || !link.remoteDeviceName || !link.remoteInterfaceName) return own
+  const peer = liveIface(telemetry.devices[link.remoteDeviceName], link.remoteInterfaceName)
+  return (
+    peer && {
+      rxBps: peer.txBps,
+      txBps: peer.rxBps,
+      capacityBps: peer.capacityBps,
+      stale: peer.stale,
+    }
+  )
 }

@@ -62,3 +62,9 @@ export function saveUnitPreference(unit: LengthUnit): void {
     /* ignore (private mode / disabled storage) */
   }
 }
+
+/** Format a power reading, e.g. "850 W" / "1.2 kW"; a dash when the reading is missing. */
+export function formatWatts(w: number): string {
+  if (!Number.isFinite(w)) return '—'
+  return w >= 1000 ? `${(w / 1000).toFixed(1)} kW` : `${Math.round(w)} W`
+}

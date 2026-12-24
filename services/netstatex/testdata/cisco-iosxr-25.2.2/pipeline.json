@@ -1,0 +1,722 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662930301773481",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-fretta-bcm-dpa-npu-stats-oper",
+        "elem": [
+          {
+            "name": "dpa"
+          },
+          {
+            "name": "stats"
+          },
+          {
+            "name": "nodes"
+          },
+          {
+            "name": "node",
+            "key": {
+              "node-name": "0/0/CPU0"
+            }
+          },
+          {
+            "name": "npu-numbers"
+          },
+          {
+            "name": "npu-number",
+            "key": {
+              "npu-id": "0"
+            }
+          },
+          {
+            "name": "display"
+          },
+          {
+            "name": "trap-ids"
+          },
+          {
+            "name": "trap-id",
+            "key": {
+              "trap-id": "1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-strength"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-id-xr"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "gport"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "369098753"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fec-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "policer-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32045"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "stats-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mc-group"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-string"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RxTrapMimDiscardMacsaDrop (IRB)"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "offset"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "npu-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-dropped"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-accepted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tolerance"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662930302385395",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-fretta-bcm-dpa-npu-stats-oper",
+        "elem": [
+          {
+            "name": "dpa"
+          },
+          {
+            "name": "stats"
+          },
+          {
+            "name": "nodes"
+          },
+          {
+            "name": "node",
+            "key": {
+              "node-name": "0/0/CPU0"
+            }
+          },
+          {
+            "name": "npu-numbers"
+          },
+          {
+            "name": "npu-number",
+            "key": {
+              "npu-id": "0"
+            }
+          },
+          {
+            "name": "display"
+          },
+          {
+            "name": "trap-ids"
+          },
+          {
+            "name": "trap-id",
+            "key": {
+              "trap-id": "2"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-strength"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-id-xr"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "gport"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "369119234"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fec-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "policer-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32041"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "stats-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mc-group"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "258"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-string"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RxTrapMimDiscardMacsaTrap (ERP_BDL)"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "offset"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "npu-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-dropped"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-accepted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tolerance"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662930302948336",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-fretta-bcm-dpa-npu-stats-oper",
+        "elem": [
+          {
+            "name": "dpa"
+          },
+          {
+            "name": "stats"
+          },
+          {
+            "name": "nodes"
+          },
+          {
+            "name": "node",
+            "key": {
+              "node-name": "0/0/CPU0"
+            }
+          },
+          {
+            "name": "npu-numbers"
+          },
+          {
+            "name": "npu-number",
+            "key": {
+              "npu-id": "0"
+            }
+          },
+          {
+            "name": "display"
+          },
+          {
+            "name": "trap-ids"
+          },
+          {
+            "name": "trap-id",
+            "key": {
+              "trap-id": "3"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-strength"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-id-xr"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "gport"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "369106947"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fec-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "policer-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32020"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "stats-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "71686"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mc-group"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "trap-string"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RxTrapMimDiscardMacsaSnoop(dot1x)"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "offset"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "npu-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-dropped"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-accepted"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tolerance"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  }
+]

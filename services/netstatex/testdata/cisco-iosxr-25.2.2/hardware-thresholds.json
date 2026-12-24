@@ -1,0 +1,2015 @@
+[
+  {
+    "update": {
+      "timestamp": "1700000000000000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Control Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "34"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "34"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "63"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "72"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "80"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000001000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-PHY0 Temp Sensor"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PHY0 Temp Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "44"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "44"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "105"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "110"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000002000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-PHY1 Temp Sensor"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PHY1 Temp Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "42"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "42"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "105"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "110"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000003000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-PORT-side Sensor"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PORT-side Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "31"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "31"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "105"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "110"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000004000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-Slice 0 Die Temp"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Slice 0 Die Temp"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "115"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "120"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "125"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000005000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-Slice 0 TMP421 Temp"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Slice 0 TMP421 Temp"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "38"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "38"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "115"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "120"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "125"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000006000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-CPU"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CPU"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "41"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "41"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "96"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "102"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000007000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/RP0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/RP0-FAN-side Sensor"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/RP0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN-side Sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "37"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "37"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-40"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "105"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "110"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000008000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/PM0"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/PM0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Hotspot Temperature"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-25"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "110"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1700000000009000000",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-sysadmin-fretta-envmon-ui",
+        "elem": [
+          {
+            "name": "environment"
+          },
+          {
+            "name": "oper"
+          },
+          {
+            "name": "temperatures"
+          },
+          {
+            "name": "location",
+            "key": {
+              "location": "0/PM1"
+            }
+          },
+          {
+            "name": "sensor_attributes",
+            "key": {
+              "sensor": "0/PM1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loc-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "print-header"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0/PM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "sensor-id"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Hotspot Temperature"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": " "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature-value"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-45"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-35"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-lo"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "-25"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "minor-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "major-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "critical-hi"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "110"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

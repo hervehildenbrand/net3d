@@ -1,3 +1,4 @@
+import { isRenderableInRack } from '@net3d/shared'
 import type { SiteDevice, SiteRack } from '../hooks/useSiteDetail'
 
 /** Categorical palette for subnets; cycles if a site has more subnets than colors. */
@@ -40,7 +41,7 @@ export function collectSubnets(racks: SiteRack[]): string[] {
   const seen = new Set<string>()
   for (const rack of racks) {
     for (const d of rack.devices) {
-      if (d.position == null) continue
+      if (!isRenderableInRack(d)) continue
       const s = deviceSubnet(d)
       if (s) seen.add(s)
     }
@@ -52,7 +53,7 @@ export function collectSubnets(racks: SiteRack[]): string[] {
 export function rackDominantSubnet(rack: SiteRack): string | null {
   const counts = new Map<string, number>()
   for (const d of rack.devices) {
-    if (d.position == null) continue
+    if (!isRenderableInRack(d)) continue
     const s = deviceSubnet(d)
     if (s) counts.set(s, (counts.get(s) ?? 0) + 1)
   }

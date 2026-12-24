@@ -2,19 +2,22 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    projects: ['packages/*'],
+    projects: [
+      'packages/*',
+      {
+        test: {
+          name: 'perf',
+          environment: 'node',
+          include: ['scripts/perf/**/*.test.ts'],
+        },
+      },
+    ],
     coverage: {
       provider: 'v8',
       include: ['packages/*/src/**/*.{ts,tsx}'],
       reporter: ['text-summary', 'json', 'json-summary', 'html'],
       thresholds: {
         'packages/server/src/cache.ts': {
-          lines: 100,
-          statements: 100,
-          functions: 100,
-          branches: 100,
-        },
-        'packages/web/src/lib/lldpSemaphore.ts': {
           lines: 100,
           statements: 100,
           functions: 100,

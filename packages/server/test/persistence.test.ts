@@ -70,8 +70,8 @@ describe('DiskCacheStore write + loadAllSync', () => {
 
   test('round-trips multiple keys (flush awaits in-flight writes)', async () => {
     const store = createDiskCacheStore({ baseDir, netboxUrl: URL_A })
-    store.write('sites', [{ name: 'AMS1' }], 10)
-    store.write('site:AMS1', { racks: [], cables: [] }, 20)
+    void store.write('sites', [{ name: 'AMS1' }], 10)
+    void store.write('site:AMS1', { racks: [], cables: [] }, 20)
     await store.flush()
     const keys = store.loadAllSync().map((e) => e.key).sort()
     expect(keys).toEqual(['site:AMS1', 'sites'])

@@ -60,4 +60,13 @@ describe('collectStatuses', () => {
     const rack = mkRack([mkDevice('active', 1), mkDevice('staged', null)])
     expect(collectStatuses([rack])).toEqual(['active'])
   })
+
+  test('test_collectStatuses_includesZeroUConsoleServerStatus', () => {
+    const rack = mkRack([
+      mkDevice('active', 1),
+      { ...mkDevice('planned', null), roleName: 'console_server' },
+      mkDevice('staged', null),
+    ])
+    expect(collectStatuses([rack])).toEqual(['active', 'planned'])
+  })
 })

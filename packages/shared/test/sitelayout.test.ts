@@ -102,6 +102,34 @@ describe('applyLayoutOverrides', () => {
     expect(result.bounds.max.y).toBeGreaterThan(result.bounds.min.y)
     expect(result.bounds.max.y).toBeGreaterThanOrEqual(2)
   })
+
+  test('test_applyLayoutOverrides_unplacedRackOutsideFloor_expandsBoundsToEncloseRack', () => {
+    const racks = [rack('A1', 'roomA'), rack('A2', 'roomA')]
+    const result = applyLayoutOverrides(
+      racks,
+      layout({
+        racks: [{ rackId: 'A1', x: 12, z: -8, rotationDeg: 0 }],
+        floor: { width: 10, depth: 10 },
+      }),
+    )
+    expect(result.bounds.max.x).toBeGreaterThanOrEqual(12 + RACK_WIDTH_M / 2)
+    expect(result.bounds.min.z).toBeLessThanOrEqual(-8 - RACK_DEPTH_M / 2)
+    // Sides not exceeded preserve the explicit floor extent
+    expect(result.bounds.min.x).toBeCloseTo(-5, 6)
+    expect(result.bounds.max.z).toBeCloseTo(5, 6)
+  })
+
+  test('test_applyLayoutOverrides_roomOutsideFloor_expandsBoundsToEncloseRoom', () => {
+    const result = applyLayoutOverrides(
+      [rack('A1')],
+      layout({
+        rooms: [{ id: 'ext', name: 'Extension', bounds: { x: 10, z: 0, width: 6, depth: 4 } }],
+        floor: { width: 10, depth: 10 },
+      }),
+    )
+    expect(result.bounds.max.x).toBeGreaterThanOrEqual(13)
+    expect(result.bounds.min.x).toBeCloseTo(-5, 6)
+  })
 })
 
 describe('validateLayoutInput', () => {

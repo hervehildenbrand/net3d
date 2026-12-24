@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { describe, expect, test } from 'vitest'
 import { DeviceSearch } from './DeviceSearch'
-import type { DeviceIndexEntry } from '../lib/deviceSearch'
+import { activeIndexOf, deviceKey, filterDevices, type DeviceIndexEntry } from '../lib/deviceSearch'
 
 const DEVICE: DeviceIndexEntry = {
   id: '1',
@@ -55,5 +55,27 @@ describe('DeviceSearch', () => {
     const html = render({ isError: true })
     expect(html).toContain('refresh failed; showing cached results')
     expect(html).toContain('1 indexed')
+  })
+})
+
+describe('activeIndexOf', () => {
+  const leaf2 = { ...DEVICE, id: '2', name: 'leaf-2' }
+
+  test('test_active_index_of_device_added_in_front_follows_the_highlighted_device', () => {
+    const active = deviceKey(leaf2)
+    expect(activeIndexOf(filterDevices([leaf2], 'leaf'), active)).toBe(0)
+    // the index grew while the list was open: leaf-1 now sorts in front
+    const grown = filterDevices([leaf2, DEVICE], 'leaf')
+    expect(grown[activeIndexOf(grown, active)]).toBe(leaf2)
+  })
+
+  test('test_active_index_of_same_id_in_two_sites_tells_them_apart', () => {
+    const other = { ...DEVICE, siteName: 'fra1' }
+    expect(activeIndexOf([DEVICE, other], deviceKey(other))).toBe(1)
+  })
+
+  test('test_active_index_of_device_gone_or_none_highlighted_returns_minus_one', () => {
+    expect(activeIndexOf([DEVICE], deviceKey(leaf2))).toBe(-1)
+    expect(activeIndexOf([DEVICE], null)).toBe(-1)
   })
 })

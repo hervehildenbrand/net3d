@@ -1,0 +1,3617 @@
+[
+ {
+  "update": {
+   "timestamp": "1791410867197319776",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37114576256"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61956228"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7355779354"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56277568"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867197696398",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805233115"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530320"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3800906975"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016056"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867197876402",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117743838539"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202805927"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204335858"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199478696"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867198204106",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867198384544",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867198855040",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22071708"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409807"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22071708"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409807"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867391159004",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37114576256"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61956228"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7355779354"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56277568"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867391526366",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805233115"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530320"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3800906975"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016056"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867391709255",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117743838539"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202805927"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204335858"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199478696"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867392037085",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867392212289",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410867392676064",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22076800"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409813"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22076800"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409813"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ },
+ {
+  "update": {
+   "timestamp": "1791410869097408764",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37115344226"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61957097"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7355829670"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56278198"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410869097780106",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805241655"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530441"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3801065158"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016385"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410869097975919",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117743950575"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202806118"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204370210"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199478886"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410869098412420",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410869098729874",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410869099599880",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22386442"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409853"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22386442"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409853"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410871097823834",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37116112180"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61957972"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7355884752"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56278851"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410871098194666",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805245551"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530497"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3801137042"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016485"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410871098376444",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117744032071"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202806257"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204395210"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199479024"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410871098701088",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410871098877383",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410871099367877",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22392919"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409865"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22392919"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409865"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410873094982073",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37116879928"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61958846"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7355936472"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56279491"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410873095336284",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805246625"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530512"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3801144008"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016508"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410873095527798",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117744032123"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202806258"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204395210"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199479024"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410873095845133",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410873096036405",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410873096499577",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22399488"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409879"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22399488"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409879"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410875097933976",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37117654460"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61959724"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7355987118"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56280128"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410875098304873",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805247699"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530527"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3801151844"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016534"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410875098488090",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117744208943"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202806561"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204449242"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199479324"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410875098814958",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410875099005144",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410875099485054",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22405965"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409891"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22405965"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409891"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410877097906958",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "bme0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37118422340"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61960600"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "7356037624"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56280762"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410877098288002",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "805248773"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "5530542"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3801158810"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "8016557"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410877098471453",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "117744208995"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "202806562"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "36204449242"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "199479324"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410877098797662",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em4"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "37205"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "529"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410877098988634",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em5"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74681"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1060"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "84"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410877099470652",
+   "prefix": {
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "lo0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22412442"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409903"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "22412442"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-pkts"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "409903"
+     }
+    }
+   ]
+  }
+ }
+]

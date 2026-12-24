@@ -1,236 +1,196 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Marker, Tooltip, useMap, useMapEvents } from 'react-leaflet'
-import { divIcon, type DivIcon, type Marker as LMarker } from 'leaflet'
-import type { CircuitGroup, CircuitLive, LogicalGraph, LogicalLayer } from '@net3d/shared'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { BackboneLinkReliability, CircuitGroup, CircuitLive, CircuitRoutes, LogicalGraph, LogicalLayer, ReliabilityWindow } from '@net3d/shared'
 import type { Site } from '../hooks/useSites'
-import { useSitePrefetch } from '../hooks/useSitePrefetch'
-import { useAppStore } from '../store/useAppStore'
-import { logicalLines } from './arcLines'
+import { logicalLines, nodeAnchors, type ArcLine, type LatLng, type LogicalLinesOptions } from './arcLines'
 import { ArcLayer } from './CircuitPolylines'
-import {
-  sitePills as buildSitePills,
-  nodeAnchors,
-  pillHtml,
-  pillLabelRows,
-  pillObstacles,
-  LABEL_ZOOM,
-  PILL_W,
-  SEG_PX,
-  HIT_PX,
-  type SitePill,
-} from './sitePills'
-import type { ObstacleBox } from './arcLabels'
 import { MARKER_RADIUS } from './arcLabels'
-import type { LatLng } from './arcLines'
-
-// ─────────────────────────────────────────────────────────────────────────────
-// useZoom
-// ─────────────────────────────────────────────────────────────────────────────
-
-/** Hook that returns the current map zoom level and updates on zoomend. */
-export function useZoom(): number {
-  const map = useMap()
-  const [zoom, setZoom] = useState(map.getZoom())
-  useMapEvents({
-    zoomend: () => setZoom(map.getZoom()),
-  })
-  return zoom
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// SitePills
-// ─────────────────────────────────────────────────────────────────────────────
-
-interface SitePillsProps {
-  pills: Map<string, SitePill>
-  showSid: boolean
-  onSiteSelect: (name: string) => void
-}
-
-interface PillRenderData {
-  siteName: string
-  pill: SitePill
-  position: LatLng
-  icon: DivIcon
-  rows: string[]
-}
-
-/**
- * Render site pills as Leaflet Markers with hover/permanent labels.
- * Icons and positions are memoised per pill set to avoid setIcon/setLatLng churn on poll.
- */
-export function SitePills({ pills, showSid, onSiteSelect }: SitePillsProps) {
-  const zoom = useZoom()
-  const setMapView = useAppStore((s) => s.setMapView)
-  const prefetchSite = useSitePrefetch()
-
-  // Tooltip permanent from LABEL_ZOOM
-  const labelZoom = zoom >= LABEL_ZOOM
-
-  // Memoize pill render data: icons, positions, and label rows per pill set.
-  // Recomputes only when pills or showSid changes — NOT on poll or zoom.
-  const pillData = useMemo((): PillRenderData[] => {
-    const result: PillRenderData[] = []
-    for (const [siteName, pill] of pills) {
-      const site = pill.site
-      const position: LatLng = [site.latitude!, site.longitude!]
-      const n = pill.routers.length
-      const pillHeight = n * SEG_PX
-      const containerHeight = Math.max(HIT_PX, pillHeight + 8)
-      const icon = divIcon({
-        className: 'lv-pill',
-        iconSize: [HIT_PX, containerHeight],
-        iconAnchor: [HIT_PX / 2, containerHeight / 2],
-        html: pillHtml(pill),
-      })
-      const rows = pillLabelRows(pill, showSid)
-      result.push({ siteName, pill, position, icon, rows })
-    }
-    return result
-  }, [pills, showSid])
-
-  return (
-    <>
-      {pillData.map((pd) => (
-        <PillMarker
-          key={labelZoom ? `${pd.siteName}:p` : `${pd.siteName}:h`}
-          data={pd}
-          labelZoom={labelZoom}
-          setMapView={setMapView}
-          onSiteSelect={onSiteSelect}
-          prefetchSite={prefetchSite}
-        />
-      ))}
-    </>
-  )
-}
-
-interface PillMarkerProps {
-  data: PillRenderData
-  labelZoom: boolean
-  setMapView: (view: { center: [number, number]; zoom: number }) => void
-  onSiteSelect: (name: string) => void
-  prefetchSite: (name: string) => void
-}
-
-/**
- * Individual pill marker with keyboard support (Enter/Space triggers click).
- */
-function PillMarker({ data, labelZoom, setMapView, onSiteSelect, prefetchSite }: PillMarkerProps) {
-  const markerRef = useRef<LMarker | null>(null)
-
-  const handleClick = useCallback(() => {
-    const lat = data.pill.site.latitude!
-    const lng = data.pill.site.longitude!
-    setMapView({ center: [lat, lng], zoom: 13 })
-    onSiteSelect(data.siteName)
-  }, [data, setMapView, onSiteSelect])
-
-  // Add keyboard handler to marker's DOM element
-  useEffect(() => {
-    const marker = markerRef.current
-    if (!marker) return
-    const el = marker.getElement()
-    if (!el) return
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        handleClick()
-      }
-    }
-    el.addEventListener('keydown', onKeyDown)
-    return () => el.removeEventListener('keydown', onKeyDown)
-  }, [handleClick])
-
-  const labelContent = (
-    <div style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, lineHeight: 1.4 }}>
-      <strong>{data.siteName}</strong>
-      {data.rows.map((row, i) => (
-        <div key={i} style={{ color: '#64748b' }}>{row}</div>
-      ))}
-    </div>
-  )
-
-  return (
-    <Marker
-      ref={markerRef}
-      position={data.position}
-      pane="sites"
-      icon={data.icon}
-      eventHandlers={{
-        mouseover: () => prefetchSite(data.siteName),
-        click: handleClick,
-      }}
-    >
-      <Tooltip
-        permanent={labelZoom}
-        direction="right"
-        offset={[PILL_W / 2 + 2, 0]}
-        pane="pillLabels"
-        className="lv-label"
-      >
-        {labelContent}
-      </Tooltip>
-    </Marker>
-  )
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// LogicalArcs
-// ─────────────────────────────────────────────────────────────────────────────
+import {
+  LOGICAL_POD_MIN_ZOOM,
+  curveLogicalLines,
+  placeRouterPods,
+  type RouterPodsResult,
+} from './logicalCurves'
+import { RouterPodOverlay } from './RouterPodOverlay'
+import { fanUnroutedPhysicalLines } from './physicalOverlap'
 
 interface LogicalArcsProps {
   graph: LogicalGraph | null
   sites: Site[]
   groups: CircuitGroup[]
   circuitLive: Map<string, CircuitLive> | undefined
+  /** When true, hide bandwidth heat colors/beads while keeping down-link & error highlights active. */
+  liveHidden?: boolean
   hidden: ReadonlySet<LogicalLayer | 'end'>
-  pills: Map<string, SitePill>
-  dotSites: Site[]
+  /** Real fiber paths by cid; routed circuits follow them instead of the arc (Physical mode only). */
+  routes?: CircuitRoutes
+  routeOptions?: Omit<LogicalLinesOptions, 'useRoutes'>
+  /** Link labels show the IS-IS metric instead of the live rate. */
+  metric?: boolean
+  selectedKeys?: readonly string[]
+  focusedKey?: string | null
+  onSelectLine?: (line: ArcLine | null, opts?: { additive?: boolean; overlapKeys?: readonly string[] }) => void
+  onClearFocus?: () => void
+  /** When true, render curved schematic topology arcs and zoom-adaptive router pods. */
+  logicalMode?: boolean
+  /** Current map zoom level (used for Mercator pixel-consistent curves and pod bloom). */
+  zoom?: number
+  /** Optional precomputed base lines from parent (avoids duplicate graph pass). */
+  precomputedBaseLines?: readonly ArcLine[]
+  /** Optional precomputed router pod layout from parent (avoids duplicate pod layout pass). */
+  precomputedPods?: RouterPodsResult
+  onSelectSite?: (siteName: string) => void
+  onPrefetchSite?: (siteName: string) => void
+  /** Color whole arcs by historical IS-IS reliability grade and show centered SLA pills. */
+  reliabilityShown?: boolean
+  /** Backbone link reliability entries for matching arcs and tooltip mini-strips. */
+  reliabilityLinks?: readonly BackboneLinkReliability[]
+  /** Active rolling window for reliability lens & tooltip labels. */
+  reliabilityWindow?: ReliabilityWindow
 }
 
-/**
- * Render logical arcs on the map using ArcLayer.
- */
+/** The world map's links: real fiber routes in Physical mode, zoom-adaptive curved schematic in Logical mode. */
 export function LogicalArcs({
   graph,
   sites,
   groups,
   circuitLive,
+  liveHidden = false,
   hidden,
-  pills,
-  dotSites,
+  routes,
+  routeOptions,
+  metric,
+  selectedKeys,
+  focusedKey,
+  onSelectLine,
+  onClearFocus,
+  logicalMode = false,
+  zoom = 6,
+  precomputedBaseLines,
+  precomputedPods,
+  onSelectSite,
+  onPrefetchSite,
+  reliabilityShown = false,
+  reliabilityLinks,
+  reliabilityWindow,
 }: LogicalArcsProps) {
-  const zoom = useZoom()
-  const showSid = !hidden.has('sr')
+  const [hoveredRouterId, setHoveredRouterId] = useState<string | null>(null)
+  const [pinnedRouterId, setPinnedRouterId] = useState<string | null>(null)
 
-  // Compute anchors from pills and sites (memoised on zoom/pills/sites)
-  const anchors = useMemo(
-    () => nodeAnchors(pills, sites, zoom),
-    [pills, sites, zoom],
+  const computedBaseLines = useMemo(
+    () =>
+      precomputedBaseLines ??
+      logicalLines(
+        graph,
+        nodeAnchors(graph, sites),
+        sites,
+        groups,
+        hidden,
+        logicalMode ? undefined : routes,
+        { ...routeOptions, useRoutes: !logicalMode },
+      ),
+    [precomputedBaseLines, graph, sites, groups, hidden, routes, routeOptions, logicalMode],
   )
 
-  // Compute lines (memoised on graph/anchors/sites/groups/hidden)
-  const lines = useMemo(
-    () => logicalLines(graph, anchors, sites, groups, hidden),
-    [graph, anchors, sites, groups, hidden],
+  const defaultCircles = useMemo(
+    () =>
+      sites
+        .filter((s) => s.latitude !== null && s.longitude !== null)
+        .map((s) => ({ at: [s.latitude!, s.longitude!] as LatLng, r: MARKER_RADIUS })),
+    [sites],
   )
 
-  // Circles for site markers (dotSites - the sites without pills)
-  const circles = useMemo(
-    () => dotSites.map((s) => ({ at: [s.latitude!, s.longitude!] as LatLng, r: MARKER_RADIUS })),
-    [dotSites],
+  const podLayout = useMemo(() => {
+    if (!logicalMode) return null
+    return precomputedPods ?? placeRouterPods(graph, sites, computedBaseLines, zoom)
+  }, [logicalMode, precomputedPods, graph, sites, computedBaseLines, zoom])
+
+  const renderedLines = useMemo(() => {
+    if (!logicalMode) return fanUnroutedPhysicalLines(computedBaseLines, zoom)
+    return curveLogicalLines(computedBaseLines, sites, zoom, {
+      routerAnchors: podLayout?.routerAnchors,
+      expandedEndpoints: Boolean(podLayout && podLayout.pods.length > 0),
+    })
+  }, [logicalMode, computedBaseLines, sites, zoom, podLayout])
+
+  const podsActive = logicalMode && zoom >= LOGICAL_POD_MIN_ZOOM && Boolean(podLayout && podLayout.pods.length > 0)
+  // Reset router hover/pin state when pods unmount (zoom-out < 7 or Physical switch) so
+  // zooming back in never re-applies a stale dimmed spotlight from a missed mouseout.
+  useEffect(() => {
+    if (!podsActive) {
+      setHoveredRouterId(null)
+      setPinnedRouterId(null)
+    }
+  }, [podsActive])
+  const activeHoveredRouter =
+    podsActive && hoveredRouterId && podLayout!.routerAnchors.has(hoveredRouterId) ? hoveredRouterId : null
+  const activePinnedRouter =
+    podsActive && pinnedRouterId && podLayout!.routerAnchors.has(pinnedRouterId) ? pinnedRouterId : null
+  const activeRouter = activeHoveredRouter ?? activePinnedRouter
+
+  const highlightedKeys = useMemo<ReadonlySet<string> | null>(() => {
+    if (!activeRouter) return null
+    const keys = new Set<string>()
+    for (const l of renderedLines) {
+      if (l.edgeNodes?.[0] === activeRouter || l.edgeNodes?.[1] === activeRouter) {
+        keys.add(l.key)
+      }
+    }
+    return keys
+  }, [activeRouter, renderedLines])
+
+  const handleTogglePinRouter = useCallback(
+    (id: string) => {
+      if (selectedKeys?.length) onSelectLine?.(null)
+      setPinnedRouterId((cur) => (cur === id ? null : id))
+    },
+    [selectedKeys, onSelectLine],
   )
 
-  // Boxes for pill obstacles (memoised on pills/zoom/showSid)
-  const boxes = useMemo(
-    () => pillObstacles(pills, zoom, showSid),
-    [pills, zoom, showSid],
+  const handleSelectLine = useCallback(
+    (line: ArcLine | null, opts?: { additive?: boolean; overlapKeys?: readonly string[] }) => {
+      if (line) setPinnedRouterId(null)
+      if (!line) onSelectLine?.(null)
+      else if (opts) onSelectLine?.(line, opts)
+      else onSelectLine?.(line)
+    },
+    [onSelectLine],
   )
 
-  return <ArcLayer lines={lines} live={circuitLive} circles={circles} boxes={boxes} />
+  const handleClearFocus = useCallback(() => {
+    setPinnedRouterId(null)
+    onClearFocus?.()
+  }, [onClearFocus])
+
+  return (
+    <>
+      <ArcLayer
+        lines={renderedLines}
+        live={circuitLive}
+        liveHidden={liveHidden}
+        circles={podLayout ? podLayout.clearanceCircles : defaultCircles}
+        metric={metric}
+        selectedKeys={selectedKeys}
+        focusedKey={focusedKey}
+        onSelectLine={handleSelectLine}
+        onClearFocus={handleClearFocus}
+        hoverSpotlight
+        zoom={zoom}
+        overlapPicker={!logicalMode}
+        highlightedKeys={highlightedKeys}
+        reliabilityShown={reliabilityShown}
+        reliabilityLinks={reliabilityLinks}
+        reliabilityWindow={reliabilityWindow}
+      />
+      <RouterPodOverlay
+        pods={podsActive && podLayout ? podLayout.pods : []}
+        zoom={zoom}
+        hoveredRouterId={activeHoveredRouter}
+        pinnedRouterId={activePinnedRouter}
+        onHoverRouter={setHoveredRouterId}
+        onTogglePinRouter={handleTogglePinRouter}
+        onSelectSite={(siteName) => onSelectSite?.(siteName)}
+        onPrefetchSite={onPrefetchSite}
+      />
+    </>
+  )
 }
-
-// Re-export sitePills for convenience
-export { buildSitePills as sitePills }

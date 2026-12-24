@@ -1,0 +1,302 @@
+[
+ {
+  "update": {
+   "timestamp": "1791410898729015962",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898735344239",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898741619432",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-acx.example.net"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898747863053",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898753662348",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898759472772",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-acx.example.net"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410908710878748",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410908711153245",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410908711420923",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-acx.example.net"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410918711890653",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410918712176281",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410918712409442",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "lldp"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-acx.example.net"
+     }
+    }
+   ]
+  }
+ }
+]

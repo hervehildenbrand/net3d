@@ -1,5 +1,6 @@
-import { useId, useMemo, useState } from 'react'
-import { filterDevices, type DeviceIndexEntry } from '../lib/deviceSearch'
+import { memo, useId, useMemo, useState } from 'react'
+import { activeIndexOf, deviceKey, filterDevices, type DeviceIndexEntry } from '../lib/deviceSearch'
+import type { TopBarSearchLayout } from '../lib/topBarLayout'
 
 /**
  * Global device finder. Type a device name (or site/rack/role/model) to get a
@@ -8,7 +9,7 @@ import { filterDevices, type DeviceIndexEntry } from '../lib/deviceSearch'
  * colliding with the HUD (top-left), switcher/legends (top-right), or the device
  * panel (right). zIndex must clear the canvas (z2); 20 matches the other HUD.
  */
-export function DeviceSearch({
+function DeviceSearchInner({
   devices,
   indexedSites,
   totalSites,
@@ -16,6 +17,7 @@ export function DeviceSearch({
   isLoading,
   isError,
   onSelect,
+  layout,
 }: {
   devices: DeviceIndexEntry[]
   indexedSites: number
@@ -24,13 +26,16 @@ export function DeviceSearch({
   isLoading: boolean
   isError: boolean
   onSelect: (entry: DeviceIndexEntry) => void
+  layout?: TopBarSearchLayout
 }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
-  const [activeIndex, setActiveIndex] = useState(-1)
+  // the device, not its position: the index grows while the list is open
+  const [activeKey, setActiveKey] = useState<string | null>(null)
   const listId = useId()
 
   const matches = useMemo(() => filterDevices(devices, query), [devices, query])
+  const activeIndex = activeIndexOf(matches, activeKey)
   const showDropdown = open && query.trim().length > 0
   const partial = indexedSites < totalSites
   const status = isError
@@ -45,7 +50,7 @@ export function DeviceSearch({
     onSelect(device)
     setQuery('')
     setOpen(false)
-    setActiveIndex(-1)
+    setActiveKey(null)
   }
 
   return (
@@ -53,9 +58,9 @@ export function DeviceSearch({
       style={{
         position: 'absolute',
         top: 16,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: 320,
+        ...(layout
+          ? { left: layout.left, width: layout.width }
+          : { left: '50%', transform: 'translateX(-50%)', width: 320 }),
         fontFamily: 'ui-monospace, monospace',
         fontSize: 12,
         zIndex: 20,
@@ -71,23 +76,24 @@ export function DeviceSearch({
         aria-busy={isLoading}
         value={query}
         placeholder={isLoading ? 'loading device index…' : `find device… (${devices.length} indexed)`}
-        onChange={(e) => { setQuery(e.target.value); setActiveIndex(-1); setOpen(true) }}
+        onChange={(e) => { setQuery(e.target.value); setActiveKey(null); setOpen(true) }}
         onFocus={() => setOpen(true)}
-        onBlur={() => { setOpen(false); setActiveIndex(-1) }}
+        onBlur={() => { setOpen(false); setActiveKey(null) }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault()
             setOpen(true)
-            setActiveIndex((index) => matches.length === 0 ? -1 :
-              index < 0 ? (e.key === 'ArrowDown' ? 0 : matches.length - 1) :
-                (index + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length)
+            const step = e.key === 'ArrowDown' ? 1 : -1
+            const next = activeIndex < 0 ? (step > 0 ? 0 : matches.length - 1) :
+              (activeIndex + step + matches.length) % matches.length
+            setActiveKey(matches[next] ? deviceKey(matches[next]) : null)
           } else if (e.key === 'Enter' && showDropdown && matches[activeIndex]) {
             e.preventDefault()
             select(matches[activeIndex]!)
           } else if (e.key === 'Escape') {
             e.preventDefault()
             setOpen(false)
-            setActiveIndex(-1)
+            setActiveKey(null)
           }
         }}
         style={{
@@ -120,7 +126,7 @@ export function DeviceSearch({
         >
           {matches.map((d, index) => (
             <div
-              key={`${d.siteName}/${d.id}`}
+              key={deviceKey(d)}
               id={`${listId}-${index}`}
               role="option"
               aria-selected={index === activeIndex}
@@ -136,7 +142,7 @@ export function DeviceSearch({
                 borderBottom: '1px solid #e2e8f0',
                 background: index === activeIndex ? '#f1f5f9' : 'transparent',
               }}
-              onMouseEnter={() => setActiveIndex(index)}
+              onMouseEnter={() => setActiveKey(deviceKey(d))}
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
                 <span
@@ -153,7 +159,7 @@ export function DeviceSearch({
                 </span>
               </span>
               <span style={{ color: '#64748b', flex: '0 0 auto' }}>
-                {d.siteName} / {d.rackName}
+                {d.rackName ? `${d.siteName} / ${d.rackName}` : `${d.siteName} / unracked`}
               </span>
             </div>
           ))}
@@ -165,3 +171,5 @@ export function DeviceSearch({
     </div>
   )
 }
+
+export const DeviceSearch = memo(DeviceSearchInner)

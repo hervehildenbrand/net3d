@@ -1,0 +1,65 @@
+[
+  {
+    "update": {
+      "timestamp": "1796144348515767202",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "system"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hostname"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "xr-mpls-1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "boot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1780617227000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "25.2.2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

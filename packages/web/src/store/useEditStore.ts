@@ -22,6 +22,8 @@ export const MIN_ROOM_M = 0.5
 interface EditState {
   /** Floor-plan edit mode is active (site level only). */
   editModeActive: boolean
+  /** Site the working copy belongs to; null outside an edit session. */
+  siteName: string | null
   /** Rack selected for manipulation (rotate/inspect); null = none. */
   selectedRackId: string | null
   /** Drawing a room rectangle (clicks on the floor rubber-band a zone). */
@@ -46,8 +48,19 @@ interface EditState {
   cameraControlsRef: { current: CameraControls | null } | null
   /** Snapshot of the last-saved (or seeded) state that revert() restores. */
   seed: { placements: RackPlacement[]; rooms: LayoutRoom[]; floor: FloorDimensions | null }
+  /**
+   * updatedAt of the saved layout this session is based on (null = none saved).
+   * Captured at entry, so a refetch can't silently move it; sent as If-Match.
+   */
+  baseUpdatedAt: string | null
 
-  enterEditMode: (placements: RackPlacement[], rooms?: LayoutRoom[], floor?: FloorDimensions | null) => void
+  enterEditMode: (
+    siteName: string,
+    placements: RackPlacement[],
+    rooms?: LayoutRoom[],
+    floor?: FloorDimensions | null,
+    baseUpdatedAt?: string | null,
+  ) => void
   exitEditMode: () => void
   selectRack: (rackId: string | null) => void
   updateRackPosition: (rackId: string, x: number, z: number) => void
@@ -82,8 +95,8 @@ interface EditState {
   toggleTopDownView: () => void
   setCameraControlsRef: (ref: { current: CameraControls | null } | null) => void
   markDirty: () => void
-  /** Clear dirty after a successful save (working copy becomes the new baseline). */
-  markSaved: () => void
+  /** Clear dirty after a successful save (working copy becomes the new baseline, `updatedAt` the new base). */
+  markSaved: (updatedAt: string) => void
   /** Discard unsaved edits, restoring the last-saved/seeded working copy. */
   revert: () => void
   /** Replace the working copy from an imported layout, overlaid on current racks. */
@@ -97,6 +110,7 @@ let roomSeq = 0
 
 export const useEditStore = create<EditState>((set, get) => ({
   editModeActive: false,
+  siteName: null,
   selectedRackId: null,
   addRoomMode: false,
   selectedRoomId: null,
@@ -109,19 +123,22 @@ export const useEditStore = create<EditState>((set, get) => ({
   floor: null,
   cameraControlsRef: null,
   seed: { placements: [], rooms: [], floor: null },
+  baseUpdatedAt: null,
 
-  enterEditMode: (placements, rooms = [], floor = null) => {
+  enterEditMode: (siteName, placements, rooms = [], floor = null, baseUpdatedAt = null) => {
     // Freeze the distance-driven nav machine for the whole edit session so drags
     // and the top-down snap can't trip enterRack/exitSite. (Same lever device
     // focus uses.)
     useAppStore.getState().setNavSuppressed(true)
     set({
       editModeActive: true,
+      siteName,
       lengthUnit: loadUnitPreference(),
       workingPlacements: placements.map((p) => ({ ...p })),
       workingRooms: rooms.map((r) => ({ ...r })),
       floor,
       seed: { placements: placements.map((p) => ({ ...p })), rooms: rooms.map((r) => ({ ...r })), floor },
+      baseUpdatedAt,
       dirty: false,
       selectedRackId: null,
       selectedRoomId: null,
@@ -134,9 +151,11 @@ export const useEditStore = create<EditState>((set, get) => ({
     useAppStore.getState().setNavSuppressed(false)
     set({
       editModeActive: false,
+      siteName: null,
       workingPlacements: [],
       workingRooms: [],
       floor: null,
+      baseUpdatedAt: null,
       dirty: false,
       selectedRackId: null,
       selectedRoomId: null,
@@ -254,9 +273,10 @@ export const useEditStore = create<EditState>((set, get) => ({
   toggleTopDownView: () => set((s) => ({ topDownView: !s.topDownView })),
   setCameraControlsRef: (ref) => set({ cameraControlsRef: ref }),
   markDirty: () => set({ dirty: true }),
-  markSaved: () =>
+  markSaved: (updatedAt) =>
     set((s) => ({
       dirty: false,
+      baseUpdatedAt: updatedAt,
       // the saved working copy becomes the new revert baseline
       seed: {
         placements: s.workingPlacements.map((p) => ({ ...p })),

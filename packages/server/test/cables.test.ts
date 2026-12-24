@@ -61,7 +61,7 @@ describe('normalizeRawCables', () => {
     const [c] = normalizeRawCables([
       cable({
         b_terminations: [
-          { __typename: 'CircuitTerminationType', circuit: { cid: 'CID-7' }, site: { name: 'als' } },
+          { __typename: 'CircuitTerminationType', circuit: { cid: 'CID-7' }, site: { name: 'agp' } },
         ],
       }),
     ])

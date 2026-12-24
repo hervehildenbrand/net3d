@@ -32,4 +32,12 @@ specs/
 
 # self-host telemetry (README "Live telemetry"): local config, may hold credentials
 /collector.yaml
+/collector-certs/
+
+# cable maps are often confidential (README "Real fiber paths")
+*.kmz
+*.kml
 /docker-compose.override.yml
+
+# Python bytecode (holds local paths)
+__pycache__/

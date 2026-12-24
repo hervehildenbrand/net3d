@@ -8,42 +8,11 @@ import type { CableColorMode, ColorMode, ViewLevel } from '../store/useAppStore'
 import { theme } from '../theme'
 import { RoleLegend } from './RoleLegend'
 import { SpecsHeatmapLegend } from './SpecsHeatmapLegend'
+import { ThermalLegend } from './ThermalLegend'
 import { UtilLegend } from './UtilLegend'
 
-export const panelStyle: React.CSSProperties = {
-  position: 'absolute',
-  top: 16,
-  right: 16,
-  zIndex: 20,
-  width: 210,
-  background: theme.hud.background,
-  border: `1px solid ${theme.hud.border}`,
-  borderRadius: 8,
-  boxShadow: theme.hud.shadow,
-  padding: 10,
-  fontFamily: 'ui-monospace, monospace',
-  fontSize: 13,
-}
-
-export const sectionLabel: React.CSSProperties = {
-  fontWeight: 600,
-  color: theme.text.primary,
-  marginBottom: 6,
-}
-
-export const optionRow: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  gap: 8,
-  width: '100%',
-  background: 'none',
-  border: 'none',
-  cursor: 'pointer',
-  padding: '3px 2px',
-  fontFamily: 'inherit',
-  fontSize: 13,
-  textAlign: 'left',
-}
+import { panelStyle, sectionLabel, optionRow, check, divider } from '../lib/logicalLayoutConstants'
+export { panelStyle, sectionLabel, optionRow, check, divider } from '../lib/logicalLayoutConstants'
 
 const dot = (on: boolean): React.CSSProperties => ({
   width: 12,
@@ -54,21 +23,6 @@ const dot = (on: boolean): React.CSSProperties => ({
   background: on ? theme.hud.accent : 'transparent',
   boxSizing: 'border-box',
 })
-
-export const check = (on: boolean): React.CSSProperties => ({
-  width: 12,
-  height: 12,
-  borderRadius: 3,
-  flexShrink: 0,
-  border: `2px solid ${on ? theme.hud.accent : theme.text.muted}`,
-  background: on ? theme.hud.accent : 'transparent',
-  boxSizing: 'border-box',
-})
-
-export const divider: React.CSSProperties = {
-  borderTop: `1px solid ${theme.hud.border}`,
-  margin: '8px 0',
-}
 
 const clearBtn: React.CSSProperties = {
   background: 'none',
@@ -147,6 +101,7 @@ export function LayersPanel({
   ipLabelsVisible,
   onToggleIpLabels,
   telemetryAvailable = false,
+  powerTelemetryAvailable = false,
 }: {
   level: ViewLevel
   /** Role-list scope: the rack(s) currently in view (per-level). */
@@ -176,6 +131,8 @@ export function LayersPanel({
   onToggleIpLabels: () => void
   /** Whether a gNMI/netstatex collector is configured, unlocking the 'live' cable mode. */
   telemetryAvailable?: boolean
+  /** Whether Prometheus PDU/device power telemetry is configured. */
+  powerTelemetryAvailable?: boolean
 }) {
   const specsRacks = metricRacks ?? racks
   const roles = useMemo(() => collectSiteRoles(racks), [racks])
@@ -191,6 +148,12 @@ export function LayersPanel({
   // tints racks by their dominant subnet, rack view tints each device box).
   if (level === 'rack' && statuses.length > 0) colorOptions.push({ mode: 'status', label: 'Status' })
   if (subnets.length > 0) colorOptions.push({ mode: 'subnet', label: 'Subnet' })
+  if (telemetryAvailable || powerTelemetryAvailable) {
+    colorOptions.push({ mode: 'livePower', label: 'Live power' })
+  }
+  if (telemetryAvailable) {
+    colorOptions.push({ mode: 'thermal', label: 'Thermal' })
+  }
 
   const cableModes: CableColorMode[] = level === 'rack' ? ['medium', 'speed'] : ['medium']
   if (telemetryAvailable) cableModes.push('live')
@@ -236,6 +199,9 @@ export function LayersPanel({
         <div style={{ marginTop: 6 }}>
           <SpecsHeatmapLegend racks={specsRacks} metric={specsMetric} onSelect={onSpecsMetric} embedded />
         </div>
+      )}
+      {(colorMode === 'livePower' || colorMode === 'thermal') && (
+        <ThermalLegend mode={colorMode} />
       )}
       {colorMode === 'capacity' && (
         <div style={{ marginTop: 8 }}>

@@ -1,0 +1,2965 @@
+[
+ {
+  "update": {
+   "timestamp": "1789049466755453405",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "fxp0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:15-Gi1/0/9"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:15-Gi1/0/9"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-3.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Cisco IOS Software, C2960X Software (C2960X-UNIVERSALK9-M), Version 15.2(2)E5, RELEASE SOFTWARE (fc2)\nTechnical Support: http://www.cisco.com/techsupport\nCopyright (c) 1986-2016 by Cisco Systems, Inc.\nCompiled Thu 02-Jun-16 01:31 by prod_rel_team"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:15"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:15-Gi1/0/9"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "32805806"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "21"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Gi1/0/9"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0501:lab-junos_fxp0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "198.51.100.12"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAgICAAWCP36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466761985287",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "fxp0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:15-Gi1/0/9"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDAwMDAwMTEwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAgYCAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466762253770",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "fxp0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:15-Gi1/0/9"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMTEwMTEwMTEwMDAwMDAwMDAxMDAwMDAwMDAwMDAxMTExMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAgoCAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466762427333",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "fxp0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:15-Gi1/0/9"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAg4CAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466763004865",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:16-et-0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-2.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Juniper Networks, Inc. ptx10001-36mr internet router, JUNOS 24.4R2-S4.11-EVO, Build date: 2026-06-03 21:58:47 UTC Copyright (c) 1996-2026 Juniper Networks, Inc."
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:16"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:16-et-0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3684159"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "18"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "et-0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-junos_et-0/0/2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "192.0.2.35"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAhICAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466763269706",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAhYCAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466763515370",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000003",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAhoCAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466763766612",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000004",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAxMDAxMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAh4CAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466764010335",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000007",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAiICAAWCQ36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466764273066",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "009069",
+       "oui-subtype": "00000c",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMDAxMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAiYCAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466764435477",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAioCAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466764564329",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/2"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:16-et-0/1/0"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAi4CAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466765056990",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:17-et-0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-1.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Juniper Networks, Inc. ptx10001-36mr internet router, JUNOS 24.4R2-S4.11-EVO, Build date: 2026-06-03 21:58:47 UTC Copyright (c) 1996-2026 Juniper Networks, Inc."
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:17"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:17-et-0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "140849"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "11"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "et-0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "lab-junos_et-0/0/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "192.0.2.51"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAjICAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466765318153",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAjYCAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466765561000",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000003",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAjoCAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466765810312",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000004",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAxMDAxMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAj4CAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466766052309",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000007",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAkICAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466766314144",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "009069",
+       "oui-subtype": "00000c",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "value"
+       }
+      ]
+     },
+     "val": {
+      "bytesVal": "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDExMDAxMDEwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMAA="
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAkYCAAWCR36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466766474507",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAkoCAAWCS36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "update": {
+   "timestamp": "1789049466766603082",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/0/3"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:17-et-0/1/0"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  },
+  "extension": [
+   {
+    "registeredExt": {
+     "id": 1,
+     "msg": "CgxsYWItbXgyMDQtMDEQ//8DIgtzZW5zb3JfMTAwNyolL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzIlL2xsZHAvaW50ZXJmYWNlcy9pbnRlcmZhY2UvbmVpZ2hib3JzLzoFbDJjcGRAk4CAAWCS36HdiDQ="
+    }
+   }
+  ]
+ },
+ {
+  "syncResponse": true
+ }
+]

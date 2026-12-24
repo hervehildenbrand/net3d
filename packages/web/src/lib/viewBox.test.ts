@@ -6,7 +6,7 @@ import {
   panBy,
   revealBox,
   wheelFactor,
-  glyphLabelsVisible,
+  toDiagram,
   type Box,
   type Size,
   type Insets,
@@ -229,19 +229,54 @@ describe('wheelFactor', () => {
 })
 
 // ─────────────────────────────────────────────────────────────────────────────
-// glyphLabelsVisible
+// toDiagram
 // ─────────────────────────────────────────────────────────────────────────────
 
-describe('glyphLabelsVisible', () => {
-  test('test_glyphLabelsVisible_atFit_false', () => {
-    // At fit scale (~0.96 for AMS1), labels should not be visible
-    expect(glyphLabelsVisible(0.8)).toBe(false)
-    expect(glyphLabelsVisible(0.89)).toBe(false)
+describe('toDiagram', () => {
+  test('test_toDiagram_viewportCentre_viewCentre', () => {
+    // A viewport point at the centre should map to the view centre
+    const view: Box = { x: 100, y: 200, w: 400, h: 300 }
+    const viewport: Size = { w: 800, h: 600 }
+    const result = toDiagram(view, viewport, 400, 300)
+    expect(result.x).toBeCloseTo(100 + 200, 5) // view.x + view.w/2
+    expect(result.y).toBeCloseTo(200 + 150, 5) // view.y + view.h/2
   })
 
-  test('test_glyphLabelsVisible_scaleOver0_9_true', () => {
-    expect(glyphLabelsVisible(0.9)).toBe(true)
-    expect(glyphLabelsVisible(1.0)).toBe(true)
-    expect(glyphLabelsVisible(2.0)).toBe(true)
+  test('test_toDiagram_viewportOrigin_viewOrigin', () => {
+    // Viewport origin (0,0) maps to view origin
+    const view: Box = { x: 50, y: 75, w: 200, h: 150 }
+    const viewport: Size = { w: 1000, h: 800 }
+    const result = toDiagram(view, viewport, 0, 0)
+    expect(result.x).toBeCloseTo(50, 5)
+    expect(result.y).toBeCloseTo(75, 5)
+  })
+
+  test('test_toDiagram_afterPan_shiftsByPanDelta', () => {
+    // After panning, the same viewport point maps to a shifted diagram point
+    const view: Box = { x: 0, y: 0, w: 100, h: 100 }
+    const viewport: Size = { w: 200, h: 200 }
+    const px = 100, py = 100 // viewport centre
+
+    const before = toDiagram(view, viewport, px, py)
+    const panned = panBy(view, viewport, 40, 20) // drag right 40, down 20
+    const after = toDiagram(panned, viewport, px, py)
+
+    // Pan shifts view by -dx/scale, -dy/scale = -20, -10 (scale=2)
+    expect(after.x).toBeCloseTo(before.x - 20, 5)
+    expect(after.y).toBeCloseTo(before.y - 10, 5)
+  })
+
+  test('test_toDiagram_afterZoomAt_cursorPointUnchanged', () => {
+    // The cursor point should be unchanged after zooming at that point
+    const view: Box = { x: 0, y: 0, w: 100, h: 100 }
+    const viewport: Size = { w: 200, h: 200 }
+    const px = 60, py = 80
+
+    const before = toDiagram(view, viewport, px, py)
+    const zoomed = zoomAt(view, viewport, 2, px, py, 0.1, 100)
+    const after = toDiagram(zoomed, viewport, px, py)
+
+    expect(after.x).toBeCloseTo(before.x, 5)
+    expect(after.y).toBeCloseTo(before.y, 5)
   })
 })

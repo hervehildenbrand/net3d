@@ -1,12 +1,41 @@
-import { QueryClient } from '@tanstack/react-query'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { siteTelemetryQueryOptions } from './useSiteTelemetry'
+import { normalizeCompactSiteTelemetry, siteTelemetryPoll, siteTelemetryQueryOptions, useSiteTelemetryState } from './useSiteTelemetry'
+import { useSiteDevicesTelemetry } from './useSiteDevicesTelemetry'
 
 function response(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status })
 }
 
 afterEach(() => vi.unstubAllGlobals())
+
+describe('siteTelemetryPoll', () => {
+  const at = (devices?: Record<string, unknown>) => ({ state: { data: devices && { devices } } })
+
+  test('test_siteTelemetryPoll_emptyAnswer_slowsDownInsteadOfStopping', () => {
+    expect(siteTelemetryPoll(2_000)(at({}))).toBe(60_000)
+    expect(siteTelemetryPoll(2_000)(at({ r1: {} }))).toBe(2_000)
+    expect(siteTelemetryPoll(2_000)(at())).toBe(2_000)
+  })
+
+  test('test_siteTelemetryHooks_emptyAnswer_bothPollSlowly', () => {
+    const client = new QueryClient()
+    const Probe = () => {
+      useSiteTelemetryState('ams', true)
+      useSiteDevicesTelemetry('ams', true)
+      return null
+    }
+    renderToStaticMarkup(createElement(QueryClientProvider, { client }, createElement(Probe)))
+    const intervals = client.getQueryCache().getAll().map((q) => {
+      const { refetchInterval } = q.options as { refetchInterval?: (q: unknown) => unknown }
+      return refetchInterval?.(at({}))
+    })
+    expect(intervals).toEqual([60_000, 60_000])
+    client.clear()
+  })
+})
 
 describe('siteTelemetryQueryOptions', () => {
   test('test_siteTelemetryQueryOptions_monitored_site_polls_every_2_seconds', async () => {
@@ -38,7 +67,41 @@ describe('siteTelemetryQueryOptions', () => {
     vi.stubGlobal('fetch', fetchMock)
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     await client.fetchQuery(siteTelemetryQueryOptions('infrahub', 'a b'))
-    expect(fetchMock).toHaveBeenCalledWith('/api-infrahub/telemetry/sites/a%20b', expect.anything())
+    expect(fetchMock).toHaveBeenCalledWith('/api-infrahub/telemetry/sites/a%20b?compact=1', expect.anything())
+    client.clear()
+  })
+
+  test('test_normalizeCompactSiteTelemetry_omittedFields_matchFullLiveIfaceExactSemantics', async () => {
+    const compactWire = {
+      devices: {
+        r1: {
+          'et-0/0/0': { rxBps: 1000, txBps: 0, capacityBps: 100_000_000_000 },
+          'et-0/0/1': { operState: 'DOWN' },
+          'et-0/0/2': { stale: true },
+        },
+      },
+    }
+    const normalized = normalizeCompactSiteTelemetry(compactWire as never)
+    expect(normalized.devices.r1!['et-0/0/0']).toEqual({
+      rxBps: 1000,
+      txBps: 0,
+      capacityBps: 100_000_000_000,
+      stale: false,
+    })
+    // Strict === null checks (like liveTelemetry.ts:108) must see null, never undefined
+    expect(normalized.devices.r1!['et-0/0/1']!.rxBps).toBeNull()
+    expect(normalized.devices.r1!['et-0/0/1']!.txBps).toBeNull()
+    expect(normalized.devices.r1!['et-0/0/1']!.capacityBps).toBeNull()
+    expect(normalized.devices.r1!['et-0/0/1']!.stale).toBe(false)
+    expect(normalized.devices.r1!['et-0/0/2']!.stale).toBe(true)
+    expect(normalized.devices.r1!['et-0/0/2']!.rxBps).toBeNull()
+
+    // Query fetch integrates normalization automatically
+    vi.stubGlobal('fetch', vi.fn(async () => response(compactWire)))
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const fetched = await client.fetchQuery(siteTelemetryQueryOptions('netbox', 'ams1'))
+    expect(fetched.devices.r1!['et-0/0/1']!.rxBps).toBeNull()
+    expect(fetched.devices.r1!['et-0/0/0']!.stale).toBe(false)
     client.clear()
   })
 

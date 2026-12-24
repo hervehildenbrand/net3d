@@ -1,0 +1,171 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036102737137968",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "boot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1777419207938626050"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102737142277",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "current-datetime"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2026-11-30T10:54:55Z"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102737762217",
+      "prefix": {
+        "elem": [
+          {
+            "name": "system"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "domain-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "lab.example.net"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hostname"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "lab-eos-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102737765587",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-configuration-timestamp"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796035329243681430"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102737766283",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "login-banner"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Authorized access only."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102737766939",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4.34.5M"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

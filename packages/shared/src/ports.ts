@@ -1,8 +1,10 @@
 import type { DeviceBox } from './devices'
-import { getCablesForDevice, type DeviceCableEnd } from './devicecables'
 
 /** Target spacing between port-slot centers across the device width (m). */
 export const PORT_PITCH_M = 0.05
+
+/** Physical cabinet face on which a port sits. */
+export type PortFace = 'front' | 'rear'
 
 /** A port's footprint on the device face: center (x,y,z) + its grid-cell size. */
 export interface PortSlot {
@@ -13,7 +15,26 @@ export interface PortSlot {
   h: number
 }
 
-type CableLike = { id: string; a: DeviceCableEnd | null; b: DeviceCableEnd | null }
+export interface PortSlotWithFace extends PortSlot {
+  face: PortFace
+}
+
+/**
+ * Determine which physical face of a device a cable termination sits on:
+ * - explicit patch-panel front-port / rear-port wins,
+ * - half-depth front-mounted devices (e.g. ToR / OOB switches) put interfaces on their front face,
+ * - rear-mounted switches and full-depth servers put interfaces on their rear face.
+ */
+export function portFaceForEnd(
+  end: { termType?: string } | null | undefined,
+  device: { face: string | null; isFullDepth: boolean; position?: number | null },
+): PortFace {
+  if (end?.termType === 'front-port') return 'front'
+  if (end?.termType === 'rear-port') return 'rear'
+  if (device.position === null && !device.face) return 'rear'
+  if (!device.isFullDepth && (device.face ?? '').toLowerCase() !== 'rear') return 'front'
+  return 'rear'
+}
 
 /** Unique interface names from already-resolved device links, preserving order. */
 export function portNamesFromLinks(links: { interfaceName: string }[]): string[] {
@@ -28,25 +49,12 @@ export function portNamesFromLinks(links: { interfaceName: string }[]): string[]
 }
 
 /**
- * Unique interface names that terminate on a device across the given cables,
- * sorted (getCablesForDevice already sorts by interface name; we just dedup,
- * preserving that order). This is the synthetic faceplate — only connected
- * ports, since that's all the data carries. Callers that also need the links
- * should call getCablesForDevice once and use portNamesFromLinks to avoid a
- * second scan.
- */
-export function collectDevicePortNames(cables: CableLike[], deviceName: string): string[] {
-  return portNamesFromLinks(getCablesForDevice(cables, deviceName))
-}
-
-/**
- * Lay the ports out as a grid on the device's rear face (z = box.z - box.d/2,
- * the side cabling exits). Columns are sized to PORT_PITCH_M across the box
+ * Lay the ports out as a grid on one face of the device (rear: z = box.z - box.d/2;
+ * front: z = box.z + box.d/2). Columns are sized to PORT_PITCH_M across the box
  * width (>=1); remaining ports stack upward in rows. Deterministic for a given
- * (box, names) pair, so the rendered port markers and the cable attach points
- * computed in separate components agree on every slot's position.
+ * (box, names, face) tuple, so rendered port markers and cable attach points agree.
  */
-export function portSlotLayout(box: DeviceBox, portNames: string[]): Map<string, PortSlot> {
+export function portSlotLayout(box: DeviceBox, portNames: string[], face: PortFace = 'rear'): Map<string, PortSlot> {
   const slots = new Map<string, PortSlot>()
   const n = portNames.length
   if (n === 0) return slots
@@ -57,7 +65,7 @@ export function portSlotLayout(box: DeviceBox, portNames: string[]): Map<string,
   const cellH = box.h / rows
   const left = box.x - box.w / 2
   const bottom = box.y - box.h / 2
-  const z = box.z - box.d / 2
+  const z = face === 'front' ? box.z + box.d / 2 : box.z - box.d / 2
 
   portNames.forEach((name, i) => {
     const col = i % cols
@@ -71,4 +79,32 @@ export function portSlotLayout(box: DeviceBox, portNames: string[]): Map<string,
     })
   })
   return slots
+}
+
+/**
+ * Partition a device's connected ports onto their true physical front vs rear faces
+ * and lay each face out independently so patch-panel front/rear jacks never collide.
+ */
+export function devicePortSlotLayout(
+  box: DeviceBox,
+  device: { face: string | null; isFullDepth: boolean; position?: number | null },
+  ports: { name: string; termType?: string }[],
+): Map<string, PortSlotWithFace> {
+  const seen = new Set<string>()
+  const front: string[] = []
+  const rear: string[] = []
+  for (const p of ports) {
+    if (seen.has(p.name)) continue
+    seen.add(p.name)
+    if (portFaceForEnd(p, device) === 'front') front.push(p.name)
+    else rear.push(p.name)
+  }
+  const out = new Map<string, PortSlotWithFace>()
+  for (const [name, slot] of portSlotLayout(box, front, 'front')) {
+    out.set(name, { ...slot, face: 'front' })
+  }
+  for (const [name, slot] of portSlotLayout(box, rear, 'rear')) {
+    out.set(name, { ...slot, face: 'rear' })
+  }
+  return out
 }

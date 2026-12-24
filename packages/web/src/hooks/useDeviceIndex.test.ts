@@ -114,4 +114,26 @@ describe('subscribeToSiteSuccesses', () => {
     unsubscribe()
     client.clear()
   })
+
+  test('test_subscribeToSiteSuccesses_allSitesAlreadyIndexed_skipsDevicesRefetch', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(response(2, 2))
+    vi.stubGlobal('fetch', fetchMock)
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const observer = new QueryObserver(client, deviceIndexQueryOptions('netbox'))
+    const unsubscribeObserver = observer.subscribe(() => {})
+    const unsubscribeCache = subscribeToSiteSuccesses(client, 'netbox')
+    await vi.waitFor(() => expect(observer.getCurrentResult().data?.indexedSites).toBe(2))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock).toHaveBeenCalledWith('/api/devices?compact=1')
+
+    // All 2/2 sites are already indexed -> a subsequent site refetch must NOT trigger /api/devices refetch
+    client.setQueryData(['site', 'netbox', 'ams1'], { racks: [] })
+    await new Promise((r) => setTimeout(r, 10))
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(client.getQueryState(['devices', 'netbox'])?.isInvalidated).toBe(false)
+
+    unsubscribeCache()
+    unsubscribeObserver()
+    client.clear()
+  })
 })

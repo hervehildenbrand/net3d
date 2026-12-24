@@ -66,12 +66,38 @@ export interface AppliedLayout {
   orphanedRackIds: string[]
 }
 
-function boundsFromFloor(floor: FloorDimensions, placements: RackPlacement[]): Bounds {
+const OVERFLOW_PAD_M = 0.5
+
+function boundsFromFloor(
+  floor: FloorDimensions,
+  placements: RackPlacement[],
+  rooms: LayoutRoom[],
+): Bounds {
   const hw = floor.width / 2
   const hd = floor.depth / 2
   // Keep a sane shell height even when a floor is saved for a site with no racks.
   const maxH = placements.reduce((m, p) => Math.max(m, p.height), 0)
-  return { min: { x: -hw, y: 0, z: -hd }, max: { x: hw, y: Math.max(maxH + 1, 2), z: hd } }
+  const out: Bounds = {
+    min: { x: -hw, y: 0, z: -hd },
+    max: { x: hw, y: Math.max(maxH + 1, 2), z: hd },
+  }
+  if (placements.length > 0) {
+    let minX = Infinity
+    let maxX = -Infinity
+    let minZ = Infinity
+    let maxZ = -Infinity
+    for (const p of placements) {
+      minX = Math.min(minX, p.x - p.width / 2)
+      maxX = Math.max(maxX, p.x + p.width / 2)
+      minZ = Math.min(minZ, p.z - p.depth / 2)
+      maxZ = Math.max(maxZ, p.z + p.depth / 2)
+    }
+    if (minX < out.min.x) out.min.x = minX - OVERFLOW_PAD_M
+    if (maxX > out.max.x) out.max.x = maxX + OVERFLOW_PAD_M
+    if (minZ < out.min.z) out.min.z = minZ - OVERFLOW_PAD_M
+    if (maxZ > out.max.z) out.max.z = maxZ + OVERFLOW_PAD_M
+  }
+  return expandBoundsForRooms(out, rooms)
 }
 
 /**
@@ -160,7 +186,7 @@ export function applyLayoutOverrides(
   const orphanedRackIds = layout.racks.filter((o) => !liveIds.has(o.rackId)).map((o) => o.rackId)
 
   const bounds = layout.floor
-    ? boundsFromFloor(layout.floor, placements)
+    ? boundsFromFloor(layout.floor, placements, layout.rooms)
     : expandBoundsForRooms(computeBuildingBounds(placements), layout.rooms)
 
   return { placements, rooms: layout.rooms, bounds, orphanedRackIds }

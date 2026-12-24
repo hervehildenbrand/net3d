@@ -1,5 +1,5 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
-import { apiUrl, type Backend } from '../lib/api'
+import { apiFetch, apiUrl, type Backend } from '../lib/api'
 import { useAppStore } from '../store/useAppStore'
 
 export interface Capabilities {
@@ -10,6 +10,12 @@ export interface Capabilities {
   napalmAvailable: boolean
   liveUpdatesAvailable: boolean
   telemetryAvailable: boolean
+  historyAvailable: boolean
+  powerTelemetryAvailable: boolean
+  layoutEditable?: boolean
+  layoutPreview?: boolean
+  /** True when the server returned fallback capabilities because the SoT status check failed. */
+  degraded?: boolean
 }
 
 const NO_CAPABILITIES: Capabilities = {
@@ -18,19 +24,24 @@ const NO_CAPABILITIES: Capabilities = {
   napalmAvailable: false,
   liveUpdatesAvailable: false,
   telemetryAvailable: false,
+  historyAvailable: false,
+  powerTelemetryAvailable: false,
+  layoutEditable: false,
+  layoutPreview: false,
 }
 
 export function capabilitiesQueryOptions(backend: Backend) {
   return queryOptions({
     queryKey: ['meta', backend] as const,
     queryFn: async (): Promise<Capabilities> => {
-      const res = await fetch(apiUrl(backend, '/meta'))
-      if (!res.ok) return NO_CAPABILITIES
+      const res = await apiFetch(apiUrl(backend, '/meta'))
+      if (!res.ok) throw new Error(`meta: HTTP ${res.status}`)
       // A flag the server omits (telemetryAvailable when no collector is configured) reads as
       // false: callers hand these straight to react-query `enabled`, where undefined means on.
       return { ...NO_CAPABILITIES, ...(await res.json()) }
     },
     staleTime: Infinity,
+    refetchInterval: (q) => (q.state.status === 'error' || q.state.data?.degraded ? 30_000 : false),
   })
 }
 

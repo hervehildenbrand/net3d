@@ -1,0 +1,222 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662066056372937",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "DEFAULT"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DEFAULT"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DEFAULT_INSTANCE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": ""
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "router-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0:0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662066062676450",
+      "prefix": {
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "VRF_A"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "VRF_A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "L3VRF"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": ""
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "router-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "192.0.2.1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "65001:100"
+          }
+        }
+      ]
+    }
+  }
+]

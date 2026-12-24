@@ -1,0 +1,86 @@
+[
+  {
+    "update": {
+      "timestamp": "1788298539424800667",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Management1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "mtu"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788298539424800667",
+      "prefix": {
+        "elem": [
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Management1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "iana-if-type:ethernetCsmacd"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "counters"
+              },
+              {
+                "name": "carrier-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

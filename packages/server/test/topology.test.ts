@@ -283,7 +283,7 @@ const OSPF_ADJ_FULL = {
   device: 'edge-router-1',
   network_instance: 'DEFAULT',
   process: '33',
-  area: '33',
+  area: '10',
   interface: 'TenGigE0/0/0/3',
   neighbor_router_id: '198.51.100.106',
   state: 'FULL',
@@ -299,7 +299,7 @@ const OSPF_ADJ_FULL = {
 // OSPF with dotted-quad area
 const OSPF_ADJ_DOTTED_AREA = {
   ...OSPF_ADJ_FULL,
-  area: '0.0.0.33',
+  area: '0.0.0.10',
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -936,6 +936,66 @@ describe('resolveTopology', () => {
     expect(JSON.stringify(nodeSids)).not.toContain('198.51.100')
   })
 
+  test('test_resolveTopology_liveLsdb_isisFactCarriesOwnDirectionMetric', () => {
+    // LSDB link: spine-01 advertises 10 toward edge-router-1, edge-router-1 advertises 20 back
+    const adj = (device: string, iface: string, systemId: string) => ({
+      device,
+      interface: iface,
+      level: 2,
+      system_id: systemId,
+      state: 'UP',
+      type: 'LEVEL_2',
+      neighbor_ipv4: null,
+      neighbor_ipv6: null,
+      neighbor_hostname: null,
+      area_addresses: ['49.0001'],
+      up_since: '2026-09-02T00:00:04Z',
+      telemetry_state: 'LIVE',
+      last_update: '2026-09-02T00:00:04Z',
+    })
+    const links = [{ ...LSDB_LINKS[0]!, a: { ...LSDB_LINKS[0]!.a, metric: 10 }, b: { ...LSDB_LINKS[0]!.b, metric: 20 } }]
+    const raw = {
+      links: [],
+      isisAdjacencies: [adj('edge-router-1', 'et-0/0/0.0', '0000.0000.0001'), adj('spine-01', 'et-0/0/1.0', '0000.0000.0002')],
+      isisTopology: { sources: LSDB_SOURCES_LIVE, nodes: LSDB_NODES, links },
+      ospfAdjacencies: [],
+    }
+    const isis = resolveTopology(raw).facts.filter((f) => f.layer === 'isis')
+    expect(isis.find((f) => f.device === 'edge-router-1')).toMatchObject({ remote: 'spine-01', metric: 20 })
+    expect(isis.find((f) => f.device === 'spine-01')).toMatchObject({ remote: 'edge-router-1', metric: 10 })
+  })
+
+  test('test_resolveTopology_sameRouterPairOnL2AndL1_l2MetricKept', () => {
+    // the L2 link comes first: without the level guard, the L1 metric (99) would overwrite it
+    const l2 = { ...LSDB_LINKS[0]!, level: 2, a: { ...LSDB_LINKS[0]!.a, metric: 10 }, b: { ...LSDB_LINKS[0]!.b, metric: 20 } }
+    const l1 = { ...l2, level: 1, a: { ...l2.a, metric: 99 }, b: { ...l2.b, metric: 99 } }
+    const raw = {
+      links: [],
+      isisAdjacencies: [{
+        device: 'edge-router-1', interface: 'et-0/0/0.0', level: 2, system_id: '0000.0000.0001', state: 'UP',
+        type: 'LEVEL_2', neighbor_ipv4: null, neighbor_ipv6: null, neighbor_hostname: null, area_addresses: [],
+        up_since: '2026-09-02T00:00:04Z', telemetry_state: 'LIVE', last_update: '2026-09-02T00:00:04Z',
+      }],
+      isisTopology: { sources: LSDB_SOURCES_LIVE, nodes: LSDB_NODES, links: [l2, l1] },
+      ospfAdjacencies: [],
+    }
+    expect(resolveTopology(raw).facts.find((f) => f.layer === 'isis')!.metric).toBe(20)
+  })
+
+  test('test_resolveTopology_staleLsdb_isisFactMetricNull', () => {
+    const raw = {
+      links: [],
+      isisAdjacencies: [{
+        device: 'edge-router-1', interface: 'et-0/0/0.0', level: 2, system_id: '0000.0000.0001', state: 'UP',
+        type: 'LEVEL_2', neighbor_ipv4: null, neighbor_ipv6: null, neighbor_hostname: null, area_addresses: [],
+        up_since: '2026-09-02T00:00:04Z', telemetry_state: 'LIVE', last_update: '2026-09-02T00:00:04Z',
+      }],
+      isisTopology: { sources: LSDB_SOURCES_STALE, nodes: LSDB_NODES, links: LSDB_LINKS },
+      ospfAdjacencies: [],
+    }
+    expect(resolveTopology(raw).facts.find((f) => f.layer === 'isis')!.metric).toBeNull()
+  })
+
   test('test_resolveTopology_adjSidWithoutLabel_usesValue', () => {
     const isisAdj = {
       device: 'edge-router-1',
@@ -1022,9 +1082,9 @@ describe('resolveTopology', () => {
     const { facts } = resolveTopology(raw)
     const ospfFact = facts.find(f => f.layer === 'ospf')
     expect(ospfFact).toBeDefined()
-    // Dotted-quad area "0.0.0.33" should be converted to integer "33"
-    expect(ospfFact!.label).not.toContain('0.0.0.33')
-    expect(ospfFact!.label).toContain('area 33')
+    // Dotted-quad area "0.0.0.10" should be converted to integer "10"
+    expect(ospfFact!.label).not.toContain('0.0.0.10')
+    expect(ospfFact!.label).toContain('area 10')
   })
 
   test('test_resolveTopology_ospf_routerIdNeverEmitted', () => {
@@ -1042,6 +1102,199 @@ describe('resolveTopology', () => {
     expect(output).not.toContain('0.0.0.0')
     expect(output).not.toContain('neighbor_router')
     expect(output).not.toContain('designated_router')
+  })
+
+  test('test_resolveTopology_ospfPhysicalUnambiguousLldp_resolvesRemoteFromEitherLinkSide', () => {
+    const linkMonitored = {
+      a: {
+        device: 'rtr-pe-bru01',
+        interface: 'TenGigE0/0/0/3',
+        chassis_id: '00:aa:bb:cc:dd:01',
+        port_id: 'TenGigE0/0/0/3',
+        system_name: 'rtr-pe-bru01',
+      },
+      b: {
+        device: 'rtr-pe-bru02',
+        interface: 'TenGigE0/0/0/3',
+        chassis_id: '00:aa:bb:cc:dd:02',
+        port_id: 'TenGigE0/0/0/3',
+        system_name: 'rtr-pe-bru02',
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+    }
+    const linkUnmonitored = {
+      a: {
+        device: 'rtr-pe-bru02',
+        interface: 'TenGigE0/0/0/6',
+        chassis_id: '00:aa:bb:cc:dd:02',
+        port_id: 'TenGigE0/0/0/6',
+        system_name: 'rtr-pe-bru02',
+      },
+      b: {
+        device: null,
+        interface: null,
+        chassis_id: '00:aa:bb:cc:dd:03',
+        port_id: 'TenGigE0/0/0/6',
+        system_name: 'rtr-pe-bud03.example.net',
+      },
+      state: 'PRESENT' as const,
+      confirmed: false,
+    }
+    const raw = {
+      links: [linkMonitored, linkUnmonitored],
+      isisAdjacencies: [],
+      isisTopology: { sources: [], nodes: [], links: [] },
+      ospfAdjacencies: [
+        {
+          device: 'rtr-pe-bru02',
+          interface: 'TenGigE0/0/0/3',
+          area: '10',
+          neighbor_router_id: '198.51.100.101',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'rtr-pe-bru02',
+          interface: 'TenGigE0/0/0/6',
+          area: '10',
+          neighbor_router_id: '198.51.100.102',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+      ],
+    }
+    const { facts } = resolveTopology(raw)
+    const ospfFacts = facts.filter((f) => f.layer === 'ospf')
+    expect(ospfFacts).toHaveLength(2)
+
+    const p2pMonitored = ospfFacts.find((f) => f.iface === 'TenGigE0/0/0/3')
+    expect(p2pMonitored?.remote).toBe('rtr-pe-bru01')
+    expect(p2pMonitored?.remoteIface).toBe('TenGigE0/0/0/3')
+
+    const p2pUnmonitored = ospfFacts.find((f) => f.iface === 'TenGigE0/0/0/6')
+    expect(p2pUnmonitored?.remote).toBe('rtr-pe-bud03.example.net')
+    expect(p2pUnmonitored?.remoteIface).toBe('TenGigE0/0/0/6')
+
+    const serialized = JSON.stringify(facts)
+    expect(serialized).not.toContain('198.51.100.101')
+    expect(serialized).not.toContain('198.51.100.102')
+  })
+
+  test('test_resolveTopology_ospfSubinterfaceAndAmbiguousLldp_keepsRemoteNull', () => {
+    const l2Trunk = {
+      a: {
+        device: 'rtr-pe-bru02',
+        interface: 'TenGigE0/0/0/14',
+        chassis_id: '00:aa:bb:cc:dd:02',
+        port_id: 'TenGigE0/0/0/14',
+        system_name: 'rtr-pe-bru02',
+      },
+      b: {
+        device: 'bru-pe-2',
+        interface: 'xe-0/0/10',
+        chassis_id: '00:aa:bb:cc:dd:10',
+        port_id: 'xe-0/0/10',
+        system_name: 'bru-pe-2',
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+    }
+    const multiLldp1 = {
+      a: {
+        device: 'rtr-pe-bru02',
+        interface: 'TenGigE0/0/0/8',
+        chassis_id: '00:aa:bb:cc:dd:02',
+        port_id: 'TenGigE0/0/0/8',
+        system_name: 'rtr-pe-bru02',
+      },
+      b: {
+        device: null,
+        interface: null,
+        chassis_id: '00:aa:bb:cc:dd:21',
+        port_id: 'eth0',
+        system_name: 'peer-a',
+      },
+      state: 'PRESENT' as const,
+      confirmed: false,
+    }
+    const multiLldp2 = {
+      ...multiLldp1,
+      b: {
+        device: null,
+        interface: null,
+        chassis_id: '00:aa:bb:cc:dd:22',
+        port_id: 'eth1',
+        system_name: 'peer-b',
+      },
+    }
+    const broadcastLink = {
+      a: {
+        device: 'rtr-pe-bru02',
+        interface: 'TenGigE0/0/0/9',
+        chassis_id: '00:aa:bb:cc:dd:02',
+        port_id: 'TenGigE0/0/0/9',
+        system_name: 'rtr-pe-bru02',
+      },
+      b: {
+        device: 'sw-lan-1',
+        interface: 'Ethernet1',
+        chassis_id: '00:aa:bb:cc:dd:30',
+        port_id: 'Ethernet1',
+        system_name: 'sw-lan-1',
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+    }
+    const raw = {
+      links: [l2Trunk, multiLldp1, multiLldp2, broadcastLink],
+      isisAdjacencies: [],
+      isisTopology: { sources: [], nodes: [], links: [] },
+      ospfAdjacencies: [
+        // Subinterface over L2 switch: must NOT inherit bru-pe-2
+        {
+          device: 'rtr-pe-bru02',
+          interface: 'TenGigE0/0/0/14.3001',
+          area: '10',
+          neighbor_router_id: '198.51.100.110',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        // Ambiguous LLDP (2 peers on same physical port): must stay null
+        {
+          device: 'rtr-pe-bru02',
+          interface: 'TenGigE0/0/0/8',
+          area: '10',
+          neighbor_router_id: '198.51.100.111',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        // Multiple OSPF peers on one physical interface (broadcast LAN): must stay null
+        {
+          device: 'rtr-pe-bru02',
+          interface: 'TenGigE0/0/0/9',
+          area: '10',
+          neighbor_router_id: '198.51.100.112',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'rtr-pe-bru02',
+          interface: 'TenGigE0/0/0/9',
+          area: '10',
+          neighbor_router_id: '198.51.100.113',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+      ],
+    }
+    const { facts } = resolveTopology(raw)
+    const ospfFacts = facts.filter((f) => f.layer === 'ospf')
+    expect(ospfFacts).toHaveLength(4)
+    for (const f of ospfFacts) {
+      expect(f.remote, `expected null remote for ${f.iface}`).toBeNull()
+      expect(f.remoteIface, `expected null remoteIface for ${f.iface}`).toBeNull()
+    }
   })
 
   test('test_resolveTopology_inputPermutation_deterministicOutput', () => {
@@ -1109,6 +1362,290 @@ describe('resolveTopology', () => {
 
     // Both permutations must produce identical JSON output (deterministic)
     expect(JSON.stringify(r1)).toBe(JSON.stringify(r2))
+  })
+
+  test('test_resolveTopology_lsdbPrefixedHostnameMatchesLldpSystemName_resolvesBothSidesMetricsSrAndNodeSid', () => {
+    const link = {
+      a: {
+        device: 'bl411',
+        interface: 'Ethernet53/1',
+        chassis_id: '00:11:22:33:44:11',
+        port_id: 'Ethernet53/1',
+        system_name: 'dc1-room01-bl411.eu.example.net',
+        management_addresses: [],
+      },
+      b: {
+        device: 'ory-core-1',
+        interface: 'et-0/0/6',
+        chassis_id: '00:11:22:33:44:22',
+        port_id: 'et-0/0/6',
+        system_name: 'ory-core-1.eu.example.net',
+        management_addresses: [],
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+      last_seen: '2026-11-30T14:45:00Z',
+    }
+    const adjBlf = {
+      device: 'bl411',
+      interface: 'Ethernet53/1',
+      level: 2,
+      system_id: '0060.0001.0128',
+      state: 'UP',
+      type: 'LEVEL_2',
+      neighbor_ipv4: null,
+      neighbor_ipv6: null,
+      neighbor_hostname: 'ory-core-1',
+      area_addresses: ['49.0001'],
+      up_since: '2026-07-31T00:00:00Z',
+      telemetry_state: 'LIVE',
+      last_update: '2026-11-30T14:45:00Z',
+    }
+    const adjCore = {
+      device: 'ory-core-1',
+      interface: 'et-0/0/6.0',
+      level: 2,
+      system_id: '0100.0602.1211',
+      state: 'UP',
+      type: 'LEVEL_2',
+      neighbor_ipv4: null,
+      neighbor_ipv6: null,
+      neighbor_hostname: 'dc1-room01-bl411',
+      area_addresses: ['49.0001'],
+      up_since: '2026-07-31T00:00:00Z',
+      telemetry_state: 'LIVE',
+      last_update: '2026-11-30T14:45:00Z',
+    }
+    const raw = {
+      links: [link],
+      isisAdjacencies: [adjBlf, adjCore],
+      isisTopology: {
+        sources: LSDB_SOURCES_LIVE,
+        nodes: [
+          {
+            level: 2,
+            system_id: '0060.0001.0128',
+            hostname: 'ory-core-1',
+            router_id: '10.1.1.128',
+            srgb: [{ base: 900000, range: 65536 }],
+            prefix_sids: [{ prefix: '10.1.1.128/32', index: 128, label: 900128, flags: ['NODE'], algorithm: 0 }],
+          },
+          {
+            level: 2,
+            system_id: '0100.0602.1211',
+            hostname: 'dc1-room01-bl411',
+            router_id: '10.6.22.211',
+            srgb: [{ base: 900000, range: 65536 }],
+            prefix_sids: [{ prefix: '10.6.21.211/32', index: 1011, label: 901011, flags: ['NODE'], algorithm: 0 }],
+          },
+        ],
+        links: [
+          {
+            level: 2,
+            two_way: true,
+            a: {
+              system_id: '0060.0001.0128',
+              hostname: 'ory-core-1',
+              metric: 1,
+              adj_sids: [{ value: 29, label: 29, flags: ['VALUE', 'LOCAL'], weight: 0 }],
+            },
+            b: {
+              system_id: '0100.0602.1211',
+              hostname: 'dc1-room01-bl411',
+              metric: 10,
+              adj_sids: [{ value: 100000, label: 100000, flags: ['VALUE', 'LOCAL'], weight: 0 }],
+            },
+          },
+        ],
+      },
+      ospfAdjacencies: [],
+    }
+
+    const { facts, nodeSids } = resolveTopology(raw)
+    const isis = facts.filter((f) => f.layer === 'isis')
+    expect(isis.find((f) => f.device === 'ory-core-1')).toMatchObject({ remote: 'bl411', metric: 1 })
+    expect(isis.find((f) => f.device === 'bl411')).toMatchObject({ remote: 'ory-core-1', metric: 10 })
+    expect(nodeSids['bl411']).toBe(901011)
+    expect(nodeSids['dc1-room01-bl411']).toBeUndefined()
+    const sr = facts.find((f) => f.layer === 'sr')
+    expect(sr).toMatchObject({ device: 'bl411', remote: 'ory-core-1', label: 'adj-SID 100000/29' })
+  })
+
+  test('test_resolveTopology_lsdbNullHostnameWithLldpCoincidence_resolvesNodeSidAndSr', () => {
+    const link = {
+      a: {
+        device: 'bl532',
+        interface: 'Ethernet53/1',
+        chassis_id: '00:11:22:33:44:31',
+        port_id: 'Ethernet53/1',
+        system_name: 'dc2-room12-bl532.eu.example.net',
+        management_addresses: [],
+      },
+      b: {
+        device: 'tls-core-1',
+        interface: 'et-0/2/7',
+        chassis_id: '00:11:22:33:44:32',
+        port_id: 'et-0/2/7',
+        system_name: 'tls-core-1.eu.example.net',
+        management_addresses: [],
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+      last_seen: '2026-11-30T14:45:00Z',
+    }
+    const raw = {
+      links: [link],
+      isisAdjacencies: [
+        {
+          device: 'bl532',
+          interface: 'Ethernet53/1',
+          level: 2,
+          system_id: '0060.0001.0130',
+          state: 'UP',
+          neighbor_hostname: 'tls-core-1',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'tls-core-1',
+          interface: 'et-0/2/7.0',
+          level: 2,
+          system_id: '0100.0702.1232',
+          state: 'UP',
+          neighbor_hostname: null,
+          telemetry_state: 'LIVE',
+        },
+      ],
+      isisTopology: {
+        sources: LSDB_SOURCES_LIVE,
+        nodes: [
+          {
+            level: 2,
+            system_id: '0060.0001.0130',
+            hostname: 'tls-core-1',
+            router_id: '10.1.1.130',
+            srgb: [{ base: 900000, range: 65536 }],
+            prefix_sids: [{ prefix: '10.1.1.130/32', index: 130, label: 900130, flags: ['NODE'], algorithm: 0 }],
+          },
+          {
+            level: 2,
+            system_id: '0100.0702.1232',
+            hostname: null,
+            router_id: '10.7.22.232',
+            srgb: [{ base: 900000, range: 65536 }],
+            prefix_sids: [{ prefix: '10.7.21.232/32', index: 1232, label: 901232, flags: ['NODE'], algorithm: 0 }],
+          },
+        ],
+        links: [
+          {
+            level: 2,
+            two_way: true,
+            a: {
+              system_id: '0060.0001.0130',
+              hostname: 'tls-core-1',
+              metric: 1,
+              adj_sids: [{ value: 16, label: 16, flags: ['VALUE', 'LOCAL'], weight: 0 }],
+            },
+            b: {
+              system_id: '0100.0702.1232',
+              hostname: null,
+              metric: 10,
+              adj_sids: [{ value: 100000, label: 100000, flags: ['VALUE', 'LOCAL'], weight: 0 }],
+            },
+          },
+        ],
+      },
+      ospfAdjacencies: [],
+    }
+
+    const { facts, nodeSids } = resolveTopology(raw)
+    const isis = facts.filter((f) => f.layer === 'isis')
+    expect(isis.find((f) => f.device === 'tls-core-1')).toMatchObject({ remote: 'bl532', metric: 1 })
+    expect(isis.find((f) => f.device === 'bl532')).toMatchObject({ remote: 'tls-core-1', metric: 10 })
+    expect(nodeSids['bl532']).toBe(901232)
+    const sr = facts.find((f) => f.layer === 'sr')
+    expect(sr).toMatchObject({ device: 'bl532', remote: 'tls-core-1', label: 'adj-SID 100000/16' })
+  })
+
+  test('test_resolveTopology_lsdbPrefixedHostnameWithoutSystemName_reconcilesWithLldpSuffix', () => {
+    const link = {
+      a: {
+        device: 'bl411',
+        interface: 'Ethernet53/1',
+        chassis_id: '00:11:22:33:44:11',
+        port_id: 'Ethernet53/1',
+        system_name: null,
+        management_addresses: [],
+      },
+      b: {
+        device: 'ory-core-1',
+        interface: 'et-0/0/6',
+        chassis_id: '00:11:22:33:44:22',
+        port_id: 'et-0/0/6',
+        system_name: null,
+        management_addresses: [],
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+      last_seen: '2026-11-30T14:45:00Z',
+    }
+    const raw = {
+      links: [link],
+      isisAdjacencies: [
+        {
+          device: 'bl411',
+          interface: 'Ethernet53/1',
+          level: 2,
+          system_id: '0060.0001.0128',
+          state: 'UP',
+          neighbor_hostname: 'ory-core-1',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'ory-core-1',
+          interface: 'et-0/0/6.0',
+          level: 2,
+          system_id: '0100.0602.1211',
+          state: 'UP',
+          neighbor_hostname: 'dc1-room01-bl411',
+          telemetry_state: 'LIVE',
+        },
+      ],
+      isisTopology: {
+        sources: LSDB_SOURCES_LIVE,
+        nodes: [
+          {
+            level: 2,
+            system_id: '0060.0001.0128',
+            hostname: 'ory-core-1',
+            router_id: '10.1.1.128',
+            srgb: [],
+            prefix_sids: [],
+          },
+          {
+            level: 2,
+            system_id: '0100.0602.1211',
+            hostname: 'dc1-room01-bl411',
+            router_id: '10.6.22.211',
+            srgb: [],
+            prefix_sids: [],
+          },
+        ],
+        links: [
+          {
+            level: 2,
+            two_way: true,
+            a: { system_id: '0060.0001.0128', hostname: 'ory-core-1', metric: 1, adj_sids: [] },
+            b: { system_id: '0100.0602.1211', hostname: 'dc1-room01-bl411', metric: 10, adj_sids: [] },
+          },
+        ],
+      },
+      ospfAdjacencies: [],
+    }
+
+    const { facts } = resolveTopology(raw)
+    const isis = facts.filter((f) => f.layer === 'isis')
+    expect(isis.find((f) => f.device === 'ory-core-1')).toMatchObject({ remote: 'bl411', metric: 1 })
+    expect(isis.find((f) => f.device === 'bl411')).toMatchObject({ remote: 'ory-core-1', metric: 10 })
   })
 })
 
@@ -1423,5 +1960,264 @@ describe('scopeTopology', () => {
     // nodeSids for inter-site devices
     expect(result.nodeSids['edge-router-1']).toBe(900001)
     expect(result.nodeSids['r-site-b']).toBe(900003)
+  })
+
+  test('test_scopeTopology_unmonitoredInterSiteFqdnAndSitePrefixed_scopedAndRejectsForeignSuffix', () => {
+    const sites: Record<string, string> = {
+      'tls-edge-1': 'tls',
+      'DSW1-15': 'ory',
+      'ory-pe-1': 'ory',
+      oob401: 'dc1',
+      'fco-pe-2': 'fco',
+      sp402: 'dc1',
+    }
+    const fSwfe: TopologyFact = {
+      layer: 'physical',
+      device: 'tls-edge-1',
+      iface: 'xe-0/1/2',
+      remote: 'DSW1-15.example.org',
+      remoteIface: 'Eth1/1',
+      up: true,
+      label: '',
+    }
+    const fRtro: TopologyFact = {
+      layer: 'physical',
+      device: 'ory-pe-1',
+      iface: 'xe-0/0/4',
+      remote: 'dc1-room01-oob401.infra.example.net',
+      remoteIface: 'Eth1/1',
+      up: true,
+      label: '',
+    }
+    const fDc3: TopologyFact = {
+      layer: 'physical',
+      device: 'fco-pe-2',
+      iface: 'xe-0/0/41',
+      remote: 'dc3-room02-sp402.au.example.net',
+      remoteIface: 'Ethernet25/2',
+      up: true,
+      label: '',
+    }
+    const topo = { facts: [fSwfe, fRtro, fDc3], nodeSids: {} }
+
+    const dc1 = scopeTopology(topo, [], sites, 'dc1')
+    expect(dc1.facts).toContainEqual(fRtro)
+    expect(dc1.facts).not.toContainEqual(fDc3)
+
+    const ory = scopeTopology(topo, [], sites, 'ory')
+    expect(ory.facts).toContainEqual(fSwfe)
+    expect(ory.facts).toContainEqual(fRtro)
+
+    const bb = scopeTopology(topo, [], sites, null)
+    expect(bb.facts).toContainEqual(fSwfe)
+    expect(bb.facts).toContainEqual(fRtro)
+    expect(bb.facts).not.toContainEqual(fDc3)
+  })
+
+  test('test_resolveTopology_ospfWithNamedAndUnnamedLldpPeer_staysUnresolved', () => {
+    const namedPeer = {
+      a: {
+        device: 'xr-01',
+        interface: 'TenGigE0/0/0/1',
+        chassis_id: 'aa:bb:cc:dd:ee:01',
+        port_id: 'TenGigE0/0/0/1',
+        system_name: 'xr-01',
+        management_addresses: [],
+      },
+      b: {
+        device: 'xr-02',
+        interface: 'TenGigE0/0/0/1',
+        chassis_id: 'aa:bb:cc:dd:ee:02',
+        port_id: 'TenGigE0/0/0/1',
+        system_name: 'xr-02',
+        management_addresses: [],
+      },
+      state: 'PRESENT' as const,
+      confirmed: true,
+      last_seen: '2026-12-01T18:00:00Z',
+    }
+    const unnamedPeer = {
+      a: {
+        device: 'xr-01',
+        interface: 'TenGigE0/0/0/1',
+        chassis_id: 'aa:bb:cc:dd:ee:01',
+        port_id: 'TenGigE0/0/0/1',
+        system_name: 'xr-01',
+        management_addresses: [],
+      },
+      b: {
+        device: null,
+        interface: null,
+        chassis_id: 'aa:bb:cc:dd:ee:99',
+        port_id: 'Ethernet1',
+        system_name: null,
+        management_addresses: [],
+      },
+      state: 'PRESENT' as const,
+      confirmed: false,
+      last_seen: '2026-12-01T18:00:00Z',
+    }
+    const { facts } = resolveTopology({
+      links: [namedPeer, unnamedPeer],
+      isisAdjacencies: [],
+      isisTopology: { sources: [], nodes: [], links: [] },
+      ospfAdjacencies: [
+        {
+          device: 'xr-01',
+          interface: 'TenGigE0/0/0/1',
+          area: '10',
+          neighbor_router_id: '192.0.2.2',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+      ],
+    })
+    const ospf = facts.find((f) => f.layer === 'ospf' && f.device === 'xr-01')
+    expect(ospf).toBeDefined()
+    // Port has 2 LLDP peers (one named, one unnamed L2 device): must be treated as ambiguous.
+    expect(ospf!.remote).toBeNull()
+    expect(ospf!.remoteIface).toBeNull()
+  })
+
+  test('test_resolveTopology_aristaEosOspfP2pAndPortChannelResolve_sviStaysNullAndVrfInLabelWithoutLeakingIps', () => {
+    const raw = {
+      links: [
+        {
+          a: { device: 'bl631', interface: 'Ethernet49/1', chassis_id: 'aa:01', port_id: 'Ethernet49/1', system_name: 'bl631' },
+          b: { device: 'sp1', interface: 'Ethernet1/1', chassis_id: 'bb:01', port_id: 'Ethernet1/1', system_name: 'sp1' },
+          state: 'PRESENT' as const,
+          confirmed: true,
+        },
+        // Port alias canonicalPortName('Ethernet50/1') === canonicalPortName('Ethernet50')
+        {
+          a: { device: 'bl631', interface: 'Ethernet50', chassis_id: 'aa:01', port_id: 'Ethernet50', system_name: 'bl631' },
+          b: { device: 'sp2', interface: 'Ethernet1/1', chassis_id: 'bb:02', port_id: 'Ethernet1/1', system_name: 'sp2' },
+          state: 'PRESENT' as const,
+          confirmed: true,
+        },
+        {
+          a: { device: 'bl631', interface: 'Port-Channel10', chassis_id: 'aa:01', port_id: 'Port-Channel10', system_name: 'bl631' },
+          b: { device: 'bl632', interface: 'Port-Channel10', chassis_id: 'aa:02', port_id: 'Port-Channel10', system_name: 'bl632' },
+          state: 'PRESENT' as const,
+          confirmed: true,
+        },
+        // Even if a bogus link existed on an SVI name, SVI OSPF must stay remote: null
+        {
+          a: { device: 'bl631', interface: 'Vlan4093', chassis_id: 'aa:01', port_id: 'Vlan4093', system_name: 'bl631' },
+          b: { device: 'bl632', interface: 'Vlan4093', chassis_id: 'aa:02', port_id: 'Vlan4093', system_name: 'bl632' },
+          state: 'PRESENT' as const,
+          confirmed: true,
+        },
+      ],
+      isisAdjacencies: [],
+      isisTopology: { sources: [], nodes: [], links: [] },
+      ospfAdjacencies: [
+        {
+          device: 'bl631',
+          network_instance: 'default',
+          interface: 'Ethernet49/1',
+          area: '0.0.0.0',
+          neighbor_router_id: '192.0.2.1',
+          remote_address: '198.51.100.1',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'bl631',
+          network_instance: 'DEFAULT',
+          interface: 'Ethernet50/1',
+          area: '0.0.0.0',
+          neighbor_router_id: '192.0.2.2',
+          remote_address: '198.51.100.2',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'bl631',
+          network_instance: 'VRF_UNDERLAY',
+          interface: 'Port-Channel10',
+          area: '0.0.0.10',
+          neighbor_router_id: '192.0.2.3',
+          remote_address: '198.51.100.3',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'bl631',
+          network_instance: 'VRF-10.99.99.1',
+          interface: 'Vlan4093',
+          area: '0.0.0.0',
+          neighbor_router_id: '192.0.2.4',
+          remote_address: '198.51.100.4',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'bl631',
+          interface: 'Ethernet49/1.100',
+          area: '0.0.0.0',
+          neighbor_router_id: '192.0.2.5',
+          remote_address: '198.51.100.5',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+        {
+          device: 'bl631',
+          interface: 'lo',
+          area: '0.0.0.0',
+          neighbor_router_id: '192.0.2.6',
+          remote_address: '198.51.100.6',
+          state: 'FULL',
+          telemetry_state: 'LIVE',
+        },
+      ],
+    }
+
+    const { facts } = resolveTopology({
+      ...raw,
+      links: [
+        ...raw.links,
+        {
+          a: { device: 'bl631', interface: 'lo', chassis_id: '01', port_id: 'lo', system_name: 'bl631' },
+          b: { device: 'sp3', interface: 'lo', chassis_id: '02', port_id: 'lo', system_name: 'sp3' },
+          state: 'PRESENT' as const,
+          confirmed: true,
+        },
+      ],
+    })
+    const ospfFacts = facts.filter((f) => f.layer === 'ospf')
+    expect(ospfFacts).toHaveLength(6)
+
+    const eth49 = ospfFacts.find((f) => f.iface === 'Ethernet49/1')!
+    expect(eth49.remote).toBe('sp1')
+    expect(eth49.remoteIface).toBe('Ethernet1/1')
+    expect(eth49.label).toBe('area 0 FULL')
+
+    const eth50 = ospfFacts.find((f) => f.iface === 'Ethernet50/1')!
+    expect(eth50.remote).toBe('sp2')
+    expect(eth50.remoteIface).toBe('Ethernet1/1')
+    expect(eth50.label).toBe('area 0 FULL')
+
+    const pc10 = ospfFacts.find((f) => f.iface === 'Port-Channel10')!
+    expect(pc10.remote).toBe('bl632')
+    expect(pc10.remoteIface).toBe('Port-Channel10')
+    expect(pc10.label).toContain('VRF_UNDERLAY')
+    expect(pc10.label).toContain('area 10 FULL')
+
+    const svi = ospfFacts.find((f) => f.iface === 'Vlan4093')!
+    expect(svi.remote).toBeNull()
+    expect(svi.remoteIface).toBeNull()
+    expect(svi.label).not.toContain('10.99.99.1')
+
+    const subif = ospfFacts.find((f) => f.iface === 'Ethernet49/1.100')!
+    expect(subif.remote).toBeNull()
+    expect(subif.remoteIface).toBeNull()
+
+    const bareLo = ospfFacts.find((f) => f.iface === 'lo')!
+    expect(bareLo.remote).toBeNull()
+    expect(bareLo.remoteIface).toBeNull()
+
+    const serialized = JSON.stringify(ospfFacts)
+    expect(serialized).not.toMatch(/\b\d{1,3}(?:\.\d{1,3}){3}\b/)
   })
 })

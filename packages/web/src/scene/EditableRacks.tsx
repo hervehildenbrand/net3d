@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Billboard, Instance, Instances, Text } from '@react-three/drei'
 import { useThree, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { RackPlacement } from '@net3d/shared'
+import { buildRackFrontStrip } from '../lib/siteHall'
 import { theme } from '../theme'
 import { useEditStore } from '../store/useEditStore'
 
@@ -92,6 +93,8 @@ export function EditableRacks({ placements }: { placements: RackPlacement[] }) {
     [groundXZ, selectRack, setOrbitEnabled, onWindowMove, endDrag],
   )
 
+  const frontStrips = useMemo(() => placements.map(buildRackFrontStrip), [placements])
+
   return (
     <>
       <Instances limit={placements.length || 1}>
@@ -123,6 +126,20 @@ export function EditableRacks({ placements }: { placements: RackPlacement[] }) {
           />
         ))}
       </Instances>
+      {frontStrips.length > 0 && (
+        <Instances frustumCulled={false} raycast={() => null}>
+          <boxGeometry args={[1, 1, 1]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.55} metalness={0.25} />
+          {frontStrips.map((s) => (
+            <Instance
+              key={`edit-front-${s.rackId}`}
+              position={s.position}
+              scale={s.scale}
+              color={s.rackId === selectedRackId ? '#0891b2' : '#334155'}
+            />
+          ))}
+        </Instances>
+      )}
       {placements.map((p) => (
         <Billboard key={`edit-label-${p.rackId}`} position={[p.x, p.height + 0.25, p.z]}>
           <Text

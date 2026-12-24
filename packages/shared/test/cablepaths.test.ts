@@ -1,15 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import {
   belongsToRack,
-  bundleConvergencePath,
   classifyCableForRack,
-  formatOutgoingLabel,
   interRackCablePath,
   intraRackCablePath,
   LANE_PITCH_M,
-  outgoingStubPath,
-  STUB_LENGTH_M,
-  summarizeDestinations,
 } from '../src/cablepaths'
 
 const dev = (deviceName: string, rackName: string | null, name = 'et-0/0/0') => ({
@@ -158,113 +153,5 @@ describe('classifyCableForRack', () => {
 
   test('a cable with one null end is outgoing when the other belongs', () => {
     expect(classifyCableForRack({ a: dev('srv-01', 'R1'), b: null }, 'R1', names)).toBe('outgoing')
-  })
-})
-
-describe('outgoingStubPath', () => {
-  const attach = { x: 0.26, y: 0.8, z: -0.54 }
-  const opts = { channelX: 0.2, channelZ: -0.54 }
-
-  test('returns a 3-point polyline', () => {
-    expect(outgoingStubPath(attach, opts)).toHaveLength(3)
-  })
-
-  test('starts at the device attach point', () => {
-    expect(outgoingStubPath(attach, opts)[0]).toEqual(attach)
-  })
-
-  test('middle waypoint uses channelX/channelZ and preserves attach.y', () => {
-    const p = outgoingStubPath(attach, opts)[1]!
-    expect(p.x).toBeCloseTo(opts.channelX, 6)
-    expect(p.z).toBeCloseTo(opts.channelZ, 6)
-    expect(p.y).toBeCloseTo(attach.y, 6)
-  })
-
-  test('exit extends straight out the back by stubLength, preserving x and y', () => {
-    const end = outgoingStubPath(attach, opts)[2]!
-    expect(end.z).toBeCloseTo(opts.channelZ - STUB_LENGTH_M, 6)
-    expect(end.x).toBeCloseTo(opts.channelX, 6)
-    expect(end.y).toBeCloseTo(attach.y, 6)
-  })
-
-  test('stubLength is overridable', () => {
-    const end = outgoingStubPath(attach, { ...opts, stubLength: 0.5 })[2]!
-    expect(end.z).toBeCloseTo(opts.channelZ - 0.5, 6)
-  })
-})
-
-describe('formatOutgoingLabel', () => {
-  test('device endpoint reads rack / device / port', () => {
-    expect(formatOutgoingLabel(dev('spine-1', 'R12', 'et-0/0/5'))).toBe('→ R12 / spine-1 / et-0/0/5')
-  })
-
-  test('powerfeed reads rack / feed', () => {
-    expect(
-      formatOutgoingLabel({ kind: 'powerfeed', name: 'feed-A', deviceName: null, rackName: 'R9' }),
-    ).toBe('→ R9 / feed-A')
-  })
-
-  test('circuit reads circuit / id', () => {
-    expect(
-      formatOutgoingLabel({ kind: 'circuit', name: 'CID-7', deviceName: null, rackName: null }),
-    ).toBe('→ circuit / CID-7')
-  })
-
-  test('null endpoint reads as dangling', () => {
-    expect(formatOutgoingLabel(null)).toBe('→ (dangling)')
-  })
-})
-
-describe('bundleConvergencePath', () => {
-  const localAttach = { x: 0.26, y: 0.85, z: -0.54 }
-  const opts = { bundleX: 0.16, rearZ: -0.54, exitY: 0.7, exitZ: -0.79 }
-
-  test('returns a 4-point funnel: attach → channel jog → converge → exit', () => {
-    expect(bundleConvergencePath(localAttach, opts)).toHaveLength(4)
-  })
-
-  test('starts at the device attach point', () => {
-    expect(bundleConvergencePath(localAttach, opts)[0]).toEqual(localAttach)
-  })
-
-  test('jogs out to the bundle lane at the attach height', () => {
-    const p = bundleConvergencePath(localAttach, opts)[1]!
-    expect(p).toEqual({ x: opts.bundleX, y: localAttach.y, z: opts.rearZ })
-  })
-
-  test('converges vertically to the device exit height in the rear plane', () => {
-    const p = bundleConvergencePath(localAttach, opts)[2]!
-    expect(p).toEqual({ x: opts.bundleX, y: opts.exitY, z: opts.rearZ })
-  })
-
-  test('exits straight out the back at the exit node', () => {
-    const p = bundleConvergencePath(localAttach, opts)[3]!
-    expect(p).toEqual({ x: opts.bundleX, y: opts.exitY, z: opts.exitZ })
-  })
-})
-
-describe('summarizeDestinations', () => {
-  test('count is the total number of outgoing cables (incl. circuits/null)', () => {
-    expect(summarizeDestinations(['R2', 'R2', 'R3', null]).count).toBe(4)
-  })
-
-  test('top lists the most frequent destination racks (freq desc, name asc)', () => {
-    const s = summarizeDestinations(['R2', 'R2', 'R3', 'R4', null], 2)
-    expect(s.top).toEqual(['R2', 'R3'])
-    expect(s.moreRacks).toBe(1) // distinct {R2,R3,R4}=3, minus 2 shown
-  })
-
-  test('frequency wins over order', () => {
-    expect(summarizeDestinations(['R2', 'R3', 'R3', 'R3'], 2).top).toEqual(['R3', 'R2'])
-  })
-
-  test('fewer distinct racks than topN → no remainder', () => {
-    const s = summarizeDestinations(['R2', 'R2'], 2)
-    expect(s.top).toEqual(['R2'])
-    expect(s.moreRacks).toBe(0)
-  })
-
-  test('all-null (circuits only) → count kept, no racks', () => {
-    expect(summarizeDestinations([null, null])).toEqual({ count: 2, top: [], moreRacks: 0 })
   })
 })

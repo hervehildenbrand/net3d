@@ -1,0 +1,3761 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662713064605604",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "VRF_A"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "65001:100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "enabled-address-families"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "IPV4"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662713067307243",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "MGMT"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "route-distinguisher"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "65001:100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "enabled-address-families"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "IPV4"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662713069877601",
+      "prefix": {
+        "origin": "openconfig",
+        "elem": [
+          {
+            "name": "network-instances"
+          },
+          {
+            "name": "network-instance",
+            "key": {
+              "name": "DEFAULT"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "enabled-address-families"
+              }
+            ]
+          },
+          "val": {
+            "leaflistVal": {
+              "element": [
+                {
+                  "stringVal": "IPV4"
+                },
+                {
+                  "stringVal": "IPV6"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662749022907766",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-fib-common-oper",
+        "elem": [
+          {
+            "name": "fib"
+          },
+          {
+            "name": "nodes"
+          },
+          {
+            "name": "node",
+            "key": {
+              "node-name": "0/0/CPU0"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "protocol-name": "ipv4"
+            }
+          },
+          {
+            "name": "vrfs"
+          },
+          {
+            "name": "vrf",
+            "key": {
+              "vrf-name": "default"
+            }
+          },
+          {
+            "name": "summary"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "31:39:32:2e:30:2e:32:2e:31:00"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "table-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3758096384"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "table-id-pointer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2352632352"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "vrf-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1610612736"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "virtual-router-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "536870912"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "load-balancing"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "l4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "forwarding-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "747"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "routes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "356"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-in-place-modifications"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "stale-prefix-deletes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "load-sharing-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "41"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "load-sharing-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "total-load-share-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "106192"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "84480"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "21712"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "969"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "leaves-used-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "76896"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "reresolve-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "old-unresolved-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "new-unresolved-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "unresolved-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cef-route-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cef-version-mismatch-route-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "delete-cache-num-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "existing-leaves-revisions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "93"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fib-default-prefix"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fib-default-prefix-mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "next-hops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "7"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "incomplete-next-hops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "resolution-timer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "slow-process-timer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max-resolution-timer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "imposition-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "295"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "extended-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "323"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cef-label-recycled-routes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loadinfo-backwalks"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "protected-route-count"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lisp-eid-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lisp-eid-valid-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lisp-rloc-objects"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "number-routes-srv6-headend"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "number-routes-srv6-endpoint"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "number-of-sr-labels"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-pathlist-count"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "132"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "31"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "38"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "136"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "29"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "10"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "28"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "27"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "26"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "25"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "24"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "13"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "broadcast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "broadcast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "24"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662749033627638",
+      "prefix": {
+        "origin": "Cisco-IOS-XR-fib-common-oper",
+        "elem": [
+          {
+            "name": "fib"
+          },
+          {
+            "name": "nodes"
+          },
+          {
+            "name": "node",
+            "key": {
+              "node-name": "0/0/CPU0"
+            }
+          },
+          {
+            "name": "protocols"
+          },
+          {
+            "name": "protocol",
+            "key": {
+              "protocol-name": "ipv4"
+            }
+          },
+          {
+            "name": "vrfs"
+          },
+          {
+            "name": "vrf",
+            "key": {
+              "vrf-name": "VRF_A"
+            }
+          },
+          {
+            "name": "summary"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "31:39:32:2e:30:2e:32:2e:31:00"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "table-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3758096385"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "table-id-pointer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2365887104"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "vrf-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1610612737"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "virtual-router-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "536870912"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "load-balancing"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "l4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "forwarding-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8925"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "routes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4522"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-in-place-modifications"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "stale-prefix-deletes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "load-sharing-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4400"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "load-sharing-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4522"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "total-load-share-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "11264000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15360"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "exclusive-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "shared-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cross-shared-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "11248640"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-load-sharing-element-references"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4516"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4394"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4394"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4394"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "retry-path-list-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "total-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4394"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "recursive-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4394"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "platform-shared-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4394"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "encap-shared-load-sharing-element"
+              },
+              {
+                "name": "xpl-loadinfo-elements"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "leaves-used-bytes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "976752"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "reresolve-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "old-unresolved-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "new-unresolved-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "unresolved-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cef-route-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cef-version-mismatch-route-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "delete-cache-num-entries"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "existing-leaves-revisions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fib-default-prefix"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fib-default-prefix-mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "next-hops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "incomplete-next-hops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "resolution-timer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "slow-process-timer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max-resolution-timer"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "imposition-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4516"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "extended-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4516"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "cef-label-recycled-routes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "loadinfo-backwalks"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "protected-route-count"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lisp-eid-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lisp-eid-valid-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lisp-rloc-objects"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "number-routes-srv6-headend"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "number-routes-srv6-endpoint"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "number-of-sr-labels"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-pathlist-count"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "894"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "31"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "51"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "29"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "104"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "28"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "285"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "27"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "285"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "26"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "472"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "25"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "277"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "24"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1331"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "23"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "343"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "22"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "220"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "21"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "60"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "20"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "19"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "31"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "18"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "20"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "17"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "31"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "18"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "14"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "13"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "unicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "broadcast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "broadcast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "24"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "mask-length"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "prefix-masklen-distribution"
+              },
+              {
+                "name": "multicast-prefix"
+              },
+              {
+                "name": "number-of-prefixes"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  }
+]

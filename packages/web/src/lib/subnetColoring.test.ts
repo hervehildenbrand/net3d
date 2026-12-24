@@ -58,6 +58,15 @@ describe('collectSubnets', () => {
     ])
     expect(collectSubnets([rack])).toEqual(['10.5.20.0/24', '10.5.21.0/24'])
   })
+
+  test('test_collectSubnets_includesZeroUConsoleServerSubnet', () => {
+    const rack = mkRack([
+      mkDevice('10.5.20.1/24', 1),
+      { ...mkDevice('10.4.18.4/24', null), roleName: 'console_server' },
+      mkDevice('10.5.30.1/24', null),
+    ])
+    expect(collectSubnets([rack])).toEqual(['10.4.18.0/24', '10.5.20.0/24'])
+  })
 })
 
 describe('rackDominantSubnet', () => {

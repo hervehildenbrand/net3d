@@ -10,12 +10,20 @@ export interface DeviceIndexEntry {
   siteName: string
   rackId: string
   rackName: string
-  position: number | null
+  position?: number | null
   roleName: string
   roleColor: string
   model: string
-  status: string
+  status?: string
+  unracked?: boolean
 }
+
+/** Identity of a device across index refreshes. */
+export const deviceKey = (d: DeviceIndexEntry): string => `${d.siteName}/${d.id}`
+
+/** Where the highlighted device is now; -1 when none is highlighted or it left the list. */
+export const activeIndexOf = (matches: DeviceIndexEntry[], activeKey: string | null): number =>
+  activeKey === null ? -1 : matches.findIndex((d) => deviceKey(d) === activeKey)
 
 // Higher = better match. Name hits beat context (site/rack/role/model) hits so
 // that typing a device name surfaces that device first; within name hits,

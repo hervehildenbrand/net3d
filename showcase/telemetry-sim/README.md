@@ -1,20 +1,17 @@
 # telemetry-sim
 
 A dependency-free Node script that stands in for a live-telemetry collector, so the
-showcase's fictional routers and switches can show link utilisation and topology. It
-serves six read-only endpoints net3d reads (the contract is in
-[docs/telemetry.md](../../docs/telemetry.md)):
+showcase's fictional routers and switches can show live data in every view. It serves the
+read-only endpoints net3d reads (the contract is in [docs/telemetry.md](../../docs/telemetry.md)):
 
-**Rate endpoints**:
-- `GET /api/v1/devices` → `[{ "name": "…" }]`
-- `GET /api/v1/devices/{device}/interfaces` → `[{ "interface", "telemetry_state",
-  "capacity_bps", "rx_bps", "tx_bps" }]`
-
-**Topology endpoints** (for the logical view):
-- `GET /api/v1/links` → LLDP adjacencies for all monitored ports
-- `GET /api/v1/isis/adjacencies` → IS-IS adjacencies (Core-to-Core cables and circuits)
-- `GET /api/v1/isis/topology` → LSDB with nodes, SR info and link metrics (when `SIM_LSDB=1`)
-- `GET /api/v1/ospf/adjacencies` → OSPF adjacencies on Core-to-Spine cables (when `SIM_OSPF=1`)
+- **Devices and ports:** device facts and stream states, port rates, counters and descriptions, optics
+- **Topology:** LLDP neighbours, IS-IS adjacencies and link-state database (`SIM_LSDB`), OSPF
+  (`SIM_OSPF`), BFD sessions
+- **Routing and fabric:** BGP neighbours and peer groups, VRFs, EVPN and VXLAN
+- **Health:** hardware sensors and power, CPU and memory, NTP, QoS and pipeline drops, alarms, events
+- **Collector:** `/api/v1/health`, `/api/v1/stats` and `/metrics`
+- **History:** a small Prometheus stand-in under `/prom` for traffic and power charts
+  (set net3d's `PROMETHEUS_URL` to `http://127.0.0.1:8090/prom`)
 
 Anything else, including an unknown device, gets `404 {"error":{"code":"NOT_FOUND"}}`.
 
@@ -35,9 +32,23 @@ Anything else, including an unknown device, gets `404 {"error":{"code":"NOT_FOUN
   and small 20–120 s wobbles. Both ends of a direct cable, and both ends of a circuit
   cabled at two sites, report mirrored rates (A's tx is Z's rx).
 - About 1.5 % of devices go `STALE` (null rates) for one minute in every ten.
+- **Four core routers are the network's edge:** their transit, exchange, private-peering and
+  scrubbing ports are uncabled in the seed and carry a description that names the BGP peer.
 
 Circuit arcs on the map and room-view DC links go live only where the seed cables
 circuits to core-router ports.
+
+## Failures
+
+Circuits fail on a timetable computed from the clock (UTC), so live views, charts and the history
+written by `pnpm --filter @net3d/server seed:demo-history` agree. It starts once every site has loaded.
+
+- One circuit a day is in maintenance (both ports shut).
+- One circuit in five can fail: one of those is cut for the first three of every four days, and
+  another drops for 5 to 45 minutes in every six hours.
+- The second circuit in the sorted list drops for one minute every half hour.
+- The third circuit in the sorted list is never cut. Both its ports count 3 receive errors at each full hour,
+  which net3d shows for about 30 minutes, except on the circuit's maintenance day.
 
 ## Run
 
@@ -45,19 +56,15 @@ circuits to core-router ports.
 pnpm dev:showcase-live   # the NetBox showcase with NETSTATEX_URL=http://127.0.0.1:8090, plus this simulator
 ```
 
-A full-mirror Infrahub (`run_full_mirror.sh`) cables exactly like the NetBox showcase, so
-one simulator can serve both: `NET3D_URLS=http://127.0.0.1:3001,http://127.0.0.1:3002 pnpm sim:telemetry`.
-If your Infrahub is the default 4-site subset, run one simulator per backend (below): the
-subset cables different circuits to the same port names.
+To run the NetBox and the Infrahub showcase side by side, with the button to switch:
 
 ```bash
-pnpm --filter @net3d/web dev &
-NETSTATEX_URL=http://127.0.0.1:8090 pnpm --filter @net3d/server dev:showcase &
-NETSTATEX_URL=http://127.0.0.1:8091 PORT=3002 pnpm --filter @net3d/server dev:showcase-infrahub &
-pnpm sim:telemetry &
-NET3D_URLS=http://127.0.0.1:3002 PORT=8091 pnpm sim:telemetry &
-wait
+pnpm dev:showcase-dual-live   # the web app, both servers (:3001, :3002) and one simulator each (:8090, :8091)
 ```
+
+One simulator per source is needed, because the two inventories are cabled differently:
+Infrahub cables only some of the servers in each rack. A simulator shared between them
+would serve one inventory's neighbours and rates to the other.
 
 | Env | Default | Meaning |
 |-----|---------|---------|
@@ -85,6 +92,14 @@ Leaf neighbours appear as unmonitored ends with their `system_name` as the node 
 
 ```bash
 node --test showcase/telemetry-sim/model.test.mjs showcase/telemetry-sim/sim.test.mjs
+node --test showcase/telemetry-sim/demo-check.test.mjs
+```
+
+With net3d and the simulator running, this says which live views have no data:
+
+```bash
+node showcase/telemetry-sim/demo-check.mjs <net3d url>                         # the source behind /api
+node showcase/telemetry-sim/demo-check.mjs <net3d url> --prefix /api-infrahub  # the Infrahub side of a dual setup
 ```
 
 ## Limits
@@ -96,5 +111,5 @@ node --test showcase/telemetry-sim/model.test.mjs showcase/telemetry-sim/sim.tes
 - Leaf uplinks routed through patch panels get independent rates at each end.
 - Several `NET3D_URLS` share one device list. A device + port name found in more than one
   backend uses the first URL's cabling, which is only right when the backends cable
-  identically. Otherwise run one simulator per backend, as above.
+  identically. The two showcases do not, so `pnpm dev:showcase-dual-live` runs one each.
 - A device removed from the seed stays listed until the simulator restarts.

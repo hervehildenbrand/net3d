@@ -1,9 +1,11 @@
 import { Agent, fetch as undiciFetch } from 'undici'
-import type { SiteCircuit } from '@net3d/shared'
+import { Semaphore, type SiteCircuit } from '@net3d/shared'
 import { normalizeRawCables, type RawCable, type SiteCable } from './cables'
 import {
+  activeDevicesQuery,
   parseNetBoxMajor,
   siteRacksQuery,
+  siteUnrackedDevicesQuery,
   siteCablesQuery,
   sitePowerQuery,
   circuitsQuery,
@@ -12,7 +14,7 @@ import {
 import { normalizeRawPower, type RawSitePower, type SitePower } from './power'
 import type { SoTClient } from './sot/client'
 import { isHiddenSiteStatus, type DeviceSpecs, type Site, type SiteDevice, type SiteRack, type SoTStatus } from './sot/types'
-import { NapalmUnreachableError } from './sot/errors'
+import { NapalmMethodError, NapalmUnreachableError } from './sot/errors'
 
 // Back-compat aliases: the domain types now live in ./sot/types (backend-agnostic)
 // and NapalmUnreachableError in ./sot/errors. Existing imports of these names from
@@ -42,32 +44,48 @@ const SITES_QUERY = `{
   }
 }`
 
+export interface RawSiteDevices {
+  id: string
+  devices: { status: string | null }[]
+}
+
+/** Site id -> has an active device; 3.7 returns the status enum UPPERCASE, 4.x lowercase. */
+export function hasActiveDevicesBySite(rows: RawSiteDevices[]): Map<string, boolean> {
+  return new Map(rows.map((s) => [s.id, s.devices.some((d) => d.status?.toLowerCase() === 'active')]))
+}
+
+export interface RawDevice {
+  id: string
+  name: string
+  position: string | number | null
+  face: string | null
+  status?: string | null
+  serial?: string | null
+  asset_tag?: string | null
+  description?: string | null
+  platform?: { name: string } | null
+  primary_ip4?: { address: string } | null
+  oob_ip?: { address: string } | null
+  role: { name: string; color: string } | null
+  device_type: {
+    u_height: string | number
+    model: string
+    is_full_depth: boolean
+    manufacturer: { name: string } | null
+    custom_fields?: Record<string, unknown> | null
+  }
+}
+
+export interface RawSiteDevice extends RawDevice {
+  rack: { id: string } | null
+}
+
 export interface RawRack {
   id: string
   name: string
   u_height: number
   location: { name: string } | null
-  devices: {
-    id: string
-    name: string
-    position: string | number | null
-    face: string | null
-    status?: string | null
-    serial?: string | null
-    asset_tag?: string | null
-    description?: string | null
-    platform?: { name: string } | null
-    primary_ip4?: { address: string } | null
-    oob_ip?: { address: string } | null
-    role: { name: string; color: string } | null
-    device_type: {
-      u_height: string | number
-      model: string
-      is_full_depth: boolean
-      manufacturer: { name: string } | null
-      custom_fields?: Record<string, unknown> | null
-    }
-  }[]
+  devices: RawDevice[]
 }
 
 /** Hardware specs from the device-type custom-fields blob; undefined when empty. */
@@ -90,6 +108,36 @@ function parseSpecs(cf: Record<string, unknown> | null | undefined): DeviceSpecs
   return Object.keys(specs).length ? specs : undefined
 }
 
+function parseUHeight(raw: string | number | null | undefined): number {
+  if (raw == null || (typeof raw === 'string' && raw.trim() === '')) return 1
+  const n = Number(raw)
+  return Number.isFinite(n) && n >= 0 ? n : 1
+}
+
+function normalizeRawDevice(d: RawDevice): SiteDevice {
+  return {
+    id: d.id,
+    name: d.name,
+    position: d.position === null ? null : Number(d.position),
+    // NetBox 4.x (Strawberry) returns enums lowercase; the app compares 'REAR'
+    face: d.face ? d.face.toUpperCase() : d.face,
+    roleName: d.role?.name ?? 'unknown',
+    roleColor: d.role?.color ?? '888888',
+    uHeight: parseUHeight(d.device_type.u_height),
+    model: d.device_type.model,
+    manufacturer: d.device_type.manufacturer?.name ?? 'unknown',
+    isFullDepth: d.device_type.is_full_depth,
+    status: (d.status ?? 'active').toLowerCase(),
+    specs: parseSpecs(d.device_type.custom_fields),
+    serial: d.serial ?? null,
+    assetTag: d.asset_tag ?? null,
+    description: d.description ?? null,
+    platform: d.platform?.name ?? null,
+    primaryIp: d.primary_ip4?.address ?? null,
+    oobIp: d.oob_ip?.address ?? null,
+  }
+}
+
 /** Map NetBox rack rows into the SiteRack shape, normalizing types and enum casing. */
 export function normalizeRawRacks(raw: RawRack[]): SiteRack[] {
   return raw.map((r) => ({
@@ -97,28 +145,15 @@ export function normalizeRawRacks(raw: RawRack[]): SiteRack[] {
     name: r.name,
     uHeight: r.u_height,
     location: r.location?.name ?? null,
-    devices: r.devices.map((d) => ({
-      id: d.id,
-      name: d.name,
-      position: d.position === null ? null : Number(d.position),
-      // NetBox 4.x (Strawberry) returns enums lowercase; the app compares 'REAR'
-      face: d.face ? d.face.toUpperCase() : d.face,
-      roleName: d.role?.name ?? 'unknown',
-      roleColor: d.role?.color ?? '888888',
-      uHeight: Number(d.device_type.u_height) || 1,
-      model: d.device_type.model,
-      manufacturer: d.device_type.manufacturer?.name ?? 'unknown',
-      isFullDepth: d.device_type.is_full_depth,
-      status: (d.status ?? 'active').toLowerCase(),
-      specs: parseSpecs(d.device_type.custom_fields),
-      serial: d.serial ?? null,
-      assetTag: d.asset_tag ?? null,
-      description: d.description ?? null,
-      platform: d.platform?.name ?? null,
-      primaryIp: d.primary_ip4?.address ?? null,
-      oobIp: d.oob_ip?.address ?? null,
-    })),
+    devices: r.devices.map(normalizeRawDevice),
   }))
+}
+
+/** Keep only non-hidden site devices that have no rack assigned. */
+export function normalizeRawUnrackedDevices(raw: RawSiteDevice[]): SiteDevice[] {
+  return raw
+    .filter((d) => d.rack == null && !isHiddenSiteStatus(d.status))
+    .map(normalizeRawDevice)
 }
 
 interface RawCircuit {
@@ -159,7 +194,11 @@ export interface SiteCounts {
   deviceCount: number | null
 }
 
-export function normalizeRawSites(raw: RawSite[], counts: Map<string, SiteCounts>): Site[] {
+export function normalizeRawSites(
+  raw: RawSite[],
+  counts: Map<string, SiteCounts>,
+  activeBySite: Map<string, boolean> = new Map(),
+): Site[] {
   return raw.filter((s) => !isHiddenSiteStatus(s.status)).map((s) => {
     const slugs = (s.tags ?? []).map((t) => t.slug)
     return {
@@ -175,6 +214,7 @@ export function normalizeRawSites(raw: RawSite[], counts: Map<string, SiteCounts
       role: slugs.includes('pop') ? 'pop' : slugs.includes('compute') ? 'compute' : null,
       rackCount: counts.get(s.id)?.rackCount ?? null,
       deviceCount: counts.get(s.id)?.deviceCount ?? null,
+      hasActiveDevices: activeBySite.get(s.id) ?? null,
     }
   })
 }
@@ -201,32 +241,35 @@ export function netboxFetch(tlsVerify: boolean): typeof fetch {
 export function createNetBoxClient(
   baseUrl: string,
   token: string,
-  opts: { tlsVerify?: boolean; fetch?: typeof fetch; topologyTimeoutMs?: number } = {},
+  opts: { tlsVerify?: boolean; fetch?: typeof fetch; topologyTimeoutMs?: number; maxConcurrent?: number } = {},
 ): SoTClient {
   // verification on by default; only an explicit tlsVerify:false relaxes it
   const doFetch = opts.fetch ?? netboxFetch(opts.tlsVerify !== false)
   const topologyTimeoutMs = opts.topologyTimeoutMs ?? 120_000
   const topologySignal = () => AbortSignal.timeout(topologyTimeoutMs)
   const statusSignal = () => AbortSignal.timeout(5_000)
+  // One cap per client, so each NetBox in a multi-NetBox setup is limited separately.
+  // shortcut: fixed 6, add a NETBOX_CONCURRENCY env once NetBox's worker count is measured
+  const slots = new Semaphore(opts.maxConcurrent ?? 6)
+  async function fetchMajor(): Promise<NetBoxMajor> {
+    const res = await doFetch(`${baseUrl}/api/status/`, {
+      headers: { Authorization: `Token ${token}`, Accept: 'application/json' },
+      signal: statusSignal(),
+    })
+    if (!res.ok) throw new Error(`NetBox status HTTP ${res.status}`)
+    const version = ((await res.json()) as { 'netbox-version'?: string })['netbox-version']
+    if (!version) throw new Error('NetBox status without a version')
+    return parseNetBoxMajor(version)
+  }
   // Detect the GraphQL dialect once (lazily, on first filtered query) and memoize.
-  // Defaults to v3 if NetBox is unreachable, so the app still boots when it's down.
+  // A failed check means v3 for this query only: remembering it would send a NetBox 4
+  // the wrong dialect until the next restart.
   let majorPromise: Promise<NetBoxMajor> | null = null
   function netboxMajor(): Promise<NetBoxMajor> {
-    if (!majorPromise) {
-      majorPromise = (async () => {
-        try {
-          const res = await doFetch(`${baseUrl}/api/status/`, {
-            headers: { Authorization: `Token ${token}`, Accept: 'application/json' },
-            signal: statusSignal(),
-          })
-          if (!res.ok) return 3
-          const body = (await res.json()) as { 'netbox-version'?: string }
-          return parseNetBoxMajor(body['netbox-version'])
-        } catch {
-          return 3
-        }
-      })()
-    }
+    majorPromise ??= fetchMajor().catch(() => {
+      majorPromise = null
+      return 3
+    })
     return majorPromise
   }
 
@@ -272,30 +315,42 @@ export function createNetBoxClient(
   }
 
   async function graphql<T>(query: string): Promise<T> {
-    const res = await doFetch(`${baseUrl}/graphql/`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Token ${token}`,
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({ query }),
-      signal: topologySignal(),
-    })
-    if (!res.ok) throw new Error(`NetBox GraphQL HTTP ${res.status}`)
-    const body = (await res.json()) as { data?: T; errors?: { message: string }[] }
-    if (body.errors?.length) throw new Error(`NetBox GraphQL: ${body.errors[0]?.message}`)
-    if (!body.data) throw new Error('NetBox GraphQL: empty response')
-    return body.data
+    // The fetch builds its own topologySignal() after the wait, so queue time
+    // does not count against the request timeout.
+    const release = await slots.acquire(AbortSignal.timeout(topologyTimeoutMs))
+    try {
+      const res = await doFetch(`${baseUrl}/graphql/`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Token ${token}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({ query }),
+        signal: topologySignal(),
+      })
+      if (!res.ok) throw new Error(`NetBox GraphQL HTTP ${res.status}`)
+      const body = (await res.json()) as { data?: T; errors?: { message: string }[] }
+      if (body.errors?.length) throw new Error(`NetBox GraphQL: ${body.errors[0]?.message}`)
+      if (!body.data) throw new Error('NetBox GraphQL: empty response')
+      return body.data
+    } finally {
+      release()
+    }
   }
 
   return {
     async getSites() {
-      const [data, counts] = await Promise.all([
+      const [data, counts, activeBySite] = await Promise.all([
         graphql<{ site_list: RawSite[] }>(SITES_QUERY),
         fetchSiteCounts(),
+        // Only hides empty sites from the menu, so a failure degrades to showing them all.
+        netboxMajor()
+          .then((v) => graphql<{ site_list: RawSiteDevices[] }>(activeDevicesQuery(v)))
+          .then((d) => hasActiveDevicesBySite(d.site_list))
+          .catch(() => new Map<string, boolean>()),
       ])
-      return normalizeRawSites(data.site_list, counts)
+      return normalizeRawSites(data.site_list, counts, activeBySite)
     },
 
     async getCircuits() {
@@ -327,6 +382,28 @@ export function createNetBoxClient(
       if (/["\\/]/.test(site)) throw new Error(`invalid site name: ${site}`)
       const data = await graphql<{ rack_list: RawRack[] }>(siteRacksQuery(site, await netboxMajor()))
       return normalizeRawRacks(data.rack_list)
+    },
+
+    async getSiteUnrackedDevices(site) {
+      if (/["\\/]/.test(site)) throw new Error(`invalid site name: ${site}`)
+      const major = await netboxMajor()
+      if (major < 4) {
+        const data = await graphql<{ device_list: RawSiteDevice[] }>(
+          siteUnrackedDevicesQuery(site, major),
+        )
+        return normalizeRawUnrackedDevices(data.device_list)
+      }
+      // NetBox 4.x caps GraphQL list responses at 1000 rows; page until a short page.
+      const limit = 1000
+      const all: RawSiteDevice[] = []
+      for (let offset = 0; ; offset += limit) {
+        const data = await graphql<{ device_list: RawSiteDevice[] }>(
+          siteUnrackedDevicesQuery(site, major, { offset, limit }),
+        )
+        all.push(...data.device_list)
+        if (data.device_list.length < limit) break
+      }
+      return normalizeRawUnrackedDevices(all)
     },
 
     async getSiteCables(site) {
@@ -378,7 +455,11 @@ export function createNetBoxClient(
         throw new NapalmUnreachableError(body.detail ?? 'device unreachable')
       }
       if (!res.ok) throw new Error(`NAPALM HTTP ${res.status}`)
-      return res.json()
+      const body = (await res.json()) as Record<string, { error?: unknown } | null> | null
+      // a string: an interface that happens to be called "error" holds an object or a list
+      const error = body?.[method]?.error
+      if (typeof error === 'string') throw new NapalmMethodError(error)
+      return body
     },
 
     async getStatus() {

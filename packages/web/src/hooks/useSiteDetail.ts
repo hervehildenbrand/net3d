@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
-import { apiUrl } from '../lib/api'
+import { queryOptions, useQuery } from '@tanstack/react-query'
+import { apiFetch, apiUrl, type Backend } from '../lib/api'
 import { useAppStore } from '../store/useAppStore'
 
 export interface DeviceSpecs {
@@ -94,19 +94,26 @@ export interface SiteDetailData {
   cables: SiteCable[]
   /** Power panels + feeds; absent from older server responses, so optional. */
   power?: SitePower
+  /** Active devices assigned to this site without a rack; absent when none. */
+  unrackedDevices?: SiteDevice[]
+}
+
+/** The one definition of the site query; useSitePrefetch warms this same key on hover. */
+export function siteDetailQueryOptions(backend: Backend, siteName: string) {
+  return queryOptions({
+    queryKey: ['site', backend, siteName] as const,
+    queryFn: async (): Promise<SiteDetailData> => {
+      const res = await apiFetch(apiUrl(backend, `/sites/${encodeURIComponent(siteName)}`))
+      if (!res.ok) throw new Error(`site ${siteName}: HTTP ${res.status}`)
+      return res.json()
+    },
+    // the server pre-warms and serves stale-while-revalidate: trust it longer
+    staleTime: 300_000,
+  })
 }
 
 export function useSiteDetail(siteName: string | null) {
   const backend = useAppStore((s) => s.backend)
-  return useQuery<SiteDetailData>({
-    queryKey: ['site', backend, siteName],
-    queryFn: async () => {
-      const res = await fetch(apiUrl(backend, `/sites/${encodeURIComponent(siteName!)}`))
-      if (!res.ok) throw new Error(`site ${siteName}: HTTP ${res.status}`)
-      return res.json()
-    },
-    enabled: !!siteName,
-    // the server pre-warms and serves stale-while-revalidate: trust it longer
-    staleTime: 300_000,
-  })
+  // siteName is null only while the query is disabled, so the fetch never runs with it
+  return useQuery({ ...siteDetailQueryOptions(backend, siteName!), enabled: !!siteName })
 }

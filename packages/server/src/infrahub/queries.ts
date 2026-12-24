@@ -18,11 +18,15 @@ query {
       role { value }
       racks { count }
       devices { count }
+      active_devices: devices(status__value: "active") { count }
     } }
   }
 }`
 
-// Device sub-selection reused by the per-rack query.
+// Infrahub's own version (checked against 1.9.8). `/api/config` carries none.
+export const VERSION_QUERY = '{ InfrahubInfo { version } }'
+
+// Device sub-selection reused by the per-rack and unracked-device queries.
 const DEVICE_NODE = `
   id
   name { value }
@@ -59,6 +63,17 @@ query {
       location { value }
       devices { edges { node {${DEVICE_NODE}
       } } }
+    } }
+  }
+}`
+}
+
+// A site's devices that sit in no rack (the rack query cannot see them).
+export function siteUnrackedDevicesQuery(site: string): string {
+  return `
+query {
+  DcimDevice(site__name__value: "${site}", rack__isnull: true) {
+    edges { node {${DEVICE_NODE}
     } }
   }
 }`

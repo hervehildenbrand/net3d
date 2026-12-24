@@ -8,6 +8,8 @@ import {
   buildRoomPduStrips,
   collectSitePower,
   deriveRedundancy,
+  hasRoomPowerOverlays,
+  hasSitePowerInfra,
   rackPowerLoad,
   sitePowerLoad,
   isPdu,
@@ -81,6 +83,22 @@ describe('isPdu / pduSide', () => {
     expect(pduSide('AMS1-SRV-01-pdu-A')).toBe('A')
     expect(pduSide('AMS1-SRV-01-pdu-B')).toBe('B')
     expect(pduSide('AMS1-SRV-01-leaf-1')).toBe(null)
+  })
+
+  test('test_pduSide_numericProdPduNames_infersOddAAndEvenB', () => {
+    expect(pduSide('pdu401')).toBe('A')
+    expect(pduSide('pdu402')).toBe('B')
+    expect(pduSide('pdu403')).toBe('A')
+    expect(pduSide('pdu404')).toBe('B')
+    const srv = dev({ id: 'cn1', name: 'srv101', position: 10 })
+    const p1 = dev({ id: 'p1', name: 'pdu401', roleName: 'pdu', position: null })
+    const p2 = dev({ id: 'p2', name: 'pdu402', roleName: 'pdu', position: null })
+    const prodRack = rack([srv, p1, p2], 'r-prod')
+    const prodCables = [
+      cable(end('srv101', 'PSU1'), end('pdu401', 'OUT34'), 'pc1'),
+      cable(end('srv101', 'PSU2'), end('pdu402', 'OUT34'), 'pc2'),
+    ]
+    expect(deriveRedundancy('srv101', prodRack, prodCables)).toBe('dual')
   })
 })
 
@@ -261,6 +279,29 @@ describe('buildPowerCords', () => {
     const cables = [cable(end('srv-x', 'PSU1'), end('AMS1-SRV-01-pdu-A', 'Outlet-1'))]
     expect(buildPowerCords(r, placement(), cables)).toEqual([])
   })
+
+  test('test_buildPowerCords_zeroUConsoleServer_routesToPduRailWithinRailHeight', () => {
+    const con = dev({
+      id: 'c1',
+      name: 'con601',
+      roleName: 'console_server',
+      position: null,
+      face: 'REAR',
+      uHeight: 0,
+      isFullDepth: false,
+    })
+    const pduA = dev({ id: 'p1', name: 'pdu601', roleName: 'pdu', position: null, uHeight: 0 })
+    const p = placement({ rackId: 'r1' })
+    const cords = buildPowerCords(rack([con, pduA]), p, [
+      cable(end('con601', 'PSU1'), end('pdu601', 'OUT5'), 'cab-4827'),
+    ])
+    expect(cords).toHaveLength(1)
+    expect(cords[0]!.device).toBe('con601')
+    expect(cords[0]!.side).toBe('A')
+    const pts = cords[0]!.points
+    expect(pts[0]![1]).toBeGreaterThan(p.height)
+    expect(pts[pts.length - 1]![1]).toBeLessThanOrEqual(p.height)
+  })
 })
 
 describe('railColor', () => {
@@ -359,5 +400,49 @@ describe('collectSitePower', () => {
   test('returns zeros for a powerless site', () => {
     const s = collectSitePower([rack([dev()], 'r1')], { panels: [], feeds: [] })
     expect(s).toMatchObject({ pduCount: 0, panelCount: 0, feedCount: 0, voltage: null })
+  })
+})
+
+describe('hasSitePowerInfra / hasRoomPowerOverlays', () => {
+  const emptyRack = rack([dev({ name: 'srv-1' })], 'r-empty')
+  const rackWithPduA = rack([dev({ name: 'srv-1' }), PDU_A], 'r-a')
+  const rackWithUnresolvedPdu = rack(
+    [dev({ id: 'pu', name: 'main-pdu', roleName: 'PDU', position: null })],
+    'r-unresolved',
+  )
+  const rackWithNumericPdu101 = rack(
+    [dev({ id: 'p1', name: 'pdu401', roleName: 'pdu', position: null })],
+    'r-num',
+  )
+  const feedA: SitePower['feeds'][number] = {
+    id: 'f1',
+    name: 'AMS1-SRV-01-feed-A',
+    status: 'active',
+    voltage: 230,
+    amperage: 32,
+    phase: 'three-phase',
+    supply: 'ac',
+    type: 'primary',
+    maxUtilization: 80,
+    panelName: 'PANEL-A',
+    rackName: 'AMS1-SRV-01',
+  }
+
+  test('test_hasSitePowerInfra_detectsPdusPanelsOrFeeds_falseWhenEmpty', () => {
+    expect(hasSitePowerInfra([emptyRack], { panels: [], feeds: [] })).toBe(false)
+    expect(hasSitePowerInfra([rackWithPduA], undefined)).toBe(true)
+    expect(hasSitePowerInfra([emptyRack], { panels: [{ id: '1', name: 'PANEL-A', location: null }], feeds: [] })).toBe(true)
+    expect(hasSitePowerInfra([emptyRack], { panels: [], feeds: [feedA] })).toBe(true)
+  })
+
+  test('test_hasRoomPowerOverlays_requiresSideResolvablePduOrPanel', () => {
+    expect(hasRoomPowerOverlays([emptyRack], { panels: [], feeds: [feedA] })).toBe(false)
+    expect(
+      hasRoomPowerOverlays([rackWithUnresolvedPdu], { panels: [{ id: '1', name: 'MAIN', location: null }], feeds: [] }),
+    ).toBe(false)
+    expect(hasRoomPowerOverlays([rackWithNumericPdu101], undefined)).toBe(true)
+    expect(
+      hasRoomPowerOverlays([emptyRack], { panels: [{ id: '1', name: 'PANEL-A', location: null }], feeds: [] }),
+    ).toBe(true)
   })
 })

@@ -26,6 +26,7 @@ describe('eventToInvalidations', () => {
 
 class FakeEventSource {
   static instances: FakeEventSource[] = []
+  readyState = 1
   onopen: (() => void) | null = null
   onerror: (() => void) | null = null
   onmessage: ((event: MessageEvent) => void) | null = null
@@ -59,7 +60,10 @@ describe('startLiveUpdates', () => {
     const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
     const stop = start(false)
     expect(FakeEventSource.instances).toHaveLength(0)
+    // 5-minute fallback interval (Decision #5A): does NOT storm at 60s
     await vi.advanceTimersByTimeAsync(60_000)
+    expect(invalidate).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(240_000)
     expect(invalidate).toHaveBeenCalled()
     stop()
   })
@@ -130,7 +134,7 @@ describe('startLiveUpdates', () => {
     const active = queryClient.getQueryCache().find({ queryKey: ['site', 'netbox', 'AMS1'] })!
     const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
     const stop = start(false)
-    await vi.advanceTimersByTimeAsync(60_000)
+    await vi.advanceTimersByTimeAsync(300_000)
     const predicate = invalidate.mock.calls[0]![0]!.predicate!
     expect(predicate(active)).toBe(true)
     expect(predicate(queryClient.getQueryCache().find({ queryKey: ['site', 'netbox', 'CDG1'] })!)).toBe(false)
@@ -150,6 +154,24 @@ describe('startLiveUpdates', () => {
     stop()
   })
 
+  test('test_startLiveUpdates_visibilityReturnWithinCooldown_skipsImmediateRefetch', async () => {
+    const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
+    const stop = start(false)
+    // Rapid tab switch within 60s cooldown must NOT trigger redundant refetch
+    visible = false
+    await vi.advanceTimersByTimeAsync(10_000)
+    visible = true
+    visibilityHandler?.()
+    expect(invalidate).not.toHaveBeenCalled()
+    // After 60s cooldown elapses, visibility return refreshes
+    visible = false
+    await vi.advanceTimersByTimeAsync(50_000)
+    visible = true
+    visibilityHandler?.()
+    expect(invalidate).toHaveBeenCalledTimes(1)
+    stop()
+  })
+
   test('test_startLiveUpdates_cleanup_closes_source_and_timers', async () => {
     const invalidate = vi.spyOn(queryClient, 'invalidateQueries')
     const stop = start(true)
@@ -160,5 +182,29 @@ describe('startLiveUpdates', () => {
     await vi.advanceTimersByTimeAsync(60_000)
     expect(invalidate).not.toHaveBeenCalled()
     expect(visibilityHandler).toBeUndefined()
+  })
+
+  test('test_startLiveUpdates_permanentClose_triggersOnClosedCallback', () => {
+    const onClosed = vi.fn()
+    const stop = startLiveUpdates({
+      backend: 'netbox',
+      liveUpdatesAvailable: true,
+      queryClient,
+      createEventSource: (url) => new FakeEventSource(url),
+      isVisible: () => visible,
+      onVisibilityChange: (handler) => { visibilityHandler = handler; return () => { visibilityHandler = undefined } },
+      onStatus: () => {},
+      onClosed,
+    })
+    const source = FakeEventSource.instances[0]!
+    // Transient reconnect (readyState 0) does not fire onClosed
+    source.readyState = 0
+    source.onerror?.()
+    expect(onClosed).not.toHaveBeenCalled()
+    // Permanent close (EventSource.CLOSED === 2, e.g. 401/403) notifies caller
+    source.readyState = 2
+    source.onerror?.()
+    expect(onClosed).toHaveBeenCalledOnce()
+    stop()
   })
 })

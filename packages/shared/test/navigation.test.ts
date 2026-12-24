@@ -26,10 +26,10 @@ describe('map → site', () => {
   test('zooming past the threshold over a site enters it', () => {
     const { actions } = run(initialNavMachine(), [
       { level: 'map', mapZoom: 10, siteUnderCenter: null },
-      { level: 'map', mapZoom: 13, siteUnderCenter: 'als' },
-      { level: 'map', mapZoom: 14.2, siteUnderCenter: 'als' },
+      { level: 'map', mapZoom: 13, siteUnderCenter: 'agp' },
+      { level: 'map', mapZoom: 14.2, siteUnderCenter: 'agp' },
     ])
-    expect(actions).toEqual([{ type: 'enterSite', siteName: 'als' }])
+    expect(actions).toEqual([{ type: 'enterSite', siteName: 'agp' }])
   })
 
   test('no entry without a site near the view center', () => {
@@ -42,18 +42,18 @@ describe('map → site', () => {
 
   test('hysteresis: after returning below threshold but above re-arm, no re-entry', () => {
     let m = initialNavMachine()
-    let r = stepNavigation(m, { level: 'map', mapZoom: 13, siteUnderCenter: 'als' }, T)
-    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.2, siteUnderCenter: 'als' }, T)
-    expect(r.action).toEqual({ type: 'enterSite', siteName: 'als' })
+    let r = stepNavigation(m, { level: 'map', mapZoom: 13, siteUnderCenter: 'agp' }, T)
+    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.2, siteUnderCenter: 'agp' }, T)
+    expect(r.action).toEqual({ type: 'enterSite', siteName: 'agp' })
     // back on the map at 13.8 (above re-arm 13.5) — must NOT immediately re-enter at 14.0
-    r = stepNavigation(r.machine, { level: 'map', mapZoom: 13.8, siteUnderCenter: 'als' }, T)
+    r = stepNavigation(r.machine, { level: 'map', mapZoom: 13.8, siteUnderCenter: 'agp' }, T)
     expect(r.action).toBeUndefined()
-    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.1, siteUnderCenter: 'als' }, T)
+    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.1, siteUnderCenter: 'agp' }, T)
     expect(r.action).toBeUndefined()
     // dropping below re-arm re-enables the transition
-    r = stepNavigation(r.machine, { level: 'map', mapZoom: 13.0, siteUnderCenter: 'als' }, T)
-    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.1, siteUnderCenter: 'als' }, T)
-    expect(r.action).toEqual({ type: 'enterSite', siteName: 'als' })
+    r = stepNavigation(r.machine, { level: 'map', mapZoom: 13.0, siteUnderCenter: 'agp' }, T)
+    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.1, siteUnderCenter: 'agp' }, T)
+    expect(r.action).toEqual({ type: 'enterSite', siteName: 'agp' })
   })
 })
 
@@ -81,9 +81,9 @@ describe('site → map', () => {
     // at rest (no onChange) — so the machine may never see an in-band (≤ re-arm)
     // signal to arm with. Entering must therefore leave the exit armed, or zoom-out
     // to the map becomes unreachable.
-    let r = stepNavigation(initialNavMachine(), { level: 'map', mapZoom: 13, siteUnderCenter: 'als' }, T)
-    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.2, siteUnderCenter: 'als' }, T)
-    expect(r.action).toEqual({ type: 'enterSite', siteName: 'als' })
+    let r = stepNavigation(initialNavMachine(), { level: 'map', mapZoom: 13, siteUnderCenter: 'agp' }, T)
+    r = stepNavigation(r.machine, { level: 'map', mapZoom: 14.2, siteUnderCenter: 'agp' }, T)
+    expect(r.action).toEqual({ type: 'enterSite', siteName: 'agp' })
     // first site-level signal the machine sees is the user already zooming out
     r = stepNavigation(r.machine, { level: 'site', cameraDistToSite: 26 }, T)
     expect(r.action).toEqual({ type: 'exitToMap' })

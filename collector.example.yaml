@@ -1,0 +1,55 @@
+# Devices for the bundled NetStateX collector (docker compose --profile telemetry).
+#
+#   cp collector.example.yaml collector.yaml    # git-ignored: put your own devices in it
+#
+# Every `name` must be the device's name in NetBox or Infrahub: net3d joins the two by name.
+# The addresses are documentation placeholders (RFC 5737). All settings:
+# services/netstatex/docs/configuration.md
+server:
+  listen: "0.0.0.0:8080" # inside the container; Compose publishes no port for it
+
+telemetry:
+  interface_sample_interval: 5s
+  stale_after: 15s
+  domains: # off by default; net3d shows each one when it is there
+    bgp:
+      enabled: true # "BGP external" on the world map, BGP per device
+
+devices:
+  - name: FRA1-spine-01
+    address: 192.0.2.10
+    port: 6030
+    platform: arista-eos
+    auth:
+      username: netstatex # a read-only account is enough
+      password_env: NETSTATEX_DEVICE_PASSWORD # set it in .env, never here
+    tls:
+      enabled: true
+      ca_file: /etc/netstatex/certs/ca.pem # your CA: put it in ./collector-certs/ca.pem
+      # skip_verify: true # instead of ca_file, lab only: accept any certificate
+
+  - name: FRA1-core-01
+    address: 198.51.100.10
+    port: 32767
+    platform: juniper-junos # juniper-junos-evo for PTX, juniper-junos-acx for ACX
+    encoding: proto
+    # isis_lsdb: true # on one or two route reflectors: IS-IS metrics and SR labels
+    auth:
+      username: netstatex
+      password_env: NETSTATEX_DEVICE_PASSWORD
+    tls:
+      enabled: true
+      ca_file: /etc/netstatex/certs/ca.pem
+
+  # - name: AMS1-pe-01
+  #   address: 203.0.113.10
+  #   port: 9339
+  #   platform: cisco-iosxr
+  #   encoding: proto
+  #   auth:
+  #     username: netstatex
+  #     password_env: NETSTATEX_DEVICE_PASSWORD
+  #   tls:
+  #     enabled: true
+  #     ca_file: /etc/netstatex/certs/ams1-pe-01.pem # IOS XR has a self-signed certificate: pin it
+  #     server_name: ems.cisco.com

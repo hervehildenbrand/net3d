@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest'
-import { verifyConnection, ConnectionCheckError } from '../src/connection-check'
+import { describe, expect, test, vi } from 'vitest'
+import { verifyConnection, ConnectionCheckError, runPreflightOrDegrade } from '../src/connection-check'
 
 type StubPart = { body?: unknown; httpStatus?: number; throwCode?: string }
 
@@ -85,5 +85,35 @@ describe('verifyConnection', () => {
     const err = await verifyConnection('https://nb.example', 't', fetchStub({ status: { httpStatus: 500 } })).catch((e) => e)
     expect(err).toBeInstanceOf(ConnectionCheckError)
     expect(err.message).toMatch(/500/)
+  })
+})
+
+describe('runPreflightOrDegrade', () => {
+  test('test_runPreflightOrDegrade_warmCache_warnsAndContinuesOnFailure', async () => {
+    const warn = vi.fn()
+    const ok = await runPreflightOrDegrade(
+      async () => {
+        throw new ConnectionCheckError('timeout', 'NetBox slow')
+      },
+      true,
+      warn,
+    )
+    expect(ok).toBe(false)
+    expect(warn).toHaveBeenCalledTimes(1)
+    expect(warn.mock.calls[0]?.[0]).toMatch(/warm disk cache/i)
+  })
+
+  test('test_runPreflightOrDegrade_coldCache_rethrowsOnFailure', async () => {
+    const warn = vi.fn()
+    await expect(
+      runPreflightOrDegrade(
+        async () => {
+          throw new ConnectionCheckError('timeout', 'NetBox slow')
+        },
+        false,
+        warn,
+      ),
+    ).rejects.toBeInstanceOf(ConnectionCheckError)
+    expect(warn).not.toHaveBeenCalled()
   })
 })

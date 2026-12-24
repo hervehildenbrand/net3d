@@ -1,0 +1,917 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662015079000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:NPU0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-route"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "148098470"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "no-nexthop"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "18"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "invalid-packet"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "47488"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "incorrect-software-state"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "fragment-total-drops"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lookup-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2209808002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "drop"
+              },
+              {
+                "name": "host-interface-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "host-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "104888441"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662015080000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:NPU0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lookup-utilization"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "53"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "in-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "150823739437"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "out-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "148465687085"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lookup-memory"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1091928064"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "lookup-memory-used"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "156035560"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "nexthop-memory"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "104856576"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "lookup-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "nexthop-memory-used"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "84257056"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "host-interface-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "in-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "636700702"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "pipeline-counters"
+              },
+              {
+                "name": "packet"
+              },
+              {
+                "name": "host-interface-block"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "out-packets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "395295537"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662083349000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:NPU0"
+            }
+          },
+          {
+            "name": "properties"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-edmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "266075136"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-edmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "97649040"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-edmem-utilization"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "36"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-idmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3768320"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-idmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2722104"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-idmem-utilization"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "72"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-bulk-dmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "822083584"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-bulk-dmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "55663176"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-bulk-dmem-utilization"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-edmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "41943040"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-edmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32781400"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-edmem-utilization"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "78"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-edmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33553408"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-edmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "23101000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-edmem-utilization"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "68"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-bulk-dmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "25690112"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-bulk-dmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "25690112"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-bulk-dmem-utilization"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "intVal": "100"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-idmem-size"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3670016"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "property",
+                "key": {
+                  "name": "mem-util-next-hop-ro-idmem-allocated"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "value"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2684344"
+          }
+        }
+      ]
+    }
+  }
+]

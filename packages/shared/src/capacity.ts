@@ -43,10 +43,6 @@ export function speedBucketToWidth(bucket: SpeedBucket): number {
   }
 }
 
-export function speedBucketToLabel(bucket: SpeedBucket): string {
-  return `${bucket.slice(0, -1)} Gbps`
-}
-
 /** Human-readable form of a commit_rate in Kbps (e.g. 400000000 -> "400 Gbps"). */
 export function formatCommitRate(kbps: number | null): string {
   if (!kbps) return 'unknown'
@@ -65,4 +61,24 @@ export function formatBps(bps: number): string {
   }
   const rounded = i === 0 ? Math.round(value) : +value.toFixed(1)
   return `${rounded} ${units[i]}`
+}
+
+/** "1.1G", "930M", "56k", "512b": 1000-based, one decimal under 10; below 999.5 T, at most three characters before the unit; "—" when not known. */
+export function compactBps(bps: number | null | undefined): string {
+  if (bps == null || !Number.isFinite(bps)) return '—'
+  const units = ['b', 'k', 'M', 'G', 'T']
+  let value = bps
+  let i = 0
+  while (value >= 999.5 && i < 4) {
+    // 999.5 rounds to 1000, so it moves up a unit (999.6e6 -> "1.0G")
+    value /= 1000
+    i++
+  }
+  const tenths = Math.round(value * 10)
+  return `${i > 0 && tenths < 100 ? (tenths / 10).toFixed(1) : Math.round(value)}${units[i]}`
+}
+
+/** "149k", "1.3M", "42": compactBps without its bit unit; negatives and non-finite values give "0". */
+export function compactCount(n: number): string {
+  return compactBps(Number.isFinite(n) ? Math.max(0, n) : 0).replace(/b$/, '')
 }

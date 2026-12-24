@@ -1,15 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { DeviceBox } from '../src/devices'
-import type { DeviceCableEnd } from '../src/devicecables'
-import { collectDevicePortNames, PORT_PITCH_M, portNamesFromLinks, portSlotLayout } from '../src/ports'
-
-function end(deviceName: string | null, name: string): DeviceCableEnd {
-  return { kind: 'device', name, deviceName, rackName: null }
-}
-
-function cable(id: string, a: DeviceCableEnd | null, b: DeviceCableEnd | null) {
-  return { id, a, b }
-}
+import { devicePortSlotLayout, PORT_PITCH_M, portFaceForEnd, portNamesFromLinks, portSlotLayout } from '../src/ports'
 
 function box(overrides: Partial<DeviceBox> = {}): DeviceBox {
   return { x: 1, y: 2, z: 3, w: 0.56, h: 0.04, d: 1.0, ...overrides }
@@ -27,33 +18,6 @@ describe('portNamesFromLinks', () => {
       { interfaceName: 'Ethernet2' },
     ]
     expect(portNamesFromLinks(links)).toEqual(['Ethernet1', 'Ethernet2'])
-  })
-})
-
-describe('collectDevicePortNames', () => {
-  test('returns [] for an empty cables array', () => {
-    expect(collectDevicePortNames([], 'sw1')).toEqual([])
-  })
-
-  test('returns [] when no cable touches the device', () => {
-    expect(collectDevicePortNames([cable('c1', end('other', 'et-0/0/1'), null)], 'sw1')).toEqual([])
-  })
-
-  test('collects the device-local interface name from either cable side', () => {
-    const cables = [
-      cable('c1', end('sw1', 'Ethernet1'), end('srv1', 'eth0')),
-      cable('c2', end('srv2', 'eth0'), end('sw1', 'Ethernet2')),
-    ]
-    expect(collectDevicePortNames(cables, 'sw1')).toEqual(['Ethernet1', 'Ethernet2'])
-  })
-
-  test('dedups repeated interface names and stays sorted', () => {
-    const cables = [
-      cable('c1', end('sw1', 'Ethernet2'), null),
-      cable('c2', end('sw1', 'Ethernet1'), null),
-      cable('c3', end('sw1', 'Ethernet1'), null),
-    ]
-    expect(collectDevicePortNames(cables, 'sw1')).toEqual(['Ethernet1', 'Ethernet2'])
   })
 })
 
@@ -103,5 +67,18 @@ describe('portSlotLayout', () => {
       expect(slot.y).toBeGreaterThanOrEqual(bottom)
       expect(slot.y).toBeLessThanOrEqual(top)
     }
+  })
+})
+
+describe('portFaceForEnd / devicePortSlotLayout', () => {
+  test('test_devicePortSlotLayout_zeroUWithNullFace_placesPortsOnRearFace', () => {
+    const dev = { position: null, face: null, isFullDepth: false }
+    expect(portFaceForEnd({ termType: 'interface' }, dev)).toBe('rear')
+    const b = box({ w: 0.16, h: 0.036, d: 0.075 })
+    const slot = devicePortSlotLayout(b, dev, [{ name: 'Ethernet', termType: 'interface' }]).get('Ethernet')!
+    expect(slot.face).toBe('rear')
+    expect(slot.z).toBeCloseTo(b.z - b.d / 2, 5)
+    // Positioned half-depth device with null face still defaults to front
+    expect(portFaceForEnd({ termType: 'interface' }, { position: 10, face: null, isFullDepth: false })).toBe('front')
   })
 })

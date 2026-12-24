@@ -49,6 +49,7 @@ export function normalizeInfrahubSites(raw: RawSite[]): Site[] {
       role: role === 'compute' ? 'compute' : role === 'pop' ? 'pop' : null,
       rackCount: s.racks?.count ?? null,
       deviceCount: s.devices?.count ?? null,
+      hasActiveDevices: s.active_devices ? s.active_devices.count > 0 : null,
     }
   })
 }
@@ -89,6 +90,10 @@ function normalizeDevice(d: RawDevice): SiteDevice {
     primaryIp: val(d.primary_ip) ?? null,
     oobIp: val(d.oob_ip) ?? null,
   }
+}
+
+export function normalizeInfrahubDevices(raw: RawDevice[]): SiteDevice[] {
+  return raw.map(normalizeDevice)
 }
 
 export function normalizeInfrahubRacks(raw: RawRack[]): SiteRack[] {

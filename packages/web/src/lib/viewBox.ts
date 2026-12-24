@@ -68,6 +68,16 @@ export function scaleOf(view: Box, viewport: Size): number {
 }
 
 /**
+ * Convert a viewport point to diagram units.
+ */
+export function toDiagram(view: Box, viewport: Size, px: number, py: number): { x: number; y: number } {
+  return {
+    x: view.x + (px / viewport.w) * view.w,
+    y: view.y + (py / viewport.h) * view.h,
+  }
+}
+
+/**
  * Zoom at a viewport point, keeping that point fixed.
  * factor > 1 zooms in, < 1 zooms out.
  * Scale is clamped to [minScale, maxScale].
@@ -91,13 +101,12 @@ export function zoomAt(
   const newW = viewport.w / newScale
   const newH = viewport.h / newScale
 
-  // Point under cursor in old view coordinates
-  const viewX = view.x + (px / viewport.w) * view.w
-  const viewY = view.y + (py / viewport.h) * view.h
+  // Point under cursor in diagram coordinates
+  const cursor = toDiagram(view, viewport, px, py)
 
-  // New view origin: keep (viewX, viewY) at (px, py)
-  const newX = viewX - (px / viewport.w) * newW
-  const newY = viewY - (py / viewport.h) * newH
+  // New view origin: keep cursor at (px, py)
+  const newX = cursor.x - (px / viewport.w) * newW
+  const newY = cursor.y - (py / viewport.h) * newH
 
   return { x: newX, y: newY, w: newW, h: newH }
 }
@@ -170,12 +179,4 @@ export function wheelFactor(deltaY: number, deltaMode: number): number {
   const k = 0.002
   const multiplier = deltaMode === 1 ? 16 : 1
   return Math.exp(-deltaY * k * multiplier)
-}
-
-/**
- * Whether glyph labels should be visible at the given scale.
- * Labels appear when zoomed in enough to read them.
- */
-export function glyphLabelsVisible(scale: number): boolean {
-  return scale >= 0.9
 }

@@ -5,12 +5,14 @@
 import type { SiteCircuit } from '@net3d/shared'
 import type { SiteCable } from '../cables'
 import type { SitePower } from '../power'
-import type { Site, SiteRack, SoTStatus } from './types'
+import type { Site, SiteDevice, SiteRack, SoTStatus } from './types'
 
 export interface SoTClient {
   getSites(): Promise<Site[]>
   getCircuits(): Promise<SiteCircuit[]>
   getSiteRacks(site: string): Promise<SiteRack[]>
+  /** Optional: devices assigned to a site with no rack (e.g. MPLS core routers). */
+  getSiteUnrackedDevices?(site: string): Promise<SiteDevice[]>
   getSiteCables(site: string): Promise<SiteCable[]>
   getSitePower(site: string): Promise<SitePower>
   napalm(deviceId: number, method: string): Promise<unknown>

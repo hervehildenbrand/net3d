@@ -1,0 +1,2591 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036103893929037",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103893931637",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103893932611",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894104496",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel1"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet2"
+            }
+          },
+          {
+            "name": "state"
+          },
+          {
+            "name": "counters"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-actor-sync-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-in-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-out-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-partner-sync-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-rx-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-tx-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-unknown-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103893933088",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel1"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "activity"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "aggregatable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "collecting"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "distributing"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103893999589",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-key"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894000276",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel1"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "00:00:00:00:00:00"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-key"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-port-num"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894001668",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "port-num"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894002025",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "synchronization"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "OUT_SYNC"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894002416",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "system-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:02"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894003913",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "timeout"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "LONG"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894004395",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel1"
+                }
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894004903",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "system-id-mac"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:01"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894425656",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894428583",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet12"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894430477",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet12"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894433232",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel11"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet12"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "activity"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "aggregatable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896324879",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-out-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1098112"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896338772",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-partner-sync-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "32"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896349367",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-actor-sync-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "37"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896362676",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel11"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet12"
+            }
+          },
+          {
+            "name": "state"
+          },
+          {
+            "name": "counters"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-rx-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-tx-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-unknown-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896378525",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-in-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33250"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894439041",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "collecting"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894443407",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "distributing"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894444945",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet12"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894446299",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-key"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894447552",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel11"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet12"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-key"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "21"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-port-num"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894457096",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "port-num"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894458515",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "selected"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "selected"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894459901",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "synchronization"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "IN_SYNC"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894461313",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "system-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:02"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894462683",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet12"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "timeout"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "LONG"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894464403",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "config"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894466856",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894468034",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel11"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet11"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "activity"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "aggregatable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896641108",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-in-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33228"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896653009",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-out-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1064000"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896663961",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-partner-sync-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "35"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896676197",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "lacp-actor-sync-transitions"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "54"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103896696091",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel11"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet11"
+            }
+          },
+          {
+            "name": "state"
+          },
+          {
+            "name": "counters"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-rx-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-tx-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp-unknown-errors"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894474173",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "collecting"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894476871",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "distributing"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894478406",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "interface"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894479661",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-key"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894480963",
+      "prefix": {
+        "elem": [
+          {
+            "name": "lacp"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "Port-Channel11"
+            }
+          },
+          {
+            "name": "members"
+          },
+          {
+            "name": "member",
+            "key": {
+              "interface": "Ethernet11"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-key"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "21"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "partner-port-num"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894485758",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "port-num"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894488517",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "selected"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "selected"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894489759",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "synchronization"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "IN_SYNC"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894493194",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "system-id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:02"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894494687",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "members"
+              },
+              {
+                "name": "member",
+                "key": {
+                  "interface": "Ethernet11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "timeout"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "LONG"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894501049",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894502287",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Port-Channel11"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103894503440",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "lacp"
+              },
+              {
+                "name": "interfaces"
+              },
+              {
+                "name": "interface",
+                "key": {
+                  "name": "Port-Channel11"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "system-id-mac"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:01"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

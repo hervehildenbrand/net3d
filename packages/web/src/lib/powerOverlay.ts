@@ -1,4 +1,4 @@
-import { deviceTransform, type DeviceBox, type RackPlacement } from '@net3d/shared'
+import { deviceTransform, inferPduSide, zeroUConsoleBoxes, type DeviceBox, type RackPlacement } from '@net3d/shared'
 import type { SiteCable, SiteDevice, SitePower, SiteRack } from '../hooks/useSiteDetail'
 import { theme } from '../theme'
 
@@ -36,10 +36,9 @@ export function isPdu(d: SiteDevice): boolean {
   return d.roleName.toLowerCase() === 'pdu'
 }
 
-/** Feed side encoded in a PDU/feed name's trailing "-A"/"-B"; null if absent. */
+/** Feed side encoded in a PDU/feed name's trailing "-A"/"-B" or numeric parity ("pdu401"=A, "pdu402"=B); null if absent. */
 export function pduSide(name: string): FeedSide | null {
-  const m = /-([ab])$/i.exec(name)
-  return m ? (m[1]!.toUpperCase() as FeedSide) : null
+  return inferPduSide(name)
 }
 
 /** The rack's PDUs paired with their feed side (only those with a resolvable side). */
@@ -193,6 +192,9 @@ export function buildPowerCords(
     const box = deviceTransform(placement, d)
     if (box) boxByDevice.set(d.name, box)
   }
+  for (const { device, box } of zeroUConsoleBoxes(placement, rack.devices)) {
+    boxByDevice.set(device.name, box)
+  }
 
   // Group each powered device's power cords so they can be fanned across its height.
   const perDevice = new Map<string, { cableId: string; side: FeedSide }[]>()
@@ -217,13 +219,15 @@ export function buildPowerCords(
     const n = links.length
     links.forEach((link, i) => {
       const y = box.y - box.h / 2 + ((i + 1) / (n + 1)) * box.h
+      const railY = Math.min(y, placement.height - 0.015)
+      const startX = y > placement.height && link.side === 'A' ? box.x - box.w / 2 : box.x + box.w / 2
       const { x: railX, z: railZ } = railXZ(placement, link.side)
       cords.push({
         id: `${link.cableId}:${deviceName}`,
         points: [
-          [box.x + box.w / 2, y, box.z - box.d / 2],
-          [railX, y, rearZ],
-          [railX, y, railZ],
+          [startX, y, box.z - box.d / 2],
+          [railX, railY, rearZ],
+          [railX, railY, railZ],
         ],
         color: railColor(link.side),
         side: link.side,
@@ -328,4 +332,15 @@ export function collectSitePower(racks: SiteRack[], power?: SitePower): PowerSum
     amperage: first?.amperage ?? null,
     phase: first?.phase ?? null,
   }
+}
+
+/** True when a site has any documented NetBox power infrastructure (PDUs, panels, or feeds). */
+export function hasSitePowerInfra(racks: SiteRack[], power?: SitePower): boolean {
+  const s = collectSitePower(racks, power)
+  return s.pduCount > 0 || s.panelCount > 0 || s.feedCount > 0
+}
+
+/** True when the 3D room can draw at least one side-resolvable A/B PDU strip or panel marker. */
+export function hasRoomPowerOverlays(racks: SiteRack[], power?: SitePower): boolean {
+  return racks.some((r) => pduDevices(r).length > 0) || Boolean(power?.panels.some((p) => pduSide(p.name) !== null))
 }

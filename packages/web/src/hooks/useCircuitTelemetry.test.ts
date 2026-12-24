@@ -1,6 +1,6 @@
 import { QueryClient } from '@tanstack/react-query'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { circuitTelemetryQueryOptions } from './useCircuitTelemetry'
+import { circuitTelemetryQueryOptions, toCircuitTelemetryState } from './useCircuitTelemetry'
 
 function response(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status })
@@ -49,5 +49,56 @@ describe('circuitTelemetryQueryOptions', () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
     await expect(client.fetchQuery(circuitTelemetryQueryOptions('netbox'))).rejects.toThrow('HTTP 503')
     client.clear()
+  })
+
+  test('test_toCircuitTelemetryState_reportsLoadingErrorAndLiveMap', () => {
+    expect(toCircuitTelemetryState(undefined, true, false)).toEqual({
+      live: undefined,
+      isLoading: true,
+      isError: false,
+    })
+    expect(toCircuitTelemetryState(undefined, false, true)).toEqual({
+      live: undefined,
+      isLoading: false,
+      isError: true,
+    })
+    const ok = toCircuitTelemetryState(
+      { circuits: { cid1: { pct: 12, bps: 1e9, stale: false } } },
+      false,
+      false,
+    )
+    expect(ok.isLoading).toBe(false)
+    expect(ok.isError).toBe(false)
+    expect(ok.live?.get('cid1')?.pct).toBe(12)
+  })
+
+  test('test_toCircuitTelemetryState_transientErrorWithCachedData_retainsLiveAndFlagsError', () => {
+    const retained = toCircuitTelemetryState(
+      { circuits: { cid1: { pct: 12, bps: 1e9, stale: false } } },
+      false,
+      true,
+      true,
+    )
+    expect(retained.live?.get('cid1')?.pct).toBe(12)
+    expect(retained.isLoading).toBe(false)
+    expect(retained.isError).toBe(true)
+
+    const cleared = toCircuitTelemetryState(
+      { circuits: { cid1: { pct: 12, bps: 1e9, stale: false } } },
+      false,
+      true,
+      false,
+    )
+    expect(cleared.live).toBeUndefined()
+    expect(cleared.isError).toBe(true)
+  })
+
+  test('test_useCircuitTelemetryState_pausedTrue_stopsRefetchIntervalWithoutClearingCachedLive', () => {
+    const activeOpts = circuitTelemetryQueryOptions('netbox', false)
+    const pausedOpts = circuitTelemetryQueryOptions('netbox', true)
+    expect(activeOpts.refetchInterval).toBe(5_000)
+    expect(pausedOpts.refetchInterval).toBe(false)
+    // Same queryKey so paused state preserves cached live data without resetting enabled
+    expect(pausedOpts.queryKey).toEqual(activeOpts.queryKey)
   })
 })

@@ -1,48 +1,69 @@
-import { Suspense, useEffect, useMemo } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  commitRateToSpeedBucket,
-  compassBearing,
-  lldpToSegments,
-  mapTelemetryToCables,
-  type RackLocation,
+  backboneDrawGraph,
+  buildMapAlarms,
+  computeLinkBounds,
+  type BackboneLinkReliability,
+  type LogicalLayer,
+  type MapAlarm,
+  type WanOutageRecord,
 } from '@net3d/shared'
-import type { DcLink } from './scene/dclinks'
-import { MapLayer } from './map/MapLayer'
-import { useLldpDiscovery } from './hooks/useLldpDiscovery'
+import { MapLayer, type MapFocusRequest } from './map/MapLayer'
+import { logicalLines, nodeAnchors, resolveSelectedLinkKey, resolveSelectedLines, toggleKey, trimmedLines, type ArcLine } from './map/arcLines'
+import { filterVisibleBgpStubs, resolveMapRightDock } from './map/bgpStubs'
+import { useBgpStubSessions, useBgpTelemetry } from './hooks/useBgpTelemetry'
+import { useBgpLiveBuffer } from './hooks/useBgpExternalHistory'
+import type { LldpDiscovery } from './hooks/useLldpDiscovery'
 import { useCapabilities } from './hooks/useCapabilities'
-import { useSiteTelemetry } from './hooks/useSiteTelemetry'
-import { useCircuitTelemetry } from './hooks/useCircuitTelemetry'
-import { useComputedSiteLayout } from './hooks/useComputedSiteLayout'
-import { LazySiteScene, preloadSiteScene, LazySiteDiagram, preloadSiteDiagram } from './scene/lazySiteScene'
+import { useCircuitTelemetryState } from './hooks/useCircuitTelemetry'
+import { resolveDeviceAlarmInspect, useFleetAlarms } from './hooks/useFleetAlarms'
+import { useLinkReliability } from './hooks/useLinkReliability'
+import { resolveWanOutageMapAlarm, useWanOutages } from './hooks/useWanOutages'
+import {
+  LazyBgpDetailPanel,
+  LazyBgpExternalPanel,
+  LazyLinkDetailPanel,
+  LazyMultiLinkPanel,
+  LazySiteWorkspace,
+  LazyStatusPage,
+  LazyWanDownDashboard,
+  preloadSiteDiagram,
+  preloadSiteScene,
+} from './scene/lazySiteScene'
 import { chunkForSwitchHover } from './lib/chunkForSwitchHover'
 import { useSites } from './hooks/useSites'
 import { connectionErrorMessage } from './connectionError'
 import { useCircuits } from './hooks/useCircuits'
-import { useSiteDetail } from './hooks/useSiteDetail'
-import { useSiteLayoutQuery, useLayoutCapability } from './hooks/useSiteLayout'
+import { useCircuitRoutes } from './hooks/useCircuitRoutes'
+import { useLayoutCapability } from './hooks/useSiteLayout'
 import { useDeviceIndex } from './hooks/useDeviceIndex'
+import { useStatusSummary, useSystemStatus } from './hooks/useStatus'
 import { useLiveUpdates } from './hooks/useLiveUpdates'
+import { canAuthViewPhysicalMap, useAuth } from './hooks/useAuth'
 import { useLogicalView } from './hooks/useLogicalTopology'
+import { useInfrahubServer } from './hooks/useInfrahubServer'
 import { useAppStore } from './store/useAppStore'
-import { DevicePanel } from './components/DevicePanel'
+import type { DeviceIndexEntry } from './lib/deviceSearch'
+import type { StatusTab } from './components/StatusPage'
+import { MapAlarmsPanel, missingTelemetryParts, type TelemetryFeedStatus } from './components/MapAlarmsPanel'
 import { SitesMenu, SITES_MENU_WIDTH, SITES_MENU_COLLAPSED_OFFSET } from './components/SitesMenu'
 import { SiteSearch } from './components/SiteSearch'
 import { DeviceSearch } from './components/DeviceSearch'
-import { LayersPanel } from './components/LayersPanel'
-import { PowerLegend } from './components/PowerLegend'
-import { BackendSwitcher } from './components/BackendSwitcher'
-import { EditToolbar } from './components/EditToolbar'
-import { ViewModeSwitch, LogicalLayers } from './components/LogicalControls'
+import { SourceSwitch, sourceSwitchVisible } from './components/SourceSwitch'
+import { StatusButton } from './components/StatusButton'
+import { UserMenu } from './components/UserMenu'
+import { HelpControl } from './components/HelpControl'
+import { helpContext } from './help/helpModel'
 import { useEditStore } from './store/useEditStore'
-import { SceneErrorBoundary } from './components/SceneErrorBoundary'
-import { SiteStatus } from './components/SiteStatus'
-import { LldpHud } from './components/LldpHud'
-import { computeSpecsRange } from './lib/specsHeatmap'
-import { collectSubnets } from './lib/subnetColoring'
-import { tracePowerChain } from './lib/powerChain'
-import { computeActiveLldpIds } from './lib/lldpScope'
-import { dirLive } from './lib/liveTelemetry'
-import { viewFlags, findDevice } from './lib/logicalView'
+import { useLogicalEditStore } from './store/useLogicalEditStore'
+import { MapViewBar, resolveMapViewBarRightOffset } from './components/MapViewBar'
+import { MAP_RIGHT_DRAWER_TOP } from './components/detailChrome'
+import { confirmLeave, guardPopState } from './lib/leaveGuard'
+import { linkModeOf } from './lib/linkMode'
+import { viewFlags } from './lib/logicalView'
+import { currentNavUrl, parseNavRoute, resolveHistorySyncAction, serializeNavRoute } from './lib/urlSync'
+import { computeDeviceSearchLayout, resolveSearchRightClearance, SOURCE_SWITCH_WIDTH } from './lib/topBarLayout'
+import { theme } from './theme'
 
 const hudStyle: React.CSSProperties = {
   position: 'absolute',
@@ -54,278 +75,682 @@ const hudStyle: React.CSSProperties = {
   zIndex: 20,
 }
 
-/** Stable empty set so the scene's role prop keeps a constant identity when role-coloring is off. */
-const NO_ROLES: Set<string> = new Set<string>()
+/** Empty set for unfiltered map alarm scanning. */
+const NO_HIDDEN: ReadonlySet<LogicalLayer | 'end'> = new Set()
+
+/** Stable empty array for DeviceSearch so React.memo bails out before index loads. */
+const EMPTY_DEVICES: DeviceIndexEntry[] = []
+const NO_LINES: readonly ArcLine[] = []
+/** Stable empty set for MapLayer external BGP hover highlighting so memoized MapLayer does not churn. */
+const EMPTY_STUB_IDS: ReadonlySet<string> = new Set()
+
+/** Stable empty LLDP handle used only at map level (site level owns its own useLldpDiscovery). */
+const EMPTY_LLDP: LldpDiscovery = {
+  byDevice: {},
+  completed: 0,
+  total: 0,
+  successful: 0,
+  failed: 0,
+  pending: 0,
+  failedDeviceIds: [],
+  discovering: false,
+  retryFailed: async () => undefined,
+}
 
 export function App() {
+  const { authEnabled, user: authUser } = useAuth()
+  const canViewPhysicalMap = canAuthViewPhysicalMap(authEnabled, authUser)
   const liveUpdateStatus = useLiveUpdates()
   const { data: sites, isLoading, error } = useSites()
   const { data: circuitGroups } = useCircuits()
+  const { data: routeData, status: routeStatus } = useCircuitRoutes(canViewPhysicalMap)
+  const circuitRoutes = routeData?.routes
   const level = useAppStore((s) => s.level)
   const selectedSiteName = useAppStore((s) => s.selectedSiteName)
-  const zoomToSite = useAppStore((s) => s.zoomToSite)
-  const zoomToRack = useAppStore((s) => s.zoomToRack)
-  const zoomToMap = useAppStore((s) => s.zoomToMap)
   const selectedRackId = useAppStore((s) => s.selectedRackId)
   const selectedDeviceId = useAppStore((s) => s.selectedDeviceId)
-  const selectDevice = useAppStore((s) => s.selectDevice)
   const pendingDeviceFocus = useAppStore((s) => s.pendingDeviceFocus)
+  const zoomToMap = useAppStore((s) => s.zoomToMap)
+  const zoomToSite = useAppStore((s) => s.zoomToSite)
+  const applyNavRoute = useAppStore((s) => s.applyNavRoute)
   const focusDevice = useAppStore((s) => s.focusDevice)
-  const clearPendingFocus = useAppStore((s) => s.clearPendingFocus)
-  const navSuppressed = useAppStore((s) => s.navSuppressed)
-  const setNavSuppressed = useAppStore((s) => s.setNavSuppressed)
-  const connectivityVisible = useAppStore((s) => s.connectivityVisible)
-  const toggleConnectivity = useAppStore((s) => s.toggleConnectivity)
-  const powerVisible = useAppStore((s) => s.powerVisible)
-  const togglePower = useAppStore((s) => s.togglePower)
-  const selectedPowerSource = useAppStore((s) => s.selectedPowerSource)
-  const setPowerSource = useAppStore((s) => s.setPowerSource)
-  const dcLinksVisible = useAppStore((s) => s.dcLinksVisible)
-  const toggleDcLinks = useAppStore((s) => s.toggleDcLinks)
-  const rackView = useAppStore((s) => s.rackView)
-  const toggleRackView = useAppStore((s) => s.toggleRackView)
-  const colorMode = useAppStore((s) => s.colorMode)
-  const setColorMode = useAppStore((s) => s.setColorMode)
-  const hiddenStatuses = useAppStore((s) => s.hiddenStatuses)
-  const toggleHiddenStatus = useAppStore((s) => s.toggleHiddenStatus)
-  const cableColorMode = useAppStore((s) => s.cableColorMode)
-  const setCableColorMode = useAppStore((s) => s.setCableColorMode)
-  const ipLabelsVisible = useAppStore((s) => s.ipLabelsVisible)
-  const toggleIpLabels = useAppStore((s) => s.toggleIpLabels)
-  const highlightedRoles = useAppStore((s) => s.highlightedRoles)
-  const toggleHighlightedRole = useAppStore((s) => s.toggleHighlightedRole)
-  const clearHighlightedRoles = useAppStore((s) => s.clearHighlightedRoles)
-  const specsHeatmapMetric = useAppStore((s) => s.specsHeatmapMetric)
-  const setSpecsMetric = useAppStore((s) => s.setSpecsMetric)
   const sitesMenuOpen = useAppStore((s) => s.sitesMenuOpen)
   const viewMode = useAppStore((s) => s.viewMode)
   const setViewMode = useAppStore((s) => s.setViewMode)
   const hiddenLogical = useAppStore((s) => s.hiddenLogical)
   const toggleHiddenLogical = useAppStore((s) => s.toggleHiddenLogical)
+  const unhideLogicalLayers = useAppStore((s) => s.unhideLogicalLayers)
+  const liveHidden = useAppStore((s) => s.liveHidden)
+  const metricShown = useAppStore((s) => s.metricShown)
+  const reliabilityShown = useAppStore((s) => s.reliabilityShown)
+  const reliabilityWindow = useAppStore((s) => s.reliabilityWindow)
+  const setReliabilityWindow = useAppStore((s) => s.setReliabilityWindow)
+  const setLinkMode = useAppStore((s) => s.setLinkMode)
+  const bgpVisible = useAppStore((s) => s.bgpVisible)
+  const toggleBgpVisible = useAppStore((s) => s.toggleBgpVisible)
+  const hiddenBgpCategories = useAppStore((s) => s.hiddenBgpCategories)
+  const toggleBgpCategories = useAppStore((s) => s.toggleBgpCategories)
+  const revealBgpCategory = useAppStore((s) => s.revealBgpCategory)
+  const alarmsPanelOpen = useAppStore((s) => s.alarmsPanelOpen)
+  const toggleAlarmsPanel = useAppStore((s) => s.toggleAlarmsPanel)
+  const bgpExternalPanelOpen = useAppStore((s) => s.bgpExternalPanelOpen)
+  const toggleBgpExternalPanel = useAppStore((s) => s.toggleBgpExternalPanel)
+  const focusedAlarmId = useAppStore((s) => s.focusedAlarmId)
+  const setFocusedAlarmId = useAppStore((s) => s.setFocusedAlarmId)
+  const selectedBgpStubId = useAppStore((s) => s.selectedBgpStubId)
+  const selectBgpStub = useAppStore((s) => s.selectBgpStub)
+  const selectedLinkKey = useAppStore((s) => s.selectedLinkKey)
+  const selectLinkKey = useAppStore((s) => s.selectLinkKey)
+  const selectedLinkKeys = useAppStore((s) => s.selectedLinkKeys)
+  const setSelectedLinkKeys = useAppStore((s) => s.setSelectedLinkKeys)
   const backend = useAppStore((s) => s.backend)
+  const infrahubUp = useInfrahubServer()
+  // Extra vertical offset when UserMenu sits on its own row above the left HUD stack.
+  const authHudOffset = authEnabled && authUser ? 40 : 0
   // Left-stacked HUD elements clear the sites menu (open) or its ☰ button (closed).
   const leftOffset = sitesMenuOpen ? SITES_MENU_WIDTH + 16 : SITES_MENU_COLLAPSED_OFFSET
-  const { data: siteDetail, isLoading: siteLoading, isFetching: siteFetching, error: siteError, refetch: retrySite } = useSiteDetail(
-    level !== 'map' ? selectedSiteName : null,
+  const { canEdit: layoutCanEdit, canSave: layoutCanSave } = useLayoutCapability()
+  const capabilities = useCapabilities()
+  const floorEditing = useEditStore((s) => s.editModeActive)
+  const logicalEditing = useLogicalEditStore((s) => s.active)
+  // Recomputed from live capabilities on every change, never copied into state. Layout editing comes
+  // from the same NetBox-side check as the Edit layout buttons, not from the active backend.
+  const helpCtx = useMemo(
+    () =>
+      helpContext(
+        { ...capabilities, layoutEditable: layoutCanEdit, layoutPreview: false },
+        { authEnabled, canViewPhysicalMap, sourceSwitch: sourceSwitchVisible(backend, infrahubUp) },
+      ),
+    [capabilities, layoutCanEdit, authEnabled, canViewPhysicalMap, backend, infrahubUp],
   )
-  const { placements } = useComputedSiteLayout(siteDetail?.racks)
-  // Raw saved layout (rooms + floor) to seed the editor when entering edit mode.
-  const { data: savedLayout } = useSiteLayoutQuery(level !== 'map' ? selectedSiteName : null)
-  const editModeActive = useEditStore((s) => s.editModeActive)
-  const editDirty = useEditStore((s) => s.dirty)
-  const exitEditMode = useEditStore((s) => s.exitEditMode)
-  const { canSave: layoutCanSave } = useLayoutCapability()
-  const selectedRack = siteDetail?.racks.find((r) => r.id === selectedRackId)
-  const selectedPlacement = placements.find((p) => p.rackId === selectedRackId)
+  const [urlHydrated, setUrlHydrated] = useState(false)
+  const popstateRef = useRef(false)
+  const [viewportWidth, setViewportWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1440))
+  const [userMenuWidth, setUserMenuWidth] = useState(0)
 
-  // In logical mode, search all racks so DevicePanel keeps its power rows.
-  // In physical mode, only search the selected rack (original behavior).
-  const selectedDeviceResult = useMemo(() => {
-    if (!selectedDeviceId || !siteDetail) return undefined
-    const result = findDevice(siteDetail.racks, selectedRackId, selectedDeviceId, viewMode === 'logical')
-    return result
-  }, [selectedDeviceId, siteDetail, selectedRackId, viewMode])
-  const selectedDevice = selectedDeviceResult?.device
-  // Use the rack from findDevice in logical mode for DevicePanel's power rows.
-  const selectedDeviceRack = selectedDeviceResult?.rack ?? selectedRack
+  useEffect(() => {
+    const onResize = () => setViewportWidth(window.innerWidth)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  // Hydrate initial route once on mount and normalize non-canonical/malformed URLs.
+  useEffect(() => {
+    const parsed = parseNavRoute(window.location.pathname, window.location.search)
+    const canonical = serializeNavRoute(parsed)
+    if (currentNavUrl(window.location) !== canonical) {
+      window.history.replaceState(null, '', canonical)
+    }
+    if (serializeNavRoute(useAppStore.getState()) !== canonical) {
+      applyNavRoute(parsed)
+    }
+    setUrlHydrated(true)
+  }, [applyNavRoute])
+
+  // Browser Back / Forward restores route state and exits any active layout editors, asking first if edits would be lost.
+  useEffect(() => {
+    const onPopState = () => {
+      if (!guardPopState(layoutCanSave)) return
+      const parsed = parseNavRoute(window.location.pathname, window.location.search)
+      const canonical = serializeNavRoute(parsed)
+      if (currentNavUrl(window.location) !== canonical) {
+        window.history.replaceState(null, '', canonical)
+      }
+      if (serializeNavRoute(useAppStore.getState()) !== canonical) {
+        popstateRef.current = true
+        applyNavRoute(parsed)
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [applyNavRoute, layoutCanSave])
+
+  // Sync settled navigation state to browser history without duplicating focus hops or popstate.
+  useEffect(() => {
+    if (!urlHydrated) return
+    const isPopstate = popstateRef.current
+    popstateRef.current = false
+    const nextUrl = serializeNavRoute({
+      level,
+      viewMode,
+      selectedSiteName,
+      selectedRackId,
+      selectedDeviceId,
+    })
+    const action = resolveHistorySyncAction({
+      currentUrl: currentNavUrl(window.location),
+      nextUrl,
+      pendingDeviceFocus: Boolean(pendingDeviceFocus),
+      isPopstate,
+    })
+    if (action === 'push') {
+      window.history.pushState(null, '', nextUrl)
+    }
+  }, [urlHydrated, level, viewMode, selectedSiteName, selectedRackId, selectedDeviceId, pendingDeviceFocus])
+
+  // Fall back cleanly to the map when a deep-linked site does not exist in the loaded list.
+  useEffect(() => {
+    if (!urlHydrated || !sites || level === 'map' || !selectedSiteName) return
+    if (!sites.some((s) => s.name === selectedSiteName)) {
+      const fallbackUrl = serializeNavRoute({
+        level: 'map',
+        viewMode,
+        selectedSiteName: null,
+        selectedRackId: null,
+        selectedDeviceId: null,
+      })
+      window.history.replaceState(null, '', fallbackUrl)
+      zoomToMap()
+    }
+  }, [urlHydrated, sites, level, selectedSiteName, viewMode, zoomToMap])
 
   // Global device search index (backend-agnostic; refetched per backend).
   const { data: deviceIndex, isLoading: deviceIndexLoading, isError: deviceIndexError } = useDeviceIndex()
 
-  // Staged zoom-to-device from the search box. The searched device may live in a
-  // different site, whose racks only exist once its detail has loaded — so once
-  // the target site is loaded, hop into the rack and select the device. This
-  // reuses the normal rack fly-in (CameraRig), so there's no bespoke camera or
-  // nav-machine code. Idempotent: zoomToRack clears the pending focus, and the
-  // same-rack / device-gone paths fall through to clearPendingFocus.
+  // System & telemetry status pill (lightweight summary always on map) + mutually exclusive
+  // fullscreen StatusPage and WanDownDashboard overlays.
+  const [statusOpen, setStatusOpen] = useState(false)
+  const [statusTab, setStatusTab] = useState<StatusTab>('live')
+  const [statusAutoRefresh, setStatusAutoRefresh] = useState(true)
+  const [statusIncludeDevices, setStatusIncludeDevices] = useState(false)
+  const [downDashboardOpen, setDownDashboardOpen] = useState(false)
+  const overlayOpen = statusOpen || downDashboardOpen
+  const statusSummaryQuery = useStatusSummary({ paused: level !== 'map' || overlayOpen })
+  const systemStatusQuery = useSystemStatus(statusOpen, statusAutoRefresh, statusIncludeDevices)
+  const handleToggleStatusAutoRefresh = useCallback(() => setStatusAutoRefresh((v) => !v), [])
+  const handleCloseStatus = useCallback(() => {
+    setStatusOpen(false)
+    setStatusIncludeDevices(false)
+    setStatusTab('live')
+  }, [])
+  const handleStatusTabChange = useCallback((nextTab: StatusTab) => {
+    setStatusTab(nextTab)
+    if (nextTab === 'devices') setStatusIncludeDevices(true)
+  }, [])
+  const handleOpenDownDashboard = useCallback(() => {
+    setStatusOpen(false)
+    setStatusIncludeDevices(false)
+    setStatusTab('live')
+    setDownDashboardOpen(true)
+  }, [])
+  const handleCloseDownDashboard = useCallback(() => {
+    setDownDashboardOpen(false)
+  }, [])
   useEffect(() => {
-    if (!pendingDeviceFocus || !siteDetail) return
-    if (selectedSiteName !== pendingDeviceFocus.siteName) return
-    const { rackId, deviceId } = pendingDeviceFocus
-    const rack = siteDetail.racks.find((r) => r.id === rackId)
-    if (rack) {
-      if (selectedRackId !== rackId) zoomToRack(rackId)
-      if (rack.devices.some((d) => d.id === deviceId)) selectDevice(deviceId)
+    if (level !== 'map') {
+      setStatusOpen(false)
+      setStatusIncludeDevices(false)
+      setStatusTab('live')
+      setDownDashboardOpen(false)
     }
-    clearPendingFocus()
-  }, [
-    pendingDeviceFocus,
-    siteDetail,
-    selectedSiteName,
-    selectedRackId,
-    zoomToRack,
-    selectDevice,
-    clearPendingFocus,
-  ])
-
-  // Leaving the site (← map / rack / device focus) ends an edit session so its
-  // working copy and nav suppression don't leak into other levels.
-  useEffect(() => {
-    if (level !== 'site' && editModeActive) exitEditMode()
-  }, [level, editModeActive, exitEditMode])
-
-  // Resume the nav machine once the focus fly has settled. CameraRig's smoothTime
-  // is 0.6s; a generous margin covers a long map→rack hop before the camera, now
-  // at rest near the rack, starts feeding the machine again (zoom-out still works).
-  useEffect(() => {
-    if (!navSuppressed) return
-    const id = setTimeout(() => setNavSuppressed(false), 1500)
-    return () => clearTimeout(id)
-  }, [navSuppressed, setNavSuppressed])
-
-  // Site-wide specs range, computed once so rack view, room view, and the legend
-  // all normalize against the same min/max (null unless 'Color by: Specs' is active).
-  const heatmap = useMemo(() => {
-    if (colorMode !== 'specs' || !specsHeatmapMetric || !siteDetail) return null
-    const { min, max } = computeSpecsRange(siteDetail.racks, specsHeatmapMetric)
-    return { metric: specsHeatmapMetric, min, max }
-  }, [colorMode, specsHeatmapMetric, siteDetail])
-
-  // Role highlighting drives the scene only while 'Color by: Role' is active; a
-  // stable empty set otherwise keeps the scene prop identity constant.
-  const sceneRoles = colorMode === 'role' ? highlightedRoles : NO_ROLES
-
-  // Site-wide subnet list so 'Color by: Subnet' assigns each /24 a stable color.
-  const siteSubnets = useMemo(() => (siteDetail ? collectSubnets(siteDetail.racks) : []), [siteDetail])
-
-  // Power chain: the racks + devices fed by the clicked panel/feed (null when off).
-  const powerChain = useMemo(
-    () =>
-      powerVisible && selectedPowerSource && siteDetail
-        ? tracePowerChain(siteDetail.racks, siteDetail.power, selectedPowerSource)
-        : null,
-    [powerVisible, selectedPowerSource, siteDetail],
+  }, [level])
+  const handleSelectSearchDevice = useCallback(
+    (e: DeviceIndexEntry) => {
+      if (!confirmLeave(layoutCanSave)) return
+      focusDevice({ siteName: e.siteName, rackId: e.rackId, deviceId: e.id })
+    },
+    [focusDevice, layoutCanSave],
   )
-  // Clicking the active panel again clears the chain (toggle).
-  const onPanelClick = (name: string) =>
-    setPowerSource(
-      selectedPowerSource?.kind === 'panel' && selectedPowerSource.name === name
-        ? null
-        : { kind: 'panel', name },
-    )
+  const handleCloseBgpStub = useCallback(() => selectBgpStub(null), [selectBgpStub])
+  const handleCloseLink = useCallback(() => selectLinkKey(null), [selectLinkKey])
 
-  // LLDP discovery: network devices site-wide from site entry (NetBox-documented
-  // links still win per-link), plus the whole rack being viewed; results accumulate.
-  const allSiteDevices = useMemo(
-    () => siteDetail?.racks.flatMap((r) => r.devices) ?? [],
-    [siteDetail],
+  const handleFocusStatusDevice = useCallback(
+    (deviceName: string) => {
+      const entry = deviceIndex?.devices.find((d) => d.name === deviceName)
+      if (!entry) return
+      handleCloseStatus()
+      focusDevice({ siteName: entry.siteName, rackId: entry.rackId, deviceId: entry.id })
+    },
+    [deviceIndex, focusDevice, handleCloseStatus],
   )
-  const capabilities = useCapabilities()
 
-  // Compute all visibility and polling decisions via viewFlags.
-  // Physical mode and feature-off match today's behavior exactly.
+  // Compute map-level visibility and shared polling gates via viewFlags.
   const flags = useMemo(
     () =>
       viewFlags(
-        { viewMode, level, siteDetail: siteDetail ?? null, selectedDevice: selectedDevice ?? null, editModeActive, cableColorMode, dcLinksVisible, colorMode },
+        {
+          viewMode,
+          level,
+          siteDetail: null,
+          selectedDevice: null,
+          editModeActive: false,
+          logicalEditActive: false,
+          cableColorMode: 'medium',
+          dcLinksVisible: true,
+          colorMode: 'role',
+          physicalMapAllowed: canViewPhysicalMap,
+        },
         capabilities,
       ),
-    [viewMode, level, siteDetail, selectedDevice, editModeActive, cableColorMode, dcLinksVisible, colorMode, capabilities],
+    [viewMode, level, capabilities, canViewPhysicalMap],
   )
+  const inScene = flags.inScene
 
-  // Map-level circuit telemetry: polled via flags.poll.circuits.
-  const circuitLive = useCircuitTelemetry(flags.poll.circuits)
-  // Live gNMI utilisation, polled via flags.poll.siteTelemetry.
-  const telemetry = useSiteTelemetry(selectedSiteName, flags.poll.siteTelemetry)
-  const cableLive = useMemo(
-    () => (cableColorMode === 'live' && telemetry && siteDetail ? mapTelemetryToCables(telemetry, siteDetail.cables) : undefined),
-    [cableColorMode, telemetry, siteDetail],
+  // Map & physical site circuit telemetry: polled via flags.poll.circuits (paused while fullscreen overlays occlude map).
+  const circuitTelemetryState = useCircuitTelemetryState(flags.poll.circuits, { paused: overlayOpen })
+  const circuitLive = circuitTelemetryState.live
+  // External BGP peering, transit, and DDoS scrubbing stubs (map + physical site view; paused behind fullscreen overlays).
+  const bgpTelemetry = useBgpTelemetry(
+    (level === 'map' || (level === 'site' && !flags.logical)) && capabilities.telemetryAvailable,
+    { paused: overlayOpen },
   )
-  const activeLldpIds = useMemo(
+  const bgpLiveSamples = useBgpLiveBuffer(
+    bgpTelemetry.stubs,
+    bgpTelemetry.updatedAt,
+    level === 'map' && capabilities.telemetryAvailable && !overlayOpen,
+  )
+  // Consolidated fleet-wide device health alarms (polled only on world map; paused behind fullscreen overlays).
+  const fleetAlarms = useFleetAlarms(level === 'map' && capabilities.telemetryAvailable, { paused: overlayOpen })
+  // Backbone IS-IS link reliability summary (ambient on map; fastPoll when lens or StatusPage Reliability tab is open).
+  const linkReliability = useLinkReliability(
+    reliabilityWindow,
+    capabilities.telemetryAvailable && (level === 'map' || (statusOpen && statusTab === 'reliability')),
+    {
+      paused: inScene || downDashboardOpen || (statusOpen && statusTab !== 'reliability'),
+      fastPoll: reliabilityShown || (statusOpen && statusTab === 'reliability'),
+    },
+  )
+  // Server-tracked WAN outages (stays live while WanDownDashboard is open; paused only behind StatusPage).
+  const wanOutages = useWanOutages(level === 'map' && capabilities.telemetryAvailable, {
+    paused: statusOpen,
+  })
+  const handleRefreshStatus = useCallback(() => {
+    void systemStatusQuery.refetch()
+    if (statusTab === 'reliability') linkReliability.refetch()
+  }, [systemStatusQuery.refetch, statusTab, linkReliability.refetch])
+  const visibleBgpStubs = useMemo(
+    () => filterVisibleBgpStubs(bgpTelemetry.stubs, hiddenBgpCategories),
+    [bgpTelemetry.stubs, hiddenBgpCategories],
+  )
+  const selectedBgpStub = useMemo(() => {
+    if (!selectedBgpStubId || level !== 'map' || !bgpVisible) return null
+    return visibleBgpStubs.find((s) => s.id === selectedBgpStubId) ?? null
+  }, [level, bgpVisible, selectedBgpStubId, visibleBgpStubs])
+
+  // On-demand NAPALM per-peer inbound prefixes for multi-peer IXP stubs whose
+  // established sessions still lack per-peer `received` from Junos VRF gNMI.
+  const selectedBgpNeedsNapalm = useMemo(
     () =>
-      computeActiveLldpIds(capabilities.napalmAvailable, level, siteDetail?.racks ?? [], selectedRack),
-    [capabilities.napalmAvailable, level, siteDetail, selectedRack],
+      Boolean(
+        capabilities.napalmAvailable &&
+          selectedBgpStub?.sessions.some((s) => s.established && s.received === null),
+      ),
+    [capabilities.napalmAvailable, selectedBgpStub],
   )
-  const lldp = useLldpDiscovery(allSiteDevices, activeLldpIds)
-  const lldpSegments = useMemo(() => {
-    if (!siteDetail) return []
-    const locations: Record<string, RackLocation> = {}
-    for (const r of siteDetail.racks)
-      for (const d of r.devices)
-        if (d.name)
-          locations[d.name.split('.')[0]!.toLowerCase()] = { rackId: r.id, rackName: r.name }
-    const segments = lldpToSegments(lldp.byDevice, locations, siteDetail.cables)
-    if (import.meta.env.DEV) {
-      ;(window as unknown as Record<string, unknown>).__lldpSegments = segments
-    }
-    return segments
-  }, [lldp.byDevice, siteDetail])
+  const bgpStubSessions = useBgpStubSessions(selectedBgpStub?.id ?? null, selectedBgpNeedsNapalm)
 
-  // Logical view data (graph + layers) and live accessors.
+  // Map-level logical backbone view data (site-level logical view runs inside LazySiteWorkspace).
   const logicalView = useLogicalView({
-    enabled: flags.logical,
-    level,
+    enabled: flags.logicalMap,
+    level: 'map',
     backend,
-    siteName: selectedSiteName,
-    siteDetail,
+    siteName: null,
+    siteDetail: undefined,
     deviceIndex,
     circuitGroups,
-    lldp,
-    telemetry,
-    pollSiteTopology: flags.poll.siteTopology,
+    lldp: EMPTY_LLDP,
+    telemetry: undefined,
+    pollSiteTopology: false,
     pollBackboneTopology: flags.poll.backboneTopology,
+    rules: null,
+    paused: overlayOpen,
   })
 
-  // Inter-DC links for the site in view: each circuit group touching this site,
-  // placed by the geographic bearing from this site to its peer.
-  const dcLinks = useMemo<DcLink[]>(() => {
-    if (!sites || !selectedSiteName || !circuitGroups) return []
-    const byName = new Map(sites.map((s) => [s.name, s]))
-    const origin = byName.get(selectedSiteName)
-    return circuitGroups.flatMap((g) => {
-      const isA = g.siteA === selectedSiteName
-      const isZ = g.siteZ === selectedSiteName
-      if (!isA && !isZ) return []
-      const peerName = isA ? g.siteZ : g.siteA
-      const peer = byName.get(peerName)
-      const bearingDeg =
-        origin?.latitude != null &&
-        origin.longitude != null &&
-        peer?.latitude != null &&
-        peer.longitude != null
-          ? compassBearing(origin.latitude, origin.longitude, peer.latitude, peer.longitude)
-          : null
-      return [
-        {
-          peerName,
-          count: g.count,
-          bucket: commitRateToSpeedBucket(g.maxCommitRate ?? null),
-          bearingDeg,
-          cids: (g.circuits ?? []).map((c) => c.cid),
-        },
-      ]
-    })
-  }, [sites, selectedSiteName, circuitGroups])
+  const mapGraph = flags.logicalMap ? (logicalView.data?.graph ?? null) : null
+  const mapAnchors = useMemo(
+    () => (level === 'map' && sites ? nodeAnchors(mapGraph, sites) : new Map<string, [number, number]>()),
+    [level, mapGraph, sites],
+  )
+  const mapRoutes = flags.logical ? undefined : circuitRoutes
+  const mapLineOpts = useMemo(
+    () => ({ useRoutes: !flags.logical, sources: routeData?.sources, routeStatus }),
+    [flags.logical, routeData?.sources, routeStatus],
+  )
+  const mapAllArcLines = useMemo(() => {
+    if (level !== 'map' || !sites) return []
+    return logicalLines(mapGraph, mapAnchors, sites, circuitGroups ?? [], NO_HIDDEN, mapRoutes, mapLineOpts)
+  }, [level, mapGraph, mapAnchors, sites, circuitGroups, mapRoutes, mapLineOpts])
+  // Logical draws the backbone only; alarms, outages and locate keep the full mapGraph.
+  const mapDrawGraph = useMemo(() => (flags.logical ? backboneDrawGraph(mapGraph) : mapGraph), [flags.logical, mapGraph])
+  // Selection may fall back only to links the backbone trim removed (an alarm Inspect on a border-leaf link).
+  const mapTrimmedLines = useMemo(() => trimmedLines(mapAllArcLines, mapDrawGraph, mapGraph), [mapAllArcLines, mapDrawGraph, mapGraph])
+  const mapArcLines = useMemo(() => {
+    if (level !== 'map' || !sites) return []
+    if (hiddenLogical.size === 0 && mapDrawGraph === mapGraph) return mapAllArcLines
+    return logicalLines(mapDrawGraph, mapAnchors, sites, circuitGroups ?? [], hiddenLogical, mapRoutes, mapLineOpts)
+  }, [level, mapGraph, mapDrawGraph, mapAnchors, sites, circuitGroups, hiddenLogical, mapRoutes, mapLineOpts, mapAllArcLines])
 
-  // Decorate DC links with live traffic each way when active; pass-through otherwise.
-  const dcLinksShown = useMemo(
+  // Map-level consolidated alarms across unfiltered links, external BGP stubs, and fleet devices.
+  const mapAlarms = useMemo(
     () =>
-      cableColorMode === 'live' && circuitLive && selectedSiteName
-        ? dcLinks.map((l) => ({
-            ...l,
-            live: { out: dirLive(l.cids, circuitLive, selectedSiteName), in: dirLive(l.cids, circuitLive, l.peerName) },
+      level === 'map' && capabilities.telemetryAvailable && sites
+        ? buildMapAlarms({
+            lines: mapAllArcLines,
+            circuitLive,
+            bgpStubs: bgpTelemetry.stubs,
+            sites,
+            deviceAlarms: fleetAlarms.alarms,
+          })
+        : [],
+    [level, capabilities.telemetryAvailable, sites, mapAllArcLines, circuitLive, bgpTelemetry.stubs, fleetAlarms.alarms],
+  )
+  const alarmFeedStatus = useMemo<TelemetryFeedStatus>(
+    () => ({
+      circuits: circuitTelemetryState.isError ? 'error' : circuitTelemetryState.isLoading ? 'loading' : 'ok',
+      bgp: bgpTelemetry.isError ? 'error' : bgpTelemetry.isLoading ? 'loading' : 'ok',
+      topology: logicalView.isError ? 'error' : logicalView.isLoading ? 'loading' : 'ok',
+      devices: fleetAlarms.isError ? 'error' : fleetAlarms.isLoading ? 'loading' : 'ok',
+      ...(capabilities.telemetryAvailable
+        ? {
+            outages: wanOutages.isError ? 'error' : wanOutages.isLoading ? 'loading' : 'ok',
+          }
+        : {}),
+      missingParts: missingTelemetryParts(
+        fleetAlarms.unavailable,
+        circuitTelemetryState.unavailable,
+        logicalView.unavailable,
+      ),
+    }),
+    [
+      fleetAlarms.unavailable,
+      circuitTelemetryState.unavailable,
+      logicalView.unavailable,
+      circuitTelemetryState.isError,
+      circuitTelemetryState.isLoading,
+      bgpTelemetry.isError,
+      bgpTelemetry.isLoading,
+      logicalView.isError,
+      logicalView.isLoading,
+      fleetAlarms.isError,
+      fleetAlarms.isLoading,
+      capabilities.telemetryAvailable,
+      wanOutages.isError,
+      wanOutages.isLoading,
+    ],
+  )
+  const [focusRequest, setFocusRequest] = useState<MapFocusRequest | null>(null)
+  const [detailOpenedFromAlarms, setDetailOpenedFromAlarms] = useState(false)
+  const [detailOpenedFromExternal, setDetailOpenedFromExternal] = useState(false)
+  const [hoveredExternalStubIds, setHoveredExternalStubIds] = useState<ReadonlySet<string>>(EMPTY_STUB_IDS)
+  // links sharing the spot the open link was picked from (Physical overlap picker); ephemeral, not in the store
+  const [overlapStackKeys, setOverlapStackKeys] = useState<string[] | null>(null)
+  useEffect(() => {
+    if (!selectedLinkKey || level !== 'map') setOverlapStackKeys(null)
+  }, [selectedLinkKey, level])
+  useEffect(() => {
+    setOverlapStackKeys(null)
+  }, [flags.logical, backend])
+  useEffect(() => {
+    if (!selectedLinkKey && !selectedBgpStubId) setDetailOpenedFromAlarms(false)
+    if (!selectedBgpStubId) setDetailOpenedFromExternal(false)
+  }, [selectedLinkKey, selectedBgpStubId])
+
+  const handleZoomAlarm = useCallback(
+    (alarm: MapAlarm, opts?: { inspect?: boolean }) => {
+      setOverlapStackKeys(null)
+      const inspect = Boolean(opts?.inspect)
+      const paddingRight = inspect ? 466 : 352
+      const focusPoint = (pt: [number, number] | null) => {
+        if (!pt) return
+        setFocusRequest((prev) => ({
+          seq: (prev?.seq ?? 0) + 1,
+          bounds: [pt, pt],
+          maxZoom: 8,
+          paddingLeft: leftOffset,
+          paddingRight,
+        }))
+      }
+      if (alarm.target.type === 'link') {
+        unhideLogicalLayers(alarm.target.requiredLayers)
+        const bounds = computeLinkBounds(alarm.target.paths)
+        if (bounds) {
+          setFocusRequest((prev) => ({
+            seq: (prev?.seq ?? 0) + 1,
+            bounds,
+            maxZoom: 11,
+            paddingLeft: leftOffset,
+            paddingRight,
           }))
-        : dcLinks,
-    [dcLinks, circuitLive, cableColorMode, selectedSiteName],
+        }
+        if (inspect) {
+          setDetailOpenedFromAlarms(true)
+          selectLinkKey(alarm.target.linkKey)
+        } else {
+          setFocusedAlarmId(alarm.id)
+        }
+        return
+      }
+      if (alarm.target.type === 'device') {
+        if (inspect) {
+          setFocusedAlarmId(null)
+          const resolved = resolveDeviceAlarmInspect(alarm.target, deviceIndex?.devices)
+          if (resolved.kind === 'device') focusDevice(resolved.target)
+          else zoomToSite(resolved.siteName)
+          return
+        }
+        focusPoint(alarm.target.latLng)
+        setFocusedAlarmId(alarm.id)
+        return
+      }
+      revealBgpCategory(alarm.target.category)
+      focusPoint(alarm.target.latLng)
+      if (inspect) {
+        setDetailOpenedFromExternal(false)
+        setDetailOpenedFromAlarms(true)
+        selectBgpStub(alarm.target.stubId)
+      } else {
+        setFocusedAlarmId(alarm.id)
+      }
+    },
+    [leftOffset, unhideLogicalLayers, revealBgpCategory, selectLinkKey, selectBgpStub, setFocusedAlarmId, deviceIndex, focusDevice, zoomToSite],
+  )
+  const handleInspectAlarm = useCallback(
+    (alarm: MapAlarm) => handleZoomAlarm(alarm, { inspect: true }),
+    [handleZoomAlarm],
+  )
+  const handleLocateReliabilityLink = useCallback(
+    (link: BackboneLinkReliability) => {
+      handleCloseStatus()
+      unhideLogicalLayers(['isis', 'physical'])
+      const match =
+        (link.cid ? mapAllArcLines.find((l) => l.cids.includes(link.cid!)) : undefined) ??
+        mapAllArcLines.find((l) => {
+          if (!l.edgeNodes) return false
+          const [a, b] = l.edgeNodes
+          const canonical = a < b ? `${a}~${b}` : `${b}~${a}`
+          return canonical === link.edgeId
+        }) ??
+        mapAllArcLines.find(
+          (l) =>
+            (l.siteA === link.siteA && l.siteZ === link.siteZ) ||
+            (l.siteA === link.siteZ && l.siteZ === link.siteA),
+        )
+      if (!match) return
+      const bounds = computeLinkBounds(match.paths.whole)
+      if (bounds) {
+        setFocusRequest((prev) => ({
+          seq: (prev?.seq ?? 0) + 1,
+          bounds,
+          maxZoom: 11,
+          paddingLeft: leftOffset,
+          paddingRight: 466,
+        }))
+      }
+      setDetailOpenedFromAlarms(false)
+      setOverlapStackKeys(null)
+      selectLinkKey(match.key)
+    },
+    [handleCloseStatus, unhideLogicalLayers, mapAllArcLines, leftOffset, selectLinkKey],
+  )
+  const handleZoomOutage = useCallback(
+    (record: WanOutageRecord) => {
+      setDownDashboardOpen(false)
+      const alarm = resolveWanOutageMapAlarm(record, mapAllArcLines, bgpTelemetry.stubs, sites ?? [])
+      if (!alarm) return
+      handleZoomAlarm(alarm)
+    },
+    [mapAllArcLines, bgpTelemetry.stubs, sites, handleZoomAlarm],
+  )
+  const handleInspectOutage = useCallback(
+    (record: WanOutageRecord) => {
+      setDownDashboardOpen(false)
+      const alarm = resolveWanOutageMapAlarm(record, mapAllArcLines, bgpTelemetry.stubs, sites ?? [])
+      if (!alarm) return
+      handleInspectAlarm(alarm)
+    },
+    [mapAllArcLines, bgpTelemetry.stubs, sites, handleInspectAlarm],
+  )
+  const rawFocusedLinkKey = focusedAlarmId?.startsWith('link:') ? focusedAlarmId.slice('link:'.length) : null
+  const focusedLinkKey = useMemo(
+    () => (level === 'map' ? resolveSelectedLinkKey(mapArcLines, rawFocusedLinkKey) : rawFocusedLinkKey),
+    [level, mapArcLines, rawFocusedLinkKey],
+  )
+  const resolvedFocusedAlarmId = useMemo(() => {
+    if (!focusedAlarmId || level !== 'map' || !rawFocusedLinkKey) return focusedAlarmId
+    const resolved = resolveSelectedLinkKey(mapAllArcLines, rawFocusedLinkKey)
+    return resolved ? `link:${resolved}` : focusedAlarmId
+  }, [focusedAlarmId, level, mapAllArcLines, rawFocusedLinkKey])
+  const focusedBgpStubId = focusedAlarmId?.startsWith('bgp:') ? focusedAlarmId.slice('bgp:'.length) : null
+
+  const prevBackendRef = useRef(backend)
+  useEffect(() => {
+    if (prevBackendRef.current === backend) return
+    prevBackendRef.current = backend
+    setFocusRequest(null)
+    setDetailOpenedFromAlarms(false)
+    setDetailOpenedFromExternal(false)
+    setHoveredExternalStubIds(EMPTY_STUB_IDS)
+    setStatusOpen(false)
+    setStatusIncludeDevices(false)
+    setStatusTab('live')
+    setDownDashboardOpen(false)
+  }, [backend])
+
+  const handleSelectMapBgpStub = useCallback(
+    (id: string | null) => {
+      setDetailOpenedFromAlarms(false)
+      setDetailOpenedFromExternal(false)
+      selectBgpStub(id)
+    },
+    [selectBgpStub],
   )
 
-  // In scene when at site/rack level.
-  const inScene = flags.inScene
+  const handleHoverExternalStubs = useCallback((ids: readonly string[]) => {
+    setHoveredExternalStubIds((prev) => {
+      if (ids.length === 0) return prev.size === 0 ? prev : EMPTY_STUB_IDS
+      return new Set(ids)
+    })
+  }, [])
+
+  const handleSelectExternalStub = useCallback(
+    (stubId: string) => {
+      const stub = bgpTelemetry.stubs.find((s) => s.id === stubId)
+      if (stub) revealBgpCategory(stub.category)
+      setDetailOpenedFromAlarms(false)
+      setDetailOpenedFromExternal(true)
+      setHoveredExternalStubIds(EMPTY_STUB_IDS)
+      selectBgpStub(stubId)
+    },
+    [bgpTelemetry.stubs, revealBgpCategory, selectBgpStub],
+  )
+
+  // Selected keys resolved to this view's lines (Physical `edge#cid` ↔ Logical `edge`), deduped, in pick order.
+  const selectedLinks = useMemo<readonly ArcLine[]>(() => {
+    if (!selectedLinkKeys.length || selectedBgpStubId || level !== 'map' || !sites) return NO_LINES
+    const out = resolveSelectedLines(mapArcLines, mapTrimmedLines, selectedLinkKeys)
+    return out.length ? out : NO_LINES
+  }, [level, selectedLinkKeys, selectedBgpStubId, sites, mapArcLines, mapTrimmedLines])
+  const selectedLink = selectedLinks.length === 1 ? selectedLinks[0]! : null
+  const resolvedLinkKeys = useMemo(() => selectedLinks.map((l) => l.key), [selectedLinks])
+  const handleSelectMapLink = useCallback(
+    (key: string | null, opts?: { additive?: boolean; overlapKeys?: readonly string[] | null }) => {
+      setDetailOpenedFromAlarms(false)
+      if (key && opts?.additive) {
+        setOverlapStackKeys(null)
+        setSelectedLinkKeys(toggleKey(resolvedLinkKeys, key))
+        return
+      }
+      setOverlapStackKeys(opts?.overlapKeys && opts.overlapKeys.length > 1 ? [...opts.overlapKeys] : null)
+      selectLinkKey(key)
+    },
+    [resolvedLinkKeys, setSelectedLinkKeys, selectLinkKey],
+  )
+  const handleRemoveLink = useCallback(
+    (key: string) => setSelectedLinkKeys(resolvedLinkKeys.filter((k) => k !== key)),
+    [resolvedLinkKeys, setSelectedLinkKeys],
+  )
+  // the stack re-read against current lines: links gone after a refetch drop out, a lone survivor hides the switcher
+  const overlapSiblings = useMemo(() => {
+    if (!overlapStackKeys || !selectedLink) return undefined
+    const byKey = new Map(mapArcLines.map((l) => [l.key, l]))
+    const siblings = overlapStackKeys.flatMap((k) => byKey.get(k) ?? [])
+    return siblings.length > 1 && siblings.some((s) => s.key === selectedLink.key) ? siblings : undefined
+  }, [overlapStackKeys, selectedLink, mapArcLines])
+
+  const mapOccluded = inScene || overlayOpen
+  const mapDetailDrawerOpen = selectedLinks.length > 0 || Boolean(selectedBgpStub)
+  const rightDock = resolveMapRightDock({
+    onMap: level === 'map',
+    telemetryAvailable: capabilities.telemetryAvailable,
+    drawerOpen: mapDetailDrawerOpen,
+    bgpVisible,
+    hasBgpStubs: bgpTelemetry.stubs.length > 0,
+  })
+  const showAlarmsPanel = rightDock === 'alarms'
+  const showBgpExternalPanel = rightDock === 'bgp-external'
+  const mapViewBarRightOffset = resolveMapViewBarRightOffset({
+    drawerOpen: mapDetailDrawerOpen,
+    showAlarmsPanel,
+    alarmsPanelOpen,
+    hasAlarms: mapAlarms.length > 0,
+    showBgpExternalPanel,
+    bgpExternalPanelOpen,
+  })
+
+  useEffect(() => {
+    if (!showBgpExternalPanel || level !== 'map' || selectedBgpStubId) {
+      setHoveredExternalStubIds((prev) => (prev.size === 0 ? prev : EMPTY_STUB_IDS))
+    }
+  }, [showBgpExternalPanel, level, selectedBgpStubId])
+
+  const sourceSwitchCompact = viewportWidth < 1380
+  const leftSearchClearance = leftOffset + (authEnabled && authUser ? userMenuWidth || 280 : 230)
+  const rightSearchClearance = resolveSearchRightClearance({
+    level,
+    logical: flags.logical,
+    floorEditing,
+    logicalEditing,
+    hasSelectedDevice: Boolean(selectedDeviceId),
+    hasSiteDetailDrawer: Boolean(selectedLinkKey || selectedBgpStubId),
+    sourceSwitchWidth: sourceSwitchVisible(backend, infrahubUp)
+      ? SOURCE_SWITCH_WIDTH[sourceSwitchCompact ? 'compact' : 'full']
+      : undefined,
+  })
+  const deviceSearchLayout = useMemo(
+    () =>
+      computeDeviceSearchLayout({
+        viewportWidth,
+        leftClearance: leftSearchClearance,
+        rightClearance: rightSearchClearance,
+      }),
+    [viewportWidth, leftSearchClearance, rightSearchClearance],
+  )
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', background: '#fafbfc' }}>
       {/* Leaflet world map — always mounted so its state survives scene visits.
-          Hidden (visibility, not just pointer-events) when logical view is active
-          at map level because R3F sets pointer-events:auto on its own elements. */}
+          Hidden (visibility + paused CSS animations + memo freeze) whenever occluded by
+          a site/rack scene or a fullscreen overlay (StatusPage / WanDownDashboard). */}
       <div
+        className={mapOccluded ? 'net3d-map-hidden' : undefined}
         style={{
           position: 'absolute',
           inset: 0,
           zIndex: 1,
-          opacity: inScene ? 0 : 1,
-          visibility: inScene ? 'hidden' : 'visible',
+          opacity: mapOccluded ? 0 : 1,
+          visibility: mapOccluded ? 'hidden' : 'visible',
           transition: 'opacity 400ms ease',
-          pointerEvents: inScene ? 'none' : 'auto',
+          pointerEvents: mapOccluded ? 'none' : 'auto',
         }}
       >
         {sites && (
@@ -333,282 +758,284 @@ export function App() {
             sites={sites}
             circuitGroups={circuitGroups ?? []}
             circuitLive={circuitLive}
+            liveHidden={liveHidden}
+            circuitRoutes={circuitRoutes}
             onSiteSelect={zoomToSite}
-            logical={flags.logicalMap}
-            graph={logicalView.data?.graph ?? null}
+            logical={flags.logical}
+            // off the map logicalView holds the site's graph: the hidden map keeps plain circuits
+            graph={mapDrawGraph}
             hidden={hiddenLogical}
+            mapHidden={mapOccluded}
+            metricShown={metricShown}
+            reliabilityShown={capabilities.telemetryAvailable && reliabilityShown}
+            reliabilityLinks={capabilities.telemetryAvailable ? linkReliability.data?.links : undefined}
+            reliabilityWindow={reliabilityWindow}
+            bgpStubs={visibleBgpStubs}
+            bgpVisible={bgpVisible}
+            selectedBgpStubId={selectedBgpStubId}
+            focusedBgpStubId={focusedBgpStubId}
+            onSelectBgpStub={handleSelectMapBgpStub}
+            selectedLinkKeys={resolvedLinkKeys}
+            focusedLinkKey={focusedLinkKey}
+            onSelectLinkKey={handleSelectMapLink}
+            onClearFocus={() => setFocusedAlarmId(null)}
+            alarmsPanelOpen={showAlarmsPanel && alarmsPanelOpen && mapAlarms.length > 0}
+            bgpPanelOpen={showBgpExternalPanel && bgpExternalPanelOpen}
+            externalHighlightedStubIds={hoveredExternalStubIds}
+            focusRequest={focusRequest}
+            arcLines={mapArcLines}
           />
         )}
       </div>
 
-      {/* 3D scene layer for site + rack levels.
-          visibility (not just pointer-events) must toggle: R3F sets
-          pointer-events:auto on its own elements, which defeats inheritance
-          and would swallow the map's mouse input. Hidden elements are
-          excluded from hit-testing regardless of children's styles. */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 2,
-          opacity: inScene ? 1 : 0,
-          visibility: inScene ? 'visible' : 'hidden',
-          transition: inScene
-            ? 'opacity 400ms ease, visibility 0s'
-            : 'opacity 400ms ease, visibility 0s 400ms',
-          pointerEvents: inScene ? 'auto' : 'none',
-        }}
-      >
-        {inScene && !flags.siteDiagram && (
-          <SceneErrorBoundary>
-            <Suspense fallback={null}>
-              <LazySiteScene
-                level={level}
-                selectedSiteName={selectedSiteName}
-                siteDetail={siteDetail}
-                lldpSegments={lldpSegments}
-                onRackClick={zoomToRack}
-                highlightedRoles={sceneRoles}
-                powerVisible={powerVisible}
-                heatmap={heatmap}
-                powerChainRackIds={powerChain?.rackIds ?? null}
-                selectedPowerSource={selectedPowerSource}
-                onPanelClick={onPanelClick}
-                dcLinks={dcLinksShown}
-                dcLinksVisible={dcLinksVisible}
-                selectedRack={selectedRack}
-                selectedPlacement={selectedPlacement}
-                napalmAvailable={capabilities.napalmAvailable}
-                onDeviceClick={selectDevice}
-                selectedDeviceId={selectedDeviceId}
-                siteSubnets={siteSubnets}
-                cableLive={cableLive}
-              />
-            </Suspense>
-          </SceneErrorBoundary>
-        )}
-        {flags.siteDiagram && (
-          <SceneErrorBoundary>
-            <Suspense fallback={null}>
-              <LazySiteDiagram
-                key={selectedSiteName}
-                siteName={selectedSiteName ?? ''}
-                graph={logicalView.data?.graph ?? null}
-                racks={siteDetail?.racks}
-                telemetry={telemetry}
-                hidden={hiddenLogical}
-                selectedDeviceId={selectedDeviceId}
-                insets={{
-                  top: 280, // LogicalLayers panel (top-right corner) height + DeviceSearch
-                  right: 16, // minimal margin (panel covers top-right, not full height)
-                  bottom: 16,
-                  left: leftOffset + 8, // sites menu + gap
-                }}
-                onSelectDevice={selectDevice}
-                onSelectSite={zoomToSite}
-              />
-            </Suspense>
-          </SceneErrorBoundary>
-        )}
-      </div>
+      {/* Site / Rack workspace (lazy chunk so site-only models, legends, and telemetry stay off cold map boot) */}
+      {inScene && (
+        <Suspense fallback={null}>
+          <LazySiteWorkspace
+            sites={sites}
+            circuitGroups={circuitGroups}
+            circuitLive={circuitLive}
+            bgpStubs={bgpTelemetry.stubs}
+            deviceIndex={deviceIndex}
+            capabilities={capabilities}
+            layoutCanEdit={layoutCanEdit}
+            layoutCanSave={layoutCanSave}
+            leftOffset={leftOffset}
+            authHudOffset={authHudOffset}
+            statusOpen={statusOpen}
+          />
+        </Suspense>
+      )}
 
       {/* Sites menu (left edge): all sites grouped by region, one click from any level. */}
-      {sites && <SitesMenu sites={sites} />}
+      {sites && <SitesMenu sites={sites} canSaveLayout={layoutCanSave} />}
 
-      <div style={{ ...hudStyle, left: leftOffset, pointerEvents: 'none' }}>
+      <UserMenu
+        leftOffset={leftOffset}
+        canSaveLayout={layoutCanSave}
+        compact={viewportWidth < 1380}
+        onWidthChange={setUserMenuWidth}
+      />
+
+      <div style={{ ...hudStyle, top: 16 + authHudOffset, left: leftOffset, pointerEvents: 'none' }}>
         <strong style={{ color: '#1e293b' }}>net3d</strong>
         <span style={{ marginLeft: 8, color: liveUpdateStatus === 'live' ? '#15803d' : '#64748b' }}>
           data: {liveUpdateStatus}
         </span>
+        <HelpControl level={level} ctx={helpCtx} editing={floorEditing || logicalEditing} />
         <div>
           {isLoading && 'loading sites…'}
           {error && (
-            <span style={{ color: '#b91c1c' }}>⚠ {connectionErrorMessage(error)}</span>
+            <span style={{ color: '#b91c1c' }}>
+              {/* The store says `netbox` on an Infrahub-only install served at /api: trust the server there. */}
+              ⚠ {connectionErrorMessage(error, backend === 'infrahub' ? 'infrahub' : capabilities.backend)}
+            </span>
           )}
           {sites &&
             level === 'map' &&
             `${sites.length} sites — ${sites.filter((s) => s.latitude !== null).length} on map — ${circuitGroups?.length ?? 0} DC links`}
-          {level !== 'map' && selectedSiteName && (
-            <div style={{ pointerEvents: 'auto' }}>
-              <SiteStatus siteName={selectedSiteName} loading={siteLoading} fetching={siteFetching} error={siteError} rackCount={siteDetail?.racks.length} onRetry={() => void retrySite()} />
-              {level === 'rack' && selectedRack && ` / ${selectedRack.name}`}
-            </div>
-          )}
-          {level !== 'map' && <LldpHud discovery={lldp} undocumentedLinks={lldpSegments.length} />}
         </div>
       </div>
 
-      {/* Source-of-truth switch — shown on the map (switching resets to the map anyway).
-          Top-right is free here; the in-scene legends occupy it only at site/rack level.
-          Show even in logical mode since setBackend already resets viewMode to physical. */}
-      {level === 'map' && <BackendSwitcher />}
+      {/* Top right at map level: the source switch (when both sources answer), then the Status pill; opens full-screen StatusPage overlay on click. */}
+      {level === 'map' && (
+        <div
+          style={{ position: 'absolute', top: 16, right: 16, zIndex: 20, display: 'flex', alignItems: 'center', gap: 8 }}
+        >
+          <SourceSwitch compact={sourceSwitchCompact} />
+          <StatusButton
+            summary={statusSummaryQuery.data}
+            isLoading={statusSummaryQuery.isLoading}
+            isError={statusSummaryQuery.isError}
+            onOpen={() => {
+              setDownDashboardOpen(false)
+              setStatusIncludeDevices(false)
+              setStatusTab('live')
+              setStatusOpen(true)
+            }}
+          />
+        </div>
+      )}
+      {statusOpen && !downDashboardOpen && (
+        <Suspense fallback={null}>
+          <LazyStatusPage
+            status={systemStatusQuery.data}
+            isLoading={systemStatusQuery.isLoading}
+            isFetching={systemStatusQuery.isFetching}
+            isError={systemStatusQuery.isError}
+            autoRefresh={statusAutoRefresh}
+            onToggleAutoRefresh={handleToggleStatusAutoRefresh}
+            onRefresh={handleRefreshStatus}
+            onClose={handleCloseStatus}
+            onFocusDevice={handleFocusStatusDevice}
+            onTabChange={handleStatusTabChange}
+            reliability={linkReliability.data}
+            reliabilityLoading={linkReliability.isLoading}
+            reliabilityWindow={reliabilityWindow}
+            onReliabilityWindowChange={setReliabilityWindow}
+            onLocateLink={handleLocateReliabilityLink}
+          />
+        </Suspense>
+      )}
+      {downDashboardOpen && !statusOpen && capabilities.telemetryAvailable && (
+        <Suspense fallback={null}>
+          <LazyWanDownDashboard
+            data={wanOutages.data}
+            isLoading={wanOutages.isLoading}
+            isError={wanOutages.isError}
+            onRefresh={wanOutages.refetch}
+            onClose={handleCloseDownDashboard}
+            onZoomOutage={handleZoomOutage}
+            onInspectOutage={handleInspectOutage}
+          />
+        </Suspense>
+      )}
 
       {/* Global device finder — persistent (top-center) so any device is reachable
           from any level. Selecting one stages a zoom to its rack. */}
       <DeviceSearch
-        devices={deviceIndex?.devices ?? []}
+        devices={deviceIndex?.devices ?? EMPTY_DEVICES}
         indexedSites={deviceIndex?.indexedSites ?? 0}
         totalSites={deviceIndex?.totalSites ?? 0}
         prewarmEnabled={deviceIndex?.prewarmEnabled ?? false}
         isLoading={deviceIndexLoading}
         isError={deviceIndexError}
-        onSelect={(e) => focusDevice({ siteName: e.siteName, rackId: e.rackId, deviceId: e.id })}
+        onSelect={handleSelectSearchDevice}
+        layout={deviceSearchLayout}
       />
 
-      {selectedDevice && (
-        <DevicePanel
-          device={selectedDevice}
-          cables={siteDetail?.cables ?? []}
-          rack={selectedDeviceRack}
-          napalmAvailable={capabilities.napalmAvailable}
-          telemetry={telemetry?.devices[selectedDevice.name]}
-          onClose={() => selectDevice(null)}
-        />
+      {selectedBgpStub && (
+        <Suspense fallback={null}>
+          <LazyBgpDetailPanel
+            topOffset={MAP_RIGHT_DRAWER_TOP}
+            stub={selectedBgpStub}
+            historyAvailable={capabilities.historyAvailable}
+            backLabel={
+              detailOpenedFromAlarms
+                ? '← Alarms'
+                : detailOpenedFromExternal
+                  ? '← External'
+                  : undefined
+            }
+            onClose={handleCloseBgpStub}
+            sessionsOverride={bgpStubSessions.sessions}
+            sessionsSource={bgpStubSessions.source}
+            napalmLoading={bgpStubSessions.isLoading}
+            napalmError={bgpStubSessions.isError}
+            onRefreshNapalm={bgpStubSessions.refetch}
+          />
+        </Suspense>
       )}
 
-      {/* View mode switch (Physical | Logical) — shown via flags.viewSwitch. */}
-      {flags.viewSwitch && (
-        <ViewModeSwitch
-          available={flags.viewSwitch}
-          viewMode={viewMode}
-          level={level}
-          leftOffset={leftOffset}
-          inEditMode={editModeActive}
-          onSwitch={setViewMode}
-          onMouseEnter={() => {
-            // Preload the chunk for the mode we're switching TO
-            if (chunkForSwitchHover(viewMode) === 'diagram') preloadSiteDiagram()
-            else preloadSiteScene()
-          }}
-        />
+      {selectedLink && (
+        <Suspense fallback={null}>
+          <LazyLinkDetailPanel
+            topOffset={MAP_RIGHT_DRAWER_TOP}
+            line={selectedLink}
+            live={circuitLive}
+            historyAvailable={capabilities.historyAvailable}
+            reliabilityLinks={capabilities.telemetryAvailable ? linkReliability.data?.links : undefined}
+            reliabilityWindow={reliabilityWindow}
+            onReliabilityWindowChange={setReliabilityWindow}
+            backLabel={detailOpenedFromAlarms ? '← Alarms' : undefined}
+            onClose={handleCloseLink}
+            overlapSiblings={overlapSiblings}
+            onSelectSibling={selectLinkKey}
+          />
+        </Suspense>
       )}
 
-      {sites && flags.siteSearch && !selectedDevice && (
+      {selectedLinks.length >= 2 && (
+        <Suspense fallback={null}>
+          <LazyMultiLinkPanel
+            topOffset={MAP_RIGHT_DRAWER_TOP}
+            lines={selectedLinks}
+            live={circuitLive}
+            onInspect={selectLinkKey}
+            onRemove={handleRemoveLink}
+            onClear={handleCloseLink}
+          />
+        </Suspense>
+      )}
+
+      {sites && flags.siteSearch && (
         <SiteSearch sites={sites} onSelect={zoomToSite} />
       )}
 
-      {/* Logical layers panel — shown when logical view is active.
-          At map level: always shown (passes empty layers when backbone not loaded).
-          At site level: shown once logicalView.data is available. */}
-      {flags.logicalLayers && (level === 'map' || logicalView.data) && (
-        <LogicalLayers
-          level={level}
+      {showAlarmsPanel && (
+        <MapAlarmsPanel
+          alarms={mapAlarms}
+          feedStatus={alarmFeedStatus}
+          open={alarmsPanelOpen}
+          onToggleOpen={toggleAlarmsPanel}
+          focusedAlarmId={resolvedFocusedAlarmId}
+          onZoomAlarm={handleZoomAlarm}
+          onInspectAlarm={handleInspectAlarm}
+          wanOutages={wanOutages.data}
+          onOpenDownDashboard={handleOpenDownDashboard}
+          onZoomOutage={handleZoomOutage}
+          onInspectOutage={handleInspectOutage}
+        />
+      )}
+
+      {showBgpExternalPanel && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 98,
+            right: 16,
+            bottom: 16,
+            zIndex: 25,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-end',
+            pointerEvents: 'none',
+          }}
+        >
+          <Suspense fallback={null}>
+            <LazyBgpExternalPanel
+              stubs={bgpTelemetry.stubs}
+              liveSamples={bgpLiveSamples}
+              historyAvailable={capabilities.historyAvailable}
+              open={bgpExternalPanelOpen}
+              onToggleOpen={toggleBgpExternalPanel}
+              onHoverStubs={handleHoverExternalStubs}
+              onSelectStub={handleSelectExternalStub}
+            />
+          </Suspense>
+        </div>
+      )}
+
+      {/* Map-level view toolbar; site level owns its own inside LazySiteWorkspace. */}
+      {level === 'map' && (
+        <MapViewBar
+          leftOffset={leftOffset}
+          topOffset={authHudOffset}
+          rightOffset={mapViewBarRightOffset}
+          viewSwitch={flags.viewSwitch}
+          viewMode={viewMode}
+          onSwitchView={setViewMode}
+          onViewHover={() => {
+            if (chunkForSwitchHover(viewMode) === 'diagram') void preloadSiteDiagram()
+            else void preloadSiteScene()
+          }}
+          telemetry={flags.logicalLayers}
+          linkMode={linkModeOf({ liveHidden, metricShown, reliabilityShown })}
+          onLinkMode={setLinkMode}
+          reliabilityWindow={reliabilityWindow}
+          onReliabilityWindow={setReliabilityWindow}
           layers={logicalView.data?.layers ?? []}
           hidden={hiddenLogical}
-          onToggle={toggleHiddenLogical}
-          hasLive={flags.siteDiagram && logicalView.live.hasLive}
+          onToggleLayer={toggleHiddenLogical}
+          hasBgp={bgpTelemetry.hasBgp}
+          bgpVisible={bgpVisible}
+          onToggleBgp={toggleBgpVisible}
+          hiddenBgpCategories={hiddenBgpCategories}
+          onToggleBgpCategories={toggleBgpCategories}
+          scrubActiveCount={bgpTelemetry.scrubActiveCount}
           isError={logicalView.isError}
+          inspectorOpen={mapDetailDrawerOpen}
         />
-      )}
-
-      {/* Unified Layers control (top-right): single-select "Color by" + overlay
-          toggles. Role list is scoped to the rack(s) in view; the specs gradient
-          stays site-wide. Hidden while a device is selected — the 380px DevicePanel
-          occupies the same corner. Hidden when logical view is active. */}
-      {flags.layersPanel && siteDetail && (
-        <LayersPanel
-          level={level}
-          racks={level === 'rack' && selectedRack ? [selectedRack] : siteDetail.racks}
-          metricRacks={siteDetail.racks}
-          colorMode={colorMode}
-          onColorMode={setColorMode}
-          highlightedRoles={highlightedRoles}
-          onToggleRole={toggleHighlightedRole}
-          onClearRoles={clearHighlightedRoles}
-          specsMetric={specsHeatmapMetric}
-          onSpecsMetric={setSpecsMetric}
-          hiddenStatuses={hiddenStatuses}
-          onToggleHiddenStatus={toggleHiddenStatus}
-          subnets={siteSubnets}
-          cableColorMode={cableColorMode}
-          onCableColorMode={setCableColorMode}
-          powerVisible={powerVisible}
-          onTogglePower={togglePower}
-          connectivityVisible={connectivityVisible}
-          onToggleConnectivity={toggleConnectivity}
-          dcLinksVisible={dcLinksVisible}
-          onToggleDcLinks={toggleDcLinks}
-          ipLabelsVisible={ipLabelsVisible}
-          onToggleIpLabels={toggleIpLabels}
-          telemetryAvailable={capabilities.telemetryAvailable}
-        />
-      )}
-
-      {flags.powerLegend && powerVisible && siteDetail && (
-        <PowerLegend
-          racks={siteDetail.racks}
-          power={siteDetail.power}
-          cables={siteDetail.cables}
-          chain={
-            powerChain && selectedPowerSource
-              ? {
-                  sourceName: selectedPowerSource.name,
-                  rackCount: powerChain.rackIds.size,
-                  deviceCount: powerChain.deviceNames.size,
-                }
-              : null
-          }
-          onClearChain={() => setPowerSource(null)}
-        />
-      )}
-
-      {/* Floor-plan editor toolbar (site level only; self-hides unless the server
-          allows edits). Gets the current placements so entering edit seeds the
-          working copy from whatever is on screen (auto-layout or saved layout).
-          Hidden when logical view is active. */}
-      {flags.editToolbar && selectedSiteName && siteDetail && (
-        <EditToolbar
-          siteName={selectedSiteName}
-          placements={placements}
-          rooms={savedLayout?.rooms ?? []}
-          floor={savedLayout?.floor ?? null}
-        />
-      )}
-
-      {level !== 'map' && (
-        <button
-          onClick={() => {
-            // Guard against silently dropping unsaved layout edits on navigate-away
-            // (only when saving is possible; sandbox edits are ephemeral by design).
-            if (editModeActive && editDirty && layoutCanSave && !window.confirm('Discard unsaved layout changes?')) return
-            level === 'rack' && selectedSiteName ? zoomToSite(selectedSiteName) : zoomToMap()
-          }}
-          style={{
-            ...hudStyle,
-            top: 56,
-            left: leftOffset,
-            background: '#ffffff',
-            color: '#1e293b',
-            border: '1px solid #cbd5e1',
-            borderRadius: 6,
-            padding: '6px 12px',
-            cursor: 'pointer',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-          }}
-        >
-          {level === 'rack' ? '← site' : '← map'}
-        </button>
-      )}
-
-      {level === 'rack' && (
-        <button
-          onClick={toggleRackView}
-          title="flip the rack camera between the device faces (front) and the cabling (rear)"
-          style={{
-            ...hudStyle,
-            top: 96,
-            left: leftOffset,
-            background: rackView === 'rear' ? '#0891b2' : '#ffffff',
-            color: rackView === 'rear' ? '#ffffff' : '#1e293b',
-            border: '1px solid #cbd5e1',
-            borderRadius: 6,
-            padding: '6px 12px',
-            cursor: 'pointer',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-          }}
-        >
-          {rackView === 'rear' ? '⟲ rear view' : '⟳ front view'}
-        </button>
       )}
     </div>
   )

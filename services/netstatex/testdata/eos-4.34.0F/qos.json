@@ -1,0 +1,222 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662183225931348",
+      "prefix": {
+        "elem": [
+          {
+            "name": "qos"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "interface-id": "Ethernet1"
+            }
+          },
+          {
+            "name": "output"
+          },
+          {
+            "name": "queues"
+          },
+          {
+            "name": "queue",
+            "key": {
+              "name": "Ethernet1-0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet1-0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queue-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transmit-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transmit-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662183226103027",
+      "prefix": {
+        "elem": [
+          {
+            "name": "qos"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "interface-id": "Ethernet1"
+            }
+          },
+          {
+            "name": "output"
+          },
+          {
+            "name": "queues"
+          },
+          {
+            "name": "queue",
+            "key": {
+              "name": "Ethernet1-1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet1-1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queue-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "UC"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transmit-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "transmit-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  }
+]

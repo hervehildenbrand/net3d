@@ -1,0 +1,103 @@
+# NetStateX example configuration. Addresses here are RFC 5737 documentation placeholders: point them
+# at your own targets, or keep the real values in an uncommitted config.
+server:
+  listen: "127.0.0.1:8080"
+  # tls:                          # terminate TLS here instead of in a proxy
+  #   cert_file: /etc/netstatex/api.pem
+  #   key_file: /etc/netstatex/api-key.pem
+  # auth:                         # require Authorization: Bearer <token> on all but /ready
+  #   bearer_token_env: NETSTATEX_API_TOKEN
+  # websocket_origins: ["dash.example.net"]  # browser origins allowed on the stream besides the request host
+
+telemetry:
+  interface_sample_interval: 1s
+  lldp_sample_interval: 30s
+  # bgp_sample_interval: 30s
+  stale_after: 5s
+  lldp_removed_retention: 10m
+  encoding: json_ietf
+  # domains:                      # fleet-wide domain defaults (unsupported domains are skipped per platform)
+  #   bgp:
+  #     enabled: true             # opt-in on openconfig, arista-eos, cisco-iosxr, juniper-junos, juniper-junos-evo
+  #   resources:
+  #     sample_interval: 30s      # CPU and memory polling interval
+  #   ntp:
+  #     sample_interval: 60s      # NTP synchronization and peer/server polling interval
+  #   alarms:
+  #     enabled: false            # opt-in (defaultOn: false) on EOS; default-on elsewhere (`ON_CHANGE` on EOS/IOS-XR/Junos/EVO; `SAMPLE` 30s on openconfig)
+  #   qos:
+  #     enabled: true             # opt-in (default: false); output queue drops/WRED/ECN and PFC (unsupported on juniper-junos-acx)
+  #     sample_interval: 30s
+  #   pipeline:
+  #     enabled: true             # opt-in (default: false); ASIC/NPU pipeline drops/errors and hardware table utilization (unsupported on juniper-junos-acx)
+  #     sample_interval: 30s
+  #   forwarding:
+  #     enabled: true             # opt-in (default: false); VRF inventory, AFT sync, route/next-hop summaries, FIB anomalies (all platforms)
+  #     sample_interval: 60s
+  #   ospf:
+  #     enabled: true             # default-on on cisco-iosxr; opt-in on arista-eos (eos_native), juniper-junos, juniper-junos-evo
+  #   evpn:
+  #     enabled: true             # opt-in (default: false, arista-eos ON_CHANGE); EVIs, VNI counts, MAC/IP/route totals, ESIs
+  #   vxlan:
+  #     enabled: true             # opt-in (default: false, arista-eos ON_CHANGE); VTI tunnel state, deduplicated L2/L3 VNIs, remote VTEPs
+
+logging:
+  level: info
+  format: text
+
+api:
+  rest: true
+  websocket: true
+  prometheus: true
+
+devices:
+  - name: lab-arista
+    address: 192.0.2.10
+    port: 6030
+    platform: arista-eos
+    auth:
+      username: netstatex
+      password_env: NETSTATEX_LAB_ARISTA_PASSWORD
+    tls:
+      enabled: true           # false only for a lab device with a plaintext gNMI transport
+      ca_file: /etc/netstatex/ca.pem  # or skip_verify: true, labs only
+    # domains:                  # per-device domain overrides (strictly rejected if platform does not support the domain)
+    #   alarms:
+    #     enabled: true         # opt-in on EOS 4.34+ (EOS 4.28 rejects /system/alarms/alarm)
+
+  - name: lab-arista-2
+    address: 192.0.2.11
+    port: 6030
+    platform: arista-eos
+    auth:
+      username: netstatex
+      password_env: NETSTATEX_LAB_ARISTA_PASSWORD
+    tls:
+      enabled: true
+      ca_file: /etc/netstatex/ca.pem
+
+  # - name: lab-iosxr           # Cisco IOS XR (native optics temp/voltage, memory-summary, ip-ntp-oper)
+  #   address: 192.0.2.12
+  #   port: 9339
+  #   platform: cisco-iosxr
+  #   encoding: proto
+  #   auth:
+  #     username: netstatex
+  #     password_env: NETSTATEX_LAB_IOSXR_PASSWORD
+  #   tls:
+  #     enabled: true
+  #     ca_file: /etc/netstatex/lab-iosxr.pem  # IOS XR uses a self-signed certificate
+  #     server_name: ems.cisco.com
+
+  # - name: lab-junos           # Juniper Junos (use juniper-junos-evo for PTX/EVO, juniper-junos-acx for ACX)
+  #   address: 192.0.2.13
+  #   port: 32767
+  #   platform: juniper-junos
+  #   encoding: proto
+  #   # isis_lsdb: true           # opt-in IS-IS LSDB topology stream
+  #   auth:
+  #     username: netstatex
+  #     password_env: NETSTATEX_LAB_JUNOS_PASSWORD
+  #   tls:
+  #     enabled: true
+  #     ca_file: /etc/netstatex/ca.pem

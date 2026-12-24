@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { TtlCache } from '../src/cache'
 
 describe('TtlCache', () => {
@@ -370,5 +370,194 @@ describe('TtlCache stale-while-revalidate', () => {
     vi.advanceTimersByTime(1001)
     expect(await cache.getOrSet('k', 1000, fn)).toBe('v2')
     vi.useRealTimers()
+  })
+})
+
+describe('TtlCache sweepExpired', () => {
+  test('test_sweepExpired_dropsOldVolatileKeys_keepsFreshAndKeptKeys', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    cache.set('history:a', 1, 1_000)
+    cache.set('site:dc1', 2, 1_000)
+    cache.set('history:fresh', 3, 3_600_000)
+    cache.set('history:loading', 4, 1_000)
+    let release!: (v: number) => void
+    const pending = cache.refresh('history:loading', 1_000, () => new Promise<number>((r) => (release = r)))
+
+    vi.advanceTimersByTime(1_000 + 600_000 + 1)
+    const removed = cache.sweepExpired(600_000, (k) => k.startsWith('site:'))
+    expect(removed).toBe(1)
+    expect([...cache.keys()].sort()).toEqual(['history:fresh', 'history:loading', 'site:dc1'])
+    expect(cache.peek('site:dc1')).toBe(2)
+    expect(cache.peek('history:a')).toBeUndefined()
+
+    release(5)
+    await pending
+    vi.useRealTimers()
+  })
+})
+
+describe('TtlCache expire', () => {
+  test('test_expire_marksEntryStaleWhileKeepingPeekAndTriggeringSwrRefresh', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    const swr = { staleWhileRevalidate: true }
+    let calls = 0
+    const fn = async () => `v${++calls}`
+
+    expect(await cache.getOrSet('site:AMS1', 60_000, fn, swr)).toBe('v1')
+    cache.expire('site:AMS1')
+    // Value remains readable via peek() (no blanking)
+    expect(cache.peek('site:AMS1')).toBe('v1')
+    // SWR serves stale immediately and triggers background refresh
+    expect(await cache.getOrSet('site:AMS1', 60_000, fn, swr)).toBe('v1')
+    await vi.runAllTimersAsync()
+    expect(await cache.getOrSet('site:AMS1', 60_000, fn, swr)).toBe('v2')
+    expect(calls).toBe(2)
+    vi.useRealTimers()
+  })
+})
+
+describe('TtlCache staleOnErrorMs', () => {
+  test('test_ttlCache_staleOnErrorMs_servesFreshWithoutRefreshing', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    let calls = 0
+    const fn = async () => `v${++calls}`
+    expect(await cache.getOrSet('k', 1_000, fn, { staleOnErrorMs: 6_000 })).toBe('v1')
+    expect(await cache.getOrSet('k', 1_000, fn, { staleOnErrorMs: 6_000 })).toBe('v1')
+    expect(calls).toBe(1)
+    vi.useRealTimers()
+  })
+
+  test('test_ttlCache_staleOnErrorMs_servesExpiredOnRejectionWithinWindow', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    let fail = false
+    const fn = async () => {
+      if (fail) throw new Error('upstream timeout')
+      return 'good-v1'
+    }
+
+    expect(await cache.getOrSet('k', 1_000, fn, { staleOnErrorMs: 6_000 })).toBe('good-v1')
+    vi.advanceTimersByTime(4_000) // 3_000ms past expiry (within 6_000ms window)
+    fail = true
+    expect(await cache.getOrSet('k', 1_000, fn, { staleOnErrorMs: 6_000 })).toBe('good-v1')
+    vi.useRealTimers()
+  })
+
+  test('test_ttlCache_staleOnErrorMs_throwsAfterWindowExpires', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    let fail = false
+    const fn = async () => {
+      if (fail) throw new Error('upstream down')
+      return 'good-v1'
+    }
+
+    expect(await cache.getOrSet('k', 1_000, fn, { staleOnErrorMs: 6_000 })).toBe('good-v1')
+    vi.advanceTimersByTime(7_001) // 6_001ms past expiry (beyond 6_000ms window)
+    fail = true
+    await expect(cache.getOrSet('k', 1_000, fn, { staleOnErrorMs: 6_000 })).rejects.toThrow('upstream down')
+    vi.useRealTimers()
+  })
+
+  test('test_ttlCache_staleOnErrorMs_throwsOnColdMissError', async () => {
+    const cache = new TtlCache()
+    await expect(
+      cache.getOrSet('cold', 1_000, async () => {
+        throw new Error('cold fail')
+      }, { staleOnErrorMs: 6_000 }),
+    ).rejects.toThrow('cold fail')
+  })
+
+  test('test_ttlCache_staleOnErrorMs_refreshes50ExpiredKeysConcurrentlyWithoutSwrCap', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    const keys = Array.from({ length: 55 }, (_, i) => `dev:${i}`)
+    for (const k of keys) cache.set(k, `${k}-old`, 1_000)
+    vi.advanceTimersByTime(2_000) // all 55 expired, within 6_000ms grace
+
+    let inFlight = 0
+    let maxInFlight = 0
+    const releases: Array<(fail?: boolean) => void> = []
+
+    const promises = keys.map((k, idx) =>
+      cache.getOrSet(
+        k,
+        1_000,
+        () =>
+          new Promise<string>((resolve, reject) => {
+            inFlight++
+            maxInFlight = Math.max(maxInFlight, inFlight)
+            releases.push((shouldFail) => {
+              inFlight--
+              if (shouldFail) reject(new Error(`boom-${idx}`))
+              else resolve(`${k}-fresh`)
+            })
+          }),
+        { staleOnErrorMs: 6_000 },
+      ),
+    )
+
+    // All 55 foreground refreshes must launch concurrently without being throttled by MAX_BACKGROUND_REFRESHES=2
+    expect(maxInFlight).toBe(55)
+    // Fail the first 5 and succeed the remaining 50
+    releases.forEach((rel, idx) => rel(idx < 5))
+    const results = await Promise.all(promises)
+    expect(results.slice(0, 5)).toEqual(keys.slice(0, 5).map((k) => `${k}-old`))
+    expect(results.slice(5)).toEqual(keys.slice(5).map((k) => `${k}-fresh`))
+    vi.useRealTimers()
+  })
+})
+
+describe('reading an expired entry', () => {
+  afterEach(() => vi.useRealTimers())
+
+  test('test_get_expiredEntry_keepsCopyForStaleOnErrorReaders', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    const boom = async () => { throw new Error('x') }
+    await cache.getOrSet('alarms', 1_000, async () => 'GOOD', { staleOnErrorMs: 45_000 })
+    vi.advanceTimersByTime(1_500)
+    expect(cache.get('alarms')).toBeUndefined()
+    await cache.getOrSet('alarms', 1_000, boom).catch(() => {}) // the Status page reads the same key without a grace
+    await expect(cache.getOrSet('alarms', 1_000, boom, { staleOnErrorMs: 45_000 })).resolves.toBe('GOOD')
+  })
+})
+
+describe('TtlCache failureTtlMs', () => {
+  afterEach(() => vi.useRealTimers())
+
+  test('test_getOrSet_failureTtl_doesNotCallAgainWithinWindow', async () => {
+    vi.useFakeTimers()
+    const cache = new TtlCache()
+    const error = new Error('NetBox down')
+    const load = vi.fn(async (): Promise<string> => { throw error })
+    const get = () => cache.getOrSet('sites', 1_000, load, { staleWhileRevalidate: true, failureTtlMs: 10_000 })
+    await expect(get()).rejects.toBe(error)
+    vi.advanceTimersByTime(9_999)
+    await expect(get()).rejects.toBe(error)
+    expect(load).toHaveBeenCalledTimes(1)
+    vi.advanceTimersByTime(1)
+    load.mockResolvedValueOnce('back')
+    await expect(get()).resolves.toBe('back')
+    expect(load).toHaveBeenCalledTimes(2)
+  })
+
+  test('test_getOrSet_failureTtl_valueLoadedMeanwhile_isServed', async () => {
+    const cache = new TtlCache()
+    const opts = { failureTtlMs: 10_000 }
+    await expect(cache.getOrSet('k', 1_000, async () => { throw new Error('x') }, opts)).rejects.toThrow('x')
+    await cache.refresh('k', 1_000, async () => 'prewarmed')
+    await expect(cache.getOrSet('k', 1_000, async () => 'unused', opts)).resolves.toBe('prewarmed')
+  })
+
+  test.each(['expire', 'delete'] as const)('test_%s_afterFailure_asksAgainAtOnce', async (invalidate) => {
+    const cache = new TtlCache()
+    const opts = { failureTtlMs: 10_000 }
+    await expect(cache.getOrSet('k', 1_000, async () => { throw new Error('x') }, opts)).rejects.toThrow('x')
+    cache[invalidate]('k')
+    await expect(cache.getOrSet('k', 1_000, async () => 'fresh', opts)).resolves.toBe('fresh')
   })
 })

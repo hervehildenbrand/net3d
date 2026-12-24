@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { labelBox, placeSlidingLabels, contrastText, wcagContrast, circlesClearOfBoxes, MARKER_RADIUS, type SlidingLabel, type LabelBox, type ObstacleBox } from './arcLabels'
+import { halfCandidates } from './arcHalves'
+import { labelBox, outwardLabel, placeSlidingLabels, stableRateBoxText, contrastText, wcagContrast, circlesClearOfBoxes, MARKER_RADIUS, type SlidingLabel, type LabelBox, type PlacementMemory } from './arcLabels'
 import { specsColor } from '../lib/specsHeatmap'
 import { theme } from '../theme'
 
@@ -137,6 +138,50 @@ describe('placeSlidingLabels', () => {
     const result = placeSlidingLabels(labels, [], blocked)
     expect(result.get('a')).toBe(1) // Takes second candidate
   })
+
+  it('test_placeArcLabels_digitWidthBoundaryFlip_keepsNeighborLabelPlaced', () => {
+    // "10 Mbps" and "10.1 Mbps" must reserve the same collision width so ".0"-stripping doesn't evict a neighbor
+    expect(labelBox('a', stableRateBoxText('10 Mbps'), 0, 0).w).toBe(
+      labelBox('a', stableRateBoxText('10.1 Mbps'), 0, 0).w,
+    )
+    const w = labelBox('a', stableRateBoxText('10 Mbps'), 0, 0).w
+    const poll1: SlidingLabel[] = [
+      { key: 'a', priority: 10_000_000, candidates: [labelBox('a', stableRateBoxText('10 Mbps'), 0, 0, 10_000_000)] },
+      { key: 'b', priority: 5_000_000, candidates: [labelBox('b', stableRateBoxText('5 Mbps'), w + 2, 0, 5_000_000)] },
+    ]
+    const p1 = placeSlidingLabels(poll1)
+    expect(p1.get('a')).toBe(0)
+    expect(p1.get('b')).toBe(0)
+
+    const poll2: SlidingLabel[] = [
+      { key: 'a', priority: 10_100_000, candidates: [labelBox('a', stableRateBoxText('10.1 Mbps'), 0, 0, 10_100_000)] },
+      { key: 'b', priority: 5_000_000, candidates: [labelBox('b', stableRateBoxText('5 Mbps'), w + 2, 0, 5_000_000)] },
+    ]
+    const p2 = placeSlidingLabels(poll2, [], [], { prevSlots: p1 })
+    expect(p2.get('a')).toBe(0)
+    expect(p2.get('b')).toBe(0)
+  })
+
+  it('test_placeArcLabels_lowBpsControlPlaneJitter_preservesStickySlot', () => {
+    // Two colliding low-bps labels (12 kbps vs 15 kbps): once 'a' is placed at slot 0, minor noise where 'b' ticks
+    // to 18 kbps must NOT evict 'a' or hop 'a' to another slot.
+    const poll1: SlidingLabel[] = [
+      { key: 'a', priority: 15_000, candidates: [box('a', 0, 0, 15_000), box('a', 100, 0, 15_000)] },
+      { key: 'b', priority: 12_000, candidates: [box('b', 0, 0, 12_000), box('b', 100, 0, 12_000)] },
+    ]
+    const p1 = placeSlidingLabels(poll1)
+    expect(p1.get('a')).toBe(0)
+    expect(p1.get('b')).toBe(1)
+
+    const poll2: SlidingLabel[] = [
+      { key: 'a', priority: 14_000, candidates: [box('a', 0, 0, 14_000), box('a', 100, 0, 14_000)] },
+      { key: 'b', priority: 18_000, candidates: [box('b', 0, 0, 18_000), box('b', 100, 0, 18_000)] },
+    ]
+    const mem: PlacementMemory = { prevSlots: p1 }
+    const p2 = placeSlidingLabels(poll2, [], [], mem)
+    expect(p2.get('a')).toBe(0)
+    expect(p2.get('b')).toBe(1)
+  })
 })
 
 describe('MARKER_RADIUS', () => {
@@ -173,5 +218,78 @@ describe('circlesClearOfBoxes', () => {
   it('test_circlesClearOfBoxes_no_boxes_all_kept', () => {
     const circles = [mkCircle('c1', 0, 0, 10), mkCircle('c2', 50, 50, 10)]
     expect(circlesClearOfBoxes(circles, []).size).toBe(2)
+  })
+})
+
+describe('outwardLabel', () => {
+  it('test_outwardLabel_lineRunsLeft_labelToTheRightAnchoredOnItsLeftEdge', () => {
+    expect(outwardLabel({ x: 100, y: 100 }, { x: 50, y: 100 })).toEqual({ dx: 14, dy: 0, tx: '0%', ty: '-50%' })
+  })
+
+  it('test_outwardLabel_lineRunsDownRight_labelUpLeftAnchoredOnItsBottomRight', () => {
+    const p = outwardLabel({ x: 0, y: 0 }, { x: 10, y: 10 })
+    expect(p.dx).toBeCloseTo(-9.9, 1)
+    expect(p.dy).toBeCloseTo(-9.9, 1)
+    expect([p.tx, p.ty]).toEqual(['-100%', '-100%'])
+  })
+
+  it('test_outwardLabel_noDirection_labelAbove', () => {
+    expect(outwardLabel({ x: 5, y: 5 }, { x: 5, y: 5 })).toEqual({ dx: 0, dy: -14, tx: '-50%', ty: '-100%' })
+  })
+})
+
+describe('lazy placeSlidingLabels on dense routes', () => {
+  it('test_arcLabelsProjection_dense4000PointRoute_projectsLazilyWhilePreservingExactPlacement', () => {
+    // 4000-point KMZ route -> first half is indices [0..2000], midpoint is 1000
+    const denseIndices = halfCandidates(0, 2000, 2000)
+    expect(denseIndices[0]).toBe(1000)
+
+    // Unobstructed: evaluates only 1 candidate instead of all 1,999 vertices
+    let projections = 0
+    const placed = placeSlidingLabels([
+      {
+        key: 'dense-kmz',
+        priority: 100,
+        candidates: [],
+        candidateCount: denseIndices.length,
+        getCandidate: (idx) => {
+          projections += 1
+          return labelBox('dense-kmz', '10 Gbps', denseIndices[idx]!, 100, 100)
+        },
+      },
+    ])
+    expect(placed.get('dense-kmz')).toBe(0)
+    expect(projections).toBe(1)
+
+    // Obstructed at midpoint: matches eager candidates identically without projecting tail vertices
+    const obstacle = [{ x: 1000, y: 100, r: 20 }]
+    const eager = placeSlidingLabels(
+      [
+        {
+          key: 'dense-kmz',
+          priority: 100,
+          candidates: denseIndices.map((v) => labelBox('dense-kmz', '10 Gbps', v, 100, 100)),
+        },
+      ],
+      obstacle,
+    )
+    let obstructedProjections = 0
+    const lazy = placeSlidingLabels(
+      [
+        {
+          key: 'dense-kmz',
+          priority: 100,
+          candidates: [],
+          candidateCount: denseIndices.length,
+          getCandidate: (idx) => {
+            obstructedProjections += 1
+            return labelBox('dense-kmz', '10 Gbps', denseIndices[idx]!, 100, 100)
+          },
+        },
+      ],
+      obstacle,
+    )
+    expect(lazy.get('dense-kmz')).toBe(eager.get('dense-kmz'))
+    expect(obstructedProjections).toBeLessThan(150)
   })
 })

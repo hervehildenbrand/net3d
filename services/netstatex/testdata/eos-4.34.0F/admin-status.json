@@ -1,0 +1,67 @@
+[
+ {
+  "update": {
+   "timestamp": "1788298539314116574",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539319134356",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

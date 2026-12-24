@@ -1,7 +1,7 @@
-import { useId, useMemo, useState } from 'react'
+import { memo, useId, useMemo, useState } from 'react'
 import type { Site } from '../hooks/useSites'
 
-export function SiteSearch({
+function SiteSearchInner({
   sites,
   onSelect,
 }: {
@@ -39,7 +39,7 @@ export function SiteSearch({
         width: 230,
         fontFamily: 'ui-monospace, monospace',
         fontSize: 12,
-        zIndex: 20,
+        zIndex: open ? 37 : 20,
       }}
     >
       <input
@@ -126,3 +126,5 @@ export function SiteSearch({
     </div>
   )
 }
+
+export const SiteSearch = memo(SiteSearchInner)

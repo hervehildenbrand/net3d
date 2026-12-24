@@ -1,0 +1,7628 @@
+[
+ {
+  "update": {
+   "timestamp": "1788435437161669384",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "HundredGigE0/0/1/0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "HundredGigE0/0/1/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "72"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437161749318",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "HundredGigE0/0/1/1"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "HundredGigE0/0/1/1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "71"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437161806827",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Loopback0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Loopback0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:softwareLoopback"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1500"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "73"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617476339742657"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437161867241",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Loopback100"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Loopback100"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:softwareLoopback"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1500"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Cisco-CALL-HOME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "89"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617476339831436"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437161927409",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Loopback64"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Loopback64"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:softwareLoopback"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1500"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "87"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617476339776140"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437161985004",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Loopback65"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Loopback65"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:softwareLoopback"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1500"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "88"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617476339796031"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162042974",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Loopback99"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Loopback99"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:softwareLoopback"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1500"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MGMT"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "74"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617476339818113"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162245338",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "MgmtEth0/RP0/CPU0/0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MgmtEth0/RP0/CPU0/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162308852",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "Null0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Null0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:other"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1500"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617403553198028"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162385743",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/0"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "39"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162447114",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/1"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "62"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162506773",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/10"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/10"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "53"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162564122",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/11"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/11"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-1.example.net #E1/45"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "52"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162638624",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/12"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/12"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "51"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162699096",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/13"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/13"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "50"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162754638",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/14"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/14"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-2.example.net/0/0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "49"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617504771848555"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162848851",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/15"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/15"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-3.example.net/0/1"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "48"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617504390246933"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162908038",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/16"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/16"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-4.example.net/1/25"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "47"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437162980185",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/17"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/17"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "46"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163039622",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/18"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/18"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "45"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163098444",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/19"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/19"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "44"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163157777",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/2"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "61"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163216620",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/20"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/20"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "43"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617504389067355"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163288439",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/21"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/21"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "42"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163346919",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/22"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/22"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "41"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163406420",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/23"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/23"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "40"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163464807",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/3"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-5.example.net #Te0/0/0/3 #1st link"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "60"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617504390408579"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163524834",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/4"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/4"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-5.example.net #Te0/0/0/4 #2nd link"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "59"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617504390447925"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163580898",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/5"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/5"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-6.example.net #Eth1/33"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "58"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163654176",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/6"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/6"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "9216"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-7.example.net #Te0/0/0/6"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "57"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "UP"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1780617504390342213"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163711408",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/7"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/7"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "56"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163766248",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/8"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/8"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "55"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163821403",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TenGigE0/0/0/9"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/9"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "54"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163876891",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/24"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/24"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "70"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163930160",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/25"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/25"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "69"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437163983776",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/26"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/26"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "68"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437164040819",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/27"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/27"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "67"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437164101193",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/28"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/28"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "66"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437164162649",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/29"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/29"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "65"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437164222521",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/30"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/30"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "64"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435437164283916",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/31"
+      }
+     },
+     {
+      "name": "state"
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TwentyFiveGigE0/0/0/31"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "iana-if-type:ethernetCsmacd"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "mtu"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1514"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "loopback-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "NONE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ifindex"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "63"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "admin-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oper-status"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "DOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "last-change"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "logical"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "management"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "cpu"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "counters"
+       },
+       {
+        "name": "carrier-transitions"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

@@ -2,6 +2,9 @@ import { createRoot } from 'react-dom/client'
 import { Component, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { App } from './App'
+import { AuthProvider } from './hooks/useAuth'
+import { AuthGate } from './components/AuthGate'
+import { installChunkReloadRecovery } from './scene/lazySiteScene'
 
 class TopLevelErrorBoundary extends Component<
   { children: ReactNode },
@@ -40,7 +43,13 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById('root')!).render(
   <TopLevelErrorBoundary>
     <QueryClientProvider client={queryClient}>
-      <App />
+      <AuthProvider>
+        <AuthGate>
+          <App />
+        </AuthGate>
+      </AuthProvider>
     </QueryClientProvider>
   </TopLevelErrorBoundary>,
 )
+
+installChunkReloadRecovery()

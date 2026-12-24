@@ -1,33 +1,8 @@
 import { useCallback } from 'react'
-import {
-  useQueries,
-  useQueryClient,
-  type QueryClient,
-  type UseQueryResult,
-} from '@tanstack/react-query'
-import type { LldpNeighbor } from '@net3d/shared'
-import { apiUrl } from '../lib/api'
-import type { Backend } from '../lib/api'
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { LldpNeighbor, SiteLldp } from '@net3d/shared'
+import { apiFetch, apiUrl, type Backend } from '../lib/api'
 import { useAppStore } from '../store/useAppStore'
-import type { SiteDevice } from './useSiteDetail'
-import { withLldpSlot } from '../lib/lldpSemaphore'
-
-export { LldpSemaphore, withLldpSlot } from '../lib/lldpSemaphore'
-
-export async function fetchLldp(
-  backend: Backend,
-  device: Pick<SiteDevice, 'id' | 'name'>,
-  signal: AbortSignal,
-): Promise<Record<string, LldpNeighbor[]>> {
-  return withLldpSlot(signal, async () => {
-    const res = await fetch(apiUrl(backend, `/devices/${device.id}/napalm/get_lldp_neighbors`), {
-      signal,
-    })
-    if (!res.ok) throw new Error(`lldp ${device.name}: HTTP ${res.status}`)
-    const body = await res.json()
-    return body.get_lldp_neighbors as Record<string, LldpNeighbor[]>
-  })
-}
 
 export interface LldpDiscovery {
   /** LLDP answers keyed by device NAME (matches cable terminations). */
@@ -42,86 +17,72 @@ export interface LldpDiscovery {
   retryFailed: () => Promise<void>
 }
 
-type LldpResult = Pick<
-  UseQueryResult<Record<string, LldpNeighbor[]>>,
-  'data' | 'isSuccess' | 'isError' | 'isFetching'
->
+/** A whole site's LLDP in one request; `retry` re-dials the devices that failed recently. */
+export async function fetchSiteLldp(
+  backend: Backend,
+  siteName: string,
+  rackId: string | null,
+  signal?: AbortSignal,
+  retry = false,
+): Promise<SiteLldp> {
+  const qs = new URLSearchParams()
+  if (rackId) qs.set('rack', rackId)
+  if (retry) qs.set('retry', '1')
+  const query = qs.size ? `?${qs}` : ''
+  const res = await apiFetch(apiUrl(backend, `/sites/${encodeURIComponent(siteName)}/lldp${query}`), { signal })
+  if (!res.ok) throw new Error(`lldp: HTTP ${res.status}`)
+  return res.json()
+}
 
-export function combineLldpResults(
-  devices: Pick<SiteDevice, 'id' | 'name'>[],
-  activeIds: Set<string>,
-  results: LldpResult[],
-): Omit<LldpDiscovery, 'retryFailed'> {
-  const byDevice: LldpDiscovery['byDevice'] = {}
-  const failedDeviceIds: string[] = []
-  let successful = 0
-  let pending = 0
-  results.forEach((result, i) => {
-    const device = devices[i]!
-    if (result.data) byDevice[device.name] = result.data
-    if (!activeIds.has(device.id)) return
-    if (result.isFetching) pending++
-    else if (result.isError) failedDeviceIds.push(device.id)
-    else if (result.isSuccess) successful++
-    else pending++
+export function siteLldpQueryOptions(backend: Backend, siteName: string, rackId: string | null) {
+  return queryOptions({
+    queryKey: ['lldp-site', backend, siteName, rackId] as const,
+    queryFn: ({ signal }) => fetchSiteLldp(backend, siteName, rackId, signal),
+    staleTime: 30_000,
+    // the server is still sweeping some devices through NAPALM: re-check until it's done
+    refetchInterval: (q) => (q.state.data?.pending.length ? 3_000 : false),
+    refetchIntervalInBackground: false,
+    retry: 2,
+    // entering/switching racks only adds that rack's devices: keep the site's answer on screen meanwhile
+    placeholderData: (prev, prevQuery) =>
+      prevQuery?.queryKey[1] === backend && prevQuery.queryKey[2] === siteName ? prev : undefined,
   })
-  const failed = failedDeviceIds.length
+}
+
+const NO_LLDP: LldpDiscovery['byDevice'] = {} // stable identity: consumers memoize on byDevice
+
+export function siteLldpToDiscovery(data: SiteLldp | undefined, isFetching: boolean): Omit<LldpDiscovery, 'retryFailed'> {
+  const total = data?.total ?? 0
+  const pending = data?.pending.length ?? 0
+  const failed = data?.failed.length ?? 0
   return {
-    byDevice,
-    completed: successful + failed,
-    total: activeIds.size,
-    successful,
+    byDevice: data?.devices ?? NO_LLDP,
+    completed: total - pending,
+    total,
+    successful: total - pending - failed,
     failed,
     pending,
-    failedDeviceIds,
-    discovering: pending > 0,
+    failedDeviceIds: data?.failed ?? [],
+    discovering: pending > 0 || (!data && isFetching),
   }
 }
 
-export async function retryFailedLldp(
-  queryClient: QueryClient,
-  backend: Backend,
-  failedDeviceIds: string[],
-): Promise<void> {
-  const failed = new Set(failedDeviceIds)
-  await queryClient.refetchQueries({
-    type: 'active',
-    predicate: ({ queryKey }) =>
-      queryKey[0] === 'napalm' &&
-      queryKey[1] === backend &&
-      typeof queryKey[2] === 'string' &&
-      failed.has(queryKey[2]) &&
-      queryKey[3] === 'get_lldp_neighbors',
-  })
-}
-
 /**
- * Pass ALL site devices; only those in `activeIds` actually fetch (entering a
- * rack activates its devices). Cached answers from previously visited racks
- * keep flowing into `byDevice`, so the site overlay accumulates.
+ * Site-wide LLDP for the cabling overlay: one request per site (the server answers from the
+ * collector where it can and sweeps the rest through NAPALM once for every viewer). `rackId`
+ * adds the selected rack's non-network devices, as rack view always did.
  */
-export function useLldpDiscovery(devices: SiteDevice[], activeIds: Set<string>): LldpDiscovery {
+export function useLldpDiscovery(siteName: string | null, rackId: string | null, enabled: boolean): LldpDiscovery {
   const backend = useAppStore((s) => s.backend)
   const queryClient = useQueryClient()
-  const combine = useCallback(
-    (results: UseQueryResult<Record<string, LldpNeighbor[]>>[]) =>
-      combineLldpResults(devices, activeIds, results),
-    [devices, activeIds],
-  )
-  const result = useQueries({
-    queries: devices.map((d) => ({
-      queryKey: ['napalm', backend, d.id, 'get_lldp_neighbors'],
-      queryFn: ({ signal }) => fetchLldp(backend, d, signal),
-      enabled: activeIds.has(d.id),
-      staleTime: 3_600_000,
-      retry: false,
-      gcTime: 3_600_000,
-    })),
-    combine,
+  const { data, isFetching } = useQuery({
+    ...siteLldpQueryOptions(backend, siteName ?? '', rackId),
+    enabled: enabled && !!siteName,
   })
-  const retryFailed = useCallback(
-    () => retryFailedLldp(queryClient, backend, result.failedDeviceIds),
-    [queryClient, backend, result.failedDeviceIds],
-  )
-  return { ...result, retryFailed }
+  const retryFailed = useCallback(async () => {
+    if (!siteName) return
+    await fetchSiteLldp(backend, siteName, rackId, undefined, true)
+    await queryClient.invalidateQueries({ queryKey: ['lldp-site', backend, siteName] })
+  }, [queryClient, backend, siteName, rackId])
+  return { ...siteLldpToDiscovery(data, isFetching), retryFailed }
 }

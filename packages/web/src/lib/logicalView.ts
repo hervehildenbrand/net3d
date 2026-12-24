@@ -7,10 +7,14 @@ import {
   baseInterface,
   circuitLinks,
   formatBps,
-  mapTelemetryToCables,
-  type CableLive,
+  formatDiscardRateCompact,
+  formatErrorRateCompact,
+  linkDirections,
+  sumDirs,
   type CircuitGroup,
   type CollectorTopology,
+  type DirLive,
+  type LinkDirs,
   type LogicalEdge,
   type LogicalGraph,
   type LogicalLayer,
@@ -22,7 +26,7 @@ import type { SiteRack, SiteDevice, SiteCable } from '../hooks/useSiteDetail'
 import type { Capabilities } from '../hooks/useCapabilities'
 import type { ViewLevel, ViewMode, CableColorMode, ColorMode } from '../store/useAppStore'
 import { theme } from '../theme'
-import { utilColor } from './liveTelemetry'
+import { DOWN_ALERT_COLOR, ERROR_ALERT_COLOR, formatPct, utilColor } from './liveColors'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -34,9 +38,12 @@ export interface ViewFlagsState {
   siteDetail: { racks: SiteRack[] } | null
   selectedDevice: { id: string } | null
   editModeActive: boolean
+  logicalEditActive: boolean
   cableColorMode: CableColorMode
   dcLinksVisible: boolean
   colorMode: ColorMode
+  /** Whether the user is allowed to view the physical global map (defaults to true). */
+  physicalMapAllowed?: boolean
 }
 
 export interface ViewFlags {
@@ -60,6 +67,8 @@ export interface ViewFlags {
   powerLegend: boolean
   /** Whether to show the edit toolbar (site level). */
   editToolbar: boolean
+  /** Whether to show the logical layout edit toolbar (site level logical). */
+  logicalEditToolbar: boolean
   /** Polling gates. */
   poll: {
     circuits: boolean
@@ -73,12 +82,39 @@ export interface EdgeLive {
   pct: number | null
   bps: number | null
   stale: boolean
+  /** True when any fresh monitored member is operationally DOWN / NOT_PRESENT (and not admin-down). */
+  down?: boolean
+  /** Combined active error rate (errors/sec) across fresh members, present only when > 0. */
+  errorRate?: number
+  /** Combined active discard rate (discards/sec) across fresh members, present only when > 0. */
+  discardRate?: number
+}
+
+/** Per-direction rates of a riser (out = leaving the node). */
+export interface RiserDirs {
+  out: DirLive
+  in: DirLive
+  stale: boolean
+  down?: boolean
+}
+
+/** Aggregated riser rates with per-spine breakdown. */
+export interface RiserLive extends RiserDirs {
+  perSpine: { edgeId: string; spineId: string; dirs: RiserDirs | null }[]
 }
 
 export interface EdgeStyle {
   color: string
   width: number
   dashed: boolean
+  /** True when any fresh monitored member is operationally DOWN / NOT_PRESENT (and not admin-down). */
+  down?: boolean
+  /** True when fresh members on this edge report active interface error rates (> 0/s). */
+  erroring?: boolean
+  /** Combined active error rate (errors/sec) across fresh members when erroring is true. */
+  errorRate?: number
+  /** Combined active discard rate (discards/sec) across fresh members when > 0. */
+  discardRate?: number
 }
 
 export type NodeClickAction =
@@ -93,15 +129,39 @@ export type NodeClickAction =
 /**
  * Whether the logical view is available and active.
  * Site: either capability suffices.
- * Map: telemetryAvailable only (NAPALM is never queried at map level).
+ * Map: telemetryAvailable only (NAPALM is never queried at map level), or forced when physicalMapAllowed is false.
  * Rack: always physical.
  */
-export function isLogicalActive(viewMode: ViewMode, level: ViewLevel, caps: Capabilities): boolean {
+export function isLogicalActive(
+  viewMode: ViewMode,
+  level: ViewLevel,
+  caps: Capabilities,
+  physicalMapAllowed = true,
+): boolean {
+  if (level === 'map' && !physicalMapAllowed) return true
   if (viewMode !== 'logical') return false
   if (level === 'rack') return false
   if (level === 'map') return caps.telemetryAvailable
   // site: either capability
   return caps.napalmAvailable || caps.telemetryAvailable
+}
+
+/** Effective rack cable coloring mode: defaults to 'live' when telemetry is available unless the user explicitly picked another mode. */
+export function effectiveRackCableMode(
+  mode: CableColorMode,
+  userSet: boolean,
+  telemetryAvailable: boolean,
+): CableColorMode {
+  return !userSet && telemetryAvailable ? 'live' : mode
+}
+
+/** Effective physical site cable coloring mode: defaults to 'live' when telemetry is available unless overridden. */
+export function effectiveSiteCableMode(
+  mode: CableColorMode,
+  userSet: boolean,
+  telemetryAvailable: boolean,
+): CableColorMode {
+  return !userSet && telemetryAvailable ? 'live' : mode
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -110,31 +170,33 @@ export function isLogicalActive(viewMode: ViewMode, level: ViewLevel, caps: Capa
 
 /**
  * Compute all visibility and polling decisions for App.tsx.
- * With viewMode === 'physical' or with the feature unavailable,
- * output matches today's behavior exactly.
+ * The world map is one view: with telemetry it draws the backbone layers in either mode,
+ * so the Physical | Logical switch only picks what a site opens.
  */
 export function viewFlags(state: ViewFlagsState, caps: Capabilities): ViewFlags {
-  const { viewMode, level, siteDetail, selectedDevice, editModeActive, cableColorMode, dcLinksVisible } = state
+  const { viewMode, level, siteDetail, selectedDevice, editModeActive, logicalEditActive, cableColorMode, dcLinksVisible } = state
+  const physicalMapAllowed = state.physicalMapAllowed ?? true
 
-  const logical = isLogicalActive(viewMode, level, caps)
+  const logical = isLogicalActive(viewMode, level, caps, physicalMapAllowed)
   const inScene = level !== 'map'
   const featureAvailable = level === 'map' ? caps.telemetryAvailable : caps.napalmAvailable || caps.telemetryAvailable
 
-  // Logical mode seams: map draws backbone on Leaflet, site mounts SVG diagram
-  const logicalMap = logical && level === 'map'
+  // Map draws the backbone on Leaflet whenever telemetry is up; logical site mounts the SVG diagram
+  const logicalMap = level === 'map' && caps.telemetryAvailable
   const siteDiagram = logical && level === 'site'
 
-  // View switch: shown when feature is available, not at rack level, not in edit mode
-  const viewSwitch = featureAvailable && level !== 'rack' && !editModeActive
+  // View switch: shown when feature is available, not at rack level, not when map physical view is restricted, not in edit mode
+  const viewSwitch =
+    featureAvailable && level !== 'rack' && !(level === 'map' && !physicalMapAllowed) && !editModeActive && !logicalEditActive
 
-  // Logical layers panel: shown when logical view is active
-  const logicalLayers = logical
+  // Logical layers panel: on the map only when telemetry/backbone layers are active (logicalMap), in a site in logical mode when no device inspector is open (hidden while editing)
+  const logicalLayers = (level === 'map' ? logicalMap : logical && !selectedDevice) && !logicalEditActive
 
   // Site search: shown at map level (regardless of view mode)
   const siteSearch = level === 'map'
 
-  // Layers panel: shown at site/rack level, not in logical mode, not with selected device, not in edit mode, with racks
-  const layersPanel = inScene && !logical && !selectedDevice && !editModeActive && !!siteDetail?.racks?.length
+  // Layers panel: replaced by docked SiteLivePanel at physical site level and RackLivePanel at rack level.
+  const layersPanel = false
 
   // Power legend: shown at site level, power visible (handled by caller), not in edit mode, with racks
   // Hidden in logical mode - fixes v1 defect
@@ -143,15 +205,19 @@ export function viewFlags(state: ViewFlagsState, caps: Capabilities): ViewFlags 
   // Edit toolbar: shown at site level with loaded site detail, hidden in logical mode
   const editToolbar = level === 'site' && !logical && !!siteDetail
 
+  // Logical layout edit toolbar: shown at site level with siteDiagram or while
+  // an edit session is active (so the toolbar survives a site change mid-edit)
+  const logicalEditToolbar = siteDiagram && (!!siteDetail || logicalEditActive)
+
   // ─────────────────────────────────────────────────────────────────────────
   // Polling gates
   // ─────────────────────────────────────────────────────────────────────────
 
-  // Physical mode gates (legacy behavior)
+  // Physical mode gates: site and rack levels auto-poll live telemetry & DC circuits when a collector is available (zero-click live bandwidth)
   const physicalCircuits =
-    caps.telemetryAvailable && (level === 'map' || (level === 'site' && cableColorMode === 'live' && dcLinksVisible))
+    caps.telemetryAvailable && (level === 'map' || level === 'site')
   const physicalSiteTelemetry =
-    caps.telemetryAvailable && !!siteDetail && (cableColorMode === 'live' || !!selectedDevice)
+    caps.telemetryAvailable && !!siteDetail && (level === 'site' || level === 'rack' || cableColorMode === 'live' || !!selectedDevice)
 
   // Logical mode poll gates
   let pollCircuits: boolean
@@ -180,7 +246,7 @@ export function viewFlags(state: ViewFlagsState, caps: Capabilities): ViewFlags 
     pollCircuits = physicalCircuits
     pollSiteTelemetry = physicalSiteTelemetry
     pollSiteTopology = false
-    pollBackboneTopology = false
+    pollBackboneTopology = logicalMap
   }
 
   return {
@@ -194,6 +260,7 @@ export function viewFlags(state: ViewFlagsState, caps: Capabilities): ViewFlags 
     layersPanel,
     powerLegend,
     editToolbar,
+    logicalEditToolbar,
     poll: {
       circuits: pollCircuits,
       siteTelemetry: pollSiteTelemetry,
@@ -208,16 +275,18 @@ export function viewFlags(state: ViewFlagsState, caps: Capabilities): ViewFlags 
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Find a device by ID in the racks.
+ * Find a device by ID in the racks (and, in logical mode, unracked site devices).
  * In physical mode, only searches the selected rack.
- * In logical mode, searches all racks so DevicePanel keeps its power rows.
+ * In logical mode, searches all racks so DevicePanel keeps its power rows, then falls back
+ * to unracked site devices (returning `rack: undefined`).
  */
 export function findDevice(
   racks: SiteRack[],
   selectedRackId: string | null,
   deviceId: string,
   logical: boolean,
-): { device: SiteDevice; rack: SiteRack } | undefined {
+  unrackedDevices?: SiteDevice[],
+): { device: SiteDevice; rack?: SiteRack } | undefined {
   if (!logical) {
     // Physical mode: only look in the selected rack
     if (!selectedRackId) return undefined
@@ -228,11 +297,13 @@ export function findDevice(
     return { device, rack }
   }
 
-  // Logical mode: search all racks
+  // Logical mode: search all racks, then unracked site devices
   for (const rack of racks) {
     const device = rack.devices.find((d) => d.id === deviceId)
     if (device) return { device, rack }
   }
+  const unracked = unrackedDevices?.find((d) => d.id === deviceId)
+  if (unracked) return { device: unracked, rack: undefined }
   return undefined
 }
 
@@ -273,58 +344,95 @@ export function graphInput(
     circuits = circuitLinks(cables as Parameters<typeof circuitLinks>[0])
   }
 
-  return { circuits, circuitSites }
+  // circuitGroups hold only active circuits; a stub of any other cid is not a live link
+  return { circuits: circuits.filter((c) => c.id in circuitSites), circuitSites }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// siteEdgeDirs
+// ─────────────────────────────────────────────────────────────────────────────
+
+const based = (m: TopologyCable): TopologyCable => ({
+  id: m.id,
+  a: m.a && { ...m.a, name: baseInterface(m.a.name) },
+  b: m.b && { ...m.b, name: baseInterface(m.b.name) },
+})
+
+/**
+ * Per-direction rates of a site edge, oriented edge.a -> edge.b.
+ * Tries exact interface names first, then base interfaces (strips unit suffixes).
+ */
+export function siteEdgeDirs(edge: LogicalEdge, telemetry: SiteTelemetry): LinkDirs | null {
+  return linkDirections(telemetry, edge.a, edge.members) ?? linkDirections(telemetry, edge.a, edge.members.map(based))
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // siteEdgeLive
 // ─────────────────────────────────────────────────────────────────────────────
 
+const peak = (x: number | null, y: number | null): number | null =>
+  x === null ? y : y === null ? x : Math.max(x, y)
+
+/** Derive EdgeLive directly from already-computed LinkDirs (avoids redundant siteEdgeDirs calls). */
+export function edgeLiveFromDirs(d: LinkDirs | null | undefined): EdgeLive | null {
+  if (!d) return null
+  return {
+    pct: peak(d.ab.pct, d.ba.pct),
+    bps: peak(d.ab.bps, d.ba.bps),
+    stale: d.stale,
+    ...(d.down ? { down: true } : {}),
+    ...(d.errorRate && d.errorRate > 0 ? { errorRate: d.errorRate } : {}),
+    ...(d.discardRate && d.discardRate > 0 ? { discardRate: d.discardRate } : {}),
+  }
+}
+
 /**
  * Compute live telemetry for an edge at site level.
- * Member interface looked up by exact name, then baseInterface.
+ * Uses siteEdgeDirs: counts each port once, grey only when all members with telemetry are stale,
+ * bps is the busier direction's total (not the sum of each member's larger direction).
  */
 export function siteEdgeLive(edge: LogicalEdge, telemetry: SiteTelemetry): EdgeLive | null {
-  const members = edge.members
-  if (members.length === 0) return null
+  return edgeLiveFromDirs(siteEdgeDirs(edge, telemetry))
+}
 
-  // Build CableLike array for mapTelemetryToCables
-  const cables = members.map((m) => ({
-    id: m.id,
-    a: m.a ? { deviceName: m.a.deviceName, name: m.a.name } : null,
-    b: m.b ? { deviceName: m.b.deviceName, name: m.b.name } : null,
-  }))
+// ─────────────────────────────────────────────────────────────────────────────
+// riserLive
+// ─────────────────────────────────────────────────────────────────────────────
 
-  // Try exact name first
-  let liveMap = mapTelemetryToCables(telemetry, cables)
+/**
+ * Aggregate a node's uplinks into riser rates.
+ * One perSpine row per uplink (order preserved). out = leaving the node, in = arriving.
+ * Returns null when no uplink has telemetry.
+ */
+export function riserLive(
+  nodeId: string,
+  uplinks: LogicalEdge[],
+  telemetry: SiteTelemetry,
+  dirsByEdgeId?: ReadonlyMap<string, LinkDirs>,
+): RiserLive | null {
+  // Get per-edge directions, flipping when node is edge.b
+  const fromNode = uplinks.map((e) => {
+    const d = dirsByEdgeId ? (dirsByEdgeId.get(e.id) ?? null) : siteEdgeDirs(e, telemetry)
+    return d && e.a !== nodeId ? { ...d, ab: d.ba, ba: d.ab } : d
+  })
 
-  // If no hits, try with base interfaces
-  if (liveMap.size === 0) {
-    const baseCables = cables.map((c) => ({
-      id: c.id,
-      a: c.a ? { deviceName: c.a.deviceName, name: baseInterface(c.a.name) } : null,
-      b: c.b ? { deviceName: c.b.deviceName, name: baseInterface(c.b.name) } : null,
-    }))
-    liveMap = mapTelemetryToCables(telemetry, baseCables)
-  }
+  // Sum non-null rows (stale rows contribute nothing per rule 6)
+  const total = sumDirs(fromNode.filter((d): d is LinkDirs => !!d))
+  if (!total) return null
 
-  // Aggregate: max pct, sum bps, any stale
-  const lives = [...liveMap.values()]
-  if (lives.length === 0) return null
-
-  const stale = lives.some((l) => l.stale)
-  const fresh = lives.filter((l) => !l.stale)
-  if (fresh.length === 0 && stale) {
-    return { pct: null, bps: null, stale: true }
-  }
-
-  const pcts = fresh.map((l) => l.pct).filter((p): p is number => p !== null)
-  const bpss = fresh.map((l) => l.bps).filter((b): b is number => b !== null)
-
+  const outIn = (d: LinkDirs): RiserDirs => ({
+    out: d.ab,
+    in: d.ba,
+    stale: d.stale,
+    ...(d.down ? { down: true } : {}),
+  })
   return {
-    pct: pcts.length > 0 ? Math.max(...pcts) : null,
-    bps: bpss.length > 0 ? bpss.reduce((a, b) => a + b, 0) : null,
-    stale,
+    ...outIn(total),
+    perSpine: uplinks.map((e, i) => ({
+      edgeId: e.id,
+      spineId: e.a === nodeId ? e.b : e.a,
+      dirs: fromNode[i] ? outIn(fromNode[i]!) : null,
+    })),
   }
 }
 
@@ -333,7 +441,7 @@ export function siteEdgeLive(edge: LogicalEdge, telemetry: SiteTelemetry): EdgeL
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Canonical layer order for tooltip display. */
-const LAYER_ORDER: LogicalLayer[] = ['physical', 'isis', 'ospf', 'sr']
+export const LAYER_ORDER: LogicalLayer[] = ['physical', 'isis', 'ospf', 'sr']
 
 /**
  * Return the edge's layers that are not hidden, in the canonical order.
@@ -396,21 +504,31 @@ export function edgeStyle(
   live: EdgeLive | null,
   hidden: ReadonlySet<LogicalLayer | 'end'> = new Set(),
 ): EdgeStyle {
+  const down = !!(live && !live.stale && live.down)
+  const erroring = !down && !!(live && !live.stale && (live.errorRate ?? 0) > 0)
+  const discardRate = live && !live.stale && (live.discardRate ?? 0) > 0 ? live.discardRate : undefined
+
   // Color
   let color: string
   if (live?.stale) {
     color = theme.heatmap.noData
+  } else if (down) {
+    color = DOWN_ALERT_COLOR
+  } else if (erroring) {
+    color = ERROR_ALERT_COLOR
+  } else if (discardRate !== undefined) {
+    color = theme.alert.warn
   } else if (live && live.pct !== null) {
     color = utilColor(live.pct)
   } else {
     color = theme.cable.up
   }
 
-  // Width: 2 if has IGP layer, 1 otherwise
-  const width = hasIgpLayer(edge) ? 2 : 1
+  // Width: 3.5 when DOWN or actively erroring, 2 with an IGP layer, 1 otherwise
+  const width = down || erroring ? 3.5 : hasIgpLayer(edge) ? 2 : 1
 
-  // Dashed: if any VISIBLE IS-IS, OSPF or SR layer has up < total
-  let dashed = false
+  // Dashed: when operationally DOWN, or if any VISIBLE IS-IS, OSPF or SR layer has up < total
+  let dashed = down
   const isisLayer = edge.layers.isis
   const ospfLayer = edge.layers.ospf
   const srLayer = edge.layers.sr
@@ -418,7 +536,14 @@ export function edgeStyle(
   if (ospfLayer && !hidden.has('ospf') && ospfLayer.up < ospfLayer.total) dashed = true
   if (srLayer && !hidden.has('sr') && srLayer.up < srLayer.total) dashed = true
 
-  return { color, width, dashed }
+  return {
+    color,
+    width,
+    dashed,
+    ...(down ? { down: true } : {}),
+    ...(erroring ? { erroring: true, errorRate: live!.errorRate } : {}),
+    ...(discardRate !== undefined ? { discardRate } : {}),
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -435,10 +560,10 @@ export const LAYER_NAMES: Record<LogicalLayer, string> = {
 
 /**
  * Build tooltip content for an edge.
- * Lists layers with n/m up and label when non-empty, and total bps.
- * Format: 'IS-IS: 2/2 · L2 UP | SR: 1/1 · adj-SID 24712/24572 | 3 Gbps'
+ * Lists layers with n/m up and label when non-empty.
+ * Format: 'IS-IS: 2/2 · L2 UP | SR: 1/1 · adj-SID 24712/24572'
  */
-export function edgeTooltip(edge: LogicalEdge, live: EdgeLive | null): string {
+export function edgeTooltip(edge: LogicalEdge): string {
   const parts: string[] = []
 
   // Layers in canonical order
@@ -454,12 +579,87 @@ export function edgeTooltip(edge: LogicalEdge, live: EdgeLive | null): string {
     parts.push(segment)
   }
 
-  // Rate
-  if (live && live.bps !== null) {
-    parts.push(formatBps(live.bps))
+  return parts.join(' | ')
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// edgeTooltipRows / riserTooltipRows
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Format a direction: dash when null bps, bps only when null pct, else bps · pct%. */
+function dirText(d: DirLive): string {
+  if (d.bps === null) return '–'
+  if (d.pct === null) return formatBps(d.bps)
+  return `${formatBps(d.bps)} · ${formatPct(d.pct)}%`
+}
+
+/**
+ * Build tooltip rows for an edge: layer line (when non-empty), then per-direction rates.
+ * dirs null -> layer line only. dirs.stale -> one 'stale' row. Else one row per direction with data.
+ */
+export function edgeTooltipRows(
+  edge: LogicalEdge,
+  dirs: LinkDirs | null,
+  label: (nodeId: string) => string,
+): string[] {
+  const rows: string[] = []
+  const layerLine = edgeTooltip(edge)
+  if (layerLine) rows.push(layerLine)
+  if (!dirs) return rows
+  if (dirs.stale) {
+    rows.push('stale')
+    return rows
+  }
+  if (dirs.down) {
+    rows.push('⚠ Link DOWN')
+  }
+  if (dirs.ab.bps !== null) {
+    rows.push(`${label(edge.a)} → ${label(edge.b)} ${dirText(dirs.ab)}`)
+  }
+  if (dirs.ba.bps !== null) {
+    rows.push(`${label(edge.b)} → ${label(edge.a)} ${dirText(dirs.ba)}`)
+  }
+  if (dirs.errorRate && dirs.errorRate > 0) {
+    rows.push(`⚠ Active errors (${formatErrorRateCompact(dirs.errorRate)})`)
+  }
+  if (dirs.discardRate && dirs.discardRate > 0) {
+    rows.push(`⚠ Active discards (${formatDiscardRateCompact(dirs.discardRate)})`)
+  }
+  return rows
+}
+
+/**
+ * Build tooltip rows for a riser: total row with uplink count, then per-spine rows.
+ */
+export function riserTooltipRows(
+  label: string,
+  live: RiserLive,
+  spineLabel: (spineId: string) => string,
+): string[] {
+  const row = (name: string, d: RiserDirs | null): string => {
+    if (d === null) return `${name} no data`
+    if (d.stale) return `${name} stale`
+    if (d.down && (d.out.bps ?? 0) === 0 && (d.in.bps ?? 0) === 0) return `${name} ⚠ DOWN`
+    return `${name} ↑ ${dirText(d.out)} ↓ ${dirText(d.in)}${d.down ? ' · ⚠ DOWN' : ''}`
   }
 
-  return parts.join(' | ')
+  const rows: string[] = []
+  const N = live.perSpine.length
+  const n = live.perSpine.filter((r) => r.dirs && !r.dirs.stale).length
+
+  // First row: total with optional uplink count
+  let firstRow = row(label, live)
+  if (!live.stale && n < N) {
+    firstRow += ` (${n}/${N} uplinks)`
+  }
+  rows.push(firstRow)
+
+  // Per-spine rows
+  for (const r of live.perSpine) {
+    rows.push(row(spineLabel(r.spineId), r.dirs))
+  }
+
+  return rows
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

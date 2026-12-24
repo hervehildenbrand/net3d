@@ -11,14 +11,16 @@ import type { SiteCable } from '../cables'
 import type { SitePower } from '../power'
 import type { SoTClient } from '../sot/client'
 import { NapalmUnreachableError } from '../sot/errors'
-import type { Site, SiteRack, SoTStatus } from '../sot/types'
+import type { Site, SiteDevice, SiteRack, SoTStatus } from '../sot/types'
 import {
   CIRCUITS_QUERY,
   SITES_QUERY,
+  VERSION_QUERY,
   cablesByEndpointQuery,
   feedsByPanelsQuery,
   siteInterfaceIdsQuery,
   siteRacksQuery,
+  siteUnrackedDevicesQuery,
   sitePanelsQuery,
 } from './queries'
 import {
@@ -26,6 +28,7 @@ import {
   interfaceIdsFromDevices,
   normalizeInfrahubCables,
   normalizeInfrahubCircuits,
+  normalizeInfrahubDevices,
   normalizeInfrahubPower,
   normalizeInfrahubRacks,
   normalizeInfrahubSites,
@@ -35,6 +38,7 @@ import type {
   NodeList,
   RawCable,
   RawCircuit,
+  RawDevice,
   RawPowerFeed,
   RawPowerPanel,
   RawRack,
@@ -73,12 +77,12 @@ export function createInfrahubClient(
   const topologyTimeoutMs = opts.topologyTimeoutMs ?? 120_000
   const headers = { 'X-INFRAHUB-KEY': token, 'Content-Type': 'application/json', Accept: 'application/json' }
 
-  async function graphql<T>(query: string): Promise<T> {
+  async function graphql<T>(query: string, timeoutMs = topologyTimeoutMs): Promise<T> {
     const res = await doFetch(`${baseUrl}/graphql/${branch}`, {
       method: 'POST',
       headers,
       body: JSON.stringify({ query }),
-      signal: AbortSignal.timeout(topologyTimeoutMs),
+      signal: AbortSignal.timeout(timeoutMs),
     })
     if (!res.ok) throw new Error(`Infrahub GraphQL HTTP ${res.status}`)
     const body = (await res.json()) as { data?: T; errors?: { message: string }[] }
@@ -102,6 +106,12 @@ export function createInfrahubClient(
       if (!SITE_RE.test(site)) throw new Error(`invalid site name: ${site}`)
       const data = await graphql<{ DcimRack: NodeList<RawRack> }>(siteRacksQuery(site))
       return normalizeInfrahubRacks(nodes(data.DcimRack))
+    },
+
+    async getSiteUnrackedDevices(site: string): Promise<SiteDevice[]> {
+      if (!SITE_RE.test(site)) throw new Error(`invalid site name: ${site}`)
+      const data = await graphql<{ DcimDevice: NodeList<RawDevice> }>(siteUnrackedDevicesQuery(site))
+      return normalizeInfrahubDevices(nodes(data.DcimDevice))
     },
 
     async getSiteCables(site: string): Promise<SiteCable[]> {
@@ -143,16 +153,10 @@ export function createInfrahubClient(
     async getStatus(): Promise<SoTStatus> {
       let version: string | null = null
       try {
-        const res = await doFetch(`${baseUrl}/api/config`, {
-          headers: { 'X-INFRAHUB-KEY': token },
-          signal: AbortSignal.timeout(5_000),
-        })
-        if (res.ok) {
-          const body = (await res.json()) as { version?: string; main?: { version?: string } }
-          version = body.version ?? body.main?.version ?? null
-        }
+        const data = await graphql<{ InfrahubInfo?: { version?: string | null } }>(VERSION_QUERY, 5_000)
+        version = data.InfrahubInfo?.version ?? null
       } catch {
-        // version is cosmetic; a degraded/unreachable Infrahub still reports its backend
+        // version is cosmetic; an older, degraded or unreachable Infrahub still reports its backend
       }
       return { backend: 'infrahub', version, napalmAvailable: false }
     },

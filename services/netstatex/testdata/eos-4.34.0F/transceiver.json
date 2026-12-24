@@ -1,0 +1,494 @@
+[
+  {
+    "update": {
+      "timestamp": "1788298539337137393",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Ethernet1"
+            }
+          },
+          {
+            "name": "transceiver"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "date-code"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2025-03-11T00:00:00Z"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "form-factor"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-transport-types:SFP_PLUS"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SERIAL-PLACEHOLDER"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "vendor"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CISCO-OPLINK    "
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "vendor-part"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TPP4XGDS0CCISE2G"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "vendor-rev"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02  "
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788535910659568128",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Ethernet1"
+            }
+          },
+          {
+            "name": "transceiver"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "present"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PRESENT"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "connector-type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-transport-types:LC_CONNECTOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet-pmd"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-transport-types:ETH_10GBASE_SR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788298539337137393",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Ethernet1"
+                }
+              },
+              {
+                "name": "transceiver"
+              },
+              {
+                "name": "physical-channels"
+              },
+              {
+                "name": "channel",
+                "key": {
+                  "index": "0"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-power"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": -30
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788298539337137393",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Ethernet1"
+                }
+              },
+              {
+                "name": "transceiver"
+              },
+              {
+                "name": "physical-channels"
+              },
+              {
+                "name": "channel",
+                "key": {
+                  "index": "0"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "laser-bias-current"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788298539337137393",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Ethernet1"
+                }
+              },
+              {
+                "name": "transceiver"
+              },
+              {
+                "name": "physical-channels"
+              },
+              {
+                "name": "channel",
+                "key": {
+                  "index": "0"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": -30
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788298539337137393",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Ethernet1"
+                }
+              },
+              {
+                "name": "transceiver"
+              },
+              {
+                "name": "physical-channels"
+              },
+              {
+                "name": "channel",
+                "key": {
+                  "index": "0"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "index"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788555797197387776",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Ethernet1"
+            }
+          },
+          {
+            "name": "transceiver"
+          },
+          {
+            "name": "state"
+          },
+          {
+            "name": "supply-voltage"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 3.296799898147583
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1788535910684009984",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Ethernet1"
+            }
+          },
+          {
+            "name": "transceiver"
+          },
+          {
+            "name": "physical-channels"
+          },
+          {
+            "name": "channel",
+            "key": {
+              "index": "0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "index"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet1-lane-0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-cdr-lol"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "tx-failure"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "rx-los"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

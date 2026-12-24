@@ -1,6 +1,6 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import type { SiteCircuit } from '@net3d/shared'
-import { buildApp } from '../src/app'
+import { buildApp, CACHE_TTL } from '../src/app'
 import type { NetBoxClient, NetBoxSite, SiteRack } from '../src/netbox'
 import type { SiteCable } from '../src/cables'
 
@@ -10,6 +10,7 @@ const SITE_META = {
   role: null,
   rackCount: null,
   deviceCount: null,
+  hasActiveDevices: null,
 } as const
 
 const SITES: NetBoxSite[] = [
@@ -26,9 +27,9 @@ const SITES: NetBoxSite[] = [
 ]
 
 const CIRCUITS: SiteCircuit[] = [
-  { id: '315', cid: 'FRA1-PAR1-001', provider: 'acme', siteA: 'fra1', siteZ: 'par1',
+  { id: '315', cid: 'FRA1-DC1-001', provider: 'acme', siteA: 'fra1', siteZ: 'dc1',
     commitRate: 100_000_000, status: 'active', description: null },
-  { id: '9', cid: 'FRA1-PAR1-010', provider: 'acme', siteA: 'par1', siteZ: 'fra1',
+  { id: '9', cid: 'FRA1-DC1-010', provider: 'acme', siteA: 'dc1', siteZ: 'fra1',
     commitRate: 10_000_000, status: 'active', description: null },
 ]
 
@@ -150,7 +151,28 @@ describe('GET /api/meta', () => {
     })
     const res = await app.inject({ method: 'GET', url: '/api/meta' })
     expect(res.statusCode).toBe(200)
-    expect(res.json()).toEqual({ backend: 'netbox', version: null, napalmAvailable: false, layoutEditable: false, layoutPreview: false, liveUpdatesAvailable: false })
+    expect(res.json()).toEqual({ backend: 'netbox', version: null, napalmAvailable: false, degraded: true, layoutEditable: false, layoutPreview: false, liveUpdatesAvailable: false })
+  })
+
+  test('test_meta_statusFailsAfterFirstSuccess_keepsServingCapabilities', async () => {
+    vi.useFakeTimers()
+    let fail = false
+    const app = buildApp({
+      netbox: fakeNetbox({
+        getStatus: async () => {
+          if (fail) throw new Error('down')
+          return { backend: 'netbox', version: '3.7.8', napalmAvailable: true }
+        },
+      }),
+    })
+    await app.inject({ method: 'GET', url: '/api/meta' })
+    fail = true
+    vi.advanceTimersByTime(CACHE_TTL.sites + 1)
+    const res = await app.inject({ method: 'GET', url: '/api/meta' })
+    expect(res.json().napalmAvailable).toBe(true)
+    expect(res.json().degraded).toBeUndefined()
+    await app.close()
+    vi.useRealTimers()
   })
 
   test('test_meta_webhooks_enabled_reports_live_updates_available', async () => {
@@ -160,7 +182,7 @@ describe('GET /api/meta', () => {
   })
 
   test('test_meta_netstatex_configured_reports_telemetry_available', async () => {
-    const app = buildApp({ netbox: fakeNetbox(), netstatex: { deviceNames: async () => [], interfaces: async () => ({}), topology: async () => ({ facts: [], nodeSids: {} }) } })
+    const app = buildApp({ netbox: fakeNetbox(), netstatex: { deviceNames: async () => [], interfaces: async () => ({}), interfaceSnapshots: async () => ({}), topology: async () => ({ facts: [], nodeSids: {} }), bgp: async () => ({ neighbors: [], peerGroups: [] }), descriptions: async () => ({}) } })
     const res = await app.inject({ method: 'GET', url: '/api/meta' })
     expect(res.json().telemetryAvailable).toBe(true)
   })
@@ -187,6 +209,7 @@ describe('GET /api/sites/:name', () => {
     let calls = 0
     const app = buildApp({
       netbox: fakeNetbox({
+        getSites: async () => [...SITES, { ...SITES[1]!, id: '2', name: 'site-b' }],
         getSiteRacks: async () => {
           calls++
           return RACKS
@@ -219,8 +242,8 @@ describe('GET /api/circuits', () => {
     expect(res.statusCode).toBe(200)
     expect(res.json()).toEqual([
       {
-        siteA: 'fra1',
-        siteZ: 'par1',
+        siteA: 'dc1',
+        siteZ: 'fra1',
         count: 2,
         circuitIds: ['315', '9'],
         circuits: CIRCUITS,
@@ -240,6 +263,60 @@ describe('GET /api/circuits', () => {
     const res = await app.inject({ method: 'GET', url: '/api/circuits' })
     expect(res.statusCode).toBe(502)
     expect(res.json()).toEqual({ error: 'netbox_unavailable' })
+  })
+})
+
+describe('GET /api/circuit-routes', () => {
+  const routes = { test: [[0, 0], [0, 0.00001], [0.00001, 0.00001]] as [number, number][] }
+  const sources = { test: { pointCount: 3, ambiguous: true, inferred: [{ start: 1, end: 2, kind: 'gap' as const }] } }
+  const encoded = { encoding: 'polyline5', routes: { test: '???AA?' } }
+
+  test('both encodings return only valid source fields and preserve no-store', async () => {
+    const circuitSources = { test: { ...sources.test, folder: 'hidden' }, orphan: sources.test }
+    const app = buildApp({
+      netbox: fakeNetbox(),
+      circuitRoutes: routes,
+      circuitSources,
+    })
+    for (const suffix of ['', '?encoding=polyline5']) {
+      const res = await app.inject({ method: 'GET', url: '/api/circuit-routes' + suffix })
+      expect(res.statusCode).toBe(200)
+      expect(res.headers['cache-control']).toBe('no-store')
+      expect(res.json()).toStrictEqual({ ...(suffix ? encoded : { routes }), sources })
+    }
+    await app.close()
+  })
+
+  test('legacy encoded response omits sources', async () => {
+    const app = buildApp({ netbox: fakeNetbox(), circuitRoutes: routes })
+    const res = await app.inject({ method: 'GET', url: '/api/circuit-routes?encoding=polyline5' })
+    expect(res.json()).toStrictEqual(encoded)
+    await app.close()
+  })
+
+  test('denied requests expose neither routes nor sources', async () => {
+    const app = buildApp({ netbox: fakeNetbox(), circuitRoutes: routes, circuitSources: sources, apiToken: 'test' })
+    for (const suffix of ['', '?encoding=polyline5']) {
+      const res = await app.inject({ method: 'GET', url: '/api/circuit-routes' + suffix })
+      expect(res.statusCode).toBe(401)
+      expect(res.json()).toStrictEqual({ error: 'unauthorized' })
+    }
+    await app.close()
+  })
+
+  test('test_circuitRoutes_configured_returnsRoutesByCid', async () => {
+    const routes = { 'FRA1-DC1-001': [[50.11, 8.68], [48.86, 2.35]] as [number, number][] }
+    const app = buildApp({ netbox: fakeNetbox(), circuitRoutes: routes })
+    const res = await app.inject({ method: 'GET', url: '/api/circuit-routes' })
+    expect(res.statusCode).toBe(200)
+    expect(res.json()).toEqual({ routes })
+  })
+
+  test('test_circuitRoutes_unset_emptyRoutes', async () => {
+    const app = buildApp({ netbox: fakeNetbox() })
+    const res = await app.inject({ method: 'GET', url: '/api/circuit-routes' })
+    expect(res.statusCode).toBe(200)
+    expect(res.json()).toEqual({ routes: {} })
   })
 })
 
@@ -351,5 +428,14 @@ describe('GET /api/devices', () => {
     const res = await app.inject({ method: 'GET', url: '/api/devices' })
     expect(res.statusCode).toBe(502)
     expect(res.json()).toEqual({ error: 'netbox_unavailable' })
+  })
+})
+
+describe('GET /api/telemetry/alarms', () => {
+  test('test_fleetAlarmsRoute_returns404WhenTelemetryOff', async () => {
+    const app = buildApp({ netbox: fakeNetbox() })
+    const res = await app.inject({ method: 'GET', url: '/api/telemetry/alarms' })
+    expect(res.statusCode).toBe(404)
+    await app.close()
   })
 })

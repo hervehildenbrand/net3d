@@ -2,10 +2,12 @@ import { describe, expect, test } from 'vitest'
 import {
   parseNetBoxMajor,
   siteRacksQuery,
+  siteUnrackedDevicesQuery,
   siteCablesQuery,
   circuitsQuery,
   sitePowerQuery,
 } from '../src/graphql-dialect'
+import { createNetBoxClient } from '../src/netbox'
 
 describe('parseNetBoxMajor', () => {
   test('reads 3 from a 3.7.x version', () => {
@@ -55,6 +57,30 @@ describe('siteRacksQuery', () => {
       expect(q).toContain('status')
       expect(q).toContain('custom_fields')
     }
+  })
+})
+
+describe('siteUnrackedDevicesQuery', () => {
+  test('test_siteUnrackedDevicesQuery_v3AndV4_selectsRackAndDeviceFields', () => {
+    expect(siteUnrackedDevicesQuery('bru', 3)).toContain('device_list(site: "bru")')
+    expect(siteUnrackedDevicesQuery('bru', 4)).toContain('device_list(filters: {site: {name: {exact: "bru"}}})')
+    for (const v of [3, 4] as const) {
+      const q = siteUnrackedDevicesQuery('bru', v)
+      expect(q).toContain('rack { id }')
+      expect(q).toContain('role { name color }')
+      expect(q).toContain('device_type')
+      expect(q).toContain('serial')
+      expect(q).toContain('platform { name }')
+    }
+  })
+
+  test('test_siteUnrackedDevicesQuery_v4Pagination_emitsOffsetLimitAndV3IgnoresIt', () => {
+    const q4 = siteUnrackedDevicesQuery('bru', 4, { offset: 1000, limit: 1000 })
+    expect(q4).toContain('pagination: {offset: 1000, limit: 1000}')
+    expect(q4).toContain('filters: {site: {name: {exact: "bru"}}}')
+    expect(siteUnrackedDevicesQuery('bru', 3, { offset: 0, limit: 1000 })).toBe(
+      siteUnrackedDevicesQuery('bru', 3),
+    )
   })
 })
 
@@ -160,5 +186,47 @@ describe('circuitsQuery', () => {
       expect(q).toContain('status')
       expect(q).toContain('description')
     }
+  })
+})
+
+describe('NetBox version check', () => {
+  /** A NetBox 4 whose /api/status/ answers come from `status`; records the GraphQL queries it gets. */
+  function netbox4(status: () => Response) {
+    const queries: string[] = []
+    let statusCalls = 0
+    const client = createNetBoxClient('http://nb', 't', {
+      fetch: async (url, init) => {
+        if (String(url).endsWith('/api/status/')) {
+          statusCalls++
+          return status()
+        }
+        queries.push(String(init?.body))
+        return Response.json({ data: { rack_list: [] } })
+      },
+    })
+    return { client, queries, statusCalls: () => statusCalls }
+  }
+  const V4 = () => Response.json({ 'netbox-version': '4.6.0' })
+
+  test.each([
+    ['unreachable', () => { throw new Error('connect ECONNREFUSED') }],
+    ['answer500', () => new Response('', { status: 500 })],
+    ['answerWithoutVersion', () => Response.json({})],
+  ])('test_netboxMajor_firstCheck_%s_isNotRemembered', async (_name, failing: () => Response) => {
+    let status = failing
+    const { client, queries } = netbox4(() => status())
+    await client.getSiteRacks('AMS1')
+    expect(queries[0]).not.toContain('filters:') // a NetBox 3 is assumed while the version is not known
+    status = V4
+    await client.getSiteRacks('AMS1')
+    expect(queries[1]).toContain('filters:')
+  })
+
+  test('test_netboxMajor_success_isAskedOnce', async () => {
+    const { client, queries, statusCalls } = netbox4(V4)
+    await Promise.all([client.getSiteRacks('AMS1'), client.getSiteRacks('FRA1')])
+    await client.getSiteRacks('LHR1')
+    expect(statusCalls()).toBe(1)
+    expect(queries.every((q) => q.includes('filters:'))).toBe(true)
   })
 })

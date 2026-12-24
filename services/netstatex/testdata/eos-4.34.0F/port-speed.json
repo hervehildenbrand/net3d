@@ -1,0 +1,107 @@
+[
+ {
+  "update": {
+   "timestamp": "1788298539424800667",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Management1"
+        }
+       },
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "openconfig-if-ethernet:SPEED_1GB"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539438122172",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet1"
+        }
+       },
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "openconfig-if-ethernet:SPEED_10GB"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788298539434726731",
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "interfaces"
+       },
+       {
+        "name": "interface",
+        "key": {
+         "name": "Ethernet49/1"
+        }
+       },
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "openconfig-if-ethernet:SPEED_200GB"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

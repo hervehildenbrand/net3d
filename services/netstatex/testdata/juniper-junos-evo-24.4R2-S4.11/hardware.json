@@ -1,0 +1,3800 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036168797631017",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:PORT0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0:PIC0:PORT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PORT"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0001"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0:PIC0:PORT0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "QSFP-100GBASE-LR4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JUNIPER-SOURCE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2020-09-28"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0001"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "740-061409"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0:PIC0:NPU0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036168797690332",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:PORT0"
+            }
+          },
+          {
+            "name": "state"
+          },
+          {
+            "name": "temperature"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31.1
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31.1
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036139000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036168000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036168797713853",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:PORT0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "memory"
+              },
+              {
+                "name": "available"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "memory"
+              },
+              {
+                "name": "utilized"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036168797920362",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:PORT0:Xcvr0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0:PIC0:PORT0:Xcvr0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TRANSCEIVER"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0001"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0:PIC0:PORT0:Xcvr0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "QSFP-100GBASE-LR4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JUNIPER-SOURCE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2020-09-28"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0.0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "740-061409"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FPC0:PIC0:PORT0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036168797962427",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:PORT0:Xcvr0"
+            }
+          },
+          {
+            "name": "state"
+          },
+          {
+            "name": "temperature"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31.1
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 31.1
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "30000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036139000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036168000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036168797984194",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FPC0:PIC0:PORT0:Xcvr0"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "memory"
+              },
+              {
+                "name": "available"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "memory"
+              },
+              {
+                "name": "utilized"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170697138038",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "RE0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RE0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CONTROLLER_CARD"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0002"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RE0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RE-JNP10001-36MR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2021-02-22"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 14"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "28.01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "24.4R2-S4.11-EVO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "750-100243"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "redundant-role"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PRIMARY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-reason"
+              },
+              {
+                "name": "details"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "No Switchover"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1785379910811715456"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "switchover-ready"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "available"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "68719476736"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "utilized"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "12194168832"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "50"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "33"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-failure"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-mismatch"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170698138389",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "CHASSIS0:RE0:CPU_TEMPERATURE"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0:RE0:CPU_TEMPERATURE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "RE0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 49
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 49
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 49
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 50
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "120000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036161484092949"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036151479101356"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-threshold"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170704982029",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "CHASSIS0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0003"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JNP10001-36MR [PTX10001-36MR]"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0000-00-00"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "24.4R2-S4.11-EVO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0004"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "JNP10001-36MR [PTX10001-36MR]"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1785379901965150967"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "switchover-ready"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "base-mac-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:01"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "868"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-failure"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-mismatch"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170707230394",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PSM0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PSM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "POWER_SUPPLY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0004"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PSM0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "AC AFO 3000W PSU"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2019-10-05"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 07"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0210.0211"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "24.4R2-S4.11-EVO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0005"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "740-073765"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1785379902142480596"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "switchover-ready"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "377"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "85"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-failure"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-mismatch"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170707463670",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PSM1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PSM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "POWER_SUPPLY"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ID-TEST-0005"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PSM1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "AC AFO 3000W PSU"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2020-10-06"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REV 08"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0211.0213"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "24.4R2-S4.11-EVO"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0006"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "740-073765"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1785379903495260178"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "switchover-ready"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "allocated-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-power"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "484"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "entity-id"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "86"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-failure"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "equipment-mismatch"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170707867919",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 0 Fan 1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0 Fan 1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0 Fan 1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0 Fan 1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1785379902673521278"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "switchover-ready"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170708041962",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 0 Fan 2"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0 Fan 2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0 Fan 2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0 Fan 2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Juniper Networks"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-switchover-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1785379902673521278"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "switchover-ready"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036170710004416",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "CHASSIS0:CB0:TEMP_SENSOR_EXHAUST"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CHASSIS0:CB0:TEMP_SENSOR_EXHAUST"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SENSOR"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "CB0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 74
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "avg"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 74
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 74
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 74
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "interval"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "120000000000"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "min-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036161431934298"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1796036161431934298"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-threshold"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036176570011166",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PSM0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "capacity"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "RTuAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QAAAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q2gAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QfEAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QUBoAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q7Uh6A=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036176570152121",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PSM1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "capacity"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "RTuAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QAAAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q2gAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QiSAAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QUBYAA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q/cxGA=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "enabled"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036182441494589",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 0 Fan 1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fan"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "9600"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036182441538825",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan Tray 0 Fan 2"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "fan"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8880"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

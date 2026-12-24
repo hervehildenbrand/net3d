@@ -21,4 +21,11 @@ describe('connectionErrorMessage', () => {
   test('non-Error values still yield a string', () => {
     expect(typeof connectionErrorMessage('boom')).toBe('string')
   })
+
+  test('test_connectionErrorMessage_infrahub502_namesInfrahub', () => {
+    const msg = connectionErrorMessage(new Error('sites: HTTP 502'), 'infrahub')
+    expect(msg).toMatch(/Infrahub/)
+    expect(msg).toMatch(/INFRAHUB_URL/)
+    expect(msg).not.toMatch(/NetBox|NETBOX/)
+  })
 })

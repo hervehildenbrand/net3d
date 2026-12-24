@@ -77,6 +77,13 @@ pnpm dev:showcase-infrahub   # uses .env.showcase-infrahub (SOT_BACKEND=infrahub
 
 Open http://localhost:5173 and pick a seeded site.
 
+With the NetBox showcase seeded as well, run both and switch between them with the button
+at the top right of the map:
+
+```bash
+pnpm dev:showcase-dual-live  # both servers, one telemetry simulator each, and the web app
+```
+
 ## Verify parity with NetBox
 
 With both showcases seeded, compare a seeded site across backends:

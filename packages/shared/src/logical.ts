@@ -16,7 +16,19 @@ export interface TopologyFact {
   remote: string | null
   remoteIface: string | null
   up: boolean
+  /** True when an adjacency state itself is non-UP (e.g. DOWN/INIT), regardless of telemetry staleness. */
+  down?: boolean
+  /** True when the collector reports telemetry_state === 'STALE' for this adjacency. */
+  stale?: boolean
   label: string
+  /** IS-IS only: the metric `device` advertises toward `remote` in the live LSDB (null when unknown). */
+  metric?: number | null
+  /** IS-IS only: ISO UTC timestamp of when the adjacency last came UP (`up_since`). */
+  upSince?: string | null
+  /** IS-IS only: true when the LSDB link is reported one-way (`two_way === false`). */
+  oneWay?: boolean
+  /** Physical LLDP only: true on a monitored-to-monitored link where LLDP is not mutually confirmed. */
+  unconfirmed?: boolean
 }
 
 export interface TopologyCable {
@@ -29,6 +41,8 @@ export interface CollectorTopology {
   facts: TopologyFact[]
   nodeSids: Record<string, number>
   circuits: TopologyCable[]
+  /** Parts ('links', 'isis', 'lsdb', 'ospf') the collector could not answer; omitted when complete. */
+  unavailable?: string[]
 }
 
 export interface GraphDevice {
@@ -37,6 +51,8 @@ export interface GraphDevice {
   siteName: string
   roleName: string
   roleColor: string
+  /** True for site-scoped devices without a rack in the SoT (shown only when linked). */
+  unracked?: boolean
 }
 
 export interface LogicalNode {
@@ -46,12 +62,64 @@ export interface LogicalNode {
   siteName: string | null
   device: GraphDevice | null
   sid: number | null
+  /** Row id for a LOCAL device drawn on an upper row. Absent for peers, rack glyphs, end devices, ext:/site: nodes. */
+  row?: string
 }
 
 export interface LayerState {
   up: number
   total: number
   label: string
+  /** Count of confirmed-down facts (state !== UP, even if also stale). Omitted when 0. */
+  down?: number
+  /** Count of stale-while-UP facts (stale && !down). Omitted when 0. */
+  stale?: number
+}
+
+/** True when a routing layer has at least one confirmed-down adjacency (including DOWN + STALE). */
+export function isLayerDown(state: LayerState | undefined): boolean {
+  if (!state) return false
+  if (state.down !== undefined) return state.down > 0
+  if (state.stale !== undefined) return state.total - state.up - state.stale > 0
+  return state.up < state.total && !state.label.includes('stale')
+}
+
+/** True when a routing layer is degraded solely by stale-while-UP telemetry (no confirmed down). */
+export function isLayerStaleOnly(state: LayerState | undefined): boolean {
+  if (!state || isLayerDown(state)) return false
+  if (state.stale !== undefined) return state.stale > 0
+  return state.up < state.total && state.label.includes('stale')
+}
+
+const isBorderLeafRole = (role: string | null | undefined): boolean => /border[\s_-]?leaf/i.test(role ?? '')
+const isCoreRole = (role: string | null | undefined): boolean => /(?:^|[\s_-])core(?:$|[\s_-])/i.test(role ?? '')
+
+/** True for fabric-only device roles the backbone map never draws: border leaf, spine, OOB router. */
+export function isBackboneHiddenDevice(roleName: string | null | undefined): boolean {
+  // shortcut: spines are hidden by role; if a spine ever carries an inter-site circuit, hide only spines with no cross-site edge
+  return isBorderLeafRole(roleName) || /spine|^router[\s_-]?oob$/i.test(roleName ?? '')
+}
+
+/** Backbone view of a graph: fabric devices, their edges and anything left unconnected removed. Same object when nothing goes. */
+export function backboneDrawGraph(graph: LogicalGraph | null): LogicalGraph | null {
+  if (!graph) return graph
+  const kept = new Set(
+    graph.nodes.filter((n) => !(n.device && isBackboneHiddenDevice(n.device.roleName))).map((n) => n.id),
+  )
+  const edges = graph.edges.filter((e) => kept.has(e.a) && kept.has(e.b))
+  const linked = new Set(edges.flatMap((e) => [e.a, e.b]))
+  const hadEdge = new Set(graph.edges.flatMap((e) => [e.a, e.b]))
+  // a node is dropped only if the trim took all its edges; edge-less input nodes stay
+  const nodes = graph.nodes.filter((n) => kept.has(n.id) && (linked.has(n.id) || !hadEdge.has(n.id)))
+  return nodes.length === graph.nodes.length && edges.length === graph.edges.length ? graph : { nodes, edges }
+}
+
+/**
+ * True when an IS-IS link joins a border leaf and a core router (by role), where asymmetric IGP
+ * metrics (e.g. 10 vs 1) are intentional by design and must not trigger asymmetric-metric alarms.
+ */
+export function isExpectedAsymmetricIsisPair(roleA: string | null | undefined, roleB: string | null | undefined): boolean {
+  return (isBorderLeafRole(roleA) && isCoreRole(roleB)) || (isBorderLeafRole(roleB) && isCoreRole(roleA))
 }
 
 export interface LogicalEdge {
@@ -60,6 +128,14 @@ export interface LogicalEdge {
   b: string
   layers: Partial<Record<LogicalLayer, LayerState>>
   members: TopologyCable[]
+  /** IS-IS metric each end advertises toward the other (`a` = from edge.a); absent without a live LSDB. */
+  isisMetric?: { a: number | null; b: number | null }
+  /** Most recent IS-IS adjacency `up_since` ISO timestamp across up adjacencies on this edge. */
+  isisUpSince?: string | null
+  /** True when the live LSDB reports this IS-IS link as one-way. */
+  isisOneWay?: boolean
+  /** True when a monitored-to-monitored LLDP physical link on this edge is not mutually confirmed. */
+  lldpUnconfirmed?: boolean
 }
 
 export interface LogicalGraph {
@@ -74,6 +150,83 @@ export interface GraphInput {
   circuitSites: Record<string, [string, string]>
   lldp: Record<string, Record<string, LldpNeighbor[]>>
   topology?: CollectorTopology
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Site Fabric Index (IP-redacted inverted overlay/underlay index for 2D diagram)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface SiteFabricIndexEsiMember {
+  device: string
+  interface: string | null
+  operState: string | null
+  designatedForwarder: boolean | null
+}
+
+export interface SiteFabricIndexEsi {
+  esi: string
+  members: SiteFabricIndexEsiMember[]
+  downCount: number
+}
+
+export interface SiteFabricIndexVni {
+  vni: number
+  type: 'l2' | 'l3'
+  vlan: string | null
+  vrf: string | null
+  devices: string[]
+  downDevices: string[]
+}
+
+export interface SiteFabricIndexVrf {
+  name: string
+  l3Vni: number | null
+  devices: string[]
+  bgpDownDevices: string[]
+}
+
+export interface SiteFabricIndexDevice {
+  bgp?: {
+    established: number
+    total: number
+    down: number
+    evpnEstablished: number
+    evpnTotal: number
+    prefixesReceived?: number | null
+    stale: boolean
+  }
+  evpn?: {
+    eviCount: number
+    l2VniCount: number
+    l3VniCount: number
+    esiCount: number
+    esiDownCount: number
+    stale: boolean
+  }
+  vxlan?: {
+    interface: string | null
+    operState: string | null
+    l2VniCount: number
+    l3VniCount: number
+    vniDownCount: number
+    remoteVtepCount: number
+    stale: boolean
+  }
+  ospf?: {
+    up: number
+    total: number
+    down: number
+    stale: boolean
+  }
+}
+
+export interface SiteFabricIndex {
+  site: string
+  updatedAt: string
+  vrfs: SiteFabricIndexVrf[]
+  vnis: SiteFabricIndexVni[]
+  esis: SiteFabricIndexEsi[]
+  devices: Record<string, SiteFabricIndexDevice>
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -104,21 +257,75 @@ export function safeName(v: string | null): string | null {
   return v
 }
 
-// Tier classifier patterns (first match wins, case-insensitive)
-const SPINE_RE = /spine/i
-const LEAF_RE = /leaf|access|oob|switch|(^|[^a-z])tor([^a-z]|$)/i
-const CORE_RE = /core|router|edge|border|firewall/i
+// Role name -> tier. First match wins; the ORDER is the layout contract
+// (pinned by logical.test.ts). Real role names are composites such as
+// 'switch_border_leaf', 'router_oob', 'firewall_oob'.
+const TIER_RULES: [RegExp, Exclude<Tier, 'remote'>][] = [
+  [/firewall/i, 'leaf'], // every firewall is drawn in its own rack column
+  // ponytail: border leafs share the core row; give them a row of their own if
+  // a site ever holds both border leafs and local core routers
+  [/border/i, 'core'], // must precede leaf/switch
+  [/spine/i, 'spine'],
+  [/leaf|access|oob|switch|(^|[^a-z])tor([^a-z]|$)/i, 'leaf'], // must precede router
+  [/core|router|edge/i, 'core'],
+]
 
 /**
  * Classify a device role into a tier for logical graph layout.
- * First match wins (spine > leaf > core), then hasIgp implies core, else end.
+ * First TIER_RULES match wins, then hasIgp implies core, else end.
  */
 export function classifyTier(roleName: string, hasIgp: boolean): Exclude<Tier, 'remote'> {
-  if (SPINE_RE.test(roleName)) return 'spine'
-  if (LEAF_RE.test(roleName)) return 'leaf'
-  if (CORE_RE.test(roleName)) return 'core'
-  if (hasIgp) return 'core'
-  return 'end'
+  for (const [re, tier] of TIER_RULES) if (re.test(roleName)) return tier
+  return hasIgp ? 'core' : 'end'
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// resolvePlacement: saved rules over built-in table
+// ─────────────────────────────────────────────────────────────────────────────
+
+import type { LogicalRulesInput } from './logicalrules'
+
+export interface Placement {
+  /** Row id, 'rack' (glyph in its rack column) or 'count' (rack chip). */
+  to: string
+  /** row 'spine' -> 'spine'; any other row -> 'core'; 'rack' -> 'leaf'; 'count' -> 'end'. */
+  tier: Exclude<Tier, 'remote'>
+  /** true iff a saved rule decided the placement. */
+  saved: boolean
+}
+
+/**
+ * Resolve a role's placement from saved rules over the built-in table.
+ * A saved rule wins if it names an existing row, 'rack' or 'count'.
+ * Otherwise the built-in table decides.
+ *
+ * Invariant: resolvePlacement(r, igp, null).tier === classifyTier(r, igp)
+ */
+export function resolvePlacement(
+  roleName: string,
+  hasIgp: boolean,
+  rules: LogicalRulesInput | null
+): Placement {
+  // Check for a saved rule (Object.hasOwn guards against prototype keys like 'constructor')
+  if (rules && Object.hasOwn(rules.roles, roleName)) {
+    const target = rules.roles[roleName]!
+
+    if (target === 'rack') return { to: 'rack', tier: 'leaf', saved: true }
+    if (target === 'count') return { to: 'count', tier: 'end', saved: true }
+
+    // Rule names a row: check it exists in this document
+    if (rules.rows.some(r => r.id === target)) {
+      return { to: target, tier: target === 'spine' ? 'spine' : 'core', saved: true }
+    }
+    // Rule names a removed row: fall through to the built-in table
+  }
+
+  // Built-in table decides
+  const tier = classifyTier(roleName, hasIgp)
+  if (tier === 'leaf') return { to: 'rack', tier, saved: false }
+  if (tier === 'end') return { to: 'count', tier, saved: false }
+  // core or spine: placement equals the tier's row id
+  return { to: tier, tier, saved: false }
 }
 
 /**
@@ -194,17 +401,15 @@ export function factCable(o: {
 // buildLogicalGraph implementation
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { resolveRemote } from './lldpcables'
+import { shortName } from './devices'
+import { canonicalPortName } from './lldpcables'
 import { naturalCompare } from './layout'
 
-/** Short lowercase hostname (first segment before dot). */
-function short(h: string): string {
-  return h.split('.')[0]!.toLowerCase()
-}
+export { canonicalPortName }
 
-/** Port table key: device|baseInterface(iface). */
+/** Port table key: device|canonicalPortName(iface). */
 function portKey(device: string, iface: string): string {
-  return `${device}|${baseInterface(iface)}`
+  return `${device}|${canonicalPortName(iface)}`
 }
 
 /** Edge id: `${a}~${b}` where a < b lexicographically. */
@@ -220,37 +425,133 @@ interface PortOwner {
 interface EdgeBuilder {
   a: string
   b: string
-  layers: Map<LogicalLayer, { up: number; total: number; labels: Set<string> }>
+  layers: Map<LogicalLayer, { up: number; total: number; down: number; stale: number; labels: Set<string> }>
   members: TopologyCable[]
   memberIds: Set<string>
+  isisMetric?: { a: number | null; b: number | null }
+  isisUpSince?: string
+  isisOneWay?: boolean
+  lldpUnconfirmed?: boolean
+}
+
+export interface DeviceNameIndex {
+  exactMap: Map<string, string>
+  globalShort: Map<string, string | null>
+  siteShort: Map<string, Map<string, string | null>>
+  sitesByLengthDesc: string[]
+}
+
+function recordUnique(map: Map<string, string | null>, key: string, value: string): void {
+  const prev = map.get(key)
+  if (prev === undefined) map.set(key, value)
+  else if (prev !== value) map.set(key, null)
+}
+
+function findSuffixMatch(host: string, map: ReadonlyMap<string, string | null>): string | null {
+  let bestKeyLen = -1
+  let best: string | null = null
+  for (const [key, name] of map) {
+    if (name === null) continue
+    if (key.length > bestKeyLen && host.endsWith(`-${key}`)) {
+      bestKeyLen = key.length
+      best = name
+    }
+  }
+  return best
+}
+
+/**
+ * Index SoT devices by exact name, unique short name, and per-site short name so
+ * both server-side scoping and logical-graph resolution apply the exact same rules.
+ */
+export function buildDeviceNameIndex(
+  entries: Iterable<readonly [name: string, siteName: string]>,
+): DeviceNameIndex {
+  const exactMap = new Map<string, string>()
+  const globalShort = new Map<string, string | null>()
+  const siteShort = new Map<string, Map<string, string | null>>()
+
+  for (const [name, siteName] of entries) {
+    exactMap.set(name.toLowerCase(), name)
+    const s = shortName(name)
+    recordUnique(globalShort, s, name)
+    const siteKey = siteName.toLowerCase()
+    let sMap = siteShort.get(siteKey)
+    if (!sMap) {
+      sMap = new Map()
+      siteShort.set(siteKey, sMap)
+    }
+    recordUnique(sMap, s, name)
+  }
+
+  const sitesByLengthDesc = [...siteShort.keys()].sort((a, b) => b.length - a.length || a.localeCompare(b))
+  return { exactMap, globalShort, siteShort, sitesByLengthDesc }
+}
+
+/**
+ * Resolve an observed hostname (LLDP system_name / FQDN / `<site>-<pod>-<name>`) to an
+ * exact SoT device name, or null when unmatched or ambiguous:
+ * 1. Exact case-insensitive match
+ * 2. Short-name match within `localSite` (when unique), else globally (when unique)
+ * 3. Site-prefixed suffix match `<siteName>-...-<device>` matched strictly inside `<siteName>`
+ * 4. Same-site unprefixed suffix fallback (only when `localSite !== null` and the hostname
+ *    does not carry another known site's prefix)
+ */
+export function resolveDeviceName(
+  hostname: string,
+  index: DeviceNameIndex,
+  localSite: string | null,
+): string | null {
+  const lower = hostname.toLowerCase()
+  const exact = index.exactMap.get(lower)
+  if (exact) return exact
+
+  const host = shortName(hostname)
+  if (localSite !== null) {
+    const localHit = index.siteShort.get(localSite.toLowerCase())?.get(host)
+    if (localHit) return localHit
+  }
+  const globalHit = index.globalShort.get(host)
+  if (globalHit) return globalHit
+
+  const localLower = localSite?.toLowerCase() ?? null
+  for (const siteLower of index.sitesByLengthDesc) {
+    if (!host.startsWith(`${siteLower}-`)) continue
+    const hit = findSuffixMatch(host, index.siteShort.get(siteLower)!)
+    if (hit) return hit
+    // Hostname explicitly carries another known site's prefix: never match a local device.
+    if (localLower === null || siteLower !== localLower) return null
+  }
+
+  if (localLower !== null) {
+    const localMap = index.siteShort.get(localLower)
+    if (localMap) {
+      const hit = findSuffixMatch(host, localMap)
+      if (hit) return hit
+    }
+  }
+
+  return null
 }
 
 interface NameResolver {
-  exactMap: Map<string, string>     // lowercase -> exact SoT name
-  siteDevices: Map<string, string>  // short lowercase -> exact SoT name (within site)
+  index: DeviceNameIndex
+  site: string | null
   allDevices: Map<string, GraphDevice>
 }
 
 /** Build name resolution maps for a given site. */
 function buildResolver(devices: GraphDevice[], site: string | null): NameResolver {
-  const exactMap = new Map<string, string>()
-  const siteDevices = new Map<string, string>()
   const allDevices = new Map<string, GraphDevice>()
-
   for (const d of devices) {
-    const lower = d.name.toLowerCase()
-    exactMap.set(lower, d.name)
     allDevices.set(d.name, d)
-    if (site === null || d.siteName === site) {
-      siteDevices.set(short(d.name), d.name)
-    }
   }
-  return { exactMap, siteDevices, allDevices }
+  const index = buildDeviceNameIndex(devices.map((d) => [d.name, d.siteName] as const))
+  return { index, site, allDevices }
 }
 
 /**
  * Resolve a hostname to an exact SoT device name, or an ext: id.
- * Resolution order: exact name, short-lowercase equality in site, resolveRemote suffix match.
  */
 function resolveName(
   hostname: string | null,
@@ -261,25 +562,11 @@ function resolveName(
     return `ext:${localDevice}:${baseInterface('')}`
   }
 
-  const lower = hostname.toLowerCase()
-
-  // 1. Exact match (case-insensitive)
-  const exact = resolver.exactMap.get(lower)
-  if (exact) return exact
-
-  // 2. Short-lowercase equality within site
-  const shortName = short(hostname)
-  const siteMatch = resolver.siteDevices.get(shortName)
-  if (siteMatch) return siteMatch
-
-  // 3. resolveRemote suffix match within site
-  const suffixMatch = resolveRemote(hostname, Object.fromEntries(resolver.siteDevices))
-  if (resolver.siteDevices.has(suffixMatch)) {
-    return resolver.siteDevices.get(suffixMatch)!
-  }
+  const matched = resolveDeviceName(hostname, resolver.index, resolver.site)
+  if (matched) return matched
 
   // No hit: ext:<full lowercased name>
-  return `ext:${lower}`
+  return `ext:${hostname.toLowerCase()}`
 }
 
 /** Resolve name for port context (includes port in ext: id when hostname is empty). */
@@ -301,14 +588,18 @@ function addLayer(
   layer: LogicalLayer,
   up: boolean,
   label: string,
+  down = false,
+  stale = false,
 ): void {
   let state = edge.layers.get(layer)
   if (!state) {
-    state = { up: 0, total: 0, labels: new Set() }
+    state = { up: 0, total: 0, down: 0, stale: 0, labels: new Set() }
     edge.layers.set(layer, state)
   }
   state.total++
   if (up) state.up++
+  if (down) state.down++
+  else if (stale) state.stale++
   if (label) state.labels.add(label)
 }
 
@@ -340,8 +631,16 @@ function addMember(edge: EdgeBuilder, member: TopologyCable): void {
 /**
  * Build a logical graph from SoT links, circuits, LLDP and collector facts.
  * Pure and deterministic: same input produces byte-for-byte identical output.
+ *
+ * When rules are passed, placement is resolved from saved rules over the built-in table.
+ * Local core/spine-tier nodes gain a `row` field for the layout.
+ * A role with a SAVED 'count' rule keeps its link-less local devices as end nodes.
  */
-export function buildLogicalGraph(input: GraphInput, site: string | null): LogicalGraph {
+export function buildLogicalGraph(
+  input: GraphInput,
+  site: string | null,
+  rules: LogicalRulesInput | null = null
+): LogicalGraph {
   const { devices, links, circuits, circuitSites, lldp, topology } = input
   const resolver = buildResolver(devices, site)
 
@@ -443,6 +742,7 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
     // Add physical layer for collector physical facts
     if (edge) {
       addLayer(edge, 'physical', fact.up, fact.label)
+      if (fact.unconfirmed) edge.lldpUnconfirmed = true
     }
   }
 
@@ -483,7 +783,7 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
     if (fact.remote === null) {
       if (owner) {
         const edge = edges.get(owner.edgeKey)!
-        addLayer(edge, fact.layer, fact.up, fact.label)
+        addLayer(edge, fact.layer, fact.up, fact.label, Boolean(fact.down), Boolean(fact.stale))
         nodesWithIgp.add(fact.device)
         const [ownerA, ownerB] = owner.edgeKey.split('~')
         const otherNode = ownerA === fact.device ? ownerB : ownerA
@@ -533,7 +833,22 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
       }
     }
 
-    addLayer(edge, fact.layer, fact.up, fact.label)
+    addLayer(edge, fact.layer, fact.up, fact.label, Boolean(fact.down), Boolean(fact.stale))
+    if (fact.layer === 'isis') {
+      if (typeof fact.metric === 'number') {
+        const m = (edge.isisMetric ??= { a: null, b: null })
+        if (fact.device === edge.a) m.a = fact.metric
+        else if (fact.device === edge.b) m.b = fact.metric
+      }
+      if (fact.up && fact.upSince) {
+        const ms = Date.parse(fact.upSince)
+        if (Number.isFinite(ms)) {
+          const prevMs = edge.isisUpSince ? Date.parse(edge.isisUpSince) : -Infinity
+          if (ms > prevMs) edge.isisUpSince = fact.upSince
+        }
+      }
+      if (fact.oneWay) edge.isisOneWay = true
+    }
     nodesWithEdges.add(fact.device)
     nodesWithEdges.add(resolvedRemote)
     nodesWithIgp.add(fact.device)
@@ -553,7 +868,7 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
     if (resolvedRemote.startsWith('ext:')) continue
 
     const edge = getEdge(edges, fact.device, resolvedRemote)
-    addLayer(edge, fact.layer, fact.up, fact.label)
+    addLayer(edge, fact.layer, fact.up, fact.label, Boolean(fact.down), Boolean(fact.stale))
     nodesWithEdges.add(fact.device)
     nodesWithEdges.add(resolvedRemote)
     if (fact.layer === 'isis' || fact.layer === 'ospf') {
@@ -567,17 +882,25 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
   // ─────────────────────────────────────────────────────────────────────────
   const nodeSids = topology?.nodeSids ?? {}
   const nodeMap = new Map<string, LogicalNode>()
+  const activeEdgeNodes = new Set<string>()
+  for (const edge of edges.values()) {
+    if (edge.members.length === 0 && edge.layers.size === 0) continue
+    activeEdgeNodes.add(edge.a)
+    activeEdgeNodes.add(edge.b)
+  }
 
   // Add all devices that have edges or are core/spine/leaf
   for (const d of devices) {
     const hasEdge = nodesWithEdges.has(d.name)
-    const tier = classifyTier(d.roleName, nodesWithIgp.has(d.name))
+    const place = resolvePlacement(d.roleName, nodesWithIgp.has(d.name), rules)
+    const tier = place.tier
 
     // In backbone mode (site === null), only include devices with inter-site edges
     if (site === null) {
       // Check if device has an inter-site edge
       let hasInterSite = false
       for (const edge of edges.values()) {
+        if (edge.members.length === 0 && edge.layers.size === 0) continue
         if (edge.a === d.name || edge.b === d.name) {
           const otherNode = edge.a === d.name ? edge.b : edge.a
           const otherDevice = resolver.allDevices.get(otherNode)
@@ -589,8 +912,12 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
       }
       if (!hasInterSite) continue
     } else {
-      // Site mode: include if has edge or is infrastructure tier
-      if (!hasEdge && tier === 'end') continue
+      // Site mode: unracked site devices only appear when they carry a live/documented link
+      // so legacy unlinked NetBox entries do not clutter the diagram.
+      if (d.unracked && !hasEdge) continue
+      // Include if has edge or is infrastructure tier.
+      // A role with a SAVED 'count' rule keeps its link-less local devices as end nodes.
+      if (!hasEdge && tier === 'end' && !place.saved) continue
       // Filter to site
       if (d.siteName !== site) {
         // Out-of-scope device: only include if it has edge
@@ -601,14 +928,19 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
     const sid = nodeSids[d.name] ?? null
     const nodeTier = d.siteName !== site ? 'remote' : tier
 
-    nodeMap.set(d.name, {
+    const node: LogicalNode = {
       id: d.name,
       name: d.name,
       tier: nodeTier,
       siteName: d.siteName,
       device: d,
       sid,
-    })
+    }
+    // Set row for LOCAL core/spine-tier device nodes (placement.to is a row id)
+    if (d.siteName === site && (tier === 'core' || tier === 'spine')) {
+      node.row = place.to
+    }
+    nodeMap.set(d.name, node)
   }
 
   // Add ext: and site: nodes
@@ -616,6 +948,7 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
     if (nodeMap.has(nodeId)) continue
 
     if (nodeId.startsWith('site:')) {
+      if (!activeEdgeNodes.has(nodeId)) continue
       const siteName = nodeId.slice(5)
       nodeMap.set(nodeId, {
         id: nodeId,
@@ -643,6 +976,7 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
         if (site === null) {
           let hasInterSite = false
           for (const edge of edges.values()) {
+            if (edge.members.length === 0 && edge.layers.size === 0) continue
             if (edge.a === nodeId || edge.b === nodeId) {
               const otherNode = edge.a === nodeId ? edge.b : edge.a
               const otherDevice = resolver.allDevices.get(otherNode)
@@ -685,6 +1019,8 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
           up: state.up,
           total: state.total,
           label: [...state.labels].sort().join(', '),
+          ...(state.down > 0 ? { down: state.down } : {}),
+          ...(state.stale > 0 ? { stale: state.stale } : {}),
         }
       }
       return {
@@ -693,6 +1029,10 @@ export function buildLogicalGraph(input: GraphInput, site: string | null): Logic
         b: eb.b,
         layers,
         members: eb.members.sort((a, b) => naturalCompare(a.id, b.id)),
+        ...(eb.isisMetric && { isisMetric: eb.isisMetric }),
+        ...(eb.isisUpSince && { isisUpSince: eb.isisUpSince }),
+        ...(eb.isisOneWay && { isisOneWay: true }),
+        ...(eb.lldpUnconfirmed && { lldpUnconfirmed: true }),
       }
     })
     .sort((a, b) => naturalCompare(a.id, b.id))
@@ -732,20 +1072,78 @@ function processObservation(
   // Check if port is already owned
   if (existingA || existingB) {
     const owner = existingA ?? existingB!
+    const ownerIsA = Boolean(existingA)
     const ownerEdgeKey = owner.edgeKey
     const [ownerA, ownerB] = ownerEdgeKey.split('~')
-    const memberRemote = ownerA === device ? ownerB : ownerA
+    const ownerDevice = ownerIsA ? device : resolvedRemote
+    const peerDevice = ownerIsA ? resolvedRemote : device
+    const peerPort = ownerIsA ? (remotePort ?? '') : iface
+    const memberRemote = ownerA === ownerDevice ? ownerB : ownerA
 
     // Same pair: reuse existing member, no new member added
-    if (memberRemote === resolvedRemote) {
+    if (memberRemote === peerDevice) {
       const edge = edges.get(ownerEdgeKey)!
       return edge
+    }
+
+    // Single-ended NetBox circuit placeholder (`site:<peerSite>`) completed by live LLDP
+    // to a known device at that exact far-end site: promote the NetBox circuit CID onto
+    // the resolved device pair so it keeps live bandwidth, health, and KMZ fiber routing.
+    const peerSite = memberRemote?.startsWith('site:') ? memberRemote.slice(5) : null
+    const peerDev = !peerDevice.startsWith('ext:') ? resolver.allDevices.get(peerDevice) : undefined
+    if (peerSite !== null && peerDev && peerDev.siteName === peerSite) {
+      const oldEdge = edges.get(ownerEdgeKey)
+      if (oldEdge) {
+        const oldMemberIdx = oldEdge.members.findIndex(m => m.id === owner.member.id)
+        if (oldMemberIdx >= 0) {
+          oldEdge.members.splice(oldMemberIdx, 1)
+          oldEdge.memberIds.delete(owner.member.id)
+        }
+      }
+      const newEdge = getEdge(edges, device, resolvedRemote)
+      const completedCircuit: TopologyCable = {
+        id: owner.member.id,
+        a: owner.member.a ?? { deviceName: ownerDevice, name: ownerIsA ? iface : (remotePort ?? '') },
+        b: { deviceName: peerDevice, name: peerPort },
+      }
+      addMember(newEdge, completedCircuit)
+
+      // If the far port also held a single-ended site: placeholder pointing back at owner's site,
+      // move it onto the same resolved edge so no orphan site: placeholder remains.
+      const ownerDev = resolver.allDevices.get(ownerDevice)
+      if (ownerIsA && existingB && existingB !== existingA && ownerDev) {
+        const [bA, bB] = existingB.edgeKey.split('~')
+        const bRemote = bA === resolvedRemote ? bB : bA
+        if (bRemote === `site:${ownerDev.siteName}`) {
+          const bOldEdge = edges.get(existingB.edgeKey)
+          if (bOldEdge) {
+            const idx = bOldEdge.members.findIndex(m => m.id === existingB.member.id)
+            if (idx >= 0) {
+              bOldEdge.members.splice(idx, 1)
+              bOldEdge.memberIds.delete(existingB.member.id)
+            }
+          }
+          addMember(newEdge, {
+            id: existingB.member.id,
+            a: existingB.member.a ?? { deviceName: resolvedRemote, name: remotePort ?? '' },
+            b: { deviceName: device, name: iface },
+          })
+        }
+      }
+
+      const newOwner: PortOwner = { edgeKey: edgeId(device, resolvedRemote), member: completedCircuit }
+      portOwners.set(aKey, newOwner)
+      if (bKey) portOwners.set(bKey, newOwner)
+
+      nodesWithEdges.add(device)
+      nodesWithEdges.add(resolvedRemote)
+      return newEdge
     }
 
     // Different remote: check if we should replace or add
     // A member going to site: (circuit) or known device is considered "known"
     const memberRemoteIsKnown = memberRemote?.startsWith('site:') || resolver.allDevices.has(memberRemote ?? '')
-    const observedRemoteIsKnown = !resolvedRemote.startsWith('ext:') && resolver.allDevices.has(resolvedRemote)
+    const observedRemoteIsKnown = !peerDevice.startsWith('ext:') && resolver.allDevices.has(peerDevice)
 
     if (memberRemoteIsKnown && observedRemoteIsKnown) {
       // Both known and different: observed wins, remove documented

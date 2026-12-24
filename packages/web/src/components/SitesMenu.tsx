@@ -1,4 +1,6 @@
+import { memo, useMemo } from 'react'
 import type { Site } from '../hooks/useSites'
+import { confirmSiteChange } from '../lib/leaveGuard'
 import { useAppStore } from '../store/useAppStore'
 import { theme } from '../theme'
 
@@ -21,6 +23,11 @@ export function groupSitesByRegion(sites: Site[]): Map<string, Site[]> {
   for (const k of keys)
     sorted.set(k, groups.get(k)!.sort((a, b) => a.name.localeCompare(b.name)))
   return sorted
+}
+
+/** Sites worth listing: drops those known to have no active device (unknown stays). */
+export function menuSites(sites: Site[]): Site[] {
+  return sites.filter((s) => s.hasActiveDevices !== false)
 }
 
 /** Panel width; App offsets its left-stacked HUD elements by this when open. */
@@ -56,7 +63,7 @@ const headerStyle: React.CSSProperties = {
 
 const regionStyle: React.CSSProperties = {
   padding: '8px 12px 3px',
-  color: theme.text.muted,
+  color: theme.text.secondary,
   fontSize: 11,
   textTransform: 'uppercase',
   letterSpacing: '0.5px',
@@ -65,7 +72,7 @@ const regionStyle: React.CSSProperties = {
 const siteRowStyle = (active: boolean): React.CSSProperties => ({
   padding: '4px 12px 4px 20px',
   cursor: 'pointer',
-  color: active ? theme.hud.accent : theme.text.primary,
+  color: active ? theme.hud.accentText : theme.text.primary,
   background: active ? '#e0f2fe' : 'transparent',
 })
 
@@ -86,28 +93,56 @@ const openBtnStyle: React.CSSProperties = {
   lineHeight: 1,
 }
 
-/** Left sidebar: all sites grouped by region; clicking one flies into its floor plan. */
-export function SitesMenu({ sites }: { sites: Site[] }) {
+/** Left sidebar: sites with active devices, by region; clicking one flies into its floor plan. */
+function SitesMenuInner({ sites, canSaveLayout = false }: { sites: Site[]; canSaveLayout?: boolean }) {
   const open = useAppStore((s) => s.sitesMenuOpen)
   const toggle = useAppStore((s) => s.toggleSitesMenu)
   const zoomToSite = useAppStore((s) => s.zoomToSite)
   const selectedSiteName = useAppStore((s) => s.selectedSiteName)
 
+  const regionEntries = useMemo(() => [...groupSitesByRegion(menuSites(sites)).entries()], [sites])
+
   if (!open) {
     return (
-      <button onClick={toggle} style={openBtnStyle} title="Show sites menu" aria-label="Show sites menu">
+      <button
+        type="button"
+        onClick={toggle}
+        style={openBtnStyle}
+        title="Show sites menu"
+        aria-label="Show sites menu"
+        aria-expanded={false}
+      >
         ☰
       </button>
     )
   }
+
+  const siteRow = (s: Site) => (
+    <div
+      key={s.id}
+      onClick={() => {
+        if (confirmSiteChange(s.name, canSaveLayout)) zoomToSite(s.name)
+      }}
+      style={siteRowStyle(selectedSiteName === s.name)}
+      onMouseEnter={(e) => {
+        if (selectedSiteName !== s.name) e.currentTarget.style.background = '#f1f5f9'
+      }}
+      onMouseLeave={(e) => {
+        if (selectedSiteName !== s.name) e.currentTarget.style.background = 'transparent'
+      }}
+    >
+      {s.name}
+    </div>
+  )
 
   return (
     <div style={menuStyle}>
       <div style={headerStyle}>
         <span>sites</span>
         <button
+          type="button"
           onClick={toggle}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: theme.text.muted, fontSize: 15, lineHeight: 1, padding: 2 }}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: theme.text.secondary, fontSize: 15, lineHeight: 1, padding: 2 }}
           title="Hide sites menu"
           aria-label="Hide sites menu"
         >
@@ -115,27 +150,15 @@ export function SitesMenu({ sites }: { sites: Site[] }) {
         </button>
       </div>
       <div style={{ flex: 1, overflowY: 'auto', padding: '4px 0 8px' }}>
-        {[...groupSitesByRegion(sites).entries()].map(([region, group]) => (
+        {regionEntries.map(([region, group]) => (
           <div key={region}>
             <div style={regionStyle}>{region}</div>
-            {group.map((s) => (
-              <div
-                key={s.id}
-                onClick={() => zoomToSite(s.name)}
-                style={siteRowStyle(selectedSiteName === s.name)}
-                onMouseEnter={(e) => {
-                  if (selectedSiteName !== s.name) e.currentTarget.style.background = '#f1f5f9'
-                }}
-                onMouseLeave={(e) => {
-                  if (selectedSiteName !== s.name) e.currentTarget.style.background = 'transparent'
-                }}
-              >
-                {s.name}
-              </div>
-            ))}
+            {group.map(siteRow)}
           </div>
         ))}
       </div>
     </div>
   )
 }
+
+export const SitesMenu = memo(SitesMenuInner)

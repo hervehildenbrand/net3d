@@ -1,0 +1,3101 @@
+[
+ {
+  "update": {
+   "timestamp": "1788435477994489637",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "HundredGigE0/0/1/0"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "forwarding-viable"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4401"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "auto-negotiate"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "duplex-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "FULL"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_100GB"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "enable-flow-control"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "hw-mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4401"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "negotiated-port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_UNKNOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-oversize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-undersize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-jabber-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-fragment-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-crc-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-maxsize-exceeded"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-64-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-65-127-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-128-255-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-256-511-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-512-1023-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-1024-1518-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435477994512944",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "HundredGigE0/0/1/1"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "forwarding-viable"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4402"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "auto-negotiate"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "duplex-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "FULL"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_100GB"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "enable-flow-control"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "hw-mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4402"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "negotiated-port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_UNKNOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-oversize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-undersize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-jabber-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-fragment-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-crc-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-maxsize-exceeded"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-64-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-65-127-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-128-255-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-256-511-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-512-1023-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-1024-1518-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435477994528547",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/24"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "forwarding-viable"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4403"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "auto-negotiate"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "duplex-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "FULL"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_25GB"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "enable-flow-control"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "hw-mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4403"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "negotiated-port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_UNKNOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-oversize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-undersize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-jabber-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-fragment-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-crc-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-maxsize-exceeded"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-64-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-65-127-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-128-255-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-256-511-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-512-1023-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-1024-1518-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435477994542837",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/25"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "forwarding-viable"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4404"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "auto-negotiate"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "duplex-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "FULL"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_25GB"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "enable-flow-control"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "hw-mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4404"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "negotiated-port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_UNKNOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-oversize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-undersize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-jabber-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-fragment-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-crc-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-maxsize-exceeded"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-64-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-65-127-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-128-255-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-256-511-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-512-1023-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-1024-1518-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435477994557467",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/26"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "forwarding-viable"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4405"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "auto-negotiate"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "duplex-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "FULL"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_25GB"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "enable-flow-control"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "hw-mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4405"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "negotiated-port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_UNKNOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-oversize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-undersize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-jabber-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-fragment-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-crc-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-maxsize-exceeded"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-64-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-65-127-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-128-255-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-256-511-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-512-1023-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-1024-1518-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1788435477994571552",
+   "prefix": {
+    "origin": "openconfig",
+    "elem": [
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "TwentyFiveGigE0/0/0/27"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "forwarding-viable"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4406"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "auto-negotiate"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "duplex-mode"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "FULL"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_25GB"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "enable-flow-control"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": false
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "hw-mac-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0011.2233.4406"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "negotiated-port-speed"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "SPEED_UNKNOWN"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-oversize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-undersize-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-jabber-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-fragment-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-crc-errors"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-maxsize-exceeded"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-mac-pause-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "out-8021q-frames"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-64-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-65-127-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-128-255-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-256-511-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-512-1023-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "ethernet"
+       },
+       {
+        "name": "state"
+       },
+       {
+        "name": "counters"
+       },
+       {
+        "name": "in-distribution"
+       },
+       {
+        "name": "in-frames-1024-1518-octets"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "0"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

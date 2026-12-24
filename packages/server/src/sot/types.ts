@@ -16,6 +16,8 @@ export interface Site {
   role: 'compute' | 'pop' | null
   rackCount: number | null
   deviceCount: number | null
+  /** Has at least one device with status active; null when unknown (lookup failed). */
+  hasActiveDevices: boolean | null
 }
 
 // Sites being torn down (or gone) aren't rendered. Covers NetBox (decommissioning,

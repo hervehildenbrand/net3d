@@ -125,4 +125,33 @@ describe('lldpToSegments prefixed-FQDN remotes (site/pod naming)', () => {
     )
     expect(segs[0]!.scope).toBe('external')
   })
+
+  test('test_lldpToSegments_eosCaseAndLane1DocumentedCable_suppressed', () => {
+    const segs = lldpToSegments(
+      {
+        lf901: {
+          'Ethernet49/1': [{ hostname: 'site1-pod2-sp901.example.net', port: 'Ethernet3/1/1' }],
+          Ethernet13: [{ hostname: 'site1-pod2-sp901.example.net', port: 'Ethernet3/2/1' }],
+        },
+      },
+      fabricLocations,
+      [
+        { id: 'c1', a: { deviceName: 'lf901', name: 'ethernet49' }, b: { deviceName: 'sp901', name: 'Ethernet3/1/1' } },
+        { id: 'c2', a: { deviceName: 'lf901', name: 'ethernet13' }, b: { deviceName: 'sp901', name: 'Ethernet3/2/1' } },
+      ],
+    )
+    expect(segs).toEqual([])
+  })
+
+  test('test_lldpToSegments_bothEndsCaseAndLane1Diff_collapsedToOne', () => {
+    const segs = lldpToSegments(
+      {
+        lf901: { 'Ethernet49/1': [{ hostname: 'sp901', port: 'ethernet3/1/1' }] },
+        sp901: { 'Ethernet3/1/1': [{ hostname: 'lf901', port: 'ethernet49' }] },
+      },
+      fabricLocations,
+      [],
+    )
+    expect(segs).toHaveLength(1)
+  })
 })

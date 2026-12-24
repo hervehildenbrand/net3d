@@ -1,0 +1,527 @@
+[
+  {
+    "update": {
+      "timestamp": "1796728027671920194",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "interface"
+          },
+          {
+            "name": "status"
+          },
+          {
+            "name": "eth"
+          },
+          {
+            "name": "vxlan"
+          },
+          {
+            "name": "vtiStatus"
+          },
+          {
+            "name": "Vxlan1"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "intfId"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vxlan1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vxlan1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "operStatus"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "intfOperUp"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "active"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "linkStatus"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "linkUp"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "localVtepAddr"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "IjE5OC41MS4xMDAuMTAi"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "srcIpIntf"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Loopback3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "udpPort"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4789"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027677174130",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "interface"
+          },
+          {
+            "name": "status"
+          },
+          {
+            "name": "eth"
+          },
+          {
+            "name": "vxlan"
+          },
+          {
+            "name": "vtiStatus"
+          },
+          {
+            "name": "Vxlan1"
+          },
+          {
+            "name": "vlanToVniMap"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "403"
+              },
+              {
+                "name": "vni"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6MzA0MDN9"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "403"
+              },
+              {
+                "name": "vti"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vxlan1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "403"
+              },
+              {
+                "name": "internalVlan"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "503"
+              },
+              {
+                "name": "vni"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6MzA1MDN9"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "503"
+              },
+              {
+                "name": "vti"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vxlan1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "503"
+              },
+              {
+                "name": "internalVlan"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "3001"
+              },
+              {
+                "name": "vni"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6MzYwMDAxfQ=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "3001"
+              },
+              {
+                "name": "vti"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vxlan1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "3001"
+              },
+              {
+                "name": "internalVlan"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "3002"
+              },
+              {
+                "name": "vni"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6MzYwMDAyfQ=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "3002"
+              },
+              {
+                "name": "vti"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Vxlan1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "3002"
+              },
+              {
+                "name": "internalVlan"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027681080260",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "interface"
+          },
+          {
+            "name": "status"
+          },
+          {
+            "name": "eth"
+          },
+          {
+            "name": "vxlan"
+          },
+          {
+            "name": "vtiStatus"
+          },
+          {
+            "name": "Vxlan1"
+          },
+          {
+            "name": "vrfToVniMap"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "VRF_TENANT_1"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6MzYwMDAxfQ=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "VRF_TENANT_2"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "eyJ2YWx1ZSI6MzYwMDAyfQ=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027879387234",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "vxlan"
+          },
+          {
+            "name": "vtepHwStatus"
+          },
+          {
+            "name": "vtepStatus"
+          },
+          {
+            "name": "vxlanHwHerTunnel"
+          },
+          {
+            "name": "vtepList"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "198.51.100.11"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "198.51.100.12"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "198.51.100.13"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796728027879400000",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "vxlan"
+          },
+          {
+            "name": "vtepHwStatus"
+          },
+          {
+            "name": "vtepStatus"
+          },
+          {
+            "name": "vxlanTunnel"
+          },
+          {
+            "name": "vtepList"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "198.51.100.11"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1777410734634596"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "198.51.100.12"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1777410734634597"
+          }
+        }
+      ]
+    }
+  }
+]

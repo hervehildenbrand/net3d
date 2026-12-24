@@ -1,3 +1,4 @@
+import { isRenderableInRack } from '@net3d/shared'
 import type { SiteRack } from '../hooks/useSiteDetail'
 
 /** Lifecycle order for the legend: in-service first, end-of-life last. */
@@ -40,7 +41,7 @@ export function collectStatuses(racks: SiteRack[]): string[] {
   const seen = new Set<string>()
   for (const rack of racks) {
     for (const d of rack.devices) {
-      if (d.position == null) continue
+      if (!isRenderableInRack(d)) continue
       seen.add(d.status.toLowerCase())
     }
   }

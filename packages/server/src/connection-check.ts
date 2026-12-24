@@ -126,3 +126,24 @@ export async function verifyConnection(
     napalmAvailable: Object.keys(status.plugins ?? {}).some((p) => p.includes('napalm')),
   }
 }
+
+/**
+ * Run the startup backend preflight, degrading to a warning when a warm disk
+ * cache is already on disk so a slow NetBox at restart time cannot crash-loop
+ * the service while cached topology can serve users.
+ */
+export async function runPreflightOrDegrade(
+  check: () => Promise<void>,
+  hasWarmCache: boolean,
+  warn: (msg: string) => void = console.warn,
+): Promise<boolean> {
+  try {
+    await check()
+    return true
+  } catch (err) {
+    if (!hasWarmCache) throw err
+    const detail = err instanceof Error ? err.message : String(err)
+    warn(`⚠ Backend preflight failed (${detail}); continuing with warm disk cache until backend recovers.`)
+    return false
+  }
+}

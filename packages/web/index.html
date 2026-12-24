@@ -3,21 +3,208 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>net3d — NetBox infrastructure in 3D</title>
+    <title>net3d — infrastructure in 3D</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%230b1f33'/><circle cx='10' cy='6' r='2' fill='%2326d0ff'/></svg>" />
     <style>
       html, body, #root { margin: 0; height: 100%; background: #fafbfc; }
-      /* Logical view pill labels: translucent background + text halo */
-      .leaflet-tooltip.lv-label {
-        background: rgba(255,255,255,0.7);
-        border: none;
-        box-shadow: none;
-        padding: 4px 6px;
-        border-radius: 4px;
-        color: #1e293b;
-        text-shadow: 0 0 2px #fff, 0 0 4px #fff;
+      .net3d-map-hidden,
+      .net3d-map-hidden *,
+      .net3d-map-hidden *::before,
+      .net3d-map-hidden *::after {
+        animation-play-state: paused !important;
       }
-      .leaflet-tooltip.lv-label::before { display: none; }
+      .map-logical-mode .leaflet-tile-pane {
+        filter: grayscale(0.45);
+        opacity: 0.78;
+        transition: filter 200ms ease, opacity 200ms ease;
+      }
+      .router-pod-btn:hover .router-pod-sq {
+        box-shadow: 0 0 0 2.5px #0891b2, 0 1px 4px rgba(15, 23, 42, 0.35) !important;
+      }
+      .router-pod-tag:hover {
+        border-color: #0891b2 !important;
+        background: #f0f9ff !important;
+        color: #0369a1 !important;
+      }
+      @keyframes bgpScrubPulse {
+        0%, 100% { stroke-opacity: 1; }
+        50% { stroke-opacity: 0.62; }
+      }
+      @keyframes pillGlowOpacity {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .bgp-scrub-pulse-line {
+        animation: bgpScrubPulse 1.8s ease-in-out infinite;
+      }
+      .bgp-scrub-pulse-pill, .bgp-scrub-alert-badge {
+        position: relative;
+      }
+      .bgp-scrub-pulse-pill::after, .bgp-scrub-alert-badge::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.55), 0 0 12px rgba(249, 115, 22, 0.55);
+        pointer-events: none;
+        will-change: opacity;
+        animation: pillGlowOpacity 1.8s ease-in-out infinite;
+      }
+      @keyframes linkErrorHaloPulse {
+        0%, 100% { stroke-opacity: 0.48; }
+        50% { stroke-opacity: 0.14; }
+      }
+      @keyframes diagramErrorHaloOpacity {
+        0%, 100% { opacity: 0.48; }
+        50% { opacity: 0.14; }
+      }
+      @keyframes linkErrorLinePulse {
+        0%, 100% { stroke-opacity: 1; }
+        50% { stroke-opacity: 0.62; }
+      }
+      @keyframes linkErrorCellPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.56; }
+      }
+      .link-error-pulse-halo {
+        animation: linkErrorHaloPulse 1.8s ease-in-out infinite;
+      }
+      svg[data-diagram] .link-error-pulse-halo {
+        animation: diagramErrorHaloOpacity 1.8s ease-in-out infinite;
+      }
+      .link-error-pulse-line {
+        animation: linkErrorLinePulse 1.8s ease-in-out infinite;
+      }
+      .link-error-pulse-pill {
+        position: relative;
+      }
+      .link-error-pulse-pill::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.55), 0 0 12px rgba(249, 115, 22, 0.55);
+        pointer-events: none;
+        will-change: opacity;
+        animation: pillGlowOpacity 1.8s ease-in-out infinite;
+      }
+      .link-error-pulse-cell {
+        animation: linkErrorCellPulse 1.8s ease-in-out infinite;
+      }
+      @keyframes linkDownBlinkHalo {
+        0%, 100% { stroke-opacity: 0.72; stroke-width: 14; }
+        50% { stroke-opacity: 0.1; stroke-width: 19; }
+      }
+      @keyframes diagramDownHaloOpacity {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 0.1; }
+      }
+      @keyframes linkDownBlinkLine {
+        0%, 100% { stroke-opacity: 1; }
+        50% { stroke-opacity: 0.22; }
+      }
+      @keyframes linkDownBlinkOpacity {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.65; }
+      }
+      .link-down-blink-halo {
+        animation: linkDownBlinkHalo 0.85s ease-in-out infinite;
+      }
+      svg[data-diagram] .link-down-blink-halo {
+        animation: diagramDownHaloOpacity 0.85s ease-in-out infinite;
+      }
+      .link-down-blink-line {
+        animation: linkDownBlinkLine 0.85s ease-in-out infinite;
+      }
+      .link-down-blink-pill {
+        position: relative;
+        will-change: opacity;
+        animation: linkDownBlinkOpacity 0.85s ease-in-out infinite;
+      }
+      .link-down-blink-pill::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.9), 0 0 14px rgba(220, 38, 38, 0.85);
+        pointer-events: none;
+      }
+      svg .link-down-blink-pill {
+        position: static;
+        will-change: auto;
+        animation: linkDownBlinkOpacity 0.85s ease-in-out infinite;
+      }
+      svg .link-down-blink-pill::after {
+        content: none;
+      }
+      /* Sign-in page (LoginShell): panel beside the drawing, drawing behind the panel on narrow screens */
+      .login-stage {
+        position: relative;
+        /* 760px floor: below that the 304px panel would cover the first site */
+        width: max(760px, min(100vw, 1280px, 100vh * 800 / 520));
+        aspect-ratio: 800 / 520;
+      }
+      .login-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .login-panel { position: absolute; left: 5.5%; top: 50%; transform: translateY(-50%); width: 304px; }
+      @media (max-width: 760px) {
+        .login-stage { width: 100vw; min-height: 100vh; aspect-ratio: auto; display: grid; place-items: center; }
+        .login-art { left: auto; width: auto; }
+        .login-panel { position: relative; left: auto; top: auto; transform: none; width: min(304px, 100vw - 32px); }
+      }
+      /* Intro, plays once: sites appear, racks rise, links draw, then traffic runs */
+      @keyframes loginFade { from { opacity: 0; } }
+      @keyframes loginRise { from { transform: scaleY(0); opacity: 0; } }
+      @keyframes loginDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes loginPop { from { transform: scale(0); } }
+      @keyframes loginFlow { to { stroke-dashoffset: -18; } }
+      .login-pad { animation: loginFade 0.4s ease-out both; }
+      .login-rise {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: loginRise 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+      }
+      .login-draw { stroke-dasharray: 1; transition: stroke-opacity 0.3s; animation: loginDraw 0.7s ease-out both; }
+      .login-pop { transform-box: fill-box; transform-origin: center; animation: loginPop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+      .login-traffic { animation: loginFade 0.5s ease-out 2s both; }
+      .login-flow { stroke-dasharray: 2 16; animation: loginFlow 2.4s linear infinite; }
+      /* While signing in: traffic runs faster and brighter */
+      .login-busy .login-flow { animation-duration: 0.6s; stroke: #0891b2; stroke-width: 3; }
+      .login-busy .login-draw { stroke-opacity: 0.8; }
+      @media (prefers-reduced-motion: reduce) {
+        .login-pad,
+        .login-rise,
+        .login-draw,
+        .login-pop,
+        .login-traffic,
+        .login-flow {
+          animation: none !important;
+        }
+        .link-down-blink-halo,
+        .link-down-blink-line,
+        .link-down-blink-pill,
+        .link-down-blink-pill::after,
+        .link-error-pulse-halo,
+        .link-error-pulse-line,
+        .link-error-pulse-pill,
+        .link-error-pulse-pill::after,
+        .link-error-pulse-cell,
+        .bgp-scrub-pulse-line,
+        .bgp-scrub-pulse-pill,
+        .bgp-scrub-pulse-pill::after,
+        .bgp-scrub-alert-badge,
+        .bgp-scrub-alert-badge::after {
+          animation: none !important;
+        }
+        .link-down-blink-pill::after,
+        .link-error-pulse-pill::after,
+        .bgp-scrub-pulse-pill::after,
+        .bgp-scrub-alert-badge::after {
+          display: none !important;
+        }
+        .device-meter-fill {
+          transition: none !important;
+        }
+      }
     </style>
   </head>
   <body>

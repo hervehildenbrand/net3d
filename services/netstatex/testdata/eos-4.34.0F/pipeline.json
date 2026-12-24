@@ -1,0 +1,1244 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662183382013078",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "SwitchChip0"
+            }
+          },
+          {
+            "name": "integrated-circuit"
+          },
+          {
+            "name": "pipeline-counters"
+          },
+          {
+            "name": "drop"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "adverse-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3405"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "congestion-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "packet-processing-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "273371375"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662183494313624",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "SwitchChip0"
+            }
+          },
+          {
+            "name": "integrated-circuit"
+          },
+          {
+            "name": "pipeline-counters"
+          },
+          {
+            "name": "control-plane-traffic"
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queued-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "22263852712"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "queued-bytes-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2591806757573"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "18856623"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "dropped-bytes-aggregate"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2992126471"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662183570037608",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TCAM/PBR/-"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper-clear"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "free"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "22528"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "committed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-limit"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "24576"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1777410732840796928"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "SwitchChip0"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "TCAM/PBR/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper-exceeded"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FecLevel2/VxlanTunnel/-"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper-clear"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "free"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "104330"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "committed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-limit"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "104856"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "51"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794313496593333760"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "FecLevel2/VxlanTunnel/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper-exceeded"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "EcmpLevel1/-/-"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper-clear"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "90"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "814"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "free"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "15570"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "committed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-limit"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "16384"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "925"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "last-high-watermark"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1794348751346134272"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "component",
+                "key": {
+                  "name": "Jericho2c"
+                }
+              },
+              {
+                "name": "integrated-circuit"
+              },
+              {
+                "name": "utilization"
+              },
+              {
+                "name": "resources"
+              },
+              {
+                "name": "resource",
+                "key": {
+                  "name": "EcmpLevel1/-/-"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "used-threshold-upper-exceeded"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  }
+]

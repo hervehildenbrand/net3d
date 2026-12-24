@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { queryOptions, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
-import { apiUrl, type Backend } from '../lib/api'
+import { apiFetch, apiUrl, type Backend } from '../lib/api'
 import { useAppStore } from '../store/useAppStore'
 import type { DeviceIndexEntry } from '../lib/deviceSearch'
 
@@ -17,7 +17,7 @@ export function deviceIndexQueryOptions(backend: Backend) {
   return queryOptions({
     queryKey: ['devices', backend] as const,
     queryFn: async (): Promise<DeviceIndexData> => {
-      const res = await fetch(apiUrl(backend, '/devices'))
+      const res = await apiFetch(apiUrl(backend, '/devices?compact=1'))
       if (!res.ok) throw new Error(`devices: HTTP ${res.status}`)
       return {
         devices: await res.json(),
@@ -44,6 +44,8 @@ export function subscribeToSiteSuccesses(queryClient: QueryClient, backend: Back
     if (event.type !== 'updated' || event.action.type !== 'success') return
     const [scope, eventBackend, siteName] = event.query.queryKey
     if (scope !== 'site' || eventBackend !== backend || typeof siteName !== 'string') return
+    const current = queryClient.getQueryData<DeviceIndexData>(['devices', backend])
+    if (current && current.totalSites > 0 && current.indexedSites >= current.totalSites) return
     void queryClient.invalidateQueries({ queryKey: ['devices', backend], exact: true })
   })
 }

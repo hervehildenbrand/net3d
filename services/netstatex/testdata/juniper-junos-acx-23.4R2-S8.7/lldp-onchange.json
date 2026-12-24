@@ -1,0 +1,4749 @@
+[
+ {
+  "update": {
+   "timestamp": "1791410898715279059",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:46-Ethernet1/7"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-1.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:46"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:46-Ethernet1/7"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1901986"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Ethernet1/7"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:46"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "802 (MAC)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898721123020",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "000142",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000142"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000142"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898721331439",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898721587140",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000009",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000009"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000009"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898721830884",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "00000a",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000a"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000a"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898722041217",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "00000b",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000b"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000b"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898722187941",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898722295716",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "em0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:46-Ethernet1/7"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898722752166",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:47-TenGigE0/0/0/14"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:47-TenGigE0/0/0/14"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-2.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:47"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:47-TenGigE0/0/0/14"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1901844"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "9"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/14"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "198.51.100.3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898722868244",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/0"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:47-TenGigE0/0/0/14"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898723300165",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:48-TenGigE0/0/0/15"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:48-TenGigE0/0/0/15"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-3.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:48"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:48-TenGigE0/0/0/15"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1901841"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "TenGigE0/0/0/15"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "198.51.100.4"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898723413612",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/1"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:48-TenGigE0/0/0/15"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898723877145",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:49-Ethernet1/49"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-1.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:49"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:49-Ethernet1/49"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1901867"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "Ethernet1/49"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:49"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "802 (MAC)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898724091128",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "000142",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000142"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000142"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898724291773",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898724540416",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000009",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000009"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000009"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898724784357",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "00000a",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000a"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000a"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898724992389",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "00000b",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000b"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000b"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898725129555",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898725235890",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "xe-0/0/43"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:49-Ethernet1/49"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898725644035",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4a-et-0/2/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-4.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4a"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4a-et-0/2/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1901854"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "11"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "et-0/2/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "198.51.100.5"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898725854294",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898726071783",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000003",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898726268600",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000004",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898726471314",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000007",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898726691717",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "009069",
+       "oui-subtype": "00000c",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898726828357",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898726934410",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/4"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4a-et-0/2/3"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898727362425",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4b-et-0/2/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "neighbor-5.example.net"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "system-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4b"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "chassis-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_ADDRESS"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00:11:22:33:44:4b-et-0/2/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "age"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "1901854"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "last-update"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "4"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "ttl"
+       }
+      ]
+     },
+     "val": {
+      "uintVal": "120"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "et-0/2/3"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-id-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "INTERFACE_NAME"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "port-description"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "descr-placeholder"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "198.51.100.6"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "management-address-type"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "IPv4"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898727582628",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000001",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000001"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898727788554",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000003",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000003"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898727998325",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "00120f",
+       "oui-subtype": "000004",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00120f"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000004"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898728203542",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "0080c2",
+       "oui-subtype": "000007",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "0080c2"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "000007"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898728413541",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "custom-tlvs"
+     },
+     {
+      "name": "tlv",
+      "key": {
+       "oui": "009069",
+       "oui-subtype": "00000c",
+       "type": "127"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "type"
+       }
+      ]
+     },
+     "val": {
+      "intVal": "127"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "009069"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "oui-subtype"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "00000c"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898728559202",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "MAC_BRIDGE"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "MAC_BRIDGE"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "update": {
+   "timestamp": "1791410898728666426",
+   "prefix": {
+    "elem": [
+     {
+      "name": "lldp"
+     },
+     {
+      "name": "interfaces"
+     },
+     {
+      "name": "interface",
+      "key": {
+       "name": "et-0/1/5"
+      }
+     },
+     {
+      "name": "neighbors"
+     },
+     {
+      "name": "neighbor",
+      "key": {
+       "id": "00:11:22:33:44:4b-et-0/2/3"
+      }
+     },
+     {
+      "name": "capabilities"
+     },
+     {
+      "name": "capability",
+      "key": {
+       "name": "ROUTER"
+      }
+     }
+    ]
+   },
+   "update": [
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "name"
+       }
+      ]
+     },
+     "val": {
+      "stringVal": "ROUTER"
+     }
+    },
+    {
+     "path": {
+      "elem": [
+       {
+        "name": "state"
+       },
+       {
+        "name": "enabled"
+       }
+      ]
+     },
+     "val": {
+      "boolVal": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "syncResponse": true
+ }
+]

@@ -1,0 +1,3341 @@
+[
+  {
+    "update": {
+      "timestamp": "1796036102991328640",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Ethernet1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": ""
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "max-module-power"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 1
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995495040",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Chassis"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "base-mac-address"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "02:00:00:00:00:01"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995495741",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Chassis"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "48x25GbE SFP + 8x100GbE QSFP Switch"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Aboot-norcal9-9.0.3-4core-14223577"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "12.21"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995497150",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Chassis"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "last-reboot-reason"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:REBOOT_USER_INITIATED"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "last-reboot-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1777419097000000000"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995498787",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Chassis"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "available"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8293916672"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995499167",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Chassis"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "memory"
+              },
+              {
+                "name": "utilized"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3100098560"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995499902",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Chassis"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-date"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2024-02-23"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Arista Networks"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995501200",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Chassis"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995501806",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Chassis"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995502226",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Chassis"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DCS-7050SX3-48YC8"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0001"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995503754",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Chassis"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:CHASSIS"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996195929",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "DomTemperatureSensor5"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1795163956951851367"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996208173",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "DomTemperatureSensor5"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996217796",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "DomTemperatureSensor5"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 32.98828125
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996229488",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "DomTemperatureSensor5"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 35.8359375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102995653731",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "DomTemperatureSensor5"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DomTemperatureSensor5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DomTemperatureSensor5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996621559",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "EOS"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "EOS"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996626333",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "EOS"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "software-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "4.34.5M"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996627683",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "EOS"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:OPERATING_SYSTEM"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996630185",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Ethernet1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "empty"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036102996631744",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Ethernet1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Ethernet1-Port"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:TRANSCEIVER"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000699404",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 1 Fan 1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000704619",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan1/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000705704",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan1/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan1/1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000708260",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000709522",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000710851",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan1/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN-7011M-R"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000714713",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:FAN"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000716490",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan Tray 1 Fan 2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000718102",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan1/2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000719747",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan1/2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1/2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan1/2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000723253",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000724535",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000725505",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "Fan1/2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FAN-7011M-R"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "N/A"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000728797",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:FAN"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000953420",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FanSensor1/1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FanSensor1/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan1/1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103000959470",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "FanSensor1/2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "FanSensor1/2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Fan1/2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001313746",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PowerSupply1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": ""
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "S2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001318685",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001319862",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DELTA"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001320878",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001321996",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001323296",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001324414",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PowerSupply1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PWR-511-AC-BLUE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0002"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001327780",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:POWER_SUPPLY"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001329066",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PowerSupply2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "firmware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": ""
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "hardware-version"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "S2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001334014",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001335220",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "mfg-name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "DELTA"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001336229",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001337490",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "oper-status"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:ACTIVE"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001338860",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001340199",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "PowerSupply2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "part-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PWR-511-AC-BLUE"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "removable"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": true
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "serial-no"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "SN-TEST-0003"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103001344145",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:POWER_SUPPLY"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103011383828",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TempSensor1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 54.33091335905776
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1777419317445683479"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103011400595",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "TempSensor1"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 41.84179314825353
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103003201760",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TempSensor1"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Cpu temp sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TempSensor1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TempSensor1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103011550550",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TempSensor3"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 29.125
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1788262009064228773"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103011565604",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "TempSensor3"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 25.375
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103003354635",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TempSensor3"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Front-panel temp sensor"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TempSensor3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TempSensor3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Chassis"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103012895140",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TempSensorP1/2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "alarm-status"
+              }
+            ]
+          },
+          "val": {
+            "boolVal": false
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 28.625
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "max-time"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1788261530521342754"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103012909852",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "TempSensorP1/2"
+                }
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "temperature"
+              },
+              {
+                "name": "instant"
+              }
+            ]
+          },
+          "val": {
+            "doubleVal": 24.1875
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103003661838",
+      "prefix": {
+        "elem": [
+          {
+            "name": "components"
+          },
+          {
+            "name": "component",
+            "key": {
+              "name": "TempSensorP1/2"
+            }
+          },
+          {
+            "name": "state"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "description"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "Inlet"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "id"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TempSensorP1/2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "location"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply1/2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "TempSensorP1/2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "parent"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "PowerSupply1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "type"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "openconfig-platform-types:SENSOR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204021490",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QIjAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204075384",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QkyAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204087033",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QT+4AA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204099438",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "capacity"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q/oAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204110177",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "PoqAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204120629",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply1"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q2VAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204156762",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QJeAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204169146",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-power"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QmKAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204179330",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "output-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "QT9wAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204190454",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "capacity"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q/oAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204200472",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-current"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "PpSAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103204210313",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "PowerSupply2"
+                }
+              },
+              {
+                "name": "power-supply"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "input-voltage"
+              }
+            ]
+          },
+          "val": {
+            "bytesVal": "Q2ZAAA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103378202263",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/1"
+                }
+              },
+              {
+                "name": "fan"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8474"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103378207850",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "Fan1/2"
+                }
+              },
+              {
+                "name": "fan"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103378212180",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "FanSensor1/1"
+                }
+              },
+              {
+                "name": "fan"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8474"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796036103378212803",
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "components"
+              },
+              {
+                "name": "component",
+                "key": {
+                  "name": "FanSensor1/2"
+                }
+              },
+              {
+                "name": "fan"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "speed"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "8403"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

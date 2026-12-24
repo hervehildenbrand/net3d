@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { useQueryClient, type QueryClient, type UseMutationResult } from '@tanstack/react-query'
 import {
   SITE_LAYOUT_VERSION,
+  applyLayoutOverrides,
   validateLayoutInput,
-  type FloorDimensions,
-  type LayoutRoom,
-  type RackPlacement,
+  type RackForLayout,
   type SiteLayout,
 } from '@net3d/shared'
 import { useEditStore } from '../store/useEditStore'
-import { useLayoutCapability, useSaveLayout } from '../hooks/useSiteLayout'
+import { useAppStore } from '../store/useAppStore'
+import { refetchSiteLayout, useLayoutCapability, useSaveLayout, type SaveLayoutVars } from '../hooks/useSiteLayout'
+import { useAuth } from '../hooks/useAuth'
+import { hasDraft, takeDraft } from '../lib/draftStorage'
+import { confirmLeave } from '../lib/leaveGuard'
+import { LayoutConflictError, conflictMessage } from '../lib/layoutConflict'
 import { PropertiesPanel } from './PropertiesPanel'
 import { EditHelpPanel } from './EditHelpPanel'
 import {
@@ -20,15 +25,20 @@ import {
   type LengthUnit,
 } from '../lib/units'
 
-const bar: React.CSSProperties = {
+const barAnchor: React.CSSProperties = {
   position: 'absolute',
   bottom: 20,
   left: '50%',
   transform: 'translateX(-50%)',
   zIndex: 20, // above the R3F canvas (zIndex 2) so the controls receive clicks
+}
+
+/** An editor bar's look, unpositioned: for a bar inside a barStack. */
+export const barRow: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: 10,
+  pointerEvents: 'auto',
   background: 'rgba(255,255,255,0.96)',
   border: '1px solid #cbd5e1',
   borderRadius: 8,
@@ -37,6 +47,36 @@ const bar: React.CSSProperties = {
   fontFamily: 'ui-monospace, monospace',
   fontSize: 13,
   color: '#1e293b',
+}
+
+export const bar: React.CSSProperties = { ...barAnchor, ...barRow }
+
+/**
+ * Bottom-anchored column: an editor bar plus, above it in normal flow, its
+ * conflict notice, so the bar can never cover the notice however either wraps.
+ */
+export const barStack: React.CSSProperties = {
+  ...barAnchor,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: 8,
+}
+
+/** Bottom-anchored editor stack inset by `leftOffset` so wide toolbars wrap instead of clipping behind SitesMenu. */
+export function editBarStackStyle(leftOffset: number): React.CSSProperties {
+  return {
+    position: 'absolute',
+    bottom: 20,
+    left: leftOffset,
+    right: 16,
+    zIndex: 20,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 8,
+    pointerEvents: 'none',
+  }
 }
 
 // Drawing affordance banner — top-center, click-through so it never eats the drag.
@@ -57,7 +97,7 @@ const hint: React.CSSProperties = {
   pointerEvents: 'none',
 }
 
-const btn: React.CSSProperties = {
+export const btn: React.CSSProperties = {
   background: '#ffffff',
   color: '#1e293b',
   border: '1px solid #cbd5e1',
@@ -66,7 +106,7 @@ const btn: React.CSSProperties = {
   cursor: 'pointer',
 }
 
-const activeBtn: React.CSSProperties = { ...btn, background: '#0891b2', color: '#ffffff', borderColor: '#0891b2' }
+export const activeBtn: React.CSSProperties = { ...btn, background: '#0891b2', color: '#ffffff', borderColor: '#0891b2' }
 
 // Grid-snap presets per display unit; values are stored in meters. "tile" is the
 // standard 0.6 m raised-floor tile (replaces the old, arbitrary "rack" = 0.75 m).
@@ -88,24 +128,161 @@ const GRID_PRESETS: Record<LengthUnit, { label: string; value: number }[]> = {
 }
 
 /**
+ * Shown above an editor bar (both in a barStack) when a write was refused because
+ * someone else saved or deleted the document since this session started. Shared by both editors.
+ */
+export function ConflictNotice({
+  what,
+  current,
+  onDiscardMine,
+  onOverwrite,
+}: {
+  what: 'floor plan' | 'rule set'
+  current: { updatedAt: string } | null
+  onDiscardMine(): void
+  onOverwrite(): void
+}) {
+  return (
+    <div style={barRow}>
+      <span role="alert" style={{ color: '#b91c1c' }}>
+        {conflictMessage(what, current)}
+      </span>
+      <button style={{ ...btn, whiteSpace: 'nowrap' }} onClick={onDiscardMine}>
+        Discard mine, show theirs
+      </button>
+      <button style={{ ...btn, whiteSpace: 'nowrap' }} onClick={onOverwrite}>
+        Overwrite with mine
+      </button>
+    </div>
+  )
+}
+
+type SaveLayoutMutation = Pick<UseMutationResult<SiteLayout, Error, SaveLayoutVars>, 'mutate' | 'reset'>
+
+/**
+ * PUT the working copy on `base`; on success it is the new baseline and the server's stamp the new base.
+ * False, with nothing sent, when the working copy belongs to another site.
+ */
+export function saveWorkingLayout(save: SaveLayoutMutation, siteName: string, base: string | null): boolean {
+  const { siteName: draftSite, buildLayoutPayload, markSaved } = useEditStore.getState()
+  if (draftSite !== siteName) return false
+  save.mutate(
+    { siteName, layout: buildLayoutPayload(), baseUpdatedAt: base },
+    {
+      onSuccess: (saved) => {
+        // the answer can arrive after the user moved on to another site's draft
+        if (useEditStore.getState().siteName === siteName) markSaved(saved.updatedAt)
+      },
+    },
+  )
+  return true
+}
+
+/** The floor-plan conflict buttons; `current` is the stored layout, null = deleted. */
+export function floorPlanConflictActions(
+  qc: QueryClient,
+  save: SaveLayoutMutation,
+  siteName: string,
+  current: SiteLayout | null,
+) {
+  return {
+    onDiscardMine: () => {
+      qc.setQueryData(['layout', siteName], current)
+      save.reset()
+      useEditStore.getState().exitEditMode()
+    },
+    // Still conditional, on THEIR version: a third save in between conflicts again
+    onOverwrite: () => saveWorkingLayout(save, siteName, current?.updatedAt ?? null),
+  }
+}
+
+/**
+ * Open the editor on the server's current plan, or, with `draftOf`, on that user's draft in this tab.
+ * Rejects when the plan cannot be read (a sandbox falls back to the cached one); false when the user
+ * has moved on meanwhile.
+ */
+export async function openFloorPlan(
+  qc: QueryClient,
+  siteName: string,
+  racks: RackForLayout[],
+  canSave: boolean,
+  draftOf?: string,
+): Promise<boolean> {
+  const saved = await refetchSiteLayout(qc, siteName).catch((err: unknown) => {
+    if (canSave) throw err
+    return qc.getQueryData<SiteLayout | null>(['layout', siteName]) ?? null
+  })
+  const { level, selectedSiteName, viewMode } = useAppStore.getState()
+  if (level !== 'site' || viewMode !== 'physical' || selectedSiteName !== siteName) return false
+  const draft = draftOf ? takeDraft(draftOf, siteName) : null
+  const { placements, rooms } = applyLayoutOverrides(racks, saved)
+  const base = draft ? draft.baseUpdatedAt : (saved?.updatedAt ?? null)
+  const { enterEditMode, importLayout } = useEditStore.getState()
+  enterEditMode(siteName, placements, rooms, saved?.floor ?? null, base)
+  if (draft) importLayout({ version: SITE_LAYOUT_VERSION, updatedAt: base ?? '', ...draft.layout })
+  return true
+}
+
+/** Transiently collapse an open SitesMenu when entering floor-plan edit mode. */
+export function collapseSitesMenuForEdit(
+  store: Pick<ReturnType<typeof useAppStore.getState>, 'sitesMenuOpen' | 'setSitesMenuOpen'>,
+): boolean {
+  if (!store.sitesMenuOpen) return false
+  store.setSitesMenuOpen(false, false)
+  return true
+}
+
+/** Track manual mid-edit re-opens and restore transiently collapsed SitesMenu on edit exit. */
+export function reconcileEditSitesMenu(opts: {
+  autoCollapsed: boolean
+  editModeActive: boolean
+  sitesMenuOpen: boolean
+  restore: () => void
+}): boolean {
+  if (!opts.autoCollapsed) return false
+  if (opts.editModeActive && opts.sitesMenuOpen) return false
+  if (!opts.editModeActive) {
+    opts.restore()
+    return false
+  }
+  return true
+}
+
+/** Resolve keyboard shortcuts while editing: 'R' rotates, 'Esc' cancels add-room before closing help. */
+export function resolveEditKeyAction(opts: {
+  key: string
+  inInput: boolean
+  defaultPrevented: boolean
+  addRoomMode: boolean
+  showHelp: boolean
+}): 'rotate' | 'cancel-add-room' | 'close-help' | 'none' {
+  if (opts.inInput || opts.defaultPrevented) return 'none'
+  if (opts.key === 'r' || opts.key === 'R') return 'rotate'
+  if (opts.key === 'Escape') {
+    if (opts.addRoomMode) return 'cancel-add-room'
+    if (opts.showHelp) return 'close-help'
+  }
+  return 'none'
+}
+
+/**
  * Floor-plan editor toolbar (site level). Hidden entirely unless the server
  * advertises layoutEditable, so the default read-only deploy shows nothing.
  */
 export function EditToolbar({
   siteName,
-  placements,
-  rooms,
-  floor,
+  racks,
+  leftOffset = 16,
+  authHudOffset = 0,
 }: {
   siteName: string
-  placements: RackPlacement[]
-  rooms: LayoutRoom[]
-  floor: FloorDimensions | null
+  racks: RackForLayout[]
+  leftOffset?: number
+  authHudOffset?: number
 }) {
+  const qc = useQueryClient()
   const { canEdit, canSave } = useLayoutCapability()
   const editModeActive = useEditStore((s) => s.editModeActive)
-  const enterEditMode = useEditStore((s) => s.enterEditMode)
-  const exitEditMode = useEditStore((s) => s.exitEditMode)
   const dirty = useEditStore((s) => s.dirty)
   const gridSnap = useEditStore((s) => s.gridSnap)
   const setGridSnap = useEditStore((s) => s.setGridSnap)
@@ -122,12 +299,38 @@ export function EditToolbar({
   const workingFloor = useEditStore((s) => s.floor)
   const setFloor = useEditStore((s) => s.setFloor)
   const buildLayoutPayload = useEditStore((s) => s.buildLayoutPayload)
-  const markSaved = useEditStore((s) => s.markSaved)
+  const baseUpdatedAt = useEditStore((s) => s.baseUpdatedAt)
   const revert = useEditStore((s) => s.revert)
   const importLayout = useEditStore((s) => s.importLayout)
   const save = useSaveLayout()
+  const username = useAuth().user?.username
+  const [opening, setOpening] = useState(false)
+  const [openError, setOpenError] = useState<string | null>(null)
+  const [draftOffered, setDraftOffered] = useState(() => Boolean(username && hasDraft(username, siteName)))
   const fileInput = useRef<HTMLInputElement>(null)
   const [showHelp, setShowHelp] = useState(false)
+  const sitesMenuOpen = useAppStore((s) => s.sitesMenuOpen)
+  const autoCollapsedMenuRef = useRef(false)
+
+  // Track manual mid-edit re-opens and restore transiently collapsed SitesMenu on edit exit.
+  useEffect(() => {
+    autoCollapsedMenuRef.current = reconcileEditSitesMenu({
+      autoCollapsed: autoCollapsedMenuRef.current,
+      editModeActive,
+      sitesMenuOpen,
+      restore: () => useAppStore.getState().setSitesMenuOpen(true, false),
+    })
+  }, [editModeActive, sitesMenuOpen])
+
+  // Also restore on unmount (e.g. clicking ← map directly while editing).
+  useEffect(() => {
+    return () => {
+      if (autoCollapsedMenuRef.current) {
+        autoCollapsedMenuRef.current = false
+        useAppStore.getState().setSitesMenuOpen(true, false)
+      }
+    }
+  }, [])
 
   // Open the help card automatically the first time a user enters the editor.
   useEffect(() => {
@@ -143,18 +346,31 @@ export function EditToolbar({
   }, [editModeActive])
 
   // Keyboard while editing (ignored in text inputs): 'R' rotates the selected rack,
-  // 'Esc' cancels add-room mode (unmounting RoomDrawer, which re-enables orbit).
+  // 'Esc' cancels add-room mode first, otherwise closes the help card.
   useEffect(() => {
     if (!editModeActive) return
     const onKey = (e: KeyboardEvent) => {
       const el = document.activeElement
-      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA')) return
-      if (e.key === 'r' || e.key === 'R') rotateSelected()
-      else if (e.key === 'Escape' && addRoomMode) setAddRoomMode(false)
+      const inInput = Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA'))
+      const action = resolveEditKeyAction({
+        key: e.key,
+        inInput,
+        defaultPrevented: e.defaultPrevented,
+        addRoomMode,
+        showHelp,
+      })
+      if (action === 'rotate') rotateSelected()
+      else if (action === 'cancel-add-room') {
+        e.preventDefault()
+        setAddRoomMode(false)
+      } else if (action === 'close-help') {
+        e.preventDefault()
+        setShowHelp(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [editModeActive, rotateSelected, addRoomMode, setAddRoomMode])
+  }, [editModeActive, rotateSelected, addRoomMode, setAddRoomMode, showHelp])
 
   // Warn before a tab close / reload drops unsaved layout edits (only when saving
   // is possible — in sandbox mode edits are ephemeral by design, no warning).
@@ -170,11 +386,51 @@ export function EditToolbar({
 
   if (!canEdit) return null
 
+  const onOpen = async (draftOf?: string) => {
+    setOpenError(null)
+    setOpening(true)
+    try {
+      if (!(await openFloorPlan(qc, siteName, racks, canSave, draftOf))) return
+      if (draftOf) setDraftOffered(false)
+      save.reset() // a conflict left over from the last session no longer applies
+      autoCollapsedMenuRef.current = collapseSitesMenuForEdit(useAppStore.getState())
+    } catch (err) {
+      setOpenError((err as Error).message)
+    } finally {
+      setOpening(false)
+    }
+  }
+
   if (!editModeActive) {
     return (
-      <button style={{ ...bar, ...btn }} onClick={() => enterEditMode(placements, rooms, floor)}>
-        ✎ Edit layout
-      </button>
+      <div style={barStack}>
+        {openError && (
+          <span role="alert" style={{ ...barRow, color: '#b91c1c' }}>
+            Cannot open the editor: {openError}
+          </span>
+        )}
+        {canSave && username && draftOffered && (
+          <div role="status" style={barRow}>
+            <span>Your session expired before this floor plan was saved.</span>
+            <button style={{ ...btn, whiteSpace: 'nowrap' }} disabled={opening} onClick={() => void onOpen(username)}>
+              Restore my changes
+            </button>
+            <button
+              style={{ ...btn, whiteSpace: 'nowrap' }}
+              disabled={opening}
+              onClick={() => {
+                takeDraft(username, siteName)
+                setDraftOffered(false)
+              }}
+            >
+              Discard them
+            </button>
+          </div>
+        )}
+        <button style={{ ...barRow, ...btn, opacity: opening ? 0.5 : 1 }} disabled={opening} onClick={() => void onOpen()}>
+          ✎ Edit layout
+        </button>
+      </div>
     )
   }
 
@@ -189,12 +445,13 @@ export function EditToolbar({
     setFloor({ ...base, [key]: toMeters(v, lengthUnit) })
   }
 
-  const onSave = () =>
-    save.mutate({ siteName, layout: buildLayoutPayload() }, { onSuccess: () => markSaved() })
+  const onSave = () => saveWorkingLayout(save, siteName, baseUpdatedAt)
+
+  // 412: someone else saved or deleted this site's plan since edit mode was entered
+  const conflict = save.error instanceof LayoutConflictError ? (save.error as LayoutConflictError<SiteLayout>) : null
 
   const onDone = () => {
-    if (canSave && dirty && !window.confirm('Discard unsaved layout changes?')) return
-    exitEditMode()
+    confirmLeave(canSave) // closes the editor unless the user wants to stay
   }
 
   const onRevert = () => {
@@ -256,13 +513,32 @@ export function EditToolbar({
   return (
     <>
       {addRoomMode && (
-        <div style={hint}>
+        <div style={{ ...hint, top: 60 + authHudOffset }}>
           Drag on the floor to draw a room — refine the exact size in the panel · Esc to cancel
         </div>
       )}
       <PropertiesPanel />
-      {showHelp && <EditHelpPanel onClose={() => setShowHelp(false)} />}
-      <div style={bar}>
+      {showHelp && (
+        <EditHelpPanel onClose={() => setShowHelp(false)} leftOffset={leftOffset} authHudOffset={authHudOffset} />
+      )}
+      <div style={editBarStackStyle(leftOffset)}>
+      {conflict && (
+        <ConflictNotice
+          what="floor plan"
+          current={conflict.current}
+          {...floorPlanConflictActions(qc, save, siteName, conflict.current)}
+        />
+      )}
+      <div
+        style={{
+          ...barRow,
+          pointerEvents: 'auto',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+        }}
+      >
       <strong style={{ whiteSpace: 'nowrap' }}>edit · {siteName}</strong>
       {!canSave && (
         <span
@@ -382,7 +658,8 @@ export function EditToolbar({
       <button style={btn} onClick={onDone}>
         done
       </button>
-      {save.isError && <span style={{ color: '#b91c1c' }}>save failed</span>}
+      {save.isError && !conflict && <span style={{ color: '#b91c1c' }}>save failed</span>}
+      </div>
       </div>
     </>
   )

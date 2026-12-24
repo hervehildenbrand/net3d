@@ -4,6 +4,7 @@ import {
   interfaceIdsFromDevices,
   normalizeInfrahubCables,
   normalizeInfrahubCircuits,
+  normalizeInfrahubDevices,
   normalizeInfrahubPower,
   normalizeInfrahubRacks,
   normalizeInfrahubSites,
@@ -33,6 +34,7 @@ describe('normalizeInfrahubSites', () => {
         role: v('compute'),
         racks: { count: 6 },
         devices: { count: 64 },
+        active_devices: { count: 60 },
       },
     ]))
     expect(s).toEqual({
@@ -47,6 +49,7 @@ describe('normalizeInfrahubSites', () => {
       role: 'compute',
       rackCount: 6,
       deviceCount: 64,
+      hasActiveDevices: true,
     })
   })
 
@@ -55,12 +58,13 @@ describe('normalizeInfrahubSites', () => {
       {
         id: 'p', name: v('MIA1'), latitude: v(null), longitude: v(null), region: v('Americas'),
         status: v('active'), physical_address: v(''), facility: v(''), role: v('pop'),
-        racks: null, devices: null,
+        racks: null, devices: null, active_devices: null,
       },
     ]))
     expect(s.role).toBe('pop')
     expect(s.latitude).toBeNull()
     expect(s.rackCount).toBeNull()
+    expect(s.hasActiveDevices).toBeNull()
     expect(s.physicalAddress).toBeNull()
   })
 
@@ -68,6 +72,7 @@ describe('normalizeInfrahubSites', () => {
     const site = (name: string, status: string) => ({
       id: name, name: v(name), latitude: v('1'), longitude: v('1'), region: v('EMEA'),
       status: v(status), physical_address: v(''), facility: v(''), role: v(null), racks: null, devices: null,
+      active_devices: null,
     })
     const sites = normalizeInfrahubSites([
       site('LIVE', 'active'),
@@ -77,6 +82,17 @@ describe('normalizeInfrahubSites', () => {
       site('SOON', 'planned'),
     ])
     expect(sites.map((s) => s.name)).toEqual(['LIVE', 'SOON'])
+  })
+
+  test('test_normalizeInfrahubSites_zeroActiveDevices_flagsFalse', () => {
+    const s = first(normalizeInfrahubSites([
+      {
+        id: 'e', name: v('MAD'), latitude: v('1'), longitude: v('1'), region: v('EMEA'),
+        status: v('active'), physical_address: v(''), facility: v(''), role: v(null),
+        racks: { count: 1 }, devices: { count: 4 }, active_devices: { count: 0 },
+      },
+    ]))
+    expect(s.hasActiveDevices).toBe(false)
   })
 })
 
@@ -266,6 +282,23 @@ describe('normalizeInfrahubCircuits', () => {
     expect(circuits[0]).toEqual({
       id: 'c1', cid: 'LUMEN-AMS1-FRA1-001', provider: 'Lumen',
       siteA: 'AMS1', siteZ: 'FRA1', commitRate: 100_000_000, status: 'active', description: 'AMS1 <-> FRA1',
+    })
+  })
+})
+
+describe('normalizeInfrahubDevices', () => {
+  test('test_normalizeInfrahubDevices_unrackedDevice_keepsNullPositionAndDefaults', () => {
+    const d = first(normalizeInfrahubDevices([
+      {
+        id: 'u1', name: v('AMS1-core-99'), position: v(null), face: v(null),
+        status: v('Planned'), serial: v(null), asset_tag: v(null), description: v(null),
+        primary_ip: v(null), oob_ip: v(null),
+        role: one(null), platform: one(null), device_type: one(null),
+      } as never,
+    ]))
+    expect(d).toMatchObject({
+      id: 'u1', name: 'AMS1-core-99', position: null, face: null, status: 'planned',
+      roleName: 'unknown', roleColor: '888888', model: 'unknown', manufacturer: 'unknown', uHeight: 1,
     })
   })
 })

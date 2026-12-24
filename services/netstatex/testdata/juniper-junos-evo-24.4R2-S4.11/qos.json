@@ -1,0 +1,1010 @@
+[
+  {
+    "update": {
+      "timestamp": "1796662099798000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "qos"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "interface-id": ".dlb0"
+            }
+          },
+          {
+            "name": "output"
+          },
+          {
+            "name": "queues"
+          },
+          {
+            "name": "queue",
+            "key": {
+              "name": "0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "transmit-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "transmit-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "avg-queue-len"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-queue-len"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "ecn-marked-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "ecn-marked-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662099798000000",
+      "prefix": {
+        "elem": [
+          {
+            "name": "qos"
+          },
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "interface-id": ".dlb0"
+            }
+          },
+          {
+            "name": "output"
+          },
+          {
+            "name": "queues"
+          },
+          {
+            "name": "queue",
+            "key": {
+              "name": "1"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "name"
+              }
+            ]
+          },
+          "val": {
+            "stringVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "transmit-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "transmit-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "dropped-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "avg-queue-len"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "max-queue-len"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "ecn-marked-pkts"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "state"
+              },
+              {
+                "name": "ecn-marked-octets"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1796662174043496861",
+      "prefix": {
+        "elem": [
+          {
+            "name": "interfaces"
+          },
+          {
+            "name": "interface",
+            "key": {
+              "name": "et-0/0/0"
+            }
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "0"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "0"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "0"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "1"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "1"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "1"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "1"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "2"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "2"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "2"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "2"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "3"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "3"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "3"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "3"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "4"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "4"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "4"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "4"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "5"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "5"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "5"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "5"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "6"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "6"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "6"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "6"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "7"
+                }
+              },
+              {
+                "name": "priority"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "7"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "7"
+                }
+              },
+              {
+                "name": "in-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "ethernet"
+              },
+              {
+                "name": "state"
+              },
+              {
+                "name": "counters"
+              },
+              {
+                "name": "jnx-pfc-statistics",
+                "key": {
+                  "priority": "7"
+                }
+              },
+              {
+                "name": "out-mac-pause-frames"
+              }
+            ]
+          },
+          "val": {
+            "uintVal": "0"
+          }
+        }
+      ]
+    }
+  }
+]
