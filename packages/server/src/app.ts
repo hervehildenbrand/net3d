@@ -1067,8 +1067,18 @@ export function buildApp({
             throw new TelemetryUnavailableError()
           }
           await ensureCollectorHosts()
+          const owners = deviceOwners()
+          const scoped = scopeTopology(topology, buildCircuitCables(), owners, site)
+          const detail = site === null ? undefined : cache.peek<SiteDetail>(`site:${site}`)
+          // Names this site holds but does not own. What the collector reports under such a name is
+          // another device's: the site diagram would draw its links and segment id on the local one.
+          const shadowed = new Set((detail ? allSiteDevices(detail) : []).map((d) => d.name).filter((n) => owners[n] !== site))
+          if (shadowed.size > 0) {
+            scoped.facts = scoped.facts.filter((f) => !shadowed.has(f.device))
+            for (const name of shadowed) delete scoped.nodeSids[name]
+          }
           return {
-            ...scopeTopology(topology, buildCircuitCables(), deviceOwners(), site),
+            ...scoped,
             ...(topology.failedParts?.length ? { unavailable: topology.failedParts } : {}),
           }
         })

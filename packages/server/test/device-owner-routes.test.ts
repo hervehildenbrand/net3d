@@ -292,6 +292,28 @@ describe('a device name shared by two inventories', () => {
     expect(await index(LAB1_IP)).toEqual([['DC1', true], ['LAB1', false]])
   })
 
+  test('test_siteTopology_factsReportedUnderAShadowedName_areLeftOutOfThatSite', async () => {
+    // the collector's sw1 is DC1's. Its adjacency to x1 (a LAB1 device) is DC1's link: in LAB1's
+    // diagram it must not be drawn on LAB1's own sw1, and neither must its segment id
+    const fact = (device: string, remote: string) => ({
+      layer: 'isis' as const, device, iface: 'Ethernet1', remote, remoteIface: 'Ethernet9', up: true, label: '',
+    })
+    const netstatex = collector(DC1_IP, {
+      topology: async () => ({ facts: [fact('sw1', 'x1'), fact('x1', 'sw1')], nodeSids: { sw1: 101, x1: 102 } }),
+    })
+    const { get } = await twoInventories({
+      netstatex,
+      lab: { getSiteRacks: async () => [rack([device('sw1', `${LAB1_IP}/24`), { ...device('x1', null), id: '8' }])] },
+    })
+    const lab = await get('/api/telemetry/topology/sites/LAB1')
+    // what x1 itself reports stays; what the other sw1 reports does not
+    expect(lab.facts.map((f: { device: string }) => f.device)).toEqual(['x1'])
+    expect(lab.nodeSids).toEqual({ x1: 102 })
+    const dc = await get('/api/telemetry/topology/sites/DC1')
+    expect(dc.facts.map((f: { device: string }) => f.device)).toEqual(['sw1', 'x1'])
+    expect(dc.nodeSids).toEqual({ sw1: 101, x1: 102 })
+  })
+
   test('test_ownerRule_collectorAddressMatchesLaterSource_laterSourceOwns', async () => {
     const { get } = await twoInventories({ mgmtHost: LAB1_IP })
     expect((await get('/api/telemetry/sites/LAB1')).devices).toHaveProperty('sw1')
