@@ -29,7 +29,7 @@ export interface InterfaceHistoryParams {
   mirror?: boolean
   /** Multi-interface aggregate targets (`device:iface`, prefix `~` to flip direction). */
   targets?: readonly string[]
-  /** The open site, for a single port: the server refuses a device that site holds under a name another site owns. */
+  /** The open site: the server refuses a device that site holds under a name another site owns. */
   site?: string | null
   range: HistoryRange
   includeErrors: boolean
@@ -37,7 +37,7 @@ export interface InterfaceHistoryParams {
 
 export function interfaceHistoryQueryOptions(backend: Backend, p: InterfaceHistoryParams) {
   const targetKey = p.targets?.length ? p.targets.join(',') : ''
-  const site = !targetKey && p.site ? p.site : ''
+  const site = p.site ?? ''
   const queryKey = [
     'history-interface',
     backend,
@@ -66,10 +66,10 @@ export function interfaceHistoryQueryOptions(backend: Backend, p: InterfaceHisto
           qs.set('fallbackDevice', p.fallbackDevice)
           qs.set('fallbackInterface', p.fallbackIface)
         }
-        if (site) qs.set('site', site)
       } else {
         return unavailable(p.range)
       }
+      if (site) qs.set('site', site)
       const res = await apiFetch(apiUrl(backend, `/telemetry/history/interface?${qs.toString()}`), {
         signal,
       })

@@ -171,12 +171,14 @@ describe('interface history of the open site', () => {
     )
   })
 
-  test('test_interfaceHistoryQueryOptions_multiTarget_ignoresTheSite', async () => {
+  test('test_interfaceHistoryQueryOptions_multiTargetWithSite_sendsTheSiteToo', async () => {
+    // a trunk chart sums ports by device name: the server needs the open site to refuse a name it does not own
     const group = { device: null, iface: null, targets: ['r1:a', 'r1:b'], range: '24h', includeErrors: false } as const
     expect(await requestedUrl({ ...group, site: 'LAB1' })).toBe(
-      '/api/telemetry/history/interface?range=24h&target=r1%3Aa%2Cr1%3Ab',
+      '/api/telemetry/history/interface?range=24h&target=r1%3Aa%2Cr1%3Ab&site=LAB1',
     )
-    expect(interfaceHistoryQueryOptions('netbox', { ...group, site: 'LAB1' }).queryKey).toEqual(
+    expect(await requestedUrl(group)).toBe('/api/telemetry/history/interface?range=24h&target=r1%3Aa%2Cr1%3Ab')
+    expect(interfaceHistoryQueryOptions('netbox', { ...group, site: 'LAB1' }).queryKey).not.toEqual(
       interfaceHistoryQueryOptions('netbox', group).queryKey,
     )
   })

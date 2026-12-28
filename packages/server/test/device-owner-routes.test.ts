@@ -184,6 +184,19 @@ describe('a device name shared by two inventories', () => {
     expect((await call('/api/telemetry/history/interface?device=sw1&interface=Ethernet1')).statusCode).toBe(200)
   })
 
+  test('test_historyInterface_multiTargetThroughAShadowedDevice_answers404', async () => {
+    // a trunk chart of LAB1 sums ports by device name: through LAB1's sw1 it would sum DC1's ports
+    const prometheus = prom()
+    const { call } = await twoInventories({ prometheus })
+    const shadowed = await call('/api/telemetry/history/interface?target=sw1:Ethernet1,other1:Ethernet2&site=LAB1')
+    expect(shadowed.statusCode).toBe(404)
+    expect(shadowed.json()).toEqual({ error: 'unknown_device' })
+    expect(prometheus.queryTargets).not.toHaveBeenCalled()
+    expect((await call('/api/telemetry/history/interface?target=sw1:Ethernet1,other1:Ethernet2&site=DC1')).statusCode).toBe(200)
+    expect((await call('/api/telemetry/history/interface?target=other1:Ethernet1&site=LAB1')).statusCode).toBe(200)
+    expect((await call('/api/telemetry/history/interface?target=sw1:Ethernet1')).statusCode).toBe(200)
+  })
+
   test('test_historyInterface_farEndDeviceNotInTheSite_isServed', async () => {
     const { call } = await twoInventories({ prometheus: prom() })
     expect((await call('/api/telemetry/history/interface?device=other1&interface=Ethernet1&site=LAB1')).statusCode).toBe(200)

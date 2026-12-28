@@ -2009,6 +2009,11 @@ export function buildApp({
         const includeErrors = q.errors === '1' || q.errors === 'true'
         const ttlMs = HISTORY_RANGE_SPECS[range].cacheTtlMs
 
+        // The series belong to the owner of a device name. Asked for the open site, a device that site
+        // holds under a name another site owns would get the other device's history: refuse it.
+        const openSite = typeof q.site === 'string' ? q.site.trim() : ''
+        if (openSite) await ensureCollectorHosts()
+
         // Multi-target mode (e.g. multi-link BGP stubs or trunks)
         if (q.target !== undefined) {
           const rawList = Array.isArray(q.target) ? q.target : q.target.split(',')
@@ -2017,6 +2022,9 @@ export function buildApp({
             return reply.code(400).send({ error: 'invalid_targets' })
           }
           const targets = parsed as HistoryTarget[]
+          if (openSite && targets.some((t) => isShadowed(openSite, t.device))) {
+            return reply.code(404).send({ error: 'unknown_device' })
+          }
           const keyParts = targets
             .map((t) => `${t.flip ? '~' : ''}${t.device.toLowerCase()}:${t.iface.toLowerCase()}`)
             .sort()
@@ -2037,9 +2045,6 @@ export function buildApp({
         const device = q.device.trim()
         const iface = q.interface.trim()
         const mirror = q.mirror === '1' || q.mirror === 'true'
-        const openSite = typeof q.site === 'string' ? q.site.trim() : ''
-        if (openSite) await ensureCollectorHosts()
-        // the series belong to the owner of the name: here they would be another device's
         if (openSite && isShadowed(openSite, device)) return reply.code(404).send({ error: 'unknown_device' })
         const fbName = validIdent(q.fallbackDevice) ? q.fallbackDevice.trim() : null
         const fbDev = fbName && !(openSite && isShadowed(openSite, fbName)) ? fbName : null
