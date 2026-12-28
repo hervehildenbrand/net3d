@@ -230,10 +230,15 @@ SOT_SOURCES_JSON='[{"key":"main","backend":"netbox","url":"https://netbox.exampl
 - **Same site name twice.** The earlier inventory wins. The later site is left out and
   the log says so once.
 - **`sites`** (optional) takes only the named sites from an inventory. Without it, all
-  its sites are taken.
+  its sites are taken. Names are matched exactly, upper and lower case included.
+- **Circuits.** An inventory's circuit between two sites that other inventories provide
+  is left to them. A circuit recorded in two inventories with one end in each is listed
+  twice.
 - **Start-up and outages.** The app starts when at least one inventory answers. One that
-  stops answering keeps its sites on the map with their last known data, and its tag
-  turns amber. Changing the list starts a fresh disk cache.
+  stops answering keeps its sites on the map with their last known data, and within a few
+  minutes its tag turns amber. Changing the list starts a fresh disk cache.
+- **Docker.** The bundled `docker-compose.yml` hands the container only the variables it
+  lists; add `SOT_SOURCES_JSON` there to use the list with Docker.
 - **Abilities follow the open site.** Live device queries and the patch-panel cable trace
   are offered only when the inventory behind the open site supports them.
 - Webhooks are unchanged: one shared `WEBHOOK_SECRET` for all inventories.
@@ -248,7 +253,8 @@ and alarms:
 
 A device of a later inventory also gets no live data when its recorded address
 contradicts the collector's, even if its name is unique. This protects the permanent
-link and outage history. Known limits:
+link and outage history. The owner rule also applies inside one inventory, when two of
+its sites hold a device of the same name. Known limits:
 
 - A device that shares its name with a device of an earlier inventory is shown in its own
   site, rack and site diagram, but not on views that join sites by device name (the world
