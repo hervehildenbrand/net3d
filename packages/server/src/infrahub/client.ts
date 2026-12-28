@@ -146,7 +146,7 @@ export function createInfrahubClient(
     },
 
     // Infrahub has no NAPALM plugin: live device queries are never available.
-    async napalm(_deviceId: number, _method: string): Promise<unknown> {
+    async napalm(_deviceId: string, _method: string): Promise<unknown> {
       throw new NapalmUnreachableError('NAPALM is not available with the Infrahub backend')
     },
 

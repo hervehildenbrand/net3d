@@ -83,7 +83,7 @@ import {
 export { compactSiteTelemetry, summarizeSiteDeviceHealth } from './telemetry-compact'
 import { TtlCache } from './cache'
 import { NapalmUnreachableError } from './netbox'
-import type { SoTClient } from './sot/client'
+import { isLiveQueryId, type SoTClient } from './sot/client'
 import type { Site } from './sot/types'
 import type { DiskCacheStore } from './persistence'
 import { VersionConflictError, type LayoutStore, type LogicalRulesStore } from './layout-store'
@@ -463,7 +463,7 @@ export function buildApp({
           throw new NapalmBusyError()
         }
         try {
-          return await netbox.napalm(Number(id), method)
+          return await netbox.napalm(id, method)
         } catch (err) {
           // Connection refused short-circuits all methods on the device for 60 s;
           // a single slow getter timing out backs off only that method so other getters stay usable.
@@ -481,7 +481,7 @@ export function buildApp({
       { config: { rateLimit: false } },
       async (req, reply) => {
         const { id, method } = req.params
-        if (!/^\d+$/.test(id)) return reply.code(400).send({ error: 'invalid_device_id' })
+        if (!isLiveQueryId(id)) return reply.code(400).send({ error: 'invalid_device_id' })
         // hasOwn: 'constructor' and the like exist on every object
         const ttl = Object.hasOwn(NAPALM_METHODS, method)
           ? NAPALM_METHODS[method as keyof typeof NAPALM_METHODS]
@@ -1194,7 +1194,7 @@ export function buildApp({
 
           const targets = stub.routers
             .map((router) => ({ router, id: idByName.get(router) }))
-            .filter((t): t is { router: string; id: string } => !!t.id && Number.isFinite(Number(t.id)))
+            .filter((t): t is { router: string; id: string } => !!t.id && isLiveQueryId(t.id))
 
           if (targets.length === 0) {
             return reply.code(503).send({ error: 'unreachable', detail: 'device not resolvable in SoT' })

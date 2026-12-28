@@ -34,7 +34,7 @@ export async function fetchNapalm<T>(
   method: NapalmMethod,
   signal: AbortSignal,
 ): Promise<T> {
-  const res = await apiFetch(apiUrl(backend, `/devices/${deviceId}/napalm/${method}`), { signal })
+  const res = await apiFetch(apiUrl(backend, `/devices/${encodeURIComponent(deviceId)}/napalm/${method}`), { signal })
   if (res.status === 429 || res.status === 502 || res.status === 504) throw new BusyError('napalm busy')
   if (res.status === 503) throw new UnreachableError('device unreachable')
   if (!res.ok) throw new Error(`napalm ${method}: HTTP ${res.status}`)

@@ -70,7 +70,7 @@ function fakeNetbox(overrides: Partial<NetBoxClient> = {}): NetBoxClient {
     getSiteRacks: async () => RACKS,
     getSiteCables: async () => [],
     getSitePower: async () => ({ panels: [], feeds: [] }),
-    napalm: vi.fn(async (id: number, method: string) => ({ [method]: napalmAnswer(String(id)) })),
+    napalm: vi.fn(async (id: string, method: string) => ({ [method]: napalmAnswer(String(id)) })),
     getStatus: async () => ({ backend: 'netbox', version: '3.7.8', napalmAvailable: true }),
     ...overrides,
   }
@@ -105,7 +105,7 @@ async function get(app: App, qs = ''): Promise<SiteLldp> {
 const settle = (app: App) =>
   vi.waitFor(async () => expect((await get(app)).pending).toEqual([]), { timeout: 2_000, interval: 25 })
 
-const lldpCalls = (netbox: NetBoxClient, id?: number) =>
+const lldpCalls = (netbox: NetBoxClient, id?: string) =>
   vi.mocked(netbox.napalm).mock.calls.filter(([d, m]) => m === 'get_lldp_neighbors' && (id === undefined || d === id))
     .length
 
@@ -141,7 +141,7 @@ describe('GET /api/sites/:site/lldp', () => {
     await settle(app)
     const body = await get(app)
     expect(body.devices['edge-router-1']).toEqual(COLLECTOR_LLDP['edge-router-1'])
-    expect(lldpCalls(netbox, 1)).toBe(0)
+    expect(lldpCalls(netbox, '1')).toBe(0)
     expect(netstatex.lldp).toHaveBeenCalledTimes(1)
   })
 
@@ -177,8 +177,8 @@ describe('GET /api/sites/:site/lldp', () => {
 
   test('test_site_lldp_unreachable_device_failed_and_not_redialled', async () => {
     const netbox = fakeNetbox({
-      napalm: vi.fn(async (id: number, method: string) => {
-        if (id === 3) throw new NapalmUnreachableError('cannot connect')
+      napalm: vi.fn(async (id: string, method: string) => {
+        if (id === '3') throw new NapalmUnreachableError('cannot connect')
         return { [method]: napalmAnswer(String(id)) }
       }),
     })
@@ -188,14 +188,14 @@ describe('GET /api/sites/:site/lldp', () => {
     await settle(app)
     expect((await get(app)).failed).toEqual(['3'])
     for (let i = 0; i < 3; i++) await get(app)
-    expect(lldpCalls(netbox, 3)).toBe(1)
+    expect(lldpCalls(netbox, '3')).toBe(1)
   })
 
   test('test_site_lldp_retry_redials_failed_device_once', async () => {
     let r3Calls = 0
     const netbox = fakeNetbox({
-      napalm: vi.fn(async (id: number, method: string) => {
-        if (id === 3 && ++r3Calls === 1) throw new Error('NAPALM HTTP 500')
+      napalm: vi.fn(async (id: string, method: string) => {
+        if (id === '3' && ++r3Calls === 1) throw new Error('NAPALM HTTP 500')
         return { [method]: napalmAnswer(String(id)) }
       }),
     })
@@ -206,12 +206,12 @@ describe('GET /api/sites/:site/lldp', () => {
     expect((await get(app)).failed).toEqual(['3'])
     await get(app)
     await get(app)
-    expect(lldpCalls(netbox, 3)).toBe(1)
+    expect(lldpCalls(netbox, '3')).toBe(1)
 
     await get(app, '?retry=1')
     await settle(app)
     const body = await get(app)
-    expect(lldpCalls(netbox, 3)).toBe(2)
+    expect(lldpCalls(netbox, '3')).toBe(2)
     expect(body.devices.r3).toEqual(napalmAnswer('3'))
     expect(body.failed).toEqual([])
   })
@@ -220,8 +220,8 @@ describe('GET /api/sites/:site/lldp', () => {
     let release!: () => void
     const gate = new Promise<void>((r) => (release = r))
     const netbox = fakeNetbox({
-      napalm: vi.fn(async (id: number, method: string) => {
-        if (id === 2) await gate
+      napalm: vi.fn(async (id: string, method: string) => {
+        if (id === '2') await gate
         return { [method]: napalmAnswer(String(id)) }
       }),
     })
@@ -274,7 +274,7 @@ describe('GET /api/sites/:site/lldp', () => {
     expect(first.devices['edge-router-1']).toEqual({})
     expect(first.pending).toEqual(['2', '3'])
     await settle(app)
-    expect(lldpCalls(netbox, 1)).toBe(0)
+    expect(lldpCalls(netbox, '1')).toBe(0)
   })
 
   test('test_site_lldp_404_collector_snapshot_falls_back_to_napalm', async () => {
@@ -287,7 +287,7 @@ describe('GET /api/sites/:site/lldp', () => {
     expect((await get(app)).pending).toEqual(['1', '2', '3'])
     await settle(app)
     expect((await get(app)).devices['edge-router-1']).toEqual(napalmAnswer('1'))
-    expect(lldpCalls(netbox, 1)).toBe(1)
+    expect(lldpCalls(netbox, '1')).toBe(1)
   })
 
   test('test_site_lldp_when_napalm_unavailable_returns_collector_only_without_sweeping', async () => {

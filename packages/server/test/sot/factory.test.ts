@@ -179,6 +179,6 @@ describe('createSoTClient', () => {
     const client = createSoTClient(
       getSoTConfigFromEnv({ SOT_BACKEND: 'infrahub', INFRAHUB_URL: 'http://ih', INFRAHUB_TOKEN: 'k' }),
     )
-    await expect(client.napalm(1, 'get_facts')).rejects.toBeInstanceOf(NapalmUnreachableError)
+    await expect(client.napalm('1', 'get_facts')).rejects.toBeInstanceOf(NapalmUnreachableError)
   })
 })

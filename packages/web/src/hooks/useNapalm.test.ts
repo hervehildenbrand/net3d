@@ -53,6 +53,13 @@ describe('fetchNapalm', () => {
     )
   })
 
+  test('test_fetchNapalm_prefixedDeviceId_isEncodedInTheUrl', async () => {
+    const fetchMock = vi.fn(async (_url: RequestInfo | URL, _init?: RequestInit) => Response.json({ get_facts: { ok: true } }))
+    vi.stubGlobal('fetch', fetchMock)
+    await expect(fetchNapalm('netbox', 'lab:42', 'get_facts', new AbortController().signal)).resolves.toEqual({ ok: true })
+    expect(String(fetchMock.mock.calls[0]![0])).toContain('/devices/lab%3A42/napalm/get_facts')
+  })
+
   test('test_fetchNapalm_http503_throwsUnreachableError', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503 })))
     await expect(fetchNapalm('netbox', '1', 'get_facts', new AbortController().signal)).rejects.toBeInstanceOf(

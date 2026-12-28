@@ -7,6 +7,11 @@ import type { SiteCable } from '../cables'
 import type { SitePower } from '../power'
 import type { Site, SiteDevice, SiteRack, SoTStatus } from './types'
 
+/** A live-query device id: digits, optionally prefixed by a source key and a colon. */
+export function isLiveQueryId(id: string): boolean {
+  return /^(?:[a-z0-9_-]+:)?\d+$/i.test(id)
+}
+
 export interface SoTClient {
   getSites(): Promise<Site[]>
   getCircuits(): Promise<SiteCircuit[]>
@@ -15,6 +20,6 @@ export interface SoTClient {
   getSiteUnrackedDevices?(site: string): Promise<SiteDevice[]>
   getSiteCables(site: string): Promise<SiteCable[]>
   getSitePower(site: string): Promise<SitePower>
-  napalm(deviceId: number, method: string): Promise<unknown>
+  napalm(deviceId: string, method: string): Promise<unknown>
   getStatus(): Promise<SoTStatus>
 }
