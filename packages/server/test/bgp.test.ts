@@ -951,7 +951,7 @@ describe('GET /api/telemetry/bgp', () => {
   })
 
   it('test_bgpStubSessionsRoute_enrichesMultiPeerIxpViaNapalm_cachesAndStripsIps', async () => {
-    const napalmSpy = vi.fn(async (_deviceId: number, method: string) => {
+    const napalmSpy = vi.fn(async (_deviceId: string, method: string) => {
       expect(method).toBe('get_bgp_neighbors')
       return {
         get_bgp_neighbors: {
@@ -1062,7 +1062,7 @@ describe('GET /api/telemetry/bgp', () => {
     expect(res1.body).not.toContain('203.0.113.10')
     expect(res1.body).not.toContain('198.51.100.1')
     expect(napalmSpy).toHaveBeenCalledTimes(1)
-    expect(napalmSpy).toHaveBeenCalledWith(1769, 'get_bgp_neighbors')
+    expect(napalmSpy).toHaveBeenCalledWith('1769', 'get_bgp_neighbors')
 
     // 3. Second request hits 60s NAPALM cache
     const res2 = await app.inject({ method: 'GET', url: ixpUrl })

@@ -1,6 +1,8 @@
 import { memo, useMemo } from 'react'
+import type { SourceStatus } from '../hooks/useCapabilities'
 import type { Site } from '../hooks/useSites'
 import { confirmSiteChange } from '../lib/leaveGuard'
+import { sourceTag, sourceTagProps } from '../lib/sourceTag'
 import { useAppStore } from '../store/useAppStore'
 import { theme } from '../theme'
 
@@ -94,7 +96,16 @@ const openBtnStyle: React.CSSProperties = {
 }
 
 /** Left sidebar: sites with active devices, by region; clicking one flies into its floor plan. */
-function SitesMenuInner({ sites, canSaveLayout = false }: { sites: Site[]; canSaveLayout?: boolean }) {
+function SitesMenuInner({
+  sites,
+  canSaveLayout = false,
+  sources,
+}: {
+  sites: Site[]
+  canSaveLayout?: boolean
+  /** The merged inventories; with two or more, each site row names its own. */
+  sources?: readonly SourceStatus[]
+}) {
   const open = useAppStore((s) => s.sitesMenuOpen)
   const toggle = useAppStore((s) => s.toggleSitesMenu)
   const zoomToSite = useAppStore((s) => s.zoomToSite)
@@ -117,6 +128,11 @@ function SitesMenuInner({ sites, canSaveLayout = false }: { sites: Site[]; canSa
     )
   }
 
+  const tagOf = (s: Site) => {
+    const tag = sourceTag(s, sources)
+    return tag && <span {...sourceTagProps(tag)}>{tag.label}</span>
+  }
+
   const siteRow = (s: Site) => (
     <div
       key={s.id}
@@ -132,6 +148,7 @@ function SitesMenuInner({ sites, canSaveLayout = false }: { sites: Site[]; canSa
       }}
     >
       {s.name}
+      {tagOf(s)}
     </div>
   )
 

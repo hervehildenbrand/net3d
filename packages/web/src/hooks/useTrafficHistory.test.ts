@@ -140,3 +140,60 @@ describe('useTrafficHistory query options', () => {
     client.clear()
   })
 })
+
+describe('interface history of the open site', () => {
+  const answer = () =>
+    new Response(JSON.stringify({ available: false, range: '24h', stepSec: 300, source: null, points: [] }), { status: 200 })
+  const requestedUrl = async (params: Parameters<typeof interfaceHistoryQueryOptions>[1]): Promise<string> => {
+    const fetchMock = vi.fn(async (_url: string) => answer())
+    vi.stubGlobal('fetch', fetchMock)
+    const client = new QueryClient()
+    await client.fetchQuery(interfaceHistoryQueryOptions('netbox', params))
+    client.clear()
+    return fetchMock.mock.calls[0]![0]
+  }
+  const port = { device: 'sw1', iface: 'Ethernet1', range: '24h', includeErrors: false } as const
+
+  test('test_interfaceHistoryQueryOptions_singlePortWithSite_sendsTheSiteAndKeysOnIt', async () => {
+    expect(await requestedUrl({ ...port, site: 'LAB1' })).toBe(
+      '/api/telemetry/history/interface?range=24h&device=sw1&interface=Ethernet1&site=LAB1',
+    )
+    const key = (site?: string) => interfaceHistoryQueryOptions('netbox', { ...port, site }).queryKey
+    expect(key('LAB1')).toContain('LAB1')
+    expect(key('LAB1')).not.toEqual(key('DC1'))
+    expect(key('LAB1')).not.toEqual(key())
+  })
+
+  test('test_interfaceHistoryQueryOptions_singlePortWithoutSite_urlIsUnchanged', async () => {
+    expect(await requestedUrl(port)).toBe('/api/telemetry/history/interface?range=24h&device=sw1&interface=Ethernet1')
+    expect(await requestedUrl({ ...port, site: null })).toBe(
+      '/api/telemetry/history/interface?range=24h&device=sw1&interface=Ethernet1',
+    )
+  })
+
+  test('test_interfaceHistoryQueryOptions_multiTargetWithSite_sendsTheSiteToo', async () => {
+    // a trunk chart sums ports by device name: the server needs the open site to refuse a name it does not own
+    const group = { device: null, iface: null, targets: ['r1:a', 'r1:b'], range: '24h', includeErrors: false } as const
+    expect(await requestedUrl({ ...group, site: 'LAB1' })).toBe(
+      '/api/telemetry/history/interface?range=24h&target=r1%3Aa%2Cr1%3Ab&site=LAB1',
+    )
+    expect(await requestedUrl(group)).toBe('/api/telemetry/history/interface?range=24h&target=r1%3Aa%2Cr1%3Ab')
+    expect(interfaceHistoryQueryOptions('netbox', { ...group, site: 'LAB1' }).queryKey).not.toEqual(
+      interfaceHistoryQueryOptions('netbox', group).queryKey,
+    )
+  })
+
+  test('test_interfaceHistory_otherSiteSamePort_neverShowsTheOldCurve', () => {
+    // same port name, another site: it is another device, so its curve must not linger
+    const client = new QueryClient()
+    const from = { ...interfaceHistoryQueryOptions('netbox', { ...port, site: 'DC1' }), queryFn: () => new Promise<never>(() => {}) }
+    const to = { ...interfaceHistoryQueryOptions('netbox', { ...port, site: 'LAB1' }), queryFn: () => new Promise<never>(() => {}) }
+    client.setQueryData(from.queryKey, 'CURVE' as never)
+    const observer = new QueryObserver(client, from as unknown as QueryObserverOptions)
+    const unsubscribe = observer.subscribe(() => {})
+    observer.setOptions(to as unknown as QueryObserverOptions)
+    expect(observer.getCurrentResult().data).toBeUndefined()
+    unsubscribe()
+    client.clear()
+  })
+})

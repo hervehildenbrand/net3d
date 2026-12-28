@@ -1,5 +1,11 @@
 import { describe, expect, test, vi } from 'vitest'
-import { verifyConnection, ConnectionCheckError, runPreflightOrDegrade } from '../src/connection-check'
+import {
+  verifyConnection,
+  ConnectionCheckError,
+  preflightSources,
+  runPreflightOrDegrade,
+  type SourceCheck,
+} from '../src/connection-check'
 
 type StubPart = { body?: unknown; httpStatus?: number; throwCode?: string }
 
@@ -115,5 +121,32 @@ describe('runPreflightOrDegrade', () => {
       ),
     ).rejects.toBeInstanceOf(ConnectionCheckError)
     expect(warn).not.toHaveBeenCalled()
+  })
+})
+
+describe('preflightSources', () => {
+  const ok = (key: string): SourceCheck => ({ key, check: async () => 'NetBox 4.2' })
+  const bad = (key: string): SourceCheck => ({ key, check: async () => { throw new Error('refused') } })
+  const quiet = { info: () => {}, warn: () => {} }
+
+  test('test_preflightSources_oneOfTwoFails_returnsOneAndWarns', async () => {
+    const info: string[] = []
+    const warn: string[] = []
+    expect(await preflightSources([ok('main'), bad('lab')], false, { info: (m) => info.push(m), warn: (m) => warn.push(m) })).toBe(1)
+    expect(info).toEqual(['✓ source main: NetBox 4.2'])
+    expect(warn).toEqual(['✗ source lab unreachable: refused'])
+  })
+  test('test_preflightSources_allFailWithWarmCache_returnsZero', async () => {
+    expect(await preflightSources([bad('main'), bad('lab')], true, quiet)).toBe(0)
+  })
+  test('test_preflightSources_allFailCold_throws', async () => {
+    await expect(preflightSources([bad('main')], false, quiet)).rejects.toThrow('no inventory source is reachable')
+  })
+  test('test_preflightSources_checkThrowsANonError_isStillReported', async () => {
+    const warn: string[] = []
+    // eslint-disable-next-line @typescript-eslint/only-throw-error
+    const odd: SourceCheck = { key: 'lab', check: async () => { throw 'boom' } }
+    expect(await preflightSources([ok('main'), odd], false, { info: () => {}, warn: (m) => warn.push(m) })).toBe(1)
+    expect(warn).toEqual(['✗ source lab unreachable: boom'])
   })
 })

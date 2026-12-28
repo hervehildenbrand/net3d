@@ -120,7 +120,7 @@ describe('upstream request deadlines', () => {
     const fetchImpl = fetchMock as typeof fetch
     const client = createNetBoxClient('http://nb', 'tok', { fetch: fetchImpl, topologyTimeoutMs: 10 })
 
-    await client.napalm(1, 'get_facts')
+    await client.napalm('1', 'get_facts')
 
     expect(timeout).toHaveBeenCalledWith(45_000)
     expect(fetchMock.mock.calls[0]?.[1]?.signal).toBe(timeout.mock.results[0]?.value)

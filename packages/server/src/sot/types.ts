@@ -18,6 +18,8 @@ export interface Site {
   deviceCount: number | null
   /** Has at least one device with status active; null when unknown (lookup failed). */
   hasActiveDevices: boolean | null
+  /** Key of the inventory the site comes from; absent when one plain inventory is configured. */
+  source?: string
 }
 
 // Sites being torn down (or gone) aren't rendered. Covers NetBox (decommissioning,
@@ -71,6 +73,15 @@ export interface SiteRack {
   devices: SiteDevice[]
 }
 
+/** One inventory of a merged view, as reported by the status call. */
+export interface SoTSourceStatus {
+  key: string
+  backend: 'netbox' | 'infrahub'
+  version: string | null
+  napalmAvailable: boolean
+  reachable: boolean
+}
+
 /** Which source of truth is serving data, and its live capabilities. */
 export interface SoTStatus {
   backend: 'netbox' | 'infrahub'
@@ -78,4 +89,6 @@ export interface SoTStatus {
   version: string | null
   /** True only when live device queries (NAPALM) are available. */
   napalmAvailable: boolean
+  /** Every inventory in order; present only with the merged client. */
+  sources?: SoTSourceStatus[]
 }

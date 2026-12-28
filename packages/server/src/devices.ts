@@ -19,6 +19,8 @@ export interface DeviceIndexEntry {
   status: string
   /** True for site-scoped devices that have no rack assigned in the SoT. */
   unracked?: boolean
+  /** True when another site owns this device's name (the same name exists in two sites). */
+  shadowed?: boolean
 }
 
 /**

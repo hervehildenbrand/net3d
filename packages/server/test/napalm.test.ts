@@ -3,6 +3,7 @@ import { buildApp } from '../src/app'
 import { createNetBoxClient, NapalmUnreachableError } from '../src/netbox'
 import { NapalmMethodError } from '../src/sot/errors'
 import type { NetBoxClient } from '../src/netbox'
+import { isLiveQueryId } from '../src/sot/client'
 
 function fakeNetbox(overrides: Partial<NetBoxClient> = {}): NetBoxClient {
   return {
@@ -22,16 +23,52 @@ describe('createNetBoxClient napalm', () => {
 
   test('test_napalm_errorInsideOkAnswer_throwsNapalmMethodError', async () => {
     const nb = client({ get_lldp_neighbors: { error: 'Method get_lldp_neighbors failed: timed out' } })
-    await expect(nb.napalm(1, 'get_lldp_neighbors')).rejects.toBeInstanceOf(NapalmMethodError)
+    await expect(nb.napalm('1', 'get_lldp_neighbors')).rejects.toBeInstanceOf(NapalmMethodError)
   })
 
   test('test_napalm_interfaceNamedError_isStillAnAnswer', async () => {
     const body = { get_lldp_neighbors: { error: [{ hostname: 'r2', port: 'et-0' }] } }
-    await expect(client(body).napalm(1, 'get_lldp_neighbors')).resolves.toEqual(body)
+    await expect(client(body).napalm('1', 'get_lldp_neighbors')).resolves.toEqual(body)
+  })
+
+  test('test_netboxNapalm_prefixedId_throwsUnreachableWithoutFetching', async () => {
+    let fetched = 0
+    const nb = createNetBoxClient('http://nb', 't', { fetch: async () => { fetched++; return Response.json({}) } })
+    await expect(nb.napalm('nope:42', 'get_facts')).rejects.toBeInstanceOf(NapalmUnreachableError)
+    expect(fetched).toBe(0)
   })
 })
 
+describe('isLiveQueryId', () => {
+  test.each(['1', '1771', 'lab:42', 'Lab_2-x:7'])('test_isLiveQueryId_%s_isAccepted', (id) => {
+    expect(isLiveQueryId(id)).toBe(true)
+  })
+  test.each(['', 'abc', 'lab:', ':42', 'lab:4x', 'a b:1', 'lab:1:2', '1 ', '-1', '1.5'])(
+    'test_isLiveQueryId_%s_isRefused',
+    (id) => {
+      expect(isLiveQueryId(id)).toBe(false)
+    },
+  )
+})
+
 describe('GET /api/devices/:id/napalm/:method', () => {
+  test('test_napalmRoute_prefixedId_reachesClientWithWholeId', async () => {
+    const calls: string[] = []
+    const app = buildApp({ netbox: fakeNetbox({ napalm: async (id, method) => { calls.push(`${id}/${method}`); return {} } }) })
+    const res = await app.inject({ method: 'GET', url: '/api/devices/lab:42/napalm/get_facts' })
+    expect(res.statusCode).toBe(200)
+    expect(calls).toEqual(['lab:42/get_facts'])
+  })
+
+  test('test_napalmRoute_malformedIds_answer400AndNeverReachTheClient', async () => {
+    const calls: string[] = []
+    const app = buildApp({ netbox: fakeNetbox({ napalm: async (id) => { calls.push(id); return {} } }) })
+    for (const id of ['lab:', ':42', 'lab:4x', 'a%20b:1', 'lab:1:2']) {
+      expect((await app.inject({ method: 'GET', url: `/api/devices/${id}/napalm/get_facts` })).statusCode).toBe(400)
+    }
+    expect(calls).toEqual([])
+  })
+
   test('test_napalmRoute_inheritedMethodOrBadId_answers400AndNeverReachesNetBox', async () => {
     const calls: string[] = []
     const app = buildApp({

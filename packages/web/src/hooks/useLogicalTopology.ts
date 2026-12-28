@@ -14,6 +14,7 @@ import {
   type LogicalRulesInput,
 } from '@net3d/shared'
 import { apiFetch, apiUrl, type Backend } from '../lib/api'
+import { mergeGraphDevices } from '../lib/graphDevices'
 import type { SiteDetailData } from './useSiteDetail'
 import type { DeviceIndexData } from './useDeviceIndex'
 import type { LldpDiscovery } from './useLldpDiscovery'
@@ -122,16 +123,12 @@ export function useLogicalView(input: UseLogicalViewInput): { data: LogicalViewD
   const devices = useMemo<GraphDevice[]>(() => {
     if (!enabled) return []
 
-    const result: GraphDevice[] = []
-    const seen = new Set<string>()
-
     // Site detail devices (primary)
+    const siteList: GraphDevice[] = []
     if (siteDetail) {
       for (const rack of siteDetail.racks) {
         for (const d of rack.devices) {
-          if (seen.has(d.id)) continue
-          seen.add(d.id)
-          result.push({
+          siteList.push({
             id: d.id,
             name: d.name,
             siteName: siteName ?? '',
@@ -141,9 +138,7 @@ export function useLogicalView(input: UseLogicalViewInput): { data: LogicalViewD
         }
       }
       for (const d of siteDetail.unrackedDevices ?? []) {
-        if (seen.has(d.id)) continue
-        seen.add(d.id)
-        result.push({
+        siteList.push({
           id: d.id,
           name: d.name,
           siteName: siteName ?? '',
@@ -155,22 +150,18 @@ export function useLogicalView(input: UseLogicalViewInput): { data: LogicalViewD
     }
 
     // Device index (for backbone/cross-site)
-    if (deviceIndex) {
-      for (const d of deviceIndex.devices) {
-        if (seen.has(d.id)) continue
-        seen.add(d.id)
-        result.push({
-          id: d.id,
-          name: d.name,
-          siteName: d.siteName,
-          roleName: d.roleName ?? '',
-          roleColor: d.roleColor ?? '',
-          ...(d.unracked ? { unracked: true } : {}),
-        })
-      }
-    }
+    const indexList = (deviceIndex?.devices ?? []).map((d) => ({
+      id: d.id,
+      name: d.name,
+      siteName: d.siteName,
+      roleName: d.roleName ?? '',
+      roleColor: d.roleColor ?? '',
+      ...(d.unracked ? { unracked: true } : {}),
+      ...(d.shadowed ? { shadowed: true } : {}),
+    }))
 
-    return result
+    // one device per name: the open site's own first
+    return mergeGraphDevices(siteList, indexList)
   }, [enabled, siteDetail, deviceIndex, siteName])
 
   // Build SoT links from cables

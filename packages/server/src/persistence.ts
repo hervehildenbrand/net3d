@@ -59,18 +59,22 @@ export function createDiskCacheStore({
   netboxUrl,
   backend = 'netbox',
   branch = 'main',
+  identity,
 }: {
   baseDir: string
   netboxUrl: string
   backend?: 'netbox' | 'infrahub'
   branch?: string
+  /** A merged source list's identity: replaces the URL in the folder name and in each record's owner check. */
+  identity?: string
 }): DiskCacheStore {
-  const normalizedUrl = normalize(netboxUrl)
+  // what a record must carry to be ours
+  const owner = identity ?? normalize(netboxUrl)
   // Keep NetBox's existing namespace; legacy Infrahub records are ambiguous.
-  const identity = backend === 'infrahub'
-    ? JSON.stringify([backend, normalizedUrl, branch])
-    : normalizedUrl
-  const dir = join(baseDir, hashNetboxUrl(identity))
+  const namespace = identity === undefined && backend === 'infrahub'
+    ? JSON.stringify([backend, owner, branch])
+    : owner
+  const dir = join(baseDir, hashNetboxUrl(namespace))
   const inFlight = new Set<Promise<void>>()
 
   // Hash the key so filesystem-hostile characters (the ':' in "site:AMS1") and
@@ -83,7 +87,7 @@ export function createDiskCacheStore({
     try {
       data = JSON.stringify({
         cacheVersion: CACHE_VERSION,
-        netboxUrl: normalizedUrl,
+        netboxUrl: owner,
         backend,
         branch: backend === 'infrahub' ? branch : undefined,
         key,
@@ -134,7 +138,7 @@ export function createDiskCacheStore({
           if (typeof rec !== 'object' || rec === null) continue
           const r = rec as Partial<PersistedRecord>
           if (r.cacheVersion !== CACHE_VERSION) continue // stale shape — discard
-          if (r.netboxUrl !== normalizedUrl) continue // foreign instance — discard
+          if (r.netboxUrl !== owner) continue // foreign instance or source list — discard
           if (backend === 'infrahub' && (r.backend !== backend || r.branch !== branch)) continue
           if (typeof r.key !== 'string') continue
           if (typeof r.expiresAt !== 'number') continue

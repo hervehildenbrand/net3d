@@ -34,7 +34,7 @@ import { useDescribedCables } from '../hooks/useDescribedCables'
 import { racksOnceRulesSettled, useLogicalRules } from '../hooks/useLogicalRules'
 import { backboneTopologyQueryOptions, useLogicalView } from '../hooks/useLogicalTopology'
 import { useBgpStubSessions } from '../hooks/useBgpTelemetry'
-import type { Capabilities } from '../hooks/useCapabilities'
+import { cableTraceAvailable, type Capabilities } from '../hooks/useCapabilities'
 import type { DeviceIndexData } from '../hooks/useDeviceIndex'
 import { useAppStore, type RackView, type SiteLens, type SiteView, type ViewLevel, type ViewMode } from '../store/useAppStore'
 import { useEditStore } from '../store/useEditStore'
@@ -608,7 +608,7 @@ export function SiteWorkspace({
       if (!localEnd?.deviceName) return
       const dev = selectedRack.devices.find((d) => d.name === localEnd.deviceName)
       if (dev) selectDevice(dev.id)
-      if (backend === 'netbox' && !isDescribedId(cableId)) {
+      if (cableTraceAvailable(capabilities, backend) && !isDescribedId(cableId)) {
         const doc = documentedOnly(rackCables) as unknown as TraceCable[]
         const pairs = extractFrontRearPairs(doc)
         const tt = 'termType' in localEnd ? localEnd.termType : undefined
@@ -619,7 +619,7 @@ export function SiteWorkspace({
         if (path) setTrace(path)
       }
     },
-    [selectedRack, rackCables, backend, selectDevice, setTrace],
+    [selectedRack, rackCables, backend, capabilities, selectDevice, setTrace],
   )
 
   const lldp = useLldpDiscovery(

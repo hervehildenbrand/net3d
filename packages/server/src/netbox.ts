@@ -447,6 +447,8 @@ export function createNetBoxClient(
     },
 
     async napalm(deviceId, method) {
+      // NetBox ids are numbers; anything else (another source's prefixed id) is not ours to dial
+      if (!/^\d+$/.test(deviceId)) throw new NapalmUnreachableError('unknown device id')
       const url = `${baseUrl}/api/plugins/netbox_napalm_plugin/napalmplatformconfig/${deviceId}/napalm/?method=${method}`
       const res = await doFetch(url, {
         headers: { Authorization: `Token ${token}`, Accept: 'application/json' },

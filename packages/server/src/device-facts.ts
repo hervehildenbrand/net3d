@@ -135,6 +135,8 @@ export function buildSiteDevicesTelemetry(
   nowMs: number = Date.now(),
   hardwareByDevice?: Record<string, DeviceHardwareSummary>,
   healthInputs?: SiteDevicesHealthInput,
+  /** Names this site owns; any other device is treated as if the collector had nothing for it. Unset = all. */
+  owned?: ReadonlySet<string>,
 ): SiteDevicesTelemetry {
   const byName = new Map<string, CollectorDeviceRecord>()
   for (const d of collectorDevices) {
@@ -143,6 +145,7 @@ export function buildSiteDevicesTelemetry(
 
   const devices: Record<string, DeviceLiveInfo> = {}
   for (const dev of allSiteDevices(detail)) {
+    if (owned && !owned.has(dev.name)) continue
     const rec = byName.get(dev.name)
     const hardware = hardwareByDevice?.[dev.name]
     const alarms = healthInputs?.alarmsByDevice?.[dev.name]
