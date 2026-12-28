@@ -8,6 +8,7 @@
     "dev": "vite",
     "dev:showcase": "vite",
     "dev:showcase-infrahub": "vite",
+    "dev:showcase-merged": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
