@@ -345,6 +345,26 @@ describe('createCompositeClient', () => {
     expect(warns).toEqual(['source "lab" does not answer, showing its last known sites', 'source "lab" answers again'])
   })
 
+  test('test_composite_sameCircuitInTwoSources_keepsTheEarlierSourcesCopy', async () => {
+    const between = (id: string, cid: string, siteA: string, siteZ: string) => ({ ...circuit(id, cid), siteA, siteZ })
+    const c = createCompositeClient([
+      { key: 'main', backend: 'netbox', client: fake({
+        getSites: async () => [site('1', 'DC1')],
+        // the same id twice inside ONE inventory is that inventory's business: both stay
+        getCircuits: async () => [between('1', 'C1', 'DC1', 'LAB1'), between('2', 'C1', 'DC1', 'LAB1')],
+      }) },
+      { key: 'lab', backend: 'netbox', client: fake({
+        getSites: async () => [site('1', 'LAB1'), site('2', 'LAB2')],
+        getCircuits: async () => [
+          between('1', 'C1', 'LAB1', 'DC1'), // same id, same two sites (written the other way round): main's copy is shown
+          between('2', 'C1', 'LAB1', 'LAB2'), // same id between other sites: another circuit
+          between('3', 'C3', 'DC1', 'LAB1'),
+        ],
+      }) },
+    ])
+    expect((await c.getCircuits()).map((x) => x.id)).toEqual(['1', '2', 'lab:2', 'lab:3'])
+  })
+
   test('test_composite_noSource_isRefused', () => {
     expect(() => createCompositeClient([])).toThrow('at least one source')
   })

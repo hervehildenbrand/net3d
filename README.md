@@ -232,8 +232,8 @@ SOT_SOURCES_JSON='[{"key":"main","backend":"netbox","url":"https://netbox.exampl
 - **`sites`** (optional) takes only the named sites from an inventory. Without it, all
   its sites are taken. Names are matched exactly, upper and lower case included.
 - **Circuits.** An inventory's circuit between two sites that other inventories provide
-  is left to them. A circuit recorded in two inventories with one end in each is listed
-  twice.
+  is left to them. When two inventories hold the same circuit id between the same two
+  sites, the earlier inventory's copy is shown.
 - **Start-up and outages.** The app starts when at least one inventory answers. One that
   stops answering keeps its sites on the map with their last known data, and within a few
   minutes its tag turns amber. Changing the list starts a fresh disk cache.

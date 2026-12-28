@@ -146,7 +146,18 @@ export function createCompositeClient(
       // A circuit between two sites that other inventories provide is theirs to report: without
       // this, two inventories that record the same ring would show every circuit twice.
       const elsewhere = (site: string, i: number) => (owners.get(site) ?? i) !== i
-      return lastCircuits.flatMap((list, i) => (list ?? []).filter((c) => !(elsewhere(c.siteA, i) && elsewhere(c.siteZ, i))))
+      // The same circuit id between the same two sites in a later inventory is the same circuit
+      // recorded twice: the earlier inventory's copy is shown. (Inside one inventory nothing is merged.)
+      const seenIn = new Map<string, number>()
+      return lastCircuits.flatMap((list, i) =>
+        (list ?? []).filter((c) => {
+          if (elsewhere(c.siteA, i) && elsewhere(c.siteZ, i)) return false
+          const key = JSON.stringify([c.cid, ...[c.siteA, c.siteZ].sort()])
+          const first = seenIn.get(key) ?? i
+          seenIn.set(key, first)
+          return first === i
+        }),
+      )
     },
 
     async getSiteRacks(site) {
