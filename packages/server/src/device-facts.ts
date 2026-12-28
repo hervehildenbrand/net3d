@@ -160,7 +160,7 @@ export function buildSiteDevicesTelemetry(
     // so the browser does not misinterpret an empty map as "zero monitored devices".
     devices[dev.name] = buildDeviceLiveInfo({
       rec,
-      netbox: { serial: dev.serial, model: dev.model },
+      netbox: { serial: dev.serial, model: dev.model, partNumber: dev.partNumber },
       nowMs,
       hardware,
       alarms,

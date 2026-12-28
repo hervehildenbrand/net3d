@@ -78,6 +78,31 @@ describe('devicehealth', () => {
     expect(drift).toEqual({ serialMismatch: false, modelDrift: false, recentlyRebooted: false })
   })
 
+  it('test_computeDeviceDrift_typeNameDiffersButPartNumberMatches_noModelDrift', () => {
+    // An inventory may name a type freely and keep the vendor part number in its own field.
+    const drift = computeDeviceDrift(
+      { model: 'leaf_48x25g', partNumber: 'DCS-7050SX3-48YC8-R' },
+      { model: 'DCS-7050SX3-48YC8', description: '48x25GbE SFP + 8x100GbE QSFP Switch', bootTime: null },
+      nowMs,
+    )
+    expect(drift.modelDrift).toBe(false)
+  })
+
+  it('test_computeDeviceDrift_neitherTypeNameNorPartNumberMatches_flagsModelDrift', () => {
+    const drift = computeDeviceDrift(
+      { model: 'leaf_48x10g', partNumber: 'DCS-7050SX3-48C8-R' },
+      { model: 'DCS-7050SX3-48YC8', description: '48x25GbE SFP + 8x100GbE QSFP Switch', bootTime: null },
+      nowMs,
+    )
+    expect(drift.modelDrift).toBe(true)
+  })
+
+  it('test_computeDeviceDrift_partNumberOnly_comparesAgainstPartNumber', () => {
+    const live = { model: 'DCS-7050SX3-48YC8', description: null, bootTime: null }
+    expect(computeDeviceDrift({ model: '', partNumber: 'DCS-7050SX3-48YC8-R' }, live, nowMs).modelDrift).toBe(false)
+    expect(computeDeviceDrift({ model: '', partNumber: 'DCS-7280SR3K-48YC8-F' }, live, nowMs).modelDrift).toBe(true)
+  })
+
   it('test_formatUptimeCompact_formatsDaysHoursAndMinutes', () => {
     expect(formatUptimeCompact('2026-11-30T11:30:00Z', nowMs)).toBe('30m')
     expect(formatUptimeCompact('2026-11-30T06:00:00Z', nowMs)).toBe('6h 0m')

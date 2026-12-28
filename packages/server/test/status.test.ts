@@ -391,6 +391,26 @@ describe('GET /api/status/summary', () => {
 })
 
 describe('GET /api/status', () => {
+  test('test_statusAndSiteTelemetryRoutes_typeNameDiffersButPartNumberMatches_noModelDrift', async () => {
+    // The inventory names the type freely; its part number is what the device reports (DCS-7050SX3).
+    const racks: SiteRack[] = [
+      {
+        ...RACKS[0]!,
+        devices: [{ id: '10', name: 'ams1-lf1', ...DEVICE_META, model: 'leaf_48x25g', partNumber: 'DCS-7050SX3-48YC8-R' }],
+      },
+    ]
+    const app = buildApp({ netbox: fakeNetbox({ getSiteRacks: async () => racks }), netstatex: fakeNetstatex() })
+    await app.inject({ method: 'GET', url: '/api/sites' })
+    await app.inject({ method: 'GET', url: '/api/sites/ams1' })
+
+    const status = (await app.inject({ method: 'GET', url: '/api/status' })).json()
+    expect(status.reconciliation.modelDrift).toBe(0)
+    expect(status.devices.find((d: { name: string }) => d.name === 'ams1-lf1').drift).not.toContain('model')
+
+    const site = (await app.inject({ method: 'GET', url: '/api/telemetry/sites/ams1/devices' })).json()
+    expect(site.devices['ams1-lf1'].facts.drift.modelDrift).toBe(false)
+  })
+
   test('test_statusRoute_fullAssembly_computesRollupsReconciliationAndNeverLeaksSensitiveFields', async () => {
     const netstatex = fakeNetstatex()
     const prometheus: PrometheusClient = {

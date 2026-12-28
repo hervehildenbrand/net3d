@@ -61,6 +61,7 @@ export interface SotDeviceIdentity {
   site: string
   serial: string | null
   model: string | null
+  partNumber?: string | null
 }
 
 export interface BuildStatusSummaryInput {
@@ -986,7 +987,7 @@ export function assembleSystemStatus(input: AssembleStatusInput): SystemStatusRe
     const driftTags: string[] = []
     if (d.facts) {
       const drift = computeDeviceDrift(
-        sotDev ? { serial: sotDev.serial, model: sotDev.model } : {},
+        sotDev ? { serial: sotDev.serial, model: sotDev.model, partNumber: sotDev.partNumber } : {},
         {
           ...(sotDev?.serial ? { serialNo: d.facts.serialNo } : {}),
           model: d.facts.model,

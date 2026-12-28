@@ -45,6 +45,8 @@ export interface SiteDevice {
   roleColor: string
   uHeight: number
   model: string
+  /** Vendor part number of the device type; left out when the inventory records none. */
+  partNumber?: string
   manufacturer: string
   isFullDepth: boolean
   status: string

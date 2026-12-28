@@ -605,6 +605,7 @@ When the collector serves live identity, bundle health, BFD, or hardware endpoin
 ### Privacy boundary
 
 - Collector `facts.serial_no` and `DeviceDTO.address` (management IP) are consumed strictly server-side (`device-facts.ts`) to compute boolean `drift` flags (`serialMismatch`, `modelDrift`, `recentlyRebooted`) and are never serialized to browser responses.
+- `modelDrift` compares the model the device reports with the device type name and with its part number (NetBox `part_number`), and is raised only when neither matches. A type name is free text, so a type named differently from its part number is not drift.
 - Collector BFD `local_address` and `remote_address` peer IPs are stripped inside `netstatex.ts` before reaching `circuit-health.ts` or any API route.
 
 ### Hardware temperature threshold gauges & headroom ranking

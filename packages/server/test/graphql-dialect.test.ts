@@ -61,6 +61,13 @@ describe('siteRacksQuery', () => {
 })
 
 describe('siteUnrackedDevicesQuery', () => {
+  test('test_deviceQueries_v3AndV4_selectTheDeviceTypePartNumber', () => {
+    for (const v of [3, 4] as const) {
+      expect(siteRacksQuery('dc1', v)).toMatch(/device_type \{[^}]*\bpart_number\b/)
+      expect(siteUnrackedDevicesQuery('dc1', v)).toMatch(/device_type \{[^}]*\bpart_number\b/)
+    }
+  })
+
   test('test_siteUnrackedDevicesQuery_v3AndV4_selectsRackAndDeviceFields', () => {
     expect(siteUnrackedDevicesQuery('bru', 3)).toContain('device_list(site: "bru")')
     expect(siteUnrackedDevicesQuery('bru', 4)).toContain('device_list(filters: {site: {name: {exact: "bru"}}})')

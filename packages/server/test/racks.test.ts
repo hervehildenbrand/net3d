@@ -81,6 +81,20 @@ describe('normalizeRawRacks', () => {
     expect(d.oobIp).toBe('192.168.99.5/24')
   })
 
+  test('maps the device type part number, leaving it out when none is recorded', () => {
+    const type = { u_height: 1, model: 'leaf_48x25g', is_full_depth: true, manufacturer: null }
+    const [r] = normalizeRawRacks([
+      rack({
+        devices: [
+          device({ device_type: { ...type, part_number: 'DCS-7050SX3-48YC8-R' } }),
+          device({ id: '2', name: 'd2', device_type: { ...type, part_number: '' } }),
+        ],
+      }),
+    ])
+    expect(r!.devices[0]!.partNumber).toBe('DCS-7050SX3-48YC8-R')
+    expect(r!.devices[1]).not.toHaveProperty('partNumber')
+  })
+
   test('normalizes NetBox 4.x lowercase face to uppercase (app compares REAR)', () => {
     const [r] = normalizeRawRacks([rack({ devices: [device({ face: 'rear' })] })])
     expect(r!.devices[0]!.face).toBe('REAR')

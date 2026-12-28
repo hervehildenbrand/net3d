@@ -45,7 +45,7 @@ const DEVICE_FIELDS = `id
       primary_ip4 { address }
       oob_ip { address }
       role { name color }
-      device_type { u_height model is_full_depth manufacturer { name } custom_fields }`
+      device_type { u_height model part_number is_full_depth manufacturer { name } custom_fields }`
 
 export function siteRacksQuery(site: string, version: NetBoxMajor): string {
   return `{

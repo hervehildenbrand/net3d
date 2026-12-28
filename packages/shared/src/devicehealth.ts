@@ -412,6 +412,8 @@ export interface SiteDevicesTelemetry {
 export interface NetboxDeviceIdentity {
   serial?: string | null
   model?: string | null
+  /** Vendor part number of the device type, when the inventory keeps one beside the type name. */
+  partNumber?: string | null
 }
 
 export interface CollectorDeviceFactsInput {
@@ -455,17 +457,18 @@ export function computeDeviceDrift(
   const liveSerial = normToken(live.serialNo)
   const serialMismatch = nbSerial.length > 0 && liveSerial.length > 0 && nbSerial !== liveSerial
 
-  const nbModel = normModel(netbox.model)
+  // A type name is free text in the inventory; its part number, when recorded, is what the device reports.
+  const nbNames = [normModel(netbox.model), normModel(netbox.partNumber)].filter((n) => n.length > 0)
   const liveModel = normModel(live.model)
   const liveDesc = normModel(live.description)
-  let modelDrift = false
-  if (nbModel.length > 0 && (liveModel.length > 0 || liveDesc.length > 0)) {
-    const matchesModel =
-      liveModel.length > 0 && (nbModel.includes(liveModel) || liveModel.includes(nbModel))
-    const matchesDesc =
-      liveDesc.length > 0 && (liveDesc.includes(nbModel) || nbModel.includes(liveDesc))
-    modelDrift = !matchesModel && !matchesDesc
-  }
+  const modelDrift =
+    nbNames.length > 0 &&
+    (liveModel.length > 0 || liveDesc.length > 0) &&
+    !nbNames.some(
+      (nb) =>
+        (liveModel.length > 0 && (nb.includes(liveModel) || liveModel.includes(nb))) ||
+        (liveDesc.length > 0 && (liveDesc.includes(nb) || nb.includes(liveDesc))),
+    )
 
   let recentlyRebooted = false
   if (live.bootTime) {

@@ -2446,7 +2446,7 @@ export function buildApp({
         if (!detail) continue
         indexedSites++
         for (const dev of allSiteDevices(detail)) {
-          sotDevices.set(dev.name, { site: s.name, serial: dev.serial ?? null, model: dev.model ?? null })
+          sotDevices.set(dev.name, { site: s.name, serial: dev.serial ?? null, model: dev.model ?? null, partNumber: dev.partNumber ?? null })
         }
       }
       return {

@@ -70,6 +70,7 @@ export interface RawDevice {
   device_type: {
     u_height: string | number
     model: string
+    part_number?: string | null
     is_full_depth: boolean
     manufacturer: { name: string } | null
     custom_fields?: Record<string, unknown> | null
@@ -125,6 +126,7 @@ function normalizeRawDevice(d: RawDevice): SiteDevice {
     roleColor: d.role?.color ?? '888888',
     uHeight: parseUHeight(d.device_type.u_height),
     model: d.device_type.model,
+    ...(d.device_type.part_number ? { partNumber: d.device_type.part_number } : {}),
     manufacturer: d.device_type.manufacturer?.name ?? 'unknown',
     isFullDepth: d.device_type.is_full_depth,
     status: (d.status ?? 'active').toLowerCase(),
