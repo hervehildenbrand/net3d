@@ -24,7 +24,11 @@ export function splitSourceId(id: string): { key: string | null; id: string } {
 
 export function createCompositeClient(
   sources: readonly CompositeSource[],
-  opts: { onWarn?: (msg: string) => void } = {},
+  opts: {
+    onWarn?: (msg: string) => void
+    /** The site list of the warm cache: what each source listed before a restart. */
+    seedSites?: readonly Site[]
+  } = {},
 ): SoTClient {
   if (sources.length === 0) throw new Error('a merged inventory needs at least one source')
 
@@ -63,6 +67,11 @@ export function createCompositeClient(
       },
     )
     failed.forEach((f, i) => (sitesFailed[i] = f))
+    return mergeSites()
+  }
+
+  /** The merged list from each source's last good list; also records who owns each site name. */
+  function mergeSites(): Site[] {
     const taken = new Set<string>()
     const nextOwners = new Map<string, number>()
     const merged: Site[] = []
@@ -86,6 +95,14 @@ export function createCompositeClient(
     return merged
   }
 
+  // A restart must not forget what a source listed: one that is down at start would lose its
+  // sites from the map, and calls for them would go to another inventory.
+  for (const s of opts.seedSites ?? []) {
+    const i = sources.findIndex((src) => src.key === s.source)
+    if (i >= 0) (lastSites[i] ??= []).push(s)
+  }
+  mergeSites()
+
   let refreshing: Promise<void> | null = null
   /** One shared refresh of the merged site list (and so of `owners`); never rejects. */
   const refreshSites = (): Promise<void> =>
@@ -96,10 +113,18 @@ export function createCompositeClient(
       )
       .finally(() => (refreshing = null)))
 
-  /** Index of the source owning a site; an unknown name refreshes the list once (shared), then falls to the first source. */
+  /**
+   * Index of the source owning a site. An unknown name refreshes the list once (shared), then
+   * falls to the first source; unless a source has never listed its sites, where the name may be
+   * its own and another inventory would answer "empty site" for it.
+   */
   async function ownerOf(site: string): Promise<number> {
     if (!owners.has(site)) await refreshSites()
-    return owners.get(site) ?? 0
+    const i = owners.get(site)
+    if (i === undefined && sources.some((_, j) => !lastSites[j])) {
+      throw new Error(`cannot tell yet which inventory holds site "${site}"`)
+    }
+    return i ?? 0
   }
 
   return {

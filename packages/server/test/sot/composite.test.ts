@@ -292,6 +292,40 @@ describe('createCompositeClient', () => {
     ])
   })
 
+  test('test_composite_seededFromTheWarmCache_sourceDownAfterARestart_keepsItsSitesAndItsRouting', async () => {
+    const asked: string[] = []
+    const c = createCompositeClient([
+      { key: 'main', backend: 'netbox', client: fake({
+        getSites: async () => [site('1', 'DC1')],
+        getSiteRacks: async (s) => { asked.push(`main:${s}`); return [] },
+      }) },
+      { key: 'lab', backend: 'netbox', client: fake({
+        getSites: async () => { throw new Error('down') },
+        getSiteRacks: async (s) => { asked.push(`lab:${s}`); throw new Error('lab down') },
+      }) },
+    ], { seedSites: [{ ...site('1', 'DC1'), source: 'main' }, { ...site('lab:2', 'LAB1'), source: 'lab' }, site('9', 'OLD')] })
+    // before any list call: LAB1 goes to `lab`, which fails; never to `main`, which would answer "an empty site"
+    await expect(c.getSiteRacks('LAB1')).rejects.toThrow('lab down')
+    expect(asked).toEqual(['lab:LAB1'])
+    // and the list keeps what `lab` last listed; a cached site without a source is not taken over
+    expect((await c.getSites()).map((s) => [s.id, s.name, s.source])).toEqual([['1', 'DC1', 'main'], ['lab:2', 'LAB1', 'lab']])
+  })
+
+  test('test_composite_unknownSiteWhileASourceHasNeverListed_isRefusedNotSentToTheFirstSource', async () => {
+    const asked: string[] = []
+    const c = createCompositeClient([
+      { key: 'main', backend: 'netbox', client: fake({
+        getSites: async () => [site('1', 'DC1')],
+        getSiteRacks: async (s) => { asked.push(`main:${s}`); return [] },
+      }) },
+      { key: 'lab', backend: 'netbox', client: fake({ getSites: async () => { throw new Error('down') } }) },
+    ])
+    await expect(c.getSiteRacks('LAB1')).rejects.toThrow('LAB1')
+    expect(asked).toEqual([])
+    await c.getSiteRacks('DC1')
+    expect(asked).toEqual(['main:DC1'])
+  })
+
   test('test_composite_noSource_isRefused', () => {
     expect(() => createCompositeClient([])).toThrow('at least one source')
   })

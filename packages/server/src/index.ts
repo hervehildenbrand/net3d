@@ -4,6 +4,7 @@ import { buildApp } from './app'
 import { ConnectionCheckError, preflightSources, runPreflightOrDegrade, verifyConnection } from './connection-check'
 import { netboxFetch } from './netbox'
 import { createSoTClient, getSoTConfigFromEnv, sourceChecks, sourcesCacheIdentity, usesComposite } from './sot/factory'
+import type { Site } from './sot/types'
 import { createDiskCacheStore } from './persistence'
 import { createLayoutStore, createLogicalRulesStore } from './layout-store'
 import { netstatexFromEnv } from './netstatex'
@@ -55,7 +56,8 @@ const skipCheck = SKIP_SOT_CHECK === '1' || SKIP_NETBOX_CHECK === '1'
 
 async function main() {
   // Throws a clear, actionable message if the selected backend is misconfigured.
-  const sot = createSoTClient(config)
+  // (A merged inventory is built further down: it is told what the warm cache last listed.)
+  const plain = usesComposite(config.sources) ? undefined : createSoTClient(config)
 
   // Persist topology across restarts, isolated by backend instance and branch.
   const cacheKeyUrl = config.backend === 'netbox' ? config.netbox.url! : config.infrahub.url!
@@ -71,7 +73,10 @@ async function main() {
           // a merged source list gets its own cache; undefined (one plain source) keeps the folder as it was
           identity: sourcesCacheIdentity(config.sources),
         })
-  const hasWarmCache = Boolean(persist && persist.loadAllSync().length > 0)
+  const warm = persist?.loadAllSync() ?? []
+  const hasWarmCache = warm.length > 0
+  const sot =
+    plain ?? createSoTClient(config, { seedSites: warm.find((e) => e.key === 'sites')?.value as Site[] | undefined })
 
   // Fail fast on a cold unreachable/misconfigured backend, but keep booting when
   // a warm disk cache can already serve users while the backend recovers.

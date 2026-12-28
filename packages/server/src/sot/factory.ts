@@ -7,6 +7,7 @@ import { createNetBoxClient, netboxFetch } from '../netbox'
 import { createInfrahubClient } from '../infrahub/client'
 import type { SoTClient } from './client'
 import { createCompositeClient } from './composite'
+import type { Site } from './types'
 
 export type SoTBackend = 'netbox' | 'infrahub'
 
@@ -133,7 +134,7 @@ export function getSoTConfigFromEnv(env: NodeJS.ProcessEnv = process.env): SoTCo
 }
 
 /** Construct the SoT client for the configured backend (the merged one when the source list asks for it), or throw with a clear hint. */
-export function createSoTClient(config: SoTConfig): SoTClient {
+export function createSoTClient(config: SoTConfig, opts: { seedSites?: readonly Site[] } = {}): SoTClient {
   if (usesComposite(config.sources)) {
     const { topologyTimeoutMs } = config
     return createCompositeClient(
@@ -146,7 +147,7 @@ export function createSoTClient(config: SoTConfig): SoTClient {
             ? createInfrahubClient(url, token, { branch, tlsVerify, topologyTimeoutMs })
             : createNetBoxClient(url, token, { tlsVerify, topologyTimeoutMs }),
       })),
-      { onWarn: (msg) => console.warn(`net3d: ${msg}`) },
+      { onWarn: (msg) => console.warn(`net3d: ${msg}`), seedSites: opts.seedSites },
     )
   }
   if (config.backend === 'infrahub') {
