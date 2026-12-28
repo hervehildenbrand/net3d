@@ -412,6 +412,29 @@ describe('createNetstatexClient', () => {
     ])
   })
 
+  test('test_netstatexDevices_addressFromCollector_becomesMgmtHost', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+      Response.json([
+        { name: 'sw1', platform: 'eos', address: '192.0.2.10:6030', telemetry: {} },
+        { name: 'sw2', platform: 'eos', telemetry: {} },
+      ]),
+    )
+    const devices = await createNetstatexClient('http://nsx:8090').devices()
+    expect(devices[0]!.mgmtHost).toBe('192.0.2.10')
+    expect(devices[1]!.mgmtHost).toBeNull()
+  })
+
+  test('test_netstatexDevices_mgmtHost_neverSerialisesWithTheRecord', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+      Response.json([{ name: 'sw1', platform: 'eos', address: '192.0.2.10:6030', telemetry: {} }]),
+    )
+    const [device] = await createNetstatexClient('http://nsx:8090').devices()
+    // readable on the server, but invisible to JSON, spread and key listing: it cannot leak by accident
+    expect(JSON.stringify(device)).not.toContain('192.0.2.10')
+    expect({ ...device }).not.toHaveProperty('mgmtHost')
+    expect(Object.keys(device!)).not.toContain('mgmtHost')
+  })
+
   test('test_createNetstatexClient_extendedFactsHardwareInterfacesBfd_projectsNewFields', async () => {
     const timeoutSpy = vi.spyOn(AbortSignal, 'timeout')
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {

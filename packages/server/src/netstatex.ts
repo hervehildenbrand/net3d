@@ -39,6 +39,7 @@ import {
   type RawOpticLike,
 } from '@net3d/shared'
 import { resolveTopology, type RawTopologyData } from './topology'
+import { bareHost } from './device-owner'
 import { createErrorHold } from './error-hold'
 import type { BgpIfaceSnapshot, RawBgpNeighborDTO, RawBgpPeerGroupDTO, RawBgpPrefixesDTO } from './bgp'
 import {
@@ -49,8 +50,9 @@ import {
   type RawCollectorStatsDTO,
 } from './netstatex-metrics'
 
-// Only the projected fields are read: raw octets and DeviceDTO.address (the device
-// management IP) never leave this module; collector serial_no stays strictly
+// Only the projected fields are read: raw octets never leave this module. DeviceDTO.address
+// (the device management IP) leaves it only as CollectorDeviceRecord.mgmtHost, a hidden
+// server-internal field used to tell same-named devices apart; collector serial_no stays strictly
 // server-side (consumed only by device-facts.ts to compute boolean drift flags);
 // descriptions leave it only through descriptions()/interfaceSnapshots(), and the route filters them.
 interface RawLagDTO {
@@ -110,14 +112,21 @@ interface RawDomainHealthDTO {
 
 interface RawDeviceDTO {
   name: string
+  address?: string | null
   platform?: string
   telemetry?: Record<string, RawDomainHealthDTO>
   facts?: RawDeviceFactsDTO | null
 }
 
-/** Server-internal collector device record (serialNo MUST NOT be serialized to browser responses). */
+/** Server-internal collector device record (serialNo and mgmtHost MUST NOT be serialized to browser responses). */
 export interface CollectorDeviceRecord {
   name: string
+  /**
+   * Bare host of the collector's management address, to tell same-named devices of two
+   * inventories apart. Records built by devices() carry it non-enumerable, so JSON, spread
+   * and logging never show it.
+   */
+  mgmtHost?: string | null
   platform: string | null
   stale: boolean
   /** The collector's LLDP stream for this device is LIVE, so its LLDP answer can be trusted. */
@@ -1246,7 +1255,7 @@ export function createNetstatexClient(baseUrl: string, token?: string, onWarn?: 
 
   return {
     deviceNames: async () => (await get<{ name: string }[]>('/devices')).map((d) => d.name),
-    /** Full device list with live facts (address dropped here; serialNo kept strictly server-side). */
+    /** Full device list with live facts (address kept as the hidden mgmtHost; serialNo kept strictly server-side). */
     devices: async (): Promise<CollectorDeviceRecord[]> =>
       (await get<RawDeviceDTO[]>('/devices', 3_000)).map((d) => {
         const rawDomains = d.telemetry ?? {}
@@ -1265,7 +1274,7 @@ export function createNetstatexClient(baseUrl: string, token?: string, onWarn?: 
           }
         }
         const f = d.facts
-        return {
+        const record: CollectorDeviceRecord = {
           name: d.name,
           platform: d.platform ?? null,
           stale,
@@ -1288,6 +1297,9 @@ export function createNetstatexClient(baseUrl: string, token?: string, onWarn?: 
               }
             : null,
         }
+        // hidden on purpose: readable by the owner rule, never part of a serialised record
+        Object.defineProperty(record, 'mgmtHost', { value: bareHost(d.address), enumerable: false })
+        return record
       }),
     /** Every device's live LLDP neighbors plus whether `/api/v1/lldp` answered (false on 404). */
     lldpSnapshot: fetchLldpSnapshot,
