@@ -154,6 +154,25 @@ describe('getSoTConfigFromEnv', () => {
 })
 
 describe('createSoTClient', () => {
+  test('test_createSoTClient_twoSources_buildsTheMergedClient', async () => {
+    const client = createSoTClient(getSoTConfigFromEnv({ SOT_SOURCES_JSON: two }))
+    await expect(client.napalm('nope:1', 'get_facts')).rejects.toBeInstanceOf(NapalmUnreachableError)
+    await expect(client.napalm('nope:1', 'get_facts')).rejects.toThrow('unknown source')
+  })
+
+  test('test_createSoTClient_oneSourceWithoutSites_isThePlainClient', async () => {
+    const one = JSON.stringify([{ key: 'main', backend: 'infrahub', url: 'http://ih', token: 'k' }])
+    const status = await createSoTClient(getSoTConfigFromEnv({ SOT_SOURCES_JSON: one })).getStatus()
+    expect(status.backend).toBe('infrahub')
+    expect(status.sources).toBeUndefined()
+  })
+
+  test('test_createSoTClient_oneSourceWithASitesList_isTheMergedClient', async () => {
+    const one = JSON.stringify([{ key: 'lab', backend: 'infrahub', url: 'http://ih', token: 'k', sites: ['LAB1'] }])
+    const status = await createSoTClient(getSoTConfigFromEnv({ SOT_SOURCES_JSON: one })).getStatus()
+    expect(status.sources?.map((s) => [s.key, s.backend])).toEqual([['lab', 'infrahub']])
+  })
+
   test('builds a NetBox client when configured for netbox', () => {
     const client = createSoTClient(getSoTConfigFromEnv({ NETBOX_URL: 'http://nb', NETBOX_TOKEN: 't' }))
     expect(typeof client.getSites).toBe('function')
