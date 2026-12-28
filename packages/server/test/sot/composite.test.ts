@@ -271,6 +271,27 @@ describe('createCompositeClient', () => {
     await expect(client.getStatus()).rejects.toThrow('status down')
   })
 
+  test('test_composite_circuitBetweenSitesOfOtherSources_isLeftToThem', async () => {
+    // both inventories record the same ring; `main` is taken for DC1 and DC2, `lab` gives the rest
+    const ring = (key: string) => [
+      { ...circuit('1', `${key}-dc`), siteA: 'DC1', siteZ: 'DC2' },
+      { ...circuit('2', `${key}-x`), siteA: 'DC1', siteZ: 'LAB1' },
+      { ...circuit('3', `${key}-far`), siteA: 'LAB1', siteZ: 'ELSEWHERE' },
+      { ...circuit('4', `${key}-unknown`), siteA: 'POP-A', siteZ: 'POP-B' },
+    ]
+    const all = [site('1', 'DC1'), site('2', 'DC2'), site('3', 'LAB1')]
+    const c = createCompositeClient([
+      { key: 'main', backend: 'netbox', sites: ['DC1', 'DC2'], client: fake({ getSites: async () => all, getCircuits: async () => ring('main') }) },
+      { key: 'lab', backend: 'netbox', client: fake({ getSites: async () => all, getCircuits: async () => ring('lab') }) },
+    ])
+    // no getSites() beforehand: the circuit call has to learn who provides which site
+    expect((await c.getCircuits()).map((x) => x.cid)).toEqual([
+      'main-dc', 'main-x', 'main-far', 'main-unknown',
+      // DC1-DC2 are both main's sites: lab's copy is left out; a circuit with an end nobody lists is kept
+      'lab-x', 'lab-far', 'lab-unknown',
+    ])
+  })
+
   test('test_composite_noSource_isRefused', () => {
     expect(() => createCompositeClient([])).toThrow('at least one source')
   })

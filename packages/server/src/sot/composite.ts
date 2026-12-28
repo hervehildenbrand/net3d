@@ -87,17 +87,18 @@ export function createCompositeClient(
   }
 
   let refreshing: Promise<void> | null = null
+  /** One shared refresh of the merged site list (and so of `owners`); never rejects. */
+  const refreshSites = (): Promise<void> =>
+    (refreshing ??= getSites()
+      .then(
+        () => undefined,
+        () => undefined,
+      )
+      .finally(() => (refreshing = null)))
+
   /** Index of the source owning a site; an unknown name refreshes the list once (shared), then falls to the first source. */
   async function ownerOf(site: string): Promise<number> {
-    if (!owners.has(site)) {
-      refreshing ??= getSites()
-        .then(
-          () => undefined,
-          () => undefined,
-        )
-        .finally(() => (refreshing = null))
-      await refreshing
-    }
+    if (!owners.has(site)) await refreshSites()
     return owners.get(site) ?? 0
   }
 
@@ -109,7 +110,11 @@ export function createCompositeClient(
         (c) => c.getCircuits(),
         (i, list) => (lastCircuits[i] = list.map((c) => withId(i, c))),
       )
-      return lastCircuits.flatMap((list) => list ?? [])
+      if (owners.size === 0) await refreshSites()
+      // A circuit between two sites that other inventories provide is theirs to report: without
+      // this, two inventories that record the same ring would show every circuit twice.
+      const elsewhere = (site: string, i: number) => (owners.get(site) ?? i) !== i
+      return lastCircuits.flatMap((list, i) => (list ?? []).filter((c) => !(elsewhere(c.siteA, i) && elsewhere(c.siteZ, i))))
     },
 
     async getSiteRacks(site) {
