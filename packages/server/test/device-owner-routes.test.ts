@@ -252,6 +252,23 @@ describe('a device name shared by two inventories', () => {
     expect(vi.mocked(prometheus.queryTargets).mock.calls[0]![0]).toEqual([{ device: 'sw1', iface: 'Ethernet1', flip: false }])
   })
 
+  test('test_wanOutages_firstPollAfterStart_countsTheOwnersCircuitAtOnce', async () => {
+    // only LAB1 has a circuit, and the collector's sw1 is LAB1's: the first poll must already read it
+    const interfaces = vi.fn(async () => ({ Ethernet1: { rxBps: 1, txBps: 2, capacityBps: 10, stale: false } }))
+    const { get } = await twoInventories({
+      netstatex: collector(LAB1_IP, { interfaces }),
+      lab: {
+        getSiteCables: async () => [circuitCable('C-LAB1')],
+        getCircuits: async () => [{
+          id: '7', cid: 'C-LAB1', provider: null, siteA: 'LAB1', siteZ: 'DC1', commitRate: null, status: 'active', description: null,
+        }],
+      },
+    })
+    await get('/api/circuits')
+    await get('/api/telemetry/wan-outages')
+    expect(interfaces).toHaveBeenCalledWith('sw1')
+  })
+
   test('test_ownerRule_collectorAddressMatchesLaterSource_laterSourceOwns', async () => {
     const { get } = await twoInventories({ mgmtHost: LAB1_IP })
     expect((await get('/api/telemetry/sites/LAB1')).devices).toHaveProperty('sw1')

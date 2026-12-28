@@ -1708,6 +1708,7 @@ export function buildApp({
       }
 
       const reconcileWanOutages = async (): Promise<WanOutagesResponse> => {
+        await ensureCollectorHosts() // the circuit check below already depends on who owns a name
         const sites = cache.peek<Site[]>('sites')
         const hasSites = Boolean(sites && sites.length > 0)
         const hasSiteDevices = hasSites && hasAnyCachedSiteDevice()
@@ -1722,7 +1723,6 @@ export function buildApp({
         }
 
         return cache.getOrSet('telemetry:wan-outages', 5_000, async () => {
-          await ensureCollectorHosts()
           const deviceSite = deviceOwners()
           type SettledOrNull<T> = PromiseSettledResult<T> | null
           const [circuitsRes, topologyRes, bgpRes]: [
