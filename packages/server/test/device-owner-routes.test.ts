@@ -237,6 +237,21 @@ describe('a device name shared by two inventories', () => {
     expect(Object.keys((await get('/api/telemetry/circuits')).circuits)).toEqual(['C-DC1'])
   })
 
+  test('test_circuitHistory_firstRequestAfterStart_readsTheCollectorAddressBeforeChoosingTheOwner', async () => {
+    // the collector's sw1 is LAB1's; nothing has loaded the collector's device list yet
+    const prometheus = prom()
+    const { get } = await twoInventories({
+      mgmtHost: LAB1_IP,
+      prometheus,
+      main: { getSiteCables: async () => [circuitCable('C-DC1')] },
+      lab: { getSiteCables: async () => [circuitCable('C-LAB1')] },
+    })
+    expect((await get('/api/telemetry/history/circuit?cids=C-DC1&fromSite=DC1')).available).toBe(false)
+    expect(prometheus.queryTargets).not.toHaveBeenCalled()
+    expect((await get('/api/telemetry/history/circuit?cids=C-LAB1&fromSite=LAB1')).available).toBe(true)
+    expect(vi.mocked(prometheus.queryTargets).mock.calls[0]![0]).toEqual([{ device: 'sw1', iface: 'Ethernet1', flip: false }])
+  })
+
   test('test_ownerRule_collectorAddressMatchesLaterSource_laterSourceOwns', async () => {
     const { get } = await twoInventories({ mgmtHost: LAB1_IP })
     expect((await get('/api/telemetry/sites/LAB1')).devices).toHaveProperty('sw1')

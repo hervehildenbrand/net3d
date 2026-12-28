@@ -2115,6 +2115,7 @@ export function buildApp({
         try {
           return await cache.getOrSet(cacheKey, ttlMs, async () => {
             const limit = historyTimeLimit() // includes loading the device list below
+            await ensureCollectorHosts() // or the first request after a start picks a circuit end by source order alone
             const { siteCables } = cachedCircuitLinks()
             const allEnds = circuitEnds(siteCables)
             const targets: HistoryTarget[] = []
