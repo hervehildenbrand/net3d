@@ -1,12 +1,17 @@
 import { memo, useId, useMemo, useState } from 'react'
+import type { SourceStatus } from '../hooks/useCapabilities'
 import type { Site } from '../hooks/useSites'
+import { sourceTag, sourceTagProps } from '../lib/sourceTag'
 
 function SiteSearchInner({
   sites,
   onSelect,
+  sources,
 }: {
   sites: Site[]
   onSelect: (name: string) => void
+  /** The merged inventories; with two or more, each result names its own. */
+  sources?: readonly SourceStatus[]
 }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
@@ -22,6 +27,11 @@ function SiteSearchInner({
       : sites
     return [...list].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12)
   }, [sites, query])
+
+  const tagOf = (s: Site) => {
+    const tag = sourceTag(s, sources)
+    return tag && <span {...sourceTagProps(tag)}>{tag.label}</span>
+  }
 
   const select = (name: string) => {
     onSelect(name)
@@ -113,6 +123,7 @@ function SiteSearchInner({
             >
               <span>
                 {s.name}
+                {tagOf(s)}
                 {s.latitude === null && <span style={{ color: '#cbd5e1', marginLeft: 6 }}>⌀ geo</span>}
               </span>
               <span style={{ color: '#64748b' }}>{s.region ?? ''}</span>

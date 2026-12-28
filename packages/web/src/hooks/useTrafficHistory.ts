@@ -29,12 +29,15 @@ export interface InterfaceHistoryParams {
   mirror?: boolean
   /** Multi-interface aggregate targets (`device:iface`, prefix `~` to flip direction). */
   targets?: readonly string[]
+  /** The open site, for a single port: the server refuses a device that site holds under a name another site owns. */
+  site?: string | null
   range: HistoryRange
   includeErrors: boolean
 }
 
 export function interfaceHistoryQueryOptions(backend: Backend, p: InterfaceHistoryParams) {
   const targetKey = p.targets?.length ? p.targets.join(',') : ''
+  const site = !targetKey && p.site ? p.site : ''
   const queryKey = [
     'history-interface',
     backend,
@@ -44,6 +47,7 @@ export function interfaceHistoryQueryOptions(backend: Backend, p: InterfaceHisto
     p.fallbackDevice ?? '',
     p.fallbackIface ?? '',
     p.mirror ? 1 : 0,
+    site, // part of the target: the same port name in another site is another device
     p.range,
     p.includeErrors ? 1 : 0,
   ] as const
@@ -62,6 +66,7 @@ export function interfaceHistoryQueryOptions(backend: Backend, p: InterfaceHisto
           qs.set('fallbackDevice', p.fallbackDevice)
           qs.set('fallbackInterface', p.fallbackIface)
         }
+        if (site) qs.set('site', site)
       } else {
         return unavailable(p.range)
       }
@@ -73,7 +78,7 @@ export function interfaceHistoryQueryOptions(backend: Backend, p: InterfaceHisto
       return res.json()
     },
     staleTime: HISTORY_RANGE_SPECS[p.range].cacheTtlMs,
-    placeholderData: sameTargetPlaceholder(queryKey, 8),
+    placeholderData: sameTargetPlaceholder(queryKey, 9),
     retry: false,
   })
 }
@@ -128,8 +133,9 @@ export function circuitHistoryQueryOptions(backend: Backend, p: CircuitHistoryPa
 
 export function useInterfaceHistory(params: InterfaceHistoryParams, enabled: boolean) {
   const backend = useAppStore((s) => s.backend)
+  const site = useAppStore((s) => s.selectedSiteName)
   const hasTarget = (params.targets && params.targets.length > 0) || (!!params.device && !!params.iface)
-  return useQuery({ ...interfaceHistoryQueryOptions(backend, params), enabled: enabled && hasTarget })
+  return useQuery({ ...interfaceHistoryQueryOptions(backend, { site, ...params }), enabled: enabled && hasTarget })
 }
 
 export function useCircuitHistory(params: CircuitHistoryParams, enabled: boolean) {

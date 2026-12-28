@@ -17,6 +17,8 @@ export interface Site {
   deviceCount: number | null
   /** Has at least one active device; null when the server could not tell. */
   hasActiveDevices: boolean | null
+  /** Key of the inventory the site comes from; present only when several are merged. */
+  source?: string
 }
 
 export function useSites() {

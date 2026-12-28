@@ -808,7 +808,7 @@ export function App() {
       )}
 
       {/* Sites menu (left edge): all sites grouped by region, one click from any level. */}
-      {sites && <SitesMenu sites={sites} canSaveLayout={layoutCanSave} />}
+      {sites && <SitesMenu sites={sites} canSaveLayout={layoutCanSave} sources={capabilities.sources} />}
 
       <UserMenu
         leftOffset={leftOffset}
@@ -959,7 +959,7 @@ export function App() {
       )}
 
       {sites && flags.siteSearch && (
-        <SiteSearch sites={sites} onSelect={zoomToSite} />
+        <SiteSearch sites={sites} onSelect={zoomToSite} sources={capabilities.sources} />
       )}
 
       {showAlarmsPanel && (
