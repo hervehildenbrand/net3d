@@ -35,6 +35,21 @@ describe('lldpDiff', () => {
     expect(ids).not.toContain('c3') // console runs never appear in LLDP
   })
 
+  test('test_lldpDiff_powerCableEndWithAnyName_isNotAudited', () => {
+    // A power port may be called PS1, PSU1 or anything else: its kind says it never speaks LLDP.
+    const power = {
+      id: 'p1',
+      a: { deviceName: 'rt1', name: 'PS1', termType: 'other' },
+      b: { deviceName: 'pdu1', name: 'OUT19', termType: 'other' },
+    }
+    const data = {
+      id: 'd1',
+      a: { deviceName: 'rt1', name: 'et-0/0/5', termType: 'interface' },
+      b: { deviceName: 'rt2', name: 'et-0/0/5', termType: 'interface' },
+    }
+    expect(lldpDiff({}, [power, data], 'rt1').cableOnly.map((c) => c.cableId)).toEqual(['d1'])
+  })
+
   test('flags LLDP neighbors with no documented cable as lldpOnly', () => {
     const diff = lldpDiff(
       { 'et-0/0/5': [{ hostname: 'mystery-switch', port: 'xe-0/0/9' }] },

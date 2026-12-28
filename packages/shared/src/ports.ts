@@ -19,6 +19,16 @@ export interface PortSlotWithFace extends PortSlot {
   face: PortFace
 }
 
+const NON_NETWORK_PORT_NAME = /^(console|con\d|aux|power|psu|outlet)/i
+
+/**
+ * False for a cable end that carries no network traffic: a console or power port. The end's kind
+ * decides when the inventory gives one (such a port can have any name); the name decides otherwise.
+ */
+export function isNetworkPortEnd(end: { name: string; termType?: string }): boolean {
+  return end.termType !== 'other' && !NON_NETWORK_PORT_NAME.test(end.name)
+}
+
 /**
  * Determine which physical face of a device a cable termination sits on:
  * - explicit patch-panel front-port / rear-port wins,

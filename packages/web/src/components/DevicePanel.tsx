@@ -358,8 +358,6 @@ function TracePathDiagram({ trace, onJump }: { trace: TracePath; onJump?: (devic
   )
 }
 
-const NON_TRAFFIC_PORT_RE = /^(console|psu|outlet|power)/i
-
 function ChartIcon({ active }: { active: boolean }) {
   return (
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style={{ display: 'block' }}>
@@ -2733,7 +2731,7 @@ export function DevicePanel({
           const portOptic = lookupOptic(deviceOptics, p.interfaceName)?.summary ?? null
           const portAdminDown = isPortAdminDown(liveIface(deviceIfaces, p.interfaceName)?.adminState)
           const portOpticBadge = portOptic && !portAdminDown ? opticBadge(portOptic) : null
-          const canGraph = historyAvailable && !NON_TRAFFIC_PORT_RE.test(p.interfaceName)
+          const canGraph = historyAvailable && !p.nonNetwork
           const histKey = `alloc:${p.interfaceName}`
           const histOpen =
             canGraph && (expandedHistoryPort === histKey || expandedHistoryPort === p.interfaceName)

@@ -1,5 +1,6 @@
 import { shortName } from './devices'
 import { canonicalPortName, resolveRemote } from './lldpcables'
+import { isNetworkPortEnd } from './ports'
 
 export interface LldpNeighbor {
   hostname: string
@@ -21,6 +22,7 @@ export interface SiteLldp {
 interface CableSide {
   deviceName: string | null
   name: string
+  termType?: string
 }
 
 interface CableLike {
@@ -54,9 +56,6 @@ export interface LldpDiffResult {
   cableOnly: CableOnly[]
 }
 
-/** Console/power runs never show up in LLDP — exclude from the audit. (mgmt ports DO speak LLDP.) */
-const NON_LLDP_INTERFACE = /^(console|con\d|aux|power|psu)/i
-
 /**
  * Compare LLDP-discovered neighbors against NetBox-documented cables for one device. Port and device
  * names follow the same rules as the site-wide cabling (lldpToSegments): NetBox `ethernet49` is the
@@ -77,7 +76,8 @@ export function lldpDiff(
 
   for (const c of cables) {
     const local = [c.a, c.b].find((s) => s?.deviceName === deviceName)
-    if (!local || NON_LLDP_INTERFACE.test(local.name)) continue
+    // Console/power runs never show up in LLDP: leave them out of the audit. (mgmt ports DO speak LLDP.)
+    if (!local || !isNetworkPortEnd(local)) continue
     const remote = c.a === local ? c.b : c.a
     const remoteName = remote?.deviceName ? shortName(remote.deviceName) : null
     const hit = remoteName

@@ -1,5 +1,6 @@
 import { naturalCompare } from './layout'
 import { liveIface, type LiveIface, type SiteTelemetry } from './livestatus'
+import { isNetworkPortEnd } from './ports'
 
 /** Structural subset of a cable termination (server and web SiteCable both satisfy it). */
 export interface DeviceCableEnd {
@@ -8,6 +9,7 @@ export interface DeviceCableEnd {
   name: string
   deviceName: string | null
   rackName: string | null
+  termType?: string
 }
 
 export interface DeviceLink {
@@ -19,6 +21,8 @@ export interface DeviceLink {
   remoteRackName: string | null
   kind: 'data' | 'mgmt'
   cableId: string
+  /** Set when the device's end is a console or power port: no traffic, no LLDP. */
+  nonNetwork?: true
 }
 
 /** Management links (mgmt0, Mgmt-*) vs data links, by local interface name. */
@@ -47,6 +51,7 @@ export function getCablesForDevice(
       remoteRackName: remote?.rackName ?? null,
       kind: classifyCableKind(local.name),
       cableId: c.id,
+      ...(isNetworkPortEnd(local) ? {} : { nonNetwork: true as const }),
     })
   }
   return links.sort((x, y) => naturalCompare(x.interfaceName, y.interfaceName))

@@ -49,6 +49,16 @@ describe('getCablesForDevice', () => {
     expect(links.find((l) => l.interfaceName === 'eth0')!.kind).toBe('data')
   })
 
+  test('test_getCablesForDevice_powerAndConsoleEnds_areMarkedNonNetwork', () => {
+    const cables: TestCable[] = [
+      { id: 'p1', a: { ...end('sw-01', 'PS1'), termType: 'other' }, b: { ...end('pdu-01', 'OUT19'), termType: 'other' } },
+      { id: 'k1', a: end('sw-01', 'console'), b: end('con-01', 'p3') }, // older answer: no kind, the name decides
+      { id: 'd1', a: { ...end('sw-01', 'Ethernet1'), termType: 'interface' }, b: end('srv-01', 'eth0') },
+    ]
+    const byPort = Object.fromEntries(getCablesForDevice(cables, 'sw-01').map((l) => [l.interfaceName, l.nonNetwork]))
+    expect(byPort).toEqual({ Ethernet1: undefined, PS1: true, console: true })
+  })
+
   test('returns sorted, stable output (eth0, eth1, mgmt0)', () => {
     const names = getCablesForDevice(CABLES, 'srv-01').map((l) => l.interfaceName)
     expect(names).toEqual(['eth0', 'eth1', 'mgmt0'])

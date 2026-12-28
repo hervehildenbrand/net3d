@@ -1,10 +1,26 @@
 import { describe, expect, test } from 'vitest'
 import type { DeviceBox } from '../src/devices'
-import { devicePortSlotLayout, PORT_PITCH_M, portFaceForEnd, portNamesFromLinks, portSlotLayout } from '../src/ports'
+import { devicePortSlotLayout, isNetworkPortEnd, PORT_PITCH_M, portFaceForEnd, portNamesFromLinks, portSlotLayout } from '../src/ports'
 
 function box(overrides: Partial<DeviceBox> = {}): DeviceBox {
   return { x: 1, y: 2, z: 3, w: 0.56, h: 0.04, d: 1.0, ...overrides }
 }
+
+describe('isNetworkPortEnd', () => {
+  test('test_isNetworkPortEnd_kindSaysNotAnInterface_isFalseWhateverTheName', () => {
+    expect(isNetworkPortEnd({ name: 'PS1', termType: 'other' })).toBe(false)
+    expect(isNetworkPortEnd({ name: 'Console', termType: 'other' })).toBe(false)
+  })
+
+  test('test_isNetworkPortEnd_interfaceOrUnknownKind_fallsBackToTheName', () => {
+    expect(isNetworkPortEnd({ name: 'Ethernet49', termType: 'interface' })).toBe(true)
+    expect(isNetworkPortEnd({ name: 'Port 12', termType: 'front-port' })).toBe(true) // a patch-panel port carries a link
+    expect(isNetworkPortEnd({ name: 'con0', termType: 'interface' })).toBe(false) // a console modelled as an interface
+    expect(isNetworkPortEnd({ name: 'et-0/0/0' })).toBe(true)
+    expect(isNetworkPortEnd({ name: 'PSU1' })).toBe(false)
+    expect(isNetworkPortEnd({ name: 'outlet7' })).toBe(false)
+  })
+})
 
 describe('portNamesFromLinks', () => {
   test('returns [] for no links', () => {
