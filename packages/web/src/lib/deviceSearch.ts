@@ -16,6 +16,8 @@ export interface DeviceIndexEntry {
   model: string
   status?: string
   unracked?: boolean
+  /** True when another site owns this device's name (the same name exists in two sites). */
+  shadowed?: boolean
 }
 
 /** Identity of a device across index refreshes. */

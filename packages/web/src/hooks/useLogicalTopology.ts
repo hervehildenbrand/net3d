@@ -150,13 +150,14 @@ export function useLogicalView(input: UseLogicalViewInput): { data: LogicalViewD
     }
 
     // Device index (for backbone/cross-site)
-    const indexList: GraphDevice[] = (deviceIndex?.devices ?? []).map((d) => ({
+    const indexList = (deviceIndex?.devices ?? []).map((d) => ({
       id: d.id,
       name: d.name,
       siteName: d.siteName,
       roleName: d.roleName ?? '',
       roleColor: d.roleColor ?? '',
       ...(d.unracked ? { unracked: true } : {}),
+      ...(d.shadowed ? { shadowed: true } : {}),
     }))
 
     // one device per name: the open site's own first

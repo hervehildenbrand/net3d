@@ -282,6 +282,16 @@ describe('a device name shared by two inventories', () => {
     expect(interfaces).toHaveBeenCalledWith('sw1')
   })
 
+  test('test_deviceIndex_sharedName_marksTheDeviceThatDoesNotOwnTheName', async () => {
+    // both stay findable by the search; views that join sites by device name leave the marked one out
+    const index = async (mgmtHost: string) =>
+      ((await (await twoInventories({ mgmtHost })).get('/api/devices')) as { siteName: string; shadowed?: boolean }[]).map(
+        (d) => [d.siteName, d.shadowed ?? false],
+      )
+    expect(await index(DC1_IP)).toEqual([['DC1', false], ['LAB1', true]])
+    expect(await index(LAB1_IP)).toEqual([['DC1', true], ['LAB1', false]])
+  })
+
   test('test_ownerRule_collectorAddressMatchesLaterSource_laterSourceOwns', async () => {
     const { get } = await twoInventories({ mgmtHost: LAB1_IP })
     expect((await get('/api/telemetry/sites/LAB1')).devices).toHaveProperty('sw1')

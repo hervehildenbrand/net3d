@@ -669,7 +669,11 @@ export function buildApp({
           .header('X-Indexed-Sites', details.size)
           .header('X-Total-Sites', sites.length)
           .header('X-Prewarm-Enabled', Boolean(prewarm))
-        const full = buildDeviceIndex(details)
+        await ensureCollectorHosts()
+        const owners = deviceOwners()
+        // A device whose name another site owns stays listed (the search finds it), but marked:
+        // views that join sites by device name must not hang the owner's links on it.
+        const full = buildDeviceIndex(details).map((d) => (owners[d.name] === d.siteName ? d : { ...d, shadowed: true }))
         if (req.query.compact === '1' || req.query.compact === 'true') {
           return full.map(({ position: _pos, status: _st, ...rest }) => rest)
         }
