@@ -66,7 +66,14 @@ export function createCompositeClient(
           .map((s) => ({ ...withId(i, s), source: sources[i]!.key }))
       },
     )
-    failed.forEach((f, i) => (sitesFailed[i] = f))
+    failed.forEach((f, i) => {
+      // said once per change: a source served from its last list is otherwise invisible in the log
+      if (f !== !!sitesFailed[i]) {
+        const key = sources[i]!.key
+        opts.onWarn?.(f ? `source "${key}" does not answer, showing its last known sites` : `source "${key}" answers again`)
+      }
+      sitesFailed[i] = f
+    })
     return mergeSites()
   }
 

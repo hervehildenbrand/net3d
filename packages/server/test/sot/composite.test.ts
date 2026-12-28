@@ -326,6 +326,25 @@ describe('createCompositeClient', () => {
     expect(asked).toEqual(['main:DC1'])
   })
 
+  test('test_composite_sourceStopsAndResumes_isLoggedOncePerChange', async () => {
+    const warns: string[] = []
+    let fail = false
+    const c = createCompositeClient([
+      { key: 'main', backend: 'netbox', client: fake({ getSites: async () => [site('1', 'DC1')] }) },
+      { key: 'lab', backend: 'netbox', client: fake({ getSites: async () => { if (fail) throw new Error('secret-detail'); return [site('2', 'LAB1')] } }) },
+    ], { onWarn: (m) => warns.push(m) })
+    await c.getSites()
+    expect(warns).toEqual([])
+    fail = true
+    await c.getSites()
+    await c.getSites()
+    expect(warns).toEqual(['source "lab" does not answer, showing its last known sites'])
+    fail = false
+    await c.getSites()
+    await c.getSites()
+    expect(warns).toEqual(['source "lab" does not answer, showing its last known sites', 'source "lab" answers again'])
+  })
+
   test('test_composite_noSource_isRefused', () => {
     expect(() => createCompositeClient([])).toThrow('at least one source')
   })

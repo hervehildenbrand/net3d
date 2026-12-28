@@ -95,3 +95,11 @@ test('test_useCapabilities_noSiteOpenOrSitesNotLoaded_keepsTheServerAnswer', () 
   expect(capabilitiesSeenWith(null, [site('LAB1', 'lab')])).toBe(base)
   expect(capabilitiesSeenWith('LAB1', undefined)).toBe(base)
 })
+
+test('test_capabilitiesQueryOptions_mergedInventories_rereadsTheStatusEveryMinute', () => {
+  // the amber "unreachable" tag has to appear, and clear, on a page that stays open
+  const every = capabilitiesQueryOptions('netbox').refetchInterval as (q: unknown) => number | false
+  expect(every({ state: { status: 'success', data: base } })).toBe(60_000)
+  expect(every({ state: { status: 'success', data: { ...base, sources: undefined } } })).toBe(false)
+  expect(every({ state: { status: 'success', data: { ...base, degraded: true } } })).toBe(30_000)
+})

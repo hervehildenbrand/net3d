@@ -54,7 +54,10 @@ export function capabilitiesQueryOptions(backend: Backend) {
       return { ...NO_CAPABILITIES, ...(await res.json()) }
     },
     staleTime: Infinity,
-    refetchInterval: (q) => (q.state.status === 'error' || q.state.data?.degraded ? 30_000 : false),
+    // Merged inventories: re-read every minute, so a source's "unreachable" tag appears and clears
+    // on a page that stays open. One inventory: only while the answer is missing or degraded, as before.
+    refetchInterval: (q) =>
+      q.state.status === 'error' || q.state.data?.degraded ? 30_000 : q.state.data?.sources ? 60_000 : false,
   })
 }
 
