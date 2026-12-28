@@ -8,8 +8,86 @@ import type { SoTClient } from './client'
 
 export type SoTBackend = 'netbox' | 'infrahub'
 
+/** One inventory of the SOT_SOURCES_JSON list. */
+export interface SoTSourceConfig {
+  key: string
+  backend: SoTBackend
+  /** Trailing slashes removed. */
+  url: string
+  token: string
+  tlsVerify: boolean
+  /** Infrahub only. */
+  branch: string
+  /** Site names to take; undefined = all. */
+  sites?: string[]
+}
+
+/** Words the code already uses as id prefixes: a source key must not be one of them. */
+export const RESERVED_SOURCE_KEYS: ReadonlySet<string> = new Set([
+  'desc', 'lldp', 'igp', 'ext', 'site', 'cid', 'port', 'pair', 'circuit', 'bgp', 'device',
+])
+
+const nonEmptyString = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
+
+/**
+ * Parse SOT_SOURCES_JSON. The setting holds tokens, so no error message quotes
+ * any part of it other than a source key.
+ */
+export function parseSourcesJson(raw: string | undefined): SoTSourceConfig[] {
+  if (!raw?.trim()) return []
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    throw new Error('SOT_SOURCES_JSON must be valid JSON')
+  }
+  if (!Array.isArray(parsed)) throw new Error('SOT_SOURCES_JSON must be a JSON array of sources')
+  const sources: SoTSourceConfig[] = []
+  const seen = new Set<string>()
+  parsed.forEach((entry: unknown, i) => {
+    const bad = (what: string): never => {
+      throw new Error(`SOT_SOURCES_JSON: source #${i + 1}: ${what}`)
+    }
+    if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) return bad('must be an object')
+    const e = entry as Record<string, unknown>
+    if (e.enabled === false) return
+    const key = e.key
+    if (typeof key !== 'string' || !/^[a-z0-9_-]+$/i.test(key)) {
+      return bad('key must be made of letters, digits, "-" or "_"')
+    }
+    const lower = key.toLowerCase()
+    if (RESERVED_SOURCE_KEYS.has(lower)) return bad(`key "${key}" is reserved`)
+    if (seen.has(lower)) return bad(`key "${key}" is already used`)
+    seen.add(lower)
+    if (e.backend !== 'netbox' && e.backend !== 'infrahub') return bad('backend must be "netbox" or "infrahub"')
+    if (!nonEmptyString(e.url)) return bad('url must be a non-empty string')
+    if (!nonEmptyString(e.token)) return bad('token must be a non-empty string')
+    if (e.sites !== undefined && !(Array.isArray(e.sites) && e.sites.every(nonEmptyString))) {
+      return bad('sites must be a list of site names')
+    }
+    sources.push({
+      key,
+      backend: e.backend,
+      url: e.url.trim().replace(/\/+$/, ''),
+      token: e.token.trim(),
+      tlsVerify: e.tlsVerify !== false,
+      branch: nonEmptyString(e.branch) ? e.branch.trim() : 'main',
+      ...(e.sites ? { sites: e.sites as string[] } : {}),
+    })
+  })
+  if (sources.length === 0) throw new Error('SOT_SOURCES_JSON must contain at least one enabled source')
+  return sources
+}
+
+/** True when the composite client is needed: two or more sources, or one source with a `sites` list. */
+export function usesComposite(sources: readonly SoTSourceConfig[]): boolean {
+  return sources.length > 1 || sources[0]?.sites !== undefined
+}
+
 export interface SoTConfig {
   backend: SoTBackend
+  /** The SOT_SOURCES_JSON list in order (first = primary); empty when the setting is absent. */
+  sources: SoTSourceConfig[]
   topologyTimeoutMs: number
   netbox: { url?: string; token?: string; tlsVerify: boolean }
   infrahub: { url?: string; token?: string; branch: string; tlsVerify: boolean }
@@ -17,7 +95,10 @@ export interface SoTConfig {
 
 /** Parse the SoT configuration from an environment bag (defaults to process.env). */
 export function getSoTConfigFromEnv(env: NodeJS.ProcessEnv = process.env): SoTConfig {
-  const raw = env.SOT_BACKEND ?? 'netbox'
+  const sources = parseSourcesJson(env.SOT_SOURCES_JSON)
+  const first = sources[0]
+  // with a source list the first source decides the kind; SOT_BACKEND is ignored
+  const raw = first?.backend ?? env.SOT_BACKEND ?? 'netbox'
   if (raw !== 'netbox' && raw !== 'infrahub') {
     throw new Error(`SOT_BACKEND must be "netbox" or "infrahub" (got "${raw}")`)
   }
@@ -25,21 +106,27 @@ export function getSoTConfigFromEnv(env: NodeJS.ProcessEnv = process.env): SoTCo
   if (!Number.isSafeInteger(topologyTimeoutMs) || topologyTimeoutMs <= 0 || topologyTimeoutMs > 2_147_483_647) {
     throw new Error('TOPOLOGY_TIMEOUT_MS must be a positive integer no greater than 2147483647')
   }
+  const netbox = {
+    url: env.NETBOX_URL,
+    token: env.NETBOX_TOKEN,
+    // verification on unless explicitly disabled (scoped per-client via undici)
+    tlsVerify: env.NETBOX_TLS_VERIFY !== 'false',
+  }
+  const infrahub = {
+    url: env.INFRAHUB_URL,
+    token: env.INFRAHUB_TOKEN,
+    branch: env.INFRAHUB_BRANCH ?? 'main',
+    tlsVerify: env.INFRAHUB_TLS_VERIFY !== 'false',
+  }
   return {
     backend: raw,
+    sources,
     topologyTimeoutMs,
-    netbox: {
-      url: env.NETBOX_URL,
-      token: env.NETBOX_TOKEN,
-      // verification on unless explicitly disabled (scoped per-client via undici)
-      tlsVerify: env.NETBOX_TLS_VERIFY !== 'false',
-    },
-    infrahub: {
-      url: env.INFRAHUB_URL,
-      token: env.INFRAHUB_TOKEN,
-      branch: env.INFRAHUB_BRANCH ?? 'main',
-      tlsVerify: env.INFRAHUB_TLS_VERIFY !== 'false',
-    },
+    netbox: first?.backend === 'netbox' ? { url: first.url, token: first.token, tlsVerify: first.tlsVerify } : netbox,
+    infrahub:
+      first?.backend === 'infrahub'
+        ? { url: first.url, token: first.token, branch: first.branch, tlsVerify: first.tlsVerify }
+        : infrahub,
   }
 }
 

@@ -1,8 +1,108 @@
 import { describe, expect, test } from 'vitest'
-import { createSoTClient, getSoTConfigFromEnv } from '../../src/sot/factory'
+import {
+  RESERVED_SOURCE_KEYS,
+  createSoTClient,
+  getSoTConfigFromEnv,
+  parseSourcesJson,
+  usesComposite,
+} from '../../src/sot/factory'
 import { NapalmUnreachableError } from '../../src/sot/errors'
 
+const two = JSON.stringify([
+  { key: 'main', backend: 'netbox', url: 'http://nb/', token: ' t1 ' },
+  { key: 'lab', backend: 'infrahub', url: 'http://ih', token: 't2', branch: 'dev', tlsVerify: false, sites: ['LAB1'] },
+])
+
+describe('parseSourcesJson', () => {
+  test('test_parseSourcesJson_unset_returnsEmptyList', () => {
+    expect(parseSourcesJson(undefined)).toEqual([])
+    expect(parseSourcesJson('  ')).toEqual([])
+  })
+  test('test_parseSourcesJson_twoSources_keepsOrderAndAppliesDefaults', () => {
+    expect(parseSourcesJson(two)).toEqual([
+      { key: 'main', backend: 'netbox', url: 'http://nb', token: 't1', tlsVerify: true, branch: 'main' },
+      { key: 'lab', backend: 'infrahub', url: 'http://ih', token: 't2', tlsVerify: false, branch: 'dev', sites: ['LAB1'] },
+    ])
+  })
+  test('test_parseSourcesJson_disabledEntry_isSkipped', () => {
+    const raw = JSON.stringify([
+      { key: 'a', backend: 'netbox', url: 'http://a', token: 't', enabled: false },
+      { key: 'b', backend: 'netbox', url: 'http://b', token: 't' },
+    ])
+    expect(parseSourcesJson(raw).map((s) => s.key)).toEqual(['b'])
+  })
+  test.each([
+    ['notJson', '{', /must be valid JSON/],
+    ['notAnArray', '{"main":{}}', /must be a JSON array/],
+    ['empty', '[]', /at least one enabled source/],
+    ['allDisabled', '[{"key":"a","backend":"netbox","url":"http://a","token":"t","enabled":false}]', /at least one enabled source/],
+    ['entryNotAnObject', '["main"]', /source #1/],
+    ['badKey', '[{"key":"a b","backend":"netbox","url":"http://a","token":"t"}]', /source #1/],
+    ['reservedKey', '[{"key":"site","backend":"netbox","url":"http://a","token":"t"}]', /source #1/],
+    ['reservedKeyUpperCase', '[{"key":"SITE","backend":"netbox","url":"http://a","token":"t"}]', /source #1/],
+    ['badBackend', '[{"key":"a","backend":"other","url":"http://a","token":"t"}]', /source #1/],
+    ['emptyUrl', '[{"key":"a","backend":"netbox","url":"","token":"t"}]', /source #1/],
+    ['blankToken', '[{"key":"a","backend":"netbox","url":"http://a","token":"  "}]', /source #1/],
+    ['sitesNotAList', '[{"key":"a","backend":"netbox","url":"http://a","token":"t","sites":"DC1"}]', /source #1/],
+    ['sitesWithAnEmptyName', '[{"key":"a","backend":"netbox","url":"http://a","token":"t","sites":["DC1",""]}]', /source #1/],
+    [
+      'keysDifferOnlyByCase',
+      '[{"key":"Lab","backend":"netbox","url":"http://a","token":"t"},{"key":"lab","backend":"netbox","url":"http://b","token":"t"}]',
+      /source #2/,
+    ],
+  ])('test_parseSourcesJson_%s_throws', (_label, raw, re) => {
+    expect(() => parseSourcesJson(raw)).toThrow(re)
+  })
+  test('test_parseSourcesJson_error_neverShowsTheToken', () => {
+    let message = ''
+    try {
+      parseSourcesJson('[{"key":"a","backend":"netbox","url":"","token":"s3cret-token"}]')
+    } catch (err) {
+      message = (err as Error).message
+    }
+    expect(message).toMatch(/source #1/)
+    expect(message).not.toContain('s3cret-token')
+  })
+  test('test_parseSourcesJson_notJson_neverShowsTheRawSetting', () => {
+    let message = ''
+    try {
+      parseSourcesJson('[{"token":"s3cret-token"')
+    } catch (err) {
+      message = (err as Error).message
+    }
+    expect(message).toBe('SOT_SOURCES_JSON must be valid JSON')
+  })
+  test('test_RESERVED_SOURCE_KEYS_holdsExactlyTheIdPrefixesInUse', () => {
+    expect([...RESERVED_SOURCE_KEYS].sort()).toEqual(
+      ['bgp', 'cid', 'circuit', 'desc', 'device', 'ext', 'igp', 'lldp', 'pair', 'port', 'site'],
+    )
+  })
+  test('test_usesComposite_cases', () => {
+    const [main, lab] = parseSourcesJson(two)
+    expect(usesComposite([])).toBe(false)
+    expect(usesComposite([main!])).toBe(false)
+    expect(usesComposite([lab!])).toBe(true) // one source with a sites list
+    expect(usesComposite([main!, lab!])).toBe(true)
+  })
+})
+
 describe('getSoTConfigFromEnv', () => {
+  test('test_getSoTConfigFromEnv_sourceList_firstSourceFillsLegacyBlock', () => {
+    const cfg = getSoTConfigFromEnv({ SOT_BACKEND: 'infrahub', SOT_SOURCES_JSON: two })
+    expect(cfg.backend).toBe('netbox')
+    expect(cfg.netbox).toEqual({ url: 'http://nb', token: 't1', tlsVerify: true })
+    expect(cfg.sources).toHaveLength(2)
+  })
+  test('test_getSoTConfigFromEnv_sourceListStartingWithInfrahub_fillsTheInfrahubBlock', () => {
+    const one = JSON.stringify([{ key: 'lab', backend: 'infrahub', url: 'http://ih', token: 'k', branch: 'dev' }])
+    const cfg = getSoTConfigFromEnv({ SOT_BACKEND: 'mystery', SOT_SOURCES_JSON: one })
+    expect(cfg.backend).toBe('infrahub')
+    expect(cfg.infrahub).toEqual({ url: 'http://ih', token: 'k', branch: 'dev', tlsVerify: true })
+  })
+  test('test_getSoTConfigFromEnv_noSourceList_sourcesIsEmpty', () => {
+    expect(getSoTConfigFromEnv({ NETBOX_URL: 'http://nb', NETBOX_TOKEN: 't' }).sources).toEqual([])
+  })
+
   test('test_getSoTConfigFromEnv_topology_timeout_defaults_to_120_seconds', () => {
     expect(getSoTConfigFromEnv({}).topologyTimeoutMs).toBe(120_000)
   })
