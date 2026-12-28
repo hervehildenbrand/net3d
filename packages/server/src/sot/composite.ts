@@ -152,6 +152,7 @@ export function createCompositeClient(
       return lastCircuits.flatMap((list, i) =>
         (list ?? []).filter((c) => {
           if (elsewhere(c.siteA, i) && elsewhere(c.siteZ, i)) return false
+          if (!c.cid) return true // no id recorded: nothing says it is the same circuit
           const key = JSON.stringify([c.cid, ...[c.siteA, c.siteZ].sort()])
           const first = seenIn.get(key) ?? i
           seenIn.set(key, first)

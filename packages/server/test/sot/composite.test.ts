@@ -365,6 +365,16 @@ describe('createCompositeClient', () => {
     expect((await c.getCircuits()).map((x) => x.id)).toEqual(['1', '2', 'lab:2', 'lab:3'])
   })
 
+  test('test_composite_circuitsWithoutAnId_areNeverTakenForTheSameCircuit', async () => {
+    // an inventory can hold a circuit with no id recorded: two such circuits are not "the same one"
+    const unnamed = (id: string) => ({ ...circuit(id, ''), siteA: 'DC1', siteZ: 'LAB1' })
+    const c = createCompositeClient([
+      { key: 'main', backend: 'netbox', client: fake({ getSites: async () => [site('1', 'DC1')], getCircuits: async () => [unnamed('1')] }) },
+      { key: 'lab', backend: 'infrahub', client: fake({ getSites: async () => [site('1', 'LAB1')], getCircuits: async () => [unnamed('2')] }) },
+    ])
+    expect((await c.getCircuits()).map((x) => x.id)).toEqual(['1', 'lab:2'])
+  })
+
   test('test_composite_noSource_isRefused', () => {
     expect(() => createCompositeClient([])).toThrow('at least one source')
   })
