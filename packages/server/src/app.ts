@@ -84,6 +84,8 @@ export { compactSiteTelemetry, summarizeSiteDeviceHealth } from './telemetry-com
 import { TtlCache } from './cache'
 import { NapalmUnreachableError } from './netbox'
 import { isLiveQueryId, type SoTClient } from './sot/client'
+import { splitSourceId } from './sot/composite'
+import { buildDeviceOwners, type OwnerSite } from './device-owner'
 import type { Site } from './sot/types'
 import type { DiskCacheStore } from './persistence'
 import { VersionConflictError, type LayoutStore, type LogicalRulesStore } from './layout-store'
@@ -416,6 +418,41 @@ export function buildApp({
 
     const loadSites = () => cache.getOrSet('sites', CACHE_TTL.sites, () => netbox.getSites(), SWR_NETBOX)
 
+    // The same device name can exist in several sites (two inventories merged), while the
+    // collector knows each name once. Each name has ONE owner site: every join on a bare
+    // device name below asks these helpers, so live data never lands on the other device.
+
+    /** Loads the collector's device list into the cache when a collector with `devices` is configured; never throws. */
+    const ensureCollectorHosts = async (): Promise<void> => {
+      if (!netstatex?.devices) return
+      await cache
+        .getOrSet('telemetry:devices-raw', 15_000, () => netstatex.devices!(), { staleOnErrorMs: 45_000 })
+        .catch(() => undefined) // without the list the owner rule falls back to source order
+    }
+    /** Device name -> owning site, from cached sites and site details only (never loads an inventory). */
+    const deviceOwners = (): Record<string, string> => {
+      const hosts = new Map(
+        (cache.peek<CollectorDeviceRecord[]>('telemetry:devices-raw') ?? []).map((d) => [d.name, d.mgmtHost]),
+      )
+      const sites: OwnerSite[] = []
+      for (const s of cache.peek<Site[]>('sites') ?? []) {
+        const detail = cache.peek<SiteDetail>(`site:${s.name}`)
+        // a site of a source after the first carries that source's key in its id
+        if (detail) sites.push({ site: s.name, secondary: splitSourceId(s.id).key !== null, devices: allSiteDevices(detail) })
+      }
+      return buildDeviceOwners(sites, (name) => hosts.get(name))
+    }
+    /** Names of this site's devices that the site owns. */
+    const ownedNames = (site: string, detail: SiteDetail): Set<string> => {
+      const owners = deviceOwners()
+      return new Set(allSiteDevices(detail).map((d) => d.name).filter((n) => owners[n] === site))
+    }
+    /** True when the site holds a device of this name but does not own it. */
+    const isShadowed = (site: string, name: string): boolean => {
+      const detail = cache.peek<SiteDetail>(`site:${site}`)
+      return !!detail && allSiteDevices(detail).some((d) => d.name === name) && deviceOwners()[name] !== site
+    }
+
     app.get('/api/sites', async (_req, reply) => {
       try {
         return await loadSites()
@@ -570,13 +607,16 @@ export function buildApp({
           .getOrSet('meta', CACHE_TTL.sites, () => netbox.getStatus(), SWR)
           .then((s) => s.napalmAvailable)
           .catch(() => false)
+        await ensureCollectorHosts()
+        const owned = ownedNames(req.params.site, detail)
 
         if (req.query.retry === '1') for (const d of targets) cache.delete(`lldp-failed:${d.id}`)
         const out: SiteLldp = { devices: {}, pending: [], failed: [], total: targets.length }
         for (const d of targets) {
           // When /api/v1/lldp answered 200 (authoritative), a LIVE device absent from byDevice genuinely has 0 neighbors.
           // When /api/v1/lldp returned 404 or a legacy client without lldpSnapshot is used, trust only explicit rows.
-          const isLive = collector?.live.has(d.name) ?? false
+          // a name this site does not own is another device on the collector: never show its rows here
+          const isLive = owned.has(d.name) && (collector?.live.has(d.name) ?? false)
           const rows = isLive
             ? collector!.authoritative
               ? (collector!.byDevice[d.name] ?? {})
@@ -677,7 +717,17 @@ export function buildApp({
     // Shared helper: circuit links and site cables from cached site details (never loads SoT on demand)
     const cachedCircuitLinks = () => {
       const sites = cache.peek<Site[]>('sites') ?? []
-      const siteCables = sites.map((s) => ({ site: s.name, cables: cache.peek<SiteDetail>(`site:${s.name}`)?.cables ?? [] }))
+      const owners = deviceOwners()
+      const siteCables = sites.map((s) => {
+        const detail = cache.peek<SiteDetail>(`site:${s.name}`)
+        const held = new Set(detail ? allSiteDevices(detail).map((d) => d.name) : [])
+        // a cable on a device this site holds but does not own would read another device's port
+        const shadowed = (name: string | null | undefined) => !!name && held.has(name) && owners[name] !== s.name
+        return {
+          site: s.name,
+          cables: (detail?.cables ?? []).filter((c) => !shadowed(c.a?.deviceName) && !shadowed(c.b?.deviceName)),
+        }
+      })
       return { links: circuitLinks(siteCables.flatMap((s) => s.cables)), siteCables }
     }
 
@@ -803,7 +853,9 @@ export function buildApp({
                 app.log.warn(`netstatex unavailable: ${(err as Error).message}`)
                 throw new TelemetryUnavailableError()
               }
-              const names = allSiteDevices(detail).map((d) => d.name).filter((n) => known.has(n))
+              await ensureCollectorHosts()
+              const owned = ownedNames(req.params.site, detail)
+              const names = allSiteDevices(detail).map((d) => d.name).filter((n) => known.has(n) && owned.has(n))
               const { devices, failed } = await fetchDevices(names, `site ${req.params.site}`)
               // an empty answer tells the client to stop polling — never send it because of an outage
               if (!Object.keys(devices).length && failed) throw new TelemetryUnavailableError()
@@ -881,6 +933,7 @@ export function buildApp({
       const computeCircuitTelemetry = async () => {
         // Collect circuit cables from all cached site details — never loads NetBox on demand.
         // Cold cache → empty result without poisoning the cache.
+        await ensureCollectorHosts()
         const { links } = cachedCircuitLinks()
         if (!links.length) return emptyCircuitTelemetry()
         return cache.getOrSet(
@@ -982,21 +1035,6 @@ export function buildApp({
         },
       )
 
-      // Shared device -> site map from cached site details (never loads SoT on demand)
-      const buildDeviceSite = (): Record<string, string> => {
-        const sites = cache.peek<Site[]>('sites') ?? []
-        const result: Record<string, string> = {}
-        for (const site of sites) {
-          const detail = cache.peek<SiteDetail>(`site:${site.name}`)
-          if (detail) {
-            for (const device of allSiteDevices(detail)) {
-              result[device.name] = site.name
-            }
-          }
-        }
-        return result
-      }
-
       const hasAnyCachedSiteDevice = (): boolean => {
         const sites = cache.peek<Site[]>('sites') ?? []
         for (const site of sites) {
@@ -1022,8 +1060,9 @@ export function buildApp({
             app.log.warn(`netstatex topology unavailable: ${(err as Error).message}`)
             throw new TelemetryUnavailableError()
           }
+          await ensureCollectorHosts()
           return {
-            ...scopeTopology(topology, buildCircuitCables(), buildDeviceSite(), site),
+            ...scopeTopology(topology, buildCircuitCables(), deviceOwners(), site),
             ...(topology.failedParts?.length ? { unavailable: topology.failedParts } : {}),
           }
         })
@@ -1079,9 +1118,10 @@ export function buildApp({
               ...inetNeighbors.map((n) => n.device),
               ...inetPeerGroups.map((g) => g.device),
             ])
+            await ensureCollectorHosts()
             const deviceSite = resolveBgpDeviceSite(
               rawDevices,
-              buildDeviceSite(),
+              deviceOwners(),
               sites.map((s) => s.name),
             )
             const bgpRouters = [...rawDevices].filter((d) => !!deviceSite[d])
@@ -1145,9 +1185,10 @@ export function buildApp({
             ...inetNeighbors.map((n) => n.device),
             ...inetPeerGroups.map((g) => g.device),
           ])
+          await ensureCollectorHosts()
           const deviceSite = resolveBgpDeviceSite(
             rawDevices,
-            buildDeviceSite(),
+            deviceOwners(),
             sites.map((s) => s.name),
           )
           const baseMap = buildBgpMap({
@@ -1267,7 +1308,9 @@ export function buildApp({
             app.log.warn(`netstatex unavailable: ${(err as Error).message}`)
             return reply.code(503).send({ error: 'telemetry_unavailable' })
           }
-          if (!known.has(device)) {
+          await ensureCollectorHosts()
+          // a name this site does not own is answered like a device the collector does not know
+          if (!known.has(device) || !ownedNames(site, detail).has(device)) {
             return { described: false, interfaces: {} } satisfies DevicePortDescriptions
           }
 
@@ -1323,7 +1366,8 @@ export function buildApp({
             app.log.warn(`netstatex unavailable: ${(err as Error).message}`)
             return reply.code(503).send({ error: 'telemetry_unavailable' })
           }
-          if (!known.has(device)) {
+          await ensureCollectorHosts()
+          if (!known.has(device) || !ownedNames(site, detail).has(device)) {
             return { optics: {} } satisfies DeviceOpticsResponse
           }
 
@@ -1418,7 +1462,14 @@ export function buildApp({
           const [rawDevices, parts] = await Promise.all([fetchRawDevices(), readDeviceParts()])
           const unavailable = rejectedNames(parts.results)
           return {
-            ...buildSiteDevicesTelemetry(detail, rawDevices, Date.now(), parts.hardwareByDevice ?? {}, parts.byDevice),
+            ...buildSiteDevicesTelemetry(
+              detail,
+              rawDevices,
+              Date.now(),
+              parts.hardwareByDevice ?? {},
+              parts.byDevice,
+              ownedNames(site, detail), // the device list above is cached by now, so the owner rule sees it
+            ),
             ...(unavailable.length > 0 ? { unavailable } : {}),
           }
         })
@@ -1494,9 +1545,10 @@ export function buildApp({
               if (invoked.length > 0 && invoked.every((r) => r.status === 'rejected')) {
                 throw new TelemetryUnavailableError()
               }
+              await ensureCollectorHosts()
               return buildSiteFabricIndex({
                 site: req.params.site,
-                siteDeviceNames: allSiteDevices(detail).map((d) => d.name),
+                siteDeviceNames: ownedNames(req.params.site, detail),
                 bgpByDevice: bgpRes?.status === 'fulfilled' ? bgpRes.value : {},
                 evpnByDevice: evpnRes?.status === 'fulfilled' ? evpnRes.value : {},
                 vxlanByDevice: vxlanRes?.status === 'fulfilled' ? vxlanRes.value : {},
@@ -1523,11 +1575,11 @@ export function buildApp({
           }
           try {
             return await cache.getOrSet('telemetry:fleet-alarms', 15_000, async () => {
-              const deviceSite = buildDeviceSite()
               const [devices, parts] = await Promise.all([
                 runOptional(netstatex.devices, fetchRawDevices, 'devices'),
                 readDeviceParts(),
               ])
+              const deviceSite = deviceOwners() // after the device list: the owner rule reads it from the cache
               const results = { devices, ...parts.results }
               const invoked = Object.values(results).filter((res) => res !== null)
               const unavailable = rejectedNames(results)
@@ -1594,7 +1646,8 @@ export function buildApp({
         if (!hasAnyCachedSiteDevice()) return
         reliabilitySampling = true
         try {
-          const deviceSite = buildDeviceSite()
+          await ensureCollectorHosts()
+          const deviceSite = deviceOwners()
           if (Object.keys(deviceSite).length === 0) return
 
           const circuitGroups = cache.peek<CircuitGroup[]>('circuits') ?? []
@@ -1667,7 +1720,8 @@ export function buildApp({
         }
 
         return cache.getOrSet('telemetry:wan-outages', 5_000, async () => {
-          const deviceSite = buildDeviceSite()
+          await ensureCollectorHosts()
+          const deviceSite = deviceOwners()
           type SettledOrNull<T> = PromiseSettledResult<T> | null
           const [circuitsRes, topologyRes, bgpRes]: [
             SettledOrNull<Awaited<ReturnType<typeof computeCircuitTelemetry>>>,
@@ -1940,6 +1994,8 @@ export function buildApp({
           target?: string | string[]
           range?: string
           errors?: string
+          /** The open site: a device it holds under a name another site owns has no history here. */
+          site?: string
         }
       }>('/api/telemetry/history/interface', async (req, reply) => {
         const q = req.query
@@ -1979,7 +2035,12 @@ export function buildApp({
         const device = q.device.trim()
         const iface = q.interface.trim()
         const mirror = q.mirror === '1' || q.mirror === 'true'
-        const fbDev = validIdent(q.fallbackDevice) ? q.fallbackDevice.trim() : null
+        const openSite = typeof q.site === 'string' ? q.site.trim() : ''
+        if (openSite) await ensureCollectorHosts()
+        // the series belong to the owner of the name: here they would be another device's
+        if (openSite && isShadowed(openSite, device)) return reply.code(404).send({ error: 'unknown_device' })
+        const fbName = validIdent(q.fallbackDevice) ? q.fallbackDevice.trim() : null
+        const fbDev = fbName && !(openSite && isShadowed(openSite, fbName)) ? fbName : null
         const fbIf = validIdent(q.fallbackInterface) ? q.fallbackInterface.trim() : null
 
         const cacheKey = `history:if:${range}:${includeErrors ? '1' : '0'}:${device.toLowerCase()}:${iface.toLowerCase()}:${mirror ? '1' : '0'}:${fbDev?.toLowerCase() ?? ''}:${fbIf?.toLowerCase() ?? ''}`
@@ -2105,12 +2166,14 @@ export function buildApp({
           if (!detail) return reply.code(404).send({ error: 'unknown_site' })
           if (!prometheus.querySitePower) return reply.code(503).send({ error: 'power_unavailable' })
 
-          const siteDeviceNames = allSiteDevices(detail).map((d) => d.name)
+          await ensureCollectorHosts()
+          const owned = ownedNames(site, detail)
+          const siteDeviceNames = [...owned]
           const rackDevicesByRack = new Map<string, string[]>()
           for (const rack of detail.racks) {
             rackDevicesByRack.set(
               rack.name,
-              rack.devices.map((d) => d.name),
+              rack.devices.map((d) => d.name).filter((n) => owned.has(n)),
             )
           }
 
@@ -2162,6 +2225,7 @@ export function buildApp({
         const range: HistoryRange = rawRange
         if (!prometheus.queryPowerHistory) return reply.code(503).send({ error: 'power_unavailable' })
 
+        await ensureCollectorHosts()
         let devices: string[] | undefined
         if (rawScope === 'site' || rawScope === 'rack') {
           const detail = cache.peek<SiteDetail>(`site:${site}`)
@@ -2171,7 +2235,11 @@ export function buildApp({
               ? allSiteDevices(detail)
               : detail.racks.find((r) => r.name.toLowerCase() === target.toLowerCase())?.devices
           if (!members) return reply.code(404).send({ error: 'unknown_rack' })
-          devices = members.map((d) => d.name)
+          const owned = ownedNames(site, detail)
+          devices = members.map((d) => d.name).filter((n) => owned.has(n))
+        } else if (isShadowed(site, target)) {
+          // a device or PDU this site holds under a name another site owns: the series are not its own
+          return reply.code(404).send({ error: 'unknown_device' })
         }
 
         const ttlMs = HISTORY_RANGE_SPECS[range].cacheTtlMs
@@ -2439,6 +2507,8 @@ export function buildApp({
         }
       }
       const sites = cache.peek<Site[]>('sites') ?? []
+      // peek only: the closed-page summary must never fetch the collector's device list
+      const owners = deviceOwners()
       const sotDevices = new Map<string, SotDeviceIdentity>()
       let indexedSites = 0
       for (const s of sites) {
@@ -2446,6 +2516,7 @@ export function buildApp({
         if (!detail) continue
         indexedSites++
         for (const dev of allSiteDevices(detail)) {
+          if (owners[dev.name] !== s.name) continue // a name's inventory record is its owner's
           sotDevices.set(dev.name, { site: s.name, serial: dev.serial ?? null, model: dev.model ?? null, partNumber: dev.partNumber ?? null })
         }
       }
@@ -2482,6 +2553,7 @@ export function buildApp({
 
     const buildFullSystemStatus = async () => {
       const nowMs = Date.now()
+      await ensureCollectorHosts() // the full page may: which inventory record a shared name gets depends on it
       const { sot, sotDevices } = await collectSotStatusAndDevices()
 
       const useBgpSummary = Boolean(netstatex?.bgpSummary)

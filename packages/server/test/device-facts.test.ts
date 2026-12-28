@@ -2287,3 +2287,59 @@ describe('device-facts and LAG/LACP server support', () => {
     await app.close()
   })
 })
+
+describe('buildSiteDevicesTelemetry with an owned-name set', () => {
+  const detail: SiteDetail = {
+    racks: [
+      {
+        id: 'r1',
+        name: 'rack-a',
+        uHeight: 42,
+        location: null,
+        devices: ['sw1', 'sw2'].map((name, i) => ({
+          id: `d${i}`,
+          name,
+          position: 40 - i,
+          face: 'front',
+          uHeight: 1,
+          isFullDepth: true,
+          roleName: 'leaf',
+          roleColor: '#3b82f6',
+          manufacturer: 'v',
+          model: 'm',
+          platform: 'eos',
+          status: 'active',
+          primaryIp: null,
+          oobIp: null,
+          serial: null,
+          assetTag: null,
+          description: null,
+        })),
+      },
+    ],
+    cables: [],
+    power: { panels: [], feeds: [] },
+  }
+  const record = (name: string) => ({ name, platform: 'eos', stale: false, lldpLive: true, facts: null })
+  const hardware = { sw1: { components: [] } } as unknown as Parameters<typeof buildSiteDevicesTelemetry>[3]
+  const health = {
+    alarmsByDevice: { sw1: [{ id: 'a1', severity: 'CRITICAL', text: 'fan failed', resource: 'fan1', timeCreated: null }] },
+    ntpByDevice: { sw1: { synchronized: true } },
+  } as unknown as Parameters<typeof buildSiteDevicesTelemetry>[4]
+  const now = Date.parse('2026-12-06T20:00:00Z')
+
+  test('test_buildSiteDevicesTelemetry_nameNotOwned_deviceTreatedAsUnmonitored', () => {
+    const withRec = buildSiteDevicesTelemetry(detail, [record('sw1')], now, hardware, health, new Set())
+    const without = buildSiteDevicesTelemetry(detail, [], now, {}, {})
+    expect(withRec).toEqual(without)
+    expect(withRec).toEqual({ devices: {} })
+  })
+
+  test('test_buildSiteDevicesTelemetry_ownedSet_keepsOnlyTheOwnedNames', () => {
+    const records = [record('sw1'), record('sw2')]
+    const all = buildSiteDevicesTelemetry(detail, records, now, hardware, health)
+    const onlySw2 = buildSiteDevicesTelemetry(detail, records, now, hardware, health, new Set(['sw2']))
+    expect(Object.keys(all.devices)).toEqual(['sw1', 'sw2'])
+    expect(onlySw2).toEqual({ devices: { sw2: all.devices.sw2 } })
+  })
+})
