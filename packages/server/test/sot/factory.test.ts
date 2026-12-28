@@ -4,6 +4,8 @@ import {
   createSoTClient,
   getSoTConfigFromEnv,
   parseSourcesJson,
+  sourceChecks,
+  sourcesCacheIdentity,
   usesComposite,
 } from '../../src/sot/factory'
 import { NapalmUnreachableError } from '../../src/sot/errors'
@@ -199,5 +201,56 @@ describe('createSoTClient', () => {
       getSoTConfigFromEnv({ SOT_BACKEND: 'infrahub', INFRAHUB_URL: 'http://ih', INFRAHUB_TOKEN: 'k' }),
     )
     await expect(client.napalm('1', 'get_facts')).rejects.toBeInstanceOf(NapalmUnreachableError)
+  })
+})
+
+describe('sourcesCacheIdentity', () => {
+  test('test_sourcesCacheIdentity_tokenChange_keepsTheIdentity', () => {
+    const a = parseSourcesJson(two)
+    const b = a.map((s) => ({ ...s, token: 'other' }))
+    expect(sourcesCacheIdentity(b)).toBe(sourcesCacheIdentity(a))
+    expect(sourcesCacheIdentity(a)).not.toContain('t1')
+  })
+  test('test_sourcesCacheIdentity_orderOrSiteListChange_changesTheIdentity', () => {
+    const a = parseSourcesJson(two)
+    expect(sourcesCacheIdentity([a[1]!, a[0]!])).not.toBe(sourcesCacheIdentity(a))
+    expect(sourcesCacheIdentity([a[0]!, { ...a[1]!, sites: ['LAB2'] }])).not.toBe(sourcesCacheIdentity(a))
+  })
+  test('test_sourcesCacheIdentity_siteListOrder_doesNotMatter', () => {
+    const [main, lab] = parseSourcesJson(two)
+    expect(sourcesCacheIdentity([main!, { ...lab!, sites: ['B', 'A'] }])).toBe(
+      sourcesCacheIdentity([main!, { ...lab!, sites: ['A', 'B'] }]),
+    )
+  })
+  test('test_sourcesCacheIdentity_plainSingleSource_isUndefined', () => {
+    expect(sourcesCacheIdentity([parseSourcesJson(two)[0]!])).toBeUndefined()
+    expect(sourcesCacheIdentity([])).toBeUndefined()
+  })
+})
+
+describe('sourceChecks', () => {
+  const answering = (async (url: string | URL) =>
+    String(url).includes('/graphql')
+      ? Response.json({ data: { InfrahubInfo: { version: '1.3' } } })
+      : Response.json({ 'netbox-version': '4.2', plugins: {} })) as unknown as typeof fetch
+  const refusing = (async () => {
+    throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNREFUSED' } })
+  }) as unknown as typeof fetch
+
+  test('test_sourceChecks_answeringSources_describeEachSourceByKind', async () => {
+    const checks = sourceChecks(parseSourcesJson(two), answering)
+    expect(checks.map((c) => c.key)).toEqual(['main', 'lab'])
+    expect(await checks[0]!.check()).toBe('NetBox 4.2, NAPALM not installed')
+    expect(await checks[1]!.check()).toBe('Infrahub 1.3 (branch dev)')
+  })
+  test('test_sourceChecks_netboxRefusing_rejectsWithoutTheTokenOrTheAddress', async () => {
+    const [main] = sourceChecks(parseSourcesJson(two), refusing)
+    const err = await main!.check().then(
+      () => null,
+      (e: Error) => e,
+    )
+    expect(err?.message).toMatch(/refused/)
+    expect(err?.message).not.toContain('t1')
+    expect(err?.message).not.toContain('http://nb')
   })
 })

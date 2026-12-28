@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
@@ -173,5 +173,39 @@ describe('profile isolation', () => {
     const circular: Record<string, unknown> = {}
     circular.self = circular
     await expect(store.write('site:BAD', circular, 1)).resolves.toBeUndefined()
+  })
+})
+
+describe('source-list identity', () => {
+  test('test_createDiskCacheStore_identityChanged_readsNothingFromTheOldOne', async () => {
+    const a = createDiskCacheStore({ baseDir, netboxUrl: 'http://nb', identity: 'list-a' })
+    await a.write('sites', [1], Date.now() + 60_000)
+    await a.flush()
+    expect(createDiskCacheStore({ baseDir, netboxUrl: 'http://nb', identity: 'list-a' }).loadAllSync()).toHaveLength(1)
+    expect(createDiskCacheStore({ baseDir, netboxUrl: 'http://nb', identity: 'list-b' }).loadAllSync()).toHaveLength(0)
+    expect(createDiskCacheStore({ baseDir, netboxUrl: 'http://nb' }).loadAllSync()).toHaveLength(0)
+  })
+
+  test('test_createDiskCacheStore_identity_recordOfAnotherIdentityInTheSameFolder_isDiscarded', async () => {
+    const a = createDiskCacheStore({ baseDir, netboxUrl: 'http://nb', identity: 'list-a' })
+    await a.write('sites', [1], Date.now() + 60_000)
+    await a.flush()
+    // a record copied into another list's folder must still be refused by the owner check
+    const [dirA] = readdirSync(baseDir)
+    const b = createDiskCacheStore({ baseDir, netboxUrl: 'http://nb', identity: 'list-b' })
+    await b.write('circuits', [2], Date.now() + 60_000)
+    await b.flush()
+    const dirB = readdirSync(baseDir).find((d) => d !== dirA)!
+    for (const f of readdirSync(join(baseDir, dirA!))) {
+      writeFileSync(join(baseDir, dirB, f), readFileSync(join(baseDir, dirA!, f)))
+    }
+    expect(b.loadAllSync().map((e) => e.key)).toEqual(['circuits'])
+  })
+
+  test('test_createDiskCacheStore_withoutIdentity_folderIsNamedAsBefore', async () => {
+    const plain = createDiskCacheStore({ baseDir, netboxUrl: 'http://nb' })
+    await plain.write('sites', [1], Date.now() + 60_000)
+    await plain.flush()
+    expect(readdirSync(baseDir)).toEqual([hashNetboxUrl('http://nb')])
   })
 })

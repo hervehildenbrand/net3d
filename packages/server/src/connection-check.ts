@@ -147,3 +147,35 @@ export async function runPreflightOrDegrade(
     return false
   }
 }
+
+/** One inventory's start-up check: resolves to a one-line description, rejects when it does not answer. */
+export interface SourceCheck {
+  key: string
+  check: () => Promise<string>
+}
+
+/**
+ * Start-up check for a list of inventories: every source is tried and reported.
+ * One dead source must not stop the start, so this throws only when none
+ * answered and no warm disk cache can serve users meanwhile.
+ * Returns how many sources answered.
+ */
+export async function preflightSources(
+  checks: readonly SourceCheck[],
+  hasWarmCache: boolean,
+  log: { info: (msg: string) => void; warn: (msg: string) => void } = { info: console.log, warn: console.warn },
+): Promise<number> {
+  const settled = await Promise.allSettled(checks.map((c) => c.check()))
+  let answered = 0
+  settled.forEach((r, i) => {
+    const key = checks[i]!.key
+    if (r.status === 'fulfilled') {
+      answered++
+      log.info(`✓ source ${key}: ${r.value}`)
+    } else {
+      log.warn(`✗ source ${key} unreachable: ${r.reason instanceof Error ? r.reason.message : String(r.reason)}`)
+    }
+  })
+  if (answered === 0 && !hasWarmCache) throw new Error('no inventory source is reachable')
+  return answered
+}

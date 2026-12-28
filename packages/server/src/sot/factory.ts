@@ -2,7 +2,8 @@
 // This is the only place that knows both backends exist; everything downstream
 // depends solely on the SoTClient interface.
 
-import { createNetBoxClient } from '../netbox'
+import { verifyConnection, type SourceCheck } from '../connection-check'
+import { createNetBoxClient, netboxFetch } from '../netbox'
 import { createInfrahubClient } from '../infrahub/client'
 import type { SoTClient } from './client'
 import { createCompositeClient } from './composite'
@@ -160,4 +161,29 @@ export function createSoTClient(config: SoTConfig): SoTClient {
     throw new Error('NETBOX_URL and NETBOX_TOKEN must be set (see .env.example)')
   }
   return createNetBoxClient(url, token, { tlsVerify, topologyTimeoutMs: config.topologyTimeoutMs })
+}
+
+/**
+ * What the disk cache of a merged source list belongs to: the whole ordered list
+ * without its tokens. Any change starts a fresh cache, so no entry of a removed
+ * or reordered source is ever served. Undefined unless the merged client is used.
+ */
+export function sourcesCacheIdentity(sources: readonly SoTSourceConfig[]): string | undefined {
+  if (!usesComposite(sources)) return undefined
+  return JSON.stringify(sources.map((s) => [s.key, s.backend, s.url, s.branch, s.sites ? [...s.sites].sort() : null]))
+}
+
+/** One start-up check per source of the list; `fetchImpl` is injectable for testing. */
+export function sourceChecks(sources: readonly SoTSourceConfig[], fetchImpl?: typeof fetch): SourceCheck[] {
+  return sources.map((s) => ({
+    key: s.key,
+    check: async () => {
+      if (s.backend === 'netbox') {
+        const info = await verifyConnection(s.url, s.token, fetchImpl ?? netboxFetch(s.tlsVerify))
+        return `NetBox ${info.version ?? '(unknown version)'}, NAPALM ${info.napalmAvailable ? 'available' : 'not installed'}`
+      }
+      const client = createInfrahubClient(s.url, s.token, { branch: s.branch, tlsVerify: s.tlsVerify, fetch: fetchImpl })
+      return `Infrahub ${(await client.getStatus()).version ?? '(unknown version)'} (branch ${s.branch})`
+    },
+  }))
 }

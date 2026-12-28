@@ -1,9 +1,9 @@
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildApp } from './app'
-import { ConnectionCheckError, runPreflightOrDegrade, verifyConnection } from './connection-check'
+import { ConnectionCheckError, preflightSources, runPreflightOrDegrade, verifyConnection } from './connection-check'
 import { netboxFetch } from './netbox'
-import { createSoTClient, getSoTConfigFromEnv } from './sot/factory'
+import { createSoTClient, getSoTConfigFromEnv, sourceChecks, sourcesCacheIdentity, usesComposite } from './sot/factory'
 import { createDiskCacheStore } from './persistence'
 import { createLayoutStore, createLogicalRulesStore } from './layout-store'
 import { netstatexFromEnv } from './netstatex'
@@ -68,13 +68,23 @@ async function main() {
           netboxUrl: cacheKeyUrl,
           backend: config.backend,
           branch: config.backend === 'infrahub' ? config.infrahub.branch : undefined,
+          // a merged source list gets its own cache; undefined (one plain source) keeps the folder as it was
+          identity: sourcesCacheIdentity(config.sources),
         })
   const hasWarmCache = Boolean(persist && persist.loadAllSync().length > 0)
 
   // Fail fast on a cold unreachable/misconfigured backend, but keep booting when
   // a warm disk cache can already serve users while the backend recovers.
   if (!skipCheck) {
-    if (config.backend === 'netbox') {
+    if (usesComposite(config.sources)) {
+      // several inventories: start when at least one answers (or a warm cache can serve)
+      try {
+        await preflightSources(sourceChecks(config.sources), hasWarmCache)
+      } catch (err) {
+        console.error(`✗ ${(err as Error).message}`)
+        process.exit(1)
+      }
+    } else if (config.backend === 'netbox') {
       try {
         await runPreflightOrDegrade(async () => {
           const info = await verifyConnection(
