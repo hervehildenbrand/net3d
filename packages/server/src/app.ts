@@ -603,9 +603,11 @@ export function buildApp({
           }
         }
 
+        // live queries of the inventory behind THIS site: a merged view can mix kinds
+        const source = cache.peek<Site[]>('sites')?.find((s) => s.name === req.params.site)?.source
         const napalmAvailable = await cache
           .getOrSet('meta', CACHE_TTL.sites, () => netbox.getStatus(), SWR)
-          .then((s) => s.napalmAvailable)
+          .then((s) => s.sources?.find((x) => x.key === source)?.napalmAvailable ?? s.napalmAvailable)
           .catch(() => false)
         await ensureCollectorHosts()
         const owned = ownedNames(req.params.site, detail)

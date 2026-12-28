@@ -306,3 +306,33 @@ describe('a device name shared by two inventories', () => {
     expect(status.reconciliation.serialMismatch).toBe(1)
   })
 })
+
+describe('site LLDP on a merged inventory', () => {
+  test('test_siteLldp_siteOfASourceWithoutLiveQueries_isNotSwept', async () => {
+    const dialled: string[] = []
+    const app = buildApp({
+      netbox: createCompositeClient([
+        {
+          key: 'main', backend: 'netbox',
+          client: inventory('DC1', device('sw1', null), {
+            getStatus: async () => ({ backend: 'netbox', version: '4.2', napalmAvailable: true }),
+            napalm: async (id) => { dialled.push(`main:${id}`); return { get_lldp_neighbors: {} } },
+          }),
+        },
+        {
+          key: 'lab', backend: 'infrahub',
+          client: inventory('LAB1', device('sw2', null), {
+            getStatus: async () => ({ backend: 'infrahub', version: '1.3', napalmAvailable: false }),
+            napalm: async (id) => { dialled.push(`lab:${id}`); throw new Error('no live queries here') },
+          }),
+        },
+      ]),
+    })
+    for (const url of ['/api/sites', '/api/sites/DC1', '/api/sites/LAB1']) await app.inject({ method: 'GET', url })
+    const lab = (await app.inject({ method: 'GET', url: '/api/sites/LAB1/lldp' })).json()
+    expect(lab).toEqual({ devices: {}, pending: [], failed: [], total: 0 })
+    const dc = (await app.inject({ method: 'GET', url: '/api/sites/DC1/lldp' })).json()
+    expect(dc.pending).toEqual(['7'])
+    await vi.waitFor(() => expect(dialled).toEqual(['main:7']))
+  })
+})
