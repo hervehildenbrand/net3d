@@ -36,7 +36,7 @@ import { connectionErrorMessage } from './connectionError'
 import { useCircuits } from './hooks/useCircuits'
 import { useCircuitRoutes } from './hooks/useCircuitRoutes'
 import { useLayoutCapability } from './hooks/useSiteLayout'
-import { useDeviceIndex } from './hooks/useDeviceIndex'
+import { ownedDeviceIndex, useDeviceIndex } from './hooks/useDeviceIndex'
 import { useStatusSummary, useSystemStatus } from './hooks/useStatus'
 import { useLiveUpdates } from './hooks/useLiveUpdates'
 import { canAuthViewPhysicalMap, useAuth } from './hooks/useAuth'
@@ -245,7 +245,8 @@ export function App() {
   }, [urlHydrated, sites, level, selectedSiteName, viewMode, zoomToMap])
 
   // Global device search index (backend-agnostic; refetched per backend).
-  const { data: deviceIndex, isLoading: deviceIndexLoading, isError: deviceIndexError } = useDeviceIndex()
+  const { data: searchIndex, isLoading: deviceIndexLoading, isError: deviceIndexError } = useDeviceIndex()
+  const deviceIndex = useMemo(() => ownedDeviceIndex(searchIndex), [searchIndex])
 
   // System & telemetry status pill (lightweight summary always on map) + mutually exclusive
   // fullscreen StatusPage and WanDownDashboard overlays.
@@ -369,13 +370,17 @@ export function App() {
 
   // On-demand NAPALM per-peer inbound prefixes for multi-peer IXP stubs whose
   // established sessions still lack per-peer `received` from Junos VRF gNMI.
+  const bgpSource = sites?.find((s) => s.name === selectedBgpStub?.site)?.source
+  const canQueryBgp = capabilities.sources
+    ? capabilities.sources.some((s) => s.key === bgpSource && s.reachable && s.napalmAvailable)
+    : capabilities.napalmAvailable
   const selectedBgpNeedsNapalm = useMemo(
     () =>
       Boolean(
-        capabilities.napalmAvailable &&
+        canQueryBgp &&
           selectedBgpStub?.sessions.some((s) => s.established && s.received === null),
       ),
-    [capabilities.napalmAvailable, selectedBgpStub],
+    [canQueryBgp, selectedBgpStub],
   )
   const bgpStubSessions = useBgpStubSessions(selectedBgpStub?.id ?? null, selectedBgpNeedsNapalm)
 
@@ -894,7 +899,7 @@ export function App() {
       {/* Global device finder — persistent (top-center) so any device is reachable
           from any level. Selecting one stages a zoom to its rack. */}
       <DeviceSearch
-        devices={deviceIndex?.devices ?? EMPTY_DEVICES}
+        devices={searchIndex?.devices ?? EMPTY_DEVICES}
         indexedSites={deviceIndex?.indexedSites ?? 0}
         totalSites={deviceIndex?.totalSites ?? 0}
         prewarmEnabled={deviceIndex?.prewarmEnabled ?? false}

@@ -2,6 +2,7 @@ import { QueryClient, QueryObserver } from '@tanstack/react-query'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import {
   deviceIndexQueryOptions,
+  ownedDeviceIndex,
   subscribeToSiteSuccesses,
   type DeviceIndexData,
 } from './useDeviceIndex'
@@ -136,4 +137,12 @@ describe('subscribeToSiteSuccesses', () => {
     unsubscribeObserver()
     client.clear()
   })
+})
+
+test('test_ownedDeviceIndex_duplicateNames_keepsOwnerAndLeavesSearchIntact', async () => {
+  const [entry] = await response(2, 2, true).json()
+  const owner = { ...entry, id: 'lab:7', siteName: 'LAB1' }
+  const index = { devices: [{ ...entry, shadowed: true }, owner], totalSites: 2, indexedSites: 2, prewarmEnabled: true }
+  expect(ownedDeviceIndex(index)?.devices).toEqual([owner])
+  expect(index.devices).toHaveLength(2)
 })
