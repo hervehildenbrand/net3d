@@ -28,6 +28,7 @@ var ospfPaths = map[string]Field{
 	ospfPath + "/areas/area/interfaces":                     "",
 	ospfPath + "/areas/area/interfaces/interface":           "",
 	ospfPath + "/areas/area/interfaces/interface/neighbors": "",
+
 	ospfNbrPath:            "",
 	ospfNbrPath + "/state": "",
 
