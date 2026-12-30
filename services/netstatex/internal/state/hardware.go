@@ -98,14 +98,29 @@ func (hs *hardwareStore) Apply(dev *device, batch []semantic.Observation, ctx *a
 	}
 	var touchedHW, removedHW, journalDirty bool
 	var hwAt time.Time
+	dom := dev.domains[semantic.DomainHardware]
 	for _, o := range batch {
-		if hs.applyHardwareFact(dev, o) {
+		native := o.Field == semantic.PSUSlotEmpty || o.Field == semantic.PSUNativeState
+		if dom != nil && dom.connected && !dom.synced {
+			// Start each EOS supply fresh on its first replay. One feed cannot
+			// prove that the other feed's pre-disconnect fault still exists.
+			c := hs.components[o.Interface]
+			if c != nil && c.lastUpdate.Before(dom.connectedAt) && (native || c.psuSlotEmpty != nil || c.psuNativeState != "") {
+				if hwComponentRelevant(c) {
+					removedHW, touchedHW, journalDirty = true, true, true
+				}
+				delete(hs.components, o.Interface)
+				delete(hs.compTypes, o.Interface)
+				delete(hs.compPending, o.Interface)
+			}
+		}
+		if !native && hs.applyHardwareFact(dev, o) {
 			ctx.markFacts(o.RecvTS)
 		}
 		if touched, changed := hs.applyHardwareEnv(o); touched {
 			touchedHW = true
 			hwAt = o.RecvTS
-			if o.Delete && (o.Field == "" || o.Field == semantic.CompEntity) {
+			if (o.Delete && (o.Field == "" || o.Field == semantic.CompEntity)) || (native && changed) {
 				removedHW = true
 			}
 			if changed {
@@ -116,7 +131,6 @@ func (hs *hardwareStore) Apply(dev *device, batch []semantic.Observation, ctx *a
 	if ctx.hasSink && touchedHW {
 		wantsFull := hs.store.wantsDeviceFullSnapshot(dev.Name, semantic.DomainHardware)
 		if wantsFull || journalDirty {
-			dom := dev.domains[semantic.DomainHardware]
 			if dom != nil && dom.connected && !dom.synced {
 				hs.pendingEvent = true
 				if removedHW {
@@ -413,6 +427,10 @@ func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation) (bool, bool) {
 			c.psuSlotEmpty = nil
 		} else {
 			journalChanged = setBoolPtrInPlace(&c.psuSlotEmpty, o.Bool)
+			if o.Bool {
+				// A replacement must never inherit the old unit's readings.
+				*c = hwComponent{name: comp, psuSlotEmpty: c.psuSlotEmpty, psuNativeState: c.psuNativeState, lastUpdate: c.lastUpdate}
+			}
 		}
 	case semantic.PSUNativeState:
 		if o.Delete {

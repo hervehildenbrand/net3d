@@ -1222,3 +1222,78 @@ func TestStore_hardware_eosPSUNative_emptySlotPrunedAfterReconnect(t *testing.T)
 		t.Fatalf("after the reconnect: PSUs = %+v (faults=%d), want none", hw.PSUs, hw.PSUFaultCount)
 	}
 }
+
+func TestStore_eosPSUNative_partialReplayExpiresOnlyMissingFeeds(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		resend     semantic.Observation
+		wantFaults int
+		wantEmpty  bool
+	}{
+		{"OpenConfig only", hwS("PowerSupply2", semantic.CompType, "POWER_SUPPLY", 6), 0, false},
+		{"slot only", hwB("PowerSupply2", semantic.PSUSlotEmpty, false, 6), 0, false},
+		{"status only", hwS("PowerSupply2", semantic.PSUNativeState, "ok", 6), 0, false},
+		{"new fault", hwS("PowerSupply2", semantic.PSUNativeState, "powerLoss", 6), 1, false},
+		{"still empty", hwB("PowerSupply2", semantic.PSUSlotEmpty, true, 6), 1, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			st, sk := newPSUStore(t)
+			st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamConnected, nil, at(0))
+			st.Apply([]semantic.Observation{
+				hwB("PowerSupply2", semantic.PSUSlotEmpty, true, 1),
+				hwS("PowerSupply2", semantic.PSUNativeState, "powerLoss", 2),
+			})
+			st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamSynced, nil, at(3))
+			st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamDisconnected, nil, at(4))
+			st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamConnected, nil, at(5))
+			sk.reset()
+			st.Apply([]semantic.Observation{tc.resend})
+			st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamSynced, nil, at(7))
+			hw, _ := st.Hardware("sw1")
+			p := psuRow(hw, "PowerSupply2")
+			empty := p != nil && p.Empty != nil && *p.Empty
+			if hw.PSUFaultCount != tc.wantFaults || empty != tc.wantEmpty || sk.count(HardwareUpdate) != 1 {
+				t.Fatalf("got %d faults, empty=%t, %d events", hw.PSUFaultCount, empty, sk.count(HardwareUpdate))
+			}
+		})
+	}
+}
+
+func TestStore_eosPSUNative_reinsertionNeedsFreshPower(t *testing.T) {
+	st, _ := newPSUStore(t)
+	power := func(f semantic.Field, value float64, ts float64) semantic.Observation {
+		return semantic.Observation{Domain: semantic.DomainHardware, Device: "sw1", Interface: "PowerSupply2", Field: f, Float: value, RecvTS: at(ts)}
+	}
+	st.Apply([]semantic.Observation{
+		hwS("PowerSupply2", semantic.CompType, "POWER_SUPPLY", 1),
+		power(semantic.PSUInputPower, 50, 1),
+		power(semantic.PSUCapacity, 500, 1),
+		hwB("PowerSupply2", semantic.PSUSlotEmpty, true, 2),
+		hwB("PowerSupply2", semantic.PSUSlotEmpty, false, 3),
+	})
+	hw, _ := st.Hardware("sw1")
+	if hw.TotalPowerW != nil || hw.PowerCapacityW != nil || hw.PSUFaultCount != 0 {
+		t.Fatalf("removed supply counted after reinsertion: %+v", hw.PSUs)
+	}
+	st.Apply([]semantic.Observation{power(semantic.PSUInputPower, 40, 4)})
+	hw, _ = st.Hardware("sw1")
+	if hw.TotalPowerW == nil || *hw.TotalPowerW != 40 || hw.PowerCapacityW != nil {
+		t.Fatalf("fresh power reading lost: %+v", hw.PSUs)
+	}
+}
+
+func TestStore_eosPSUNative_lastFaultClearedPublishesEmptySnapshot(t *testing.T) {
+	for _, field := range []semantic.Field{semantic.PSUSlotEmpty, semantic.PSUNativeState} {
+		st, sk := newPSUStore(t)
+		start, end := hwB("PowerSupply2", field, true, 1), hwB("PowerSupply2", field, false, 2)
+		if field == semantic.PSUNativeState {
+			start, end = hwS("PowerSupply2", field, "powerLoss", 1), hwS("PowerSupply2", field, "ok", 2)
+		}
+		st.Apply([]semantic.Observation{start})
+		sk.reset()
+		st.Apply([]semantic.Observation{end})
+		if len(sk.events) != 1 || sk.events[0].Kind != HardwareUpdate || sk.events[0].Hardware == nil || sk.events[0].Hardware.HasData() || sk.events[0].Hardware.PSUFaultCount != 0 {
+			t.Errorf("%s cleared: want empty snapshot, got %+v", field, sk.events)
+		}
+	}
+}
