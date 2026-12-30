@@ -384,6 +384,52 @@ describe('a device name shared by two inventories', () => {
   })
 })
 
+describe('BGP on a merged inventory', () => {
+  async function labPeer(host: string, napalmAvailable: boolean) {
+    const name = 'lab1-edge'
+    const napalm = vi.fn(async () => ({}))
+    const netstatex = collector(host)
+    const devices = netstatex.devices!
+    const { get } = await twoInventories({
+      main: { getStatus: async () => ({ backend: 'netbox', version: null, napalmAvailable: true }) },
+      lab: {
+        getSiteRacks: async () => [rack([device(name, LAB1_IP)])],
+        getStatus: async () => ({ backend: 'netbox', version: null, napalmAvailable }),
+        napalm,
+      },
+      netstatex: {
+        ...netstatex,
+        devices: async () => (await devices()).map((d) => ({ ...d, name })),
+        bgp: async () => ({
+          neighbors: [{
+            device: name, network_instance: 'INET', neighbor_address: '203.0.113.1',
+            peer_as: 3356, local_as: 65000, peer_type: 'EXTERNAL', peer_group: 'IPV4-AS3356-TRANSIT',
+            description: null, session_state: 'ESTABLISHED', last_established: null, established_transitions: 1,
+            afi_safis: { IPV4_UNICAST: { received: null, accepted: null, installed: null, sent: 1 } },
+            telemetry_state: 'LIVE', last_update: '2026-01-01T00:00:00Z',
+          }],
+          peerGroups: [],
+        }),
+      },
+    })
+    const { stubs } = await get('/api/telemetry/bgp')
+    return { get, stubs, napalm }
+  }
+
+  test('test_bgp_contradictedAddress_sitePrefixCannotRestoreOwnership', async () => {
+    const { stubs } = await labPeer(DC1_IP, true)
+    expect(stubs).toEqual([])
+  })
+
+  test.each([false, true])('test_bgpSessions_ownerLiveQueries_%s', async (enabled) => {
+    const { get, stubs, napalm } = await labPeer(LAB1_IP, enabled)
+    expect(stubs).toHaveLength(1)
+    const result = await get(`/api/telemetry/bgp/stubs/${encodeURIComponent(stubs[0].id)}/sessions`)
+    expect(napalm).toHaveBeenCalledTimes(enabled ? 1 : 0)
+    expect(result.source).toBe(enabled ? 'napalm' : 'gnmi')
+  })
+})
+
 describe('site LLDP on a merged inventory', () => {
   test('test_siteLldp_siteOfASourceWithoutLiveQueries_isNotSwept', async () => {
     const dialled: string[] = []

@@ -13,6 +13,12 @@ export interface DeviceIndexData {
   prewarmEnabled: boolean
 }
 
+/** Name-based lookups use only the owner. The search menu keeps the complete index. */
+export function ownedDeviceIndex(index: DeviceIndexData | undefined): DeviceIndexData | undefined {
+  if (!index?.devices.some((d) => d.shadowed)) return index
+  return { ...index, devices: index.devices.filter((d) => !d.shadowed) }
+}
+
 export function deviceIndexQueryOptions(backend: Backend) {
   return queryOptions({
     queryKey: ['devices', backend] as const,

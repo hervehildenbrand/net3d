@@ -442,6 +442,24 @@ export function buildApp({
       }
       return buildDeviceOwners(sites, (name) => hosts.get(name))
     }
+    const bgpDeviceSites = (routers: Set<string>, sites: Site[]) => {
+      // Only infer a site for routers we have never seen. A contradicted address rules out a name.
+      const unseen = new Set(routers)
+      for (const site of sites) {
+        const detail = cache.peek<SiteDetail>(`site:${site.name}`)
+        if (detail) for (const d of allSiteDevices(detail)) unseen.delete(d.name)
+      }
+      return resolveBgpDeviceSite(unseen, deviceOwners(), sites.map((s) => s.name))
+    }
+    const sourceAllowsNapalm = (source?: string) =>
+      cache
+        .getOrSet('meta', CACHE_TTL.sites, () => netbox.getStatus(), SWR)
+        .then((s) => {
+          if (!s.sources) return s.napalmAvailable
+          const owner = s.sources.find((x) => x.key === source)
+          return !!owner?.reachable && owner.napalmAvailable
+        })
+        .catch(() => false)
     /** Names of this site's devices that the site owns. */
     const ownedNames = (site: string, detail: SiteDetail): Set<string> => {
       const owners = deviceOwners()
@@ -605,10 +623,7 @@ export function buildApp({
 
         // live queries of the inventory behind THIS site: a merged view can mix kinds
         const source = cache.peek<Site[]>('sites')?.find((s) => s.name === req.params.site)?.source
-        const napalmAvailable = await cache
-          .getOrSet('meta', CACHE_TTL.sites, () => netbox.getStatus(), SWR)
-          .then((s) => s.sources?.find((x) => x.key === source)?.napalmAvailable ?? s.napalmAvailable)
-          .catch(() => false)
+        const napalmAvailable = await sourceAllowsNapalm(source)
         await ensureCollectorHosts()
         const owned = ownedNames(req.params.site, detail)
 
@@ -1135,11 +1150,7 @@ export function buildApp({
               ...inetPeerGroups.map((g) => g.device),
             ])
             await ensureCollectorHosts()
-            const deviceSite = resolveBgpDeviceSite(
-              rawDevices,
-              deviceOwners(),
-              sites.map((s) => s.name),
-            )
+            const deviceSite = bgpDeviceSites(rawDevices, sites)
             const bgpRouters = [...rawDevices].filter((d) => !!deviceSite[d])
             const [snapRes, opticsByDevice] = await Promise.all([
               fetchSnapshotsWithStatus(bgpRouters, 2_000),
@@ -1202,11 +1213,7 @@ export function buildApp({
             ...inetPeerGroups.map((g) => g.device),
           ])
           await ensureCollectorHosts()
-          const deviceSite = resolveBgpDeviceSite(
-            rawDevices,
-            deviceOwners(),
-            sites.map((s) => s.name),
-          )
+          const deviceSite = bgpDeviceSites(rawDevices, sites)
           const baseMap = buildBgpMap({
             neighbors: inetNeighbors,
             peerGroups: inetPeerGroups,
@@ -1221,7 +1228,8 @@ export function buildApp({
           }
 
           const needsNapalm = stub.sessions.some((s) => s.established && s.received === null)
-          if (!needsNapalm) {
+          const source = sites.find((s) => s.name === stub.site)?.source
+          if (!needsNapalm || (source && !(await sourceAllowsNapalm(source)))) {
             return {
               stubId,
               sessions: stub.sessions,
@@ -1246,7 +1254,9 @@ export function buildApp({
           }
           const idByName = new Map<string, string>()
           if (siteDetail) {
-            for (const dev of allSiteDevices(siteDetail)) idByName.set(dev.name, dev.id)
+            // The first lookup can precede this site's load. Recheck ownership before a live query.
+            const owned = ownedNames(stub.site, siteDetail)
+            for (const dev of allSiteDevices(siteDetail)) if (owned.has(dev.name)) idByName.set(dev.name, dev.id)
           }
 
           const targets = stub.routers
