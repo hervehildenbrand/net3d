@@ -531,6 +531,13 @@ and are attached onto matching peer sessions (including after session revival).
 }
 ```
 
+On fixed-system Arista EOS switches, a native empty power supply slot adds a
+row with `empty: true` and `fault: true` to `psus` and increments
+`psu_fault_count`. This row has no power readings or capacity. An OpenConfig
+empty flag alone does not count as a fault. A reported native supply state
+other than `ok` or `unknown`, such as `powerLoss`, also flags a fault.
+Prometheus omits empty rows from `network_psu_healthy`.
+
 - `modules` (`omitempty`) lists components of type `CHASSIS`, `CONTROLLER_CARD`,
   `LINECARD`, `FABRIC`, or `CPU`, plus any component reporting non-zero memory
   (`memory_available_bytes`, `memory_utilized_bytes`) or module HA signals

@@ -257,6 +257,8 @@ var fieldSpecs = map[Field]FieldSpec{
 	PSUOutputVoltage:              {Domain: DomainHardware, Kind: KindFloat},
 	PSUInputCurrent:               {Domain: DomainHardware, Kind: KindFloat},
 	PSUOutputCurrent:              {Domain: DomainHardware, Kind: KindFloat},
+	PSUSlotEmpty:                  {Domain: DomainHardware, Kind: KindBool},
+	PSUNativeState:                {Domain: DomainHardware, Kind: KindString},
 	FanSpeedRPM:                   {Domain: DomainHardware, Kind: KindUint},
 
 	// DomainBFD: peer session leaves.

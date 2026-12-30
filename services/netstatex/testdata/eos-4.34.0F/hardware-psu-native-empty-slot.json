@@ -1,0 +1,110 @@
+[
+  {
+    "update": {
+      "timestamp": "1000",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "hardware"
+          },
+          {
+            "name": "entmib"
+          },
+          {
+            "name": "fixedSystem"
+          },
+          {
+            "name": "powerSupplySlot"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "1"
+              },
+              {
+                "name": "powerSupply"
+              },
+              {
+                "name": "tag"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "IlBvd2VyU3VwcGx5Ig=="
+          }
+        },
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "2"
+              },
+              {
+                "name": "powerSupply"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "bnVsbA=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "update": {
+      "timestamp": "1000",
+      "prefix": {
+        "origin": "eos_native",
+        "elem": [
+          {
+            "name": "Sysdb"
+          },
+          {
+            "name": "environment"
+          },
+          {
+            "name": "archer"
+          },
+          {
+            "name": "power"
+          },
+          {
+            "name": "status"
+          },
+          {
+            "name": "powerSupply"
+          }
+        ]
+      },
+      "update": [
+        {
+          "path": {
+            "elem": [
+              {
+                "name": "PowerSupply1"
+              },
+              {
+                "name": "state"
+              }
+            ]
+          },
+          "val": {
+            "jsonVal": "Im9rIg=="
+          }
+        }
+      ]
+    }
+  },
+  {
+    "syncResponse": true
+  }
+]

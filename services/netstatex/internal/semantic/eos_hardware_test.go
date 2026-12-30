@@ -177,3 +177,161 @@ func TestNormalizeEOSTempConfig_NativeNonFiniteFloat_SkipsWithoutDecodeError(t *
 		t.Fatalf("malformed threshold: %+v, want DecodeErrors=1 and 0 obs", bad)
 	}
 }
+
+func psuObsByComponent(t *testing.T, obs []Observation) map[string]map[Field]Observation {
+	t.Helper()
+	by := map[string]map[Field]Observation{}
+	for _, o := range obs {
+		if o.Domain != DomainHardware {
+			t.Fatalf("unexpected domain %s in %+v", o.Domain, o)
+		}
+		if by[o.Interface] == nil {
+			by[o.Interface] = map[Field]Observation{}
+		}
+		by[o.Interface][o.Field] = o
+	}
+	return by
+}
+
+func TestNormalize_eosPSUNative_emptySlotFixture_marksSlot2Empty(t *testing.T) {
+	obs, syncs, unmapped, decodeErrs := normalizeAll(t, "eos-4.34.0F", "eos1", "hardware-psu-native-empty-slot.json")
+	if syncs != 1 || unmapped != 0 || decodeErrs != 0 || len(obs) != 3 {
+		t.Fatalf("syncs=%d unmapped=%d decodeErrs=%d obs=%d, want 1, 0, 0, 3: %+v", syncs, unmapped, decodeErrs, len(obs), obs)
+	}
+	by := psuObsByComponent(t, obs)
+	if o, ok := by["PowerSupply2"][PSUSlotEmpty]; !ok || !o.Bool || o.Delete {
+		t.Fatalf("PowerSupply2 = %+v, want slot empty", by["PowerSupply2"])
+	}
+	if _, has := by["PowerSupply2"][PSUNativeState]; has {
+		t.Fatalf("PowerSupply2 = %+v, want no native state", by["PowerSupply2"])
+	}
+	if o, ok := by["PowerSupply1"][PSUSlotEmpty]; !ok || o.Bool || o.Delete {
+		t.Fatalf("PowerSupply1 = %+v, want slot filled", by["PowerSupply1"])
+	}
+	if by["PowerSupply1"][PSUNativeState].Str != "ok" {
+		t.Fatalf("PowerSupply1 = %+v, want native state ok", by["PowerSupply1"])
+	}
+}
+
+func TestNormalize_eosPSUNative_fullFixture_bothSlotsFilledAndOK(t *testing.T) {
+	obs, syncs, unmapped, decodeErrs := normalizeAll(t, "eos-4.34.0F", "eos1", "hardware-psu-native.json")
+	if syncs != 1 || unmapped != 0 || decodeErrs != 0 || len(obs) != 4 {
+		t.Fatalf("syncs=%d unmapped=%d decodeErrs=%d obs=%d, want 1, 0, 0, 4: %+v", syncs, unmapped, decodeErrs, len(obs), obs)
+	}
+	by := psuObsByComponent(t, obs)
+	for _, name := range []string{"PowerSupply1", "PowerSupply2"} {
+		if o, ok := by[name][PSUSlotEmpty]; !ok || o.Bool {
+			t.Fatalf("%s = %+v, want slot filled", name, by[name])
+		}
+		if by[name][PSUNativeState].Str != "ok" {
+			t.Fatalf("%s = %+v, want native state ok", name, by[name])
+		}
+	}
+}
+
+func TestNormalize_eosPSUNative_changesAndDeletes(t *testing.T) {
+	slot := []string{"Sysdb", "hardware", "entmib", "fixedSystem", "powerSupplySlot"}
+	status := []string{"Sysdb", "environment", "archer", "power", "status", "powerSupply"}
+	under := func(base []string, more ...string) []string { return append(append([]string{}, base...), more...) }
+	jsonVal := func(s string) *gnmipb.TypedValue {
+		return &gnmipb.TypedValue{Value: &gnmipb.TypedValue_JsonVal{JsonVal: []byte(s)}}
+	}
+	notif := func(prefix []string, n *gnmipb.Notification) *gnmipb.SubscribeResponse {
+		n.Timestamp = 1000
+		n.Prefix = gnmitest.Path(prefix...)
+		n.Prefix.Origin = "eos_native"
+		return &gnmipb.SubscribeResponse{Response: &gnmipb.SubscribeResponse_Update{Update: n}}
+	}
+	up := func(val *gnmipb.TypedValue, elems ...string) *gnmipb.Notification {
+		return &gnmipb.Notification{Update: []*gnmipb.Update{{Path: gnmitest.Path(elems...), Val: val}}}
+	}
+	del := func(elems ...string) *gnmipb.Notification {
+		return &gnmipb.Notification{Delete: []*gnmipb.Path{gnmitest.Path(elems...)}}
+	}
+	type want struct {
+		field  Field
+		b, del bool
+		str    string
+	}
+	cases := []struct {
+		name string
+		resp *gnmipb.SubscribeResponse
+		want *want // nil: no observation at all
+	}{
+		{"supply loses power", notif(under(status, "PowerSupply2"), up(gnmitest.Str(" powerLoss "), "state")), &want{field: PSUNativeState, str: "powerLoss"}},
+		{"supply status removed", notif(status, del("PowerSupply2")), &want{field: PSUNativeState, del: true}},
+		{"state leaf removed", notif(under(status, "PowerSupply2"), del("state")), &want{field: PSUNativeState, del: true}},
+		{"supply pulled, delete form", notif(under(slot, "2"), del("powerSupply")), &want{field: PSUSlotEmpty, b: true}},
+		{"supply inserted", notif(under(slot, "2", "powerSupply"), up(gnmitest.Str("PowerSupply"), "tag")), &want{field: PSUSlotEmpty}},
+		{"slot removed", notif(slot, del("2")), &want{field: PSUSlotEmpty, del: true}},
+		{"short prefix", notif([]string{"Sysdb"}, up(jsonVal("null"), under(slot[1:], "2", "powerSupply")...)), &want{field: PSUSlotEmpty, b: true}},
+		{"slot pointer that is not null", notif(under(slot, "2"), up(jsonVal(`{"_ptr":"/x"}`), "powerSupply")), nil},
+		{"tag of the slot itself", notif(under(slot, "2"), up(gnmitest.Str("PowerSupply"), "tag")), nil},
+		{"tag below the supply", notif(under(slot, "2", "powerSupply", "sensor", "1"), up(gnmitest.Str("TempSensor"), "tag")), nil},
+		{"watt reading", notif(under(status, "PowerSupply2"), up(jsonVal(`{"value":165.25}`), "inputPower")), nil},
+		{"other leaf removed", notif(under(status, "PowerSupply2"), del("inputPower")), nil},
+	}
+	for _, tc := range cases {
+		r := Normalize("eos1", tc.resp, recv)
+		if r.Unmapped != 0 || r.DecodeErrors != 0 {
+			t.Errorf("%s: unmapped=%d decodeErrs=%d, want 0, 0", tc.name, r.Unmapped, r.DecodeErrors)
+		}
+		if tc.want == nil {
+			if len(r.Observations) != 0 {
+				t.Errorf("%s: got %+v, want no observation", tc.name, r.Observations)
+			}
+			continue
+		}
+		if len(r.Observations) != 1 {
+			t.Errorf("%s: got %d observations (%+v), want 1", tc.name, len(r.Observations), r.Observations)
+			continue
+		}
+		o := r.Observations[0]
+		if o.Domain != DomainHardware || o.Device != "eos1" || o.Interface != "PowerSupply2" ||
+			o.Field != tc.want.field || o.Bool != tc.want.b || o.Delete != tc.want.del || o.Str != tc.want.str {
+			t.Errorf("%s: got %+v, want %+v on PowerSupply2", tc.name, o, *tc.want)
+		}
+	}
+
+	// Ignore unrelated paths in the same notification, including their deletes.
+	mixed := notif([]string{"Sysdb"}, &gnmipb.Notification{
+		Delete: []*gnmipb.Path{gnmitest.Path("other")},
+		Update: []*gnmipb.Update{
+			{Path: gnmitest.Path(under(slot[1:], "2", "powerSupply")...), Val: &gnmipb.TypedValue{Value: &gnmipb.TypedValue_JsonIetfVal{JsonIetfVal: []byte("null")}}},
+			{Path: gnmitest.Path("other"), Val: gnmitest.Str("ok")},
+			{Path: gnmitest.Path(under(status[1:], "PowerSupply2", "state")...), Val: jsonVal("{")},
+		},
+	})
+	r := Normalize("eos1", mixed, recv)
+	if r.DecodeErrors != 1 || len(r.Observations) != 1 || r.Observations[0].Field != PSUSlotEmpty || !r.Observations[0].Bool {
+		t.Fatalf("mixed paths: %+v, want one empty slot and one malformed state", r)
+	}
+
+	// gNMI replaces a node by sending its delete and its new content in one
+	// notification, and the delete applies first: the update is what remains.
+	replaced := []struct {
+		name string
+		resp *gnmipb.SubscribeResponse
+		want want
+	}{
+		{"supply inserted, replace form", notif(under(slot, "2"), &gnmipb.Notification{
+			Update: []*gnmipb.Update{{Path: gnmitest.Path("powerSupply", "tag"), Val: gnmitest.Str("PowerSupply")}},
+			Delete: []*gnmipb.Path{gnmitest.Path("powerSupply")},
+		}), want{field: PSUSlotEmpty}},
+		{"status entry replaced while the supply has no power", notif(status, &gnmipb.Notification{
+			Update: []*gnmipb.Update{{Path: gnmitest.Path("PowerSupply2", "state"), Val: gnmitest.Str("powerLoss")}},
+			Delete: []*gnmipb.Path{gnmitest.Path("PowerSupply2")},
+		}), want{field: PSUNativeState, str: "powerLoss"}},
+	}
+	for _, tc := range replaced {
+		r := Normalize("eos1", tc.resp, recv)
+		if len(r.Observations) != 2 || r.Unmapped != 0 || r.DecodeErrors != 0 {
+			t.Errorf("%s: got %d observations (%+v), unmapped=%d decodeErrs=%d, want 2, 0, 0", tc.name, len(r.Observations), r.Observations, r.Unmapped, r.DecodeErrors)
+			continue
+		}
+		last := r.Observations[1]
+		if last.Interface != "PowerSupply2" || last.Field != tc.want.field || last.Bool != tc.want.b || last.Delete != tc.want.del || last.Str != tc.want.str {
+			t.Errorf("%s: last observation = %+v, want %+v (the update, after the delete)", tc.name, last, tc.want)
+		}
+	}
+}

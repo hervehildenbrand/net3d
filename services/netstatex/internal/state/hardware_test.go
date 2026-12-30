@@ -11,22 +11,36 @@ import (
 
 func replayHardwareFixture(t *testing.T, platform, devName string) (*Store, DeviceHardware) {
 	t.Helper()
+	return replayHardwareFiles(t, platform, devName, "hardware.json")
+}
+
+// replayEOSHardware replays EOS 4.34 sample files, in order, into a fresh store
+// holding one device "eos1".
+func replayEOSHardware(t *testing.T, files ...string) (*Store, DeviceHardware) {
+	t.Helper()
+	return replayHardwareFiles(t, "eos-4.34.0F", "eos1", files...)
+}
+
+func replayHardwareFiles(t *testing.T, platform, devName string, files ...string) (*Store, DeviceHardware) {
+	t.Helper()
 	st := New(Options{StaleAfter: 5 * time.Second, InterfaceInterval: time.Second, LLDPInterval: 30 * time.Second, LLDPRemovedRetention: 10 * time.Minute}, nil)
 	st.AddDevice(Device{
 		Name: devName, Platform: platform, Address: "192.0.2.1:6030",
 		Domains: []semantic.Domain{semantic.DomainHardware},
 	})
 	st.SetStream(devName, semantic.DomainHardware, gnmi.StreamConnected, nil, at(0))
-	for _, resp := range loadFixture(t, platform, "hardware.json") {
-		res := semantic.Normalize(devName, resp, at(1))
-		if res.DecodeErrors != 0 {
-			t.Fatalf("%s: decodeErrors=%d", platform, res.DecodeErrors)
-		}
-		if len(res.Observations) > 0 {
-			st.Apply(res.Observations)
-		}
-		if res.Sync {
-			st.SetStream(devName, semantic.DomainHardware, gnmi.StreamSynced, nil, at(1))
+	for _, file := range files {
+		for _, resp := range loadFixture(t, platform, file) {
+			res := semantic.Normalize(devName, resp, at(1))
+			if res.DecodeErrors != 0 {
+				t.Fatalf("%s: decodeErrors=%d", platform, res.DecodeErrors)
+			}
+			if len(res.Observations) > 0 {
+				st.Apply(res.Observations)
+			}
+			if res.Sync {
+				st.SetStream(devName, semantic.DomainHardware, gnmi.StreamSynced, nil, at(1))
+			}
 		}
 	}
 	hw, ok := st.Hardware(devName)
@@ -1047,5 +1061,164 @@ func TestHardwareStore_MaxEntities_CapsInsertionSafely(t *testing.T) {
 	hw, ok := st.Hardware("ptx1")
 	if !ok || hw.PSUFaultCount != 1 {
 		t.Fatalf("existing PSU update rejected under cap: %+v (ok=%v)", hw, ok)
+	}
+}
+
+// psuRow returns the row with that name, or nil.
+func psuRow(hw DeviceHardware, name string) *PSUState {
+	for i := range hw.PSUs {
+		if hw.PSUs[i].Name == name {
+			return &hw.PSUs[i]
+		}
+	}
+	return nil
+}
+
+// newPSUStore returns a store holding one arista-eos device "sw1", and its sink.
+func newPSUStore(t *testing.T) (*Store, *sink) {
+	t.Helper()
+	sk := &sink{}
+	st := New(Options{StaleAfter: 5 * time.Second, InterfaceInterval: time.Second, LLDPInterval: 30 * time.Second, LLDPRemovedRetention: 10 * time.Minute}, sk)
+	st.AddDevice(Device{
+		Name: "sw1", Platform: "arista-eos", Address: "192.0.2.5:6030",
+		Domains: []semantic.Domain{semantic.DomainHardware},
+	})
+	return st, sk
+}
+
+func hwB(comp string, f semantic.Field, v bool, ts float64) semantic.Observation {
+	return semantic.Observation{Domain: semantic.DomainHardware, Device: "sw1", Interface: comp, Field: f, Bool: v, RecvTS: at(ts)}
+}
+
+func hwS(comp string, f semantic.Field, v string, ts float64) semantic.Observation {
+	return semantic.Observation{Domain: semantic.DomainHardware, Device: "sw1", Interface: comp, Field: f, Str: v, RecvTS: at(ts)}
+}
+
+func TestStore_hardware_eosPSUNative_fullFixtureChangesNothing(t *testing.T) {
+	_, hw := replayEOSHardware(t, "hardware.json", "hardware-psu-native.json")
+	if len(hw.PSUs) != 2 || hw.PSUFaultCount != 0 {
+		t.Fatalf("PSUs = %+v (faults=%d), want 2 healthy", hw.PSUs, hw.PSUFaultCount)
+	}
+	if hw.TotalPowerW == nil || math.Abs(*hw.TotalPowerW-107.74) > 0.2 ||
+		hw.PowerCapacityW == nil || math.Abs(*hw.PowerCapacityW-1000) > 0.1 {
+		t.Fatalf("TotalPowerW=%v PowerCapacityW=%v, want ~107.74 and 1000", hw.TotalPowerW, hw.PowerCapacityW)
+	}
+}
+
+func TestStore_hardware_eosPSUNative_emptySlotAddsFaultRow(t *testing.T) {
+	st, sk := newPSUStore(t)
+	st.Apply([]semantic.Observation{
+		hwS("PowerSupply1", semantic.CompType, "POWER_SUPPLY", 1),
+		hwS("PowerSupply1", semantic.CompOperStatus, "ACTIVE", 1),
+		hwB("PowerSupply2", semantic.PSUSlotEmpty, true, 1),
+	})
+	hw, _ := st.Hardware("sw1")
+	p2 := psuRow(hw, "PowerSupply2")
+	if len(hw.PSUs) != 2 || hw.PSUFaultCount != 1 || p2 == nil {
+		t.Fatalf("PSUs = %+v (faults=%d), want 2 rows and 1 fault", hw.PSUs, hw.PSUFaultCount)
+	}
+	if !p2.Fault || p2.Empty == nil || !*p2.Empty || p2.OperStatus != "" || !p2.LastUpdate.Equal(at(1)) {
+		t.Fatalf("PowerSupply2 = %+v, want empty fault row", *p2)
+	}
+	if p1 := psuRow(hw, "PowerSupply1"); p1 == nil || p1.Fault {
+		t.Fatalf("PowerSupply1 = %+v, want healthy", p1)
+	}
+	// The change must reach subscribers: last HardwareUpdate event carries the fault.
+	last := sk.events[len(sk.events)-1]
+	if last.Kind != HardwareUpdate || last.Hardware == nil || last.Hardware.PSUFaultCount != 1 {
+		t.Fatalf("last event = %+v, want HardwareUpdate with 1 PSU fault", last)
+	}
+	removed := hwB("PowerSupply2", semantic.PSUSlotEmpty, false, 2)
+	removed.Delete = true
+	st.Apply([]semantic.Observation{removed})
+	hw, _ = st.Hardware("sw1")
+	if len(hw.PSUs) != 1 || hw.PSUFaultCount != 0 || psuRow(hw, "PowerSupply2") != nil {
+		t.Fatalf("after deleting the slot: PSUs = %+v (faults=%d), want one healthy supply", hw.PSUs, hw.PSUFaultCount)
+	}
+}
+
+func TestStore_hardware_eosPSUNative_emptySlotOverridesStaleRow(t *testing.T) {
+	_, hw := replayEOSHardware(t, "hardware.json", "hardware-psu-native-empty-slot.json")
+	p2 := psuRow(hw, "PowerSupply2")
+	if len(hw.PSUs) != 2 || hw.PSUFaultCount != 1 || p2 == nil {
+		t.Fatalf("PSUs = %+v (faults=%d), want 2 rows and 1 fault", hw.PSUs, hw.PSUFaultCount)
+	}
+	if !p2.Fault || p2.Empty == nil || !*p2.Empty || p2.OperStatus != "" || p2.Enabled != nil ||
+		p2.CapacityW != nil || p2.InputPowerW != nil || p2.OutputPowerW != nil || p2.UsedPowerW != nil {
+		t.Fatalf("PowerSupply2 = %+v, want empty fault row without readings", *p2)
+	}
+	if hw.PowerCapacityW == nil || math.Abs(*hw.PowerCapacityW-500) > 0.1 {
+		t.Fatalf("PowerCapacityW = %v, want 500 (supply 1 only)", hw.PowerCapacityW)
+	}
+}
+
+func TestStore_hardware_eosPSUNative_emptySlotSurvivesComponentDelete(t *testing.T) {
+	st, _ := newPSUStore(t)
+	st.Apply([]semantic.Observation{
+		hwS("PowerSupply2", semantic.CompType, "POWER_SUPPLY", 1),
+		hwS("PowerSupply2", semantic.CompOperStatus, "ACTIVE", 1),
+		hwB("PowerSupply2", semantic.PSUSlotEmpty, true, 2),
+	})
+	gone := semantic.Observation{Domain: semantic.DomainHardware, Device: "sw1", Interface: "PowerSupply2", Field: semantic.CompEntity, Delete: true, RecvTS: at(3)}
+	st.Apply([]semantic.Observation{gone})
+	hw, _ := st.Hardware("sw1")
+	if p2 := psuRow(hw, "PowerSupply2"); p2 == nil || !p2.Fault || hw.PSUFaultCount != 1 {
+		t.Fatalf("after the OpenConfig delete: PSUs = %+v (faults=%d), want the empty fault row", hw.PSUs, hw.PSUFaultCount)
+	}
+	st.Apply([]semantic.Observation{hwB("PowerSupply2", semantic.PSUSlotEmpty, false, 4)})
+	hw, _ = st.Hardware("sw1")
+	if len(hw.PSUs) != 0 || hw.PSUFaultCount != 0 {
+		t.Fatalf("after the slot is filled: PSUs = %+v (faults=%d), want none", hw.PSUs, hw.PSUFaultCount)
+	}
+}
+
+func TestStore_hardware_eosPSUNative_powerLossFlagsAndClears(t *testing.T) {
+	st, _ := newPSUStore(t)
+	faults := func() int { hw, _ := st.Hardware("sw1"); return hw.PSUFaultCount }
+	st.Apply([]semantic.Observation{
+		hwS("PowerSupply2", semantic.CompType, "POWER_SUPPLY", 1),
+		hwS("PowerSupply2", semantic.CompOperStatus, "ACTIVE", 1),
+		hwS("PowerSupply2", semantic.PSUNativeState, "ok", 1),
+	})
+	if faults() != 0 {
+		t.Fatalf("state ok: faults = %d, want 0", faults())
+	}
+	st.Apply([]semantic.Observation{hwS("PowerSupply2", semantic.PSUNativeState, "powerLoss", 2)})
+	hw, _ := st.Hardware("sw1")
+	if p2 := psuRow(hw, "PowerSupply2"); p2 == nil || !p2.Fault || p2.OperStatus != "ACTIVE" || hw.PSUFaultCount != 1 {
+		t.Fatalf("state powerLoss: PSUs = %+v (faults=%d), want 1 fault on a row that keeps its OpenConfig status", hw.PSUs, hw.PSUFaultCount)
+	}
+	st.Apply([]semantic.Observation{hwS("PowerSupply2", semantic.PSUNativeState, "unknown", 3)})
+	if faults() != 0 {
+		t.Fatalf("state unknown: faults = %d, want 0", faults())
+	}
+	st.Apply([]semantic.Observation{hwS("PowerSupply2", semantic.PSUNativeState, "powerLoss", 4)})
+	cleared := hwS("PowerSupply2", semantic.PSUNativeState, "", 5)
+	cleared.Delete = true
+	st.Apply([]semantic.Observation{cleared})
+	if faults() != 0 {
+		t.Fatalf("state deleted: faults = %d, want 0 (no frozen alarm)", faults())
+	}
+	// A supply known only by its native state still gets a row when that state is a fault.
+	st.Apply([]semantic.Observation{hwS("PowerSupply1", semantic.PSUNativeState, "powerLoss", 6)})
+	hw, _ = st.Hardware("sw1")
+	if p1 := psuRow(hw, "PowerSupply1"); p1 == nil || !p1.Fault || hw.PSUFaultCount != 1 {
+		t.Fatalf("native-only powerLoss: PSUs = %+v (faults=%d), want 1 fault row", hw.PSUs, hw.PSUFaultCount)
+	}
+}
+
+func TestStore_hardware_eosPSUNative_emptySlotPrunedAfterReconnect(t *testing.T) {
+	st, _ := newPSUStore(t)
+	st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamConnected, nil, at(0))
+	st.Apply([]semantic.Observation{hwB("PowerSupply2", semantic.PSUSlotEmpty, true, 1)})
+	st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamSynced, nil, at(1.5))
+	if hw, _ := st.Hardware("sw1"); hw.PSUFaultCount != 1 {
+		t.Fatalf("before the reconnect: faults = %d, want 1", hw.PSUFaultCount)
+	}
+	st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamDisconnected, nil, at(4))
+	st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamConnected, nil, at(5))
+	st.SetStream("sw1", semantic.DomainHardware, gnmi.StreamSynced, nil, at(6)) // the slot was not sent again
+	if hw, _ := st.Hardware("sw1"); len(hw.PSUs) != 0 || hw.PSUFaultCount != 0 {
+		t.Fatalf("after the reconnect: PSUs = %+v (faults=%d), want none", hw.PSUs, hw.PSUFaultCount)
 	}
 }

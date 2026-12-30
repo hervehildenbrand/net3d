@@ -288,6 +288,8 @@ var (
 	psuState               = path("components", "component", "power-supply", "state")
 	fanState               = path("components", "component", "fan", "state")
 	eosTempSensorConfig    = pathWithOrigin("eos_native", "Sysdb", "environment", "temperature", "config", "tempSensor")
+	eosPSUSlots            = pathWithOrigin("eos_native", "Sysdb", "hardware", "entmib", "fixedSystem", "powerSupplySlot")
+	eosPSUStatus           = pathWithOrigin("eos_native", "Sysdb", "environment", "archer", "power", "status", "powerSupply")
 	xrEnvmonTemps          = pathWithOrigin("Cisco-IOS-XR-sysadmin-fretta-envmon-ui", "environment", "oper", "temperatures")
 )
 
@@ -359,10 +361,12 @@ func hardware(every time.Duration) gnmi.Stream {
 
 // hardwareEOS pairs OpenConfig hardware state with EOS native Sysdb temperature
 // threshold config over ON_CHANGE (validated on EOS 4.28 and 4.34 with initial
-// sync once and 0 B steady-state traffic).
+// sync once and 0 B steady-state traffic), and with the native supply slot list
+// and supply status (validated read-only on EOS 4.28 to 4.36; the status subtree
+// also streams watt readings, which are ignored).
 func hardwareEOS(every time.Duration) gnmi.Stream {
 	st := hardware(every)
-	st.Subscriptions = append(st.Subscriptions, onChange(eosTempSensorConfig))
+	st.Subscriptions = append(st.Subscriptions, onChange(eosTempSensorConfig), onChange(eosPSUSlots), onChange(eosPSUStatus))
 	return st
 }
 

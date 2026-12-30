@@ -2094,8 +2094,8 @@ func TestEOSPlatformSupportsVXLANOptIn(t *testing.T) {
 func TestAdapters_hardwareNativeThresholdSubscriptions(t *testing.T) {
 	eosAdapter, _ := Lookup("arista-eos")
 	eosHW := subs(t, eosAdapter, "hardware")
-	if len(eosHW) != 4 {
-		t.Fatalf("arista-eos hardware subs = %v, want 3 OC + 1 eos_native", eosHW)
+	if len(eosHW) != 6 {
+		t.Fatalf("arista-eos hardware subs = %v, want 3 OC + 3 eos_native", eosHW)
 	}
 	eosNative := eosHW["/Sysdb/environment/temperature/config/tempSensor"]
 	if eosNative == nil || eosNative.GetPath().GetOrigin() != "eos_native" || eosNative.GetMode() != gnmipb.SubscriptionMode_ON_CHANGE {
@@ -2157,5 +2157,30 @@ func TestJunosPseudoInterface_matchesRegexAndZeroAllocs(t *testing.T) {
 	}
 	if allocs := testing.AllocsPerRun(200, func() { _ = a.PseudoInterface("et-0/0/0"); _ = a.PseudoInterface("pfh-0/0/0") }); allocs != 0 {
 		t.Fatalf("PseudoInterface allocated %.2f allocs/op, want 0", allocs)
+	}
+}
+
+func TestAdapters_eosPSUNativeSubscriptions(t *testing.T) {
+	eosAdapter, _ := Lookup("arista-eos")
+	eosHW := subs(t, eosAdapter, "hardware")
+	for _, p := range []string{
+		"/Sysdb/hardware/entmib/fixedSystem/powerSupplySlot",
+		"/Sysdb/environment/archer/power/status/powerSupply",
+	} {
+		s := eosHW[p]
+		if s == nil || s.GetPath().GetOrigin() != "eos_native" || s.GetMode() != gnmipb.SubscriptionMode_ON_CHANGE {
+			t.Errorf("arista-eos hardware sub %s = %v, want ON_CHANGE origin=eos_native", p, s)
+		}
+	}
+	for _, name := range Names() {
+		a, _ := Lookup(name)
+		if name == "arista-eos" || !a.SupportsDomain(semantic.DomainHardware) {
+			continue
+		}
+		for p := range subs(t, a, "hardware") {
+			if strings.Contains(p, "powerSupply") {
+				t.Errorf("%s must not subscribe to %s", name, p)
+			}
+		}
 	}
 }

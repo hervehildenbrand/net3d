@@ -15,6 +15,114 @@ const eosNativeOrigin = "eos_native"
 
 func init() {
 	RegisterNotificationNormalizer(eosNativeOrigin, "Sysdb", normalizeEOSTempConfig)
+	RegisterNotificationNormalizer(eosNativeOrigin, "Sysdb", normalizeEOSPSU)
+}
+
+var (
+	eosPSUSlotRoot   = []string{"Sysdb", "hardware", "entmib", "fixedSystem", "powerSupplySlot"}
+	eosPSUStatusRoot = []string{"Sysdb", "environment", "archer", "power", "status", "powerSupply"}
+)
+
+// hasEOSRoot reports whether the joined path pe+ue starts with root. It does
+// not join them: every eos_native Sysdb notification passes through here.
+func hasEOSRoot(pe, ue []*gnmipb.PathElem, root []string) bool {
+	if len(pe)+len(ue) < len(root) {
+		return false
+	}
+	for i, want := range root {
+		e := ue
+		j := i - len(pe)
+		if i < len(pe) {
+			e, j = pe, i
+		}
+		if name(e[j]) != want {
+			return false
+		}
+	}
+	return true
+}
+
+func isEOSJSONNull(tv *gnmipb.TypedValue) bool {
+	raw := tv.GetJsonVal()
+	if raw == nil {
+		raw = tv.GetJsonIetfVal()
+	}
+	return strings.TrimSpace(string(raw)) == "null"
+}
+
+// normalizeEOSPSU decodes the fixed-system supply slot inventory and the
+// native supply state. OpenConfig omits a supply that is out of its slot.
+func normalizeEOSPSU(base Observation, n *gnmipb.Notification) (Result, bool) {
+	pe := n.GetPrefix().GetElem()
+	var first []*gnmipb.PathElem
+	if ups := n.GetUpdate(); len(ups) > 0 {
+		first = ups[0].GetPath().GetElem()
+	} else if dels := n.GetDelete(); len(dels) > 0 {
+		first = dels[0].GetElem()
+	}
+	if !hasEOSRoot(pe, first, eosPSUSlotRoot) && !hasEOSRoot(pe, first, eosPSUStatusRoot) {
+		return Result{}, false
+	}
+
+	var r Result
+	obs := func(component string, f Field) *Observation {
+		o := base
+		o.Domain = DomainHardware
+		o.Interface = component
+		o.Field = f
+		r.Observations = append(r.Observations, o)
+		return &r.Observations[len(r.Observations)-1]
+	}
+
+	// gNMI: the deletes of a notification apply before its updates (a replace sends both).
+	for _, p := range n.GetDelete() {
+		elems := joinWithPrefix(nil, pe, p.GetElem())
+		if hasEOSRoot(nil, elems, eosPSUSlotRoot) {
+			rest := elems[len(eosPSUSlotRoot):]
+			if len(rest) == 1 {
+				obs("PowerSupply"+name(rest[0]), PSUSlotEmpty).Delete = true
+			} else if len(rest) == 2 && name(rest[1]) == "powerSupply" {
+				obs("PowerSupply"+name(rest[0]), PSUSlotEmpty).Bool = true
+			}
+			continue
+		}
+		if !hasEOSRoot(nil, elems, eosPSUStatusRoot) {
+			continue
+		}
+		rest := elems[len(eosPSUStatusRoot):]
+		if len(rest) == 1 || len(rest) == 2 && name(rest[1]) == "state" {
+			obs(name(rest[0]), PSUNativeState).Delete = true
+		}
+	}
+
+	for _, u := range n.GetUpdate() {
+		elems := joinWithPrefix(nil, pe, u.GetPath().GetElem())
+		if hasEOSRoot(nil, elems, eosPSUSlotRoot) {
+			// <N>/powerSupply points at the supply in the slot, <N>/powerSupply/tag belongs to that supply.
+			rest := elems[len(eosPSUSlotRoot):]
+			if len(rest) == 2 && name(rest[1]) == "powerSupply" && isEOSJSONNull(u.GetVal()) {
+				obs("PowerSupply"+name(rest[0]), PSUSlotEmpty).Bool = true
+			} else if len(rest) == 3 && name(rest[1]) == "powerSupply" && name(rest[2]) == "tag" {
+				obs("PowerSupply"+name(rest[0]), PSUSlotEmpty)
+			}
+			continue
+		}
+		if !hasEOSRoot(nil, elems, eosPSUStatusRoot) {
+			continue
+		}
+		rest := elems[len(eosPSUStatusRoot):]
+		if len(rest) != 2 || name(rest[1]) != "state" {
+			continue
+		}
+		state, err := decodeEOSTempDescription(u.GetVal())
+		if err != nil {
+			recordDecodeError(&r, PSUNativeState, u.GetVal(), err)
+			continue
+		}
+		obs(name(rest[0]), PSUNativeState).Str = state
+	}
+
+	return r, true
 }
 
 var eosTempThresholdLeaves = map[string]Field{

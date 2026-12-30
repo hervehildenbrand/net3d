@@ -47,6 +47,8 @@ type hwComponent struct {
 	psuOutputVoltage     *float64
 	psuInputCurrent      *float64
 	psuOutputCurrent     *float64
+	psuSlotEmpty         *bool
+	psuNativeState       string
 	fanSpeedRPM          *uint64
 	lastUpdate           time.Time
 }
@@ -160,6 +162,10 @@ func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation) (bool, bool) {
 		delete(hs.components, comp)
 		delete(hs.compTypes, comp)
 		delete(hs.compPending, comp)
+		if c != nil && (c.psuSlotEmpty != nil || c.psuNativeState != "") {
+			// The EOS native feed owns these two values: only it clears them.
+			hs.components[comp] = &hwComponent{name: comp, psuSlotEmpty: c.psuSlotEmpty, psuNativeState: c.psuNativeState, lastUpdate: c.lastUpdate}
+		}
 		return wasRel, wasRel
 	}
 	c := hs.components[comp]
@@ -402,6 +408,18 @@ func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation) (bool, bool) {
 		} else {
 			setFloatPtrInPlace(&c.psuOutputCurrent, o.Float)
 		}
+	case semantic.PSUSlotEmpty:
+		if o.Delete {
+			c.psuSlotEmpty = nil
+		} else {
+			journalChanged = setBoolPtrInPlace(&c.psuSlotEmpty, o.Bool)
+		}
+	case semantic.PSUNativeState:
+		if o.Delete {
+			c.psuNativeState = ""
+		} else {
+			journalChanged = hwStrChanged(&c.psuNativeState, strings.TrimSpace(o.Str))
+		}
 	case semantic.FanSpeedRPM:
 		if o.Delete {
 			c.fanSpeedRPM = nil
@@ -502,8 +520,17 @@ func hwComponentRelevant(c *hwComponent) bool {
 		isChildHardwareSensor(c) || isModuleComponent(c)
 }
 
+// eosPSUFault reports what EOS shows only on its native feeds: a fixed-system
+// slot with no supply in it, or a supply whose state is neither ok nor unknown.
+func eosPSUFault(c *hwComponent) bool {
+	if c.psuSlotEmpty != nil && *c.psuSlotEmpty {
+		return true
+	}
+	return c.psuNativeState != "" && c.psuNativeState != "ok" && c.psuNativeState != "unknown"
+}
+
 func isPSUComponent(c *hwComponent) bool {
-	if c.compType == "POWER_SUPPLY" {
+	if eosPSUFault(c) || c.compType == "POWER_SUPPLY" {
 		return true
 	}
 	if c.compType != "" {
@@ -766,7 +793,11 @@ func (hs *hardwareStore) snapshot(dev *device) DeviceHardware {
 			if c.usedPower != nil && *c.usedPower > 0 {
 				p.UsedPowerW = floatPtr(float64(*c.usedPower))
 			}
-			p.Fault = isPSUFault(p)
+			if c.psuSlotEmpty != nil && *c.psuSlotEmpty {
+				// No supply in the slot: whatever OpenConfig last said about it is stale.
+				p = PSUState{Name: c.name, Empty: boolPtr(true), LastUpdate: c.lastUpdate}
+			}
+			p.Fault = isPSUFault(p) || eosPSUFault(c)
 			if p.Fault {
 				hw.PSUFaultCount++
 			}

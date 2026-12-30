@@ -323,6 +323,8 @@ const (
 	PSUOutputVoltage              Field = "psu_output_voltage"
 	PSUInputCurrent               Field = "psu_input_current"
 	PSUOutputCurrent              Field = "psu_output_current"
+	PSUSlotEmpty                  Field = "psu_slot_empty"
+	PSUNativeState                Field = "psu_native_state"
 	FanSpeedRPM                   Field = "fan_speed_rpm"
 
 	// BFD peer session leaves (DomainBFD). Interface holds interface[id] and
