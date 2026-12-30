@@ -3,6 +3,7 @@ package semantic
 import (
 	"errors"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -13,12 +14,8 @@ import (
 
 const eosNativeOrigin = "eos_native"
 
-func init() {
-	RegisterNotificationNormalizer(eosNativeOrigin, "Sysdb", normalizeEOSTempConfig)
-	RegisterNotificationNormalizer(eosNativeOrigin, "Sysdb", normalizeEOSPSU)
-}
-
 var (
+	eosTempRoot      = []string{"Sysdb", "environment", "temperature"}
 	eosPSUSlotRoot   = []string{"Sysdb", "hardware", "entmib", "fixedSystem", "powerSupplySlot"}
 	eosPSUStatusRoot = []string{"Sysdb", "environment", "archer", "power", "status", "powerSupply"}
 )
@@ -50,21 +47,60 @@ func isEOSJSONNull(tv *gnmipb.TypedValue) bool {
 	return strings.TrimSpace(string(raw)) == "null"
 }
 
+// A short Sysdb prefix may cover multiple native feeds. Keep the hardware
+// paths together by feed and leave unrelated paths for the usual classifiers.
+func normalizeEOSHardware(r *Result, base Observation, n *gnmipb.Notification) ([]*gnmipb.Update, []*gnmipb.Path) {
+	pe := n.GetPrefix().GetElem()
+	var psu, temp, other gnmipb.Notification
+	target := func(elems []*gnmipb.PathElem) *gnmipb.Notification {
+		switch {
+		case hasEOSRoot(pe, elems, eosPSUSlotRoot), hasEOSRoot(pe, elems, eosPSUStatusRoot):
+			return &psu
+		case hasEOSRoot(pe, elems, eosTempRoot):
+			return &temp
+		}
+		return &other
+	}
+	// Most notifications have a prefix that identifies the entire batch.
+	switch target(nil) {
+	case &psu:
+		normalizeEOSPSU(r, base, n)
+		return nil, nil
+	case &temp:
+		normalizeEOSTempConfig(r, base, n)
+		return nil, nil
+	}
+	if len(pe) >= 2 && name(pe[1]) != "environment" && name(pe[1]) != "hardware" {
+		return n.GetUpdate(), n.GetDelete()
+	}
+	// Leave ordinary unprefixed batches allocation-free.
+	if !slices.ContainsFunc(n.GetUpdate(), func(u *gnmipb.Update) bool { return target(u.GetPath().GetElem()) != &other }) &&
+		!slices.ContainsFunc(n.GetDelete(), func(p *gnmipb.Path) bool { return target(p.GetElem()) != &other }) {
+		return n.GetUpdate(), n.GetDelete()
+	}
+	for _, u := range n.GetUpdate() {
+		group := target(u.GetPath().GetElem())
+		group.Update = append(group.Update, u)
+	}
+	for _, p := range n.GetDelete() {
+		group := target(p.GetElem())
+		group.Delete = append(group.Delete, p)
+	}
+	if len(psu.Update)+len(psu.Delete) > 0 {
+		psu.Prefix = n.GetPrefix()
+		normalizeEOSPSU(r, base, &psu)
+	}
+	if len(temp.Update)+len(temp.Delete) > 0 {
+		temp.Prefix = n.GetPrefix()
+		normalizeEOSTempConfig(r, base, &temp)
+	}
+	return other.Update, other.Delete
+}
+
 // normalizeEOSPSU decodes the fixed-system supply slot inventory and the
 // native supply state. OpenConfig omits a supply that is out of its slot.
-func normalizeEOSPSU(base Observation, n *gnmipb.Notification) (Result, bool) {
+func normalizeEOSPSU(r *Result, base Observation, n *gnmipb.Notification) {
 	pe := n.GetPrefix().GetElem()
-	var first []*gnmipb.PathElem
-	if ups := n.GetUpdate(); len(ups) > 0 {
-		first = ups[0].GetPath().GetElem()
-	} else if dels := n.GetDelete(); len(dels) > 0 {
-		first = dels[0].GetElem()
-	}
-	if !hasEOSRoot(pe, first, eosPSUSlotRoot) && !hasEOSRoot(pe, first, eosPSUStatusRoot) {
-		return Result{}, false
-	}
-
-	var r Result
 	obs := func(component string, f Field) *Observation {
 		o := base
 		o.Domain = DomainHardware
@@ -116,46 +152,17 @@ func normalizeEOSPSU(base Observation, n *gnmipb.Notification) (Result, bool) {
 		}
 		state, err := decodeEOSTempDescription(u.GetVal())
 		if err != nil {
-			recordDecodeError(&r, PSUNativeState, u.GetVal(), err)
+			recordDecodeError(r, PSUNativeState, u.GetVal(), err)
 			continue
 		}
 		obs(name(rest[0]), PSUNativeState).Str = state
 	}
-
-	return r, true
 }
 
 var eosTempThresholdLeaves = map[string]Field{
 	"overheatThreshold": CompTempHighWarnThreshold,
 	"criticalThreshold": CompTempHighAlarmThreshold,
 	"lowTempThreshold":  CompTempLowAlarmThreshold,
-}
-
-func isEOSTempPrefix(elems []*gnmipb.PathElem) bool {
-	return len(elems) >= 3 &&
-		name(elems[0]) == "Sysdb" &&
-		name(elems[1]) == "environment" &&
-		name(elems[2]) == "temperature"
-}
-
-func looksLikeEOSTempNotification(n *gnmipb.Notification) bool {
-	pe := n.GetPrefix().GetElem()
-	if len(pe) >= 3 {
-		return isEOSTempPrefix(pe)
-	}
-	if len(pe) >= 1 && name(pe[0]) != "Sysdb" {
-		return false
-	}
-	if len(pe) >= 2 && name(pe[1]) != "environment" {
-		return false
-	}
-	if ups := n.GetUpdate(); len(ups) > 0 {
-		return isEOSTempPrefix(joinWithPrefix(nil, pe, ups[0].GetPath().GetElem()))
-	}
-	if dels := n.GetDelete(); len(dels) > 0 {
-		return isEOSTempPrefix(joinWithPrefix(nil, pe, dels[0].GetElem()))
-	}
-	return false
 }
 
 // canonicalEOSTempSensor extracts the OpenConfig-matching sensor component name
@@ -232,15 +239,7 @@ func decodeEOSTempDescription(tv *gnmipb.TypedValue) (string, error) {
 	return "", err
 }
 
-// normalizeEOSTempConfig decodes eos_native:/Sysdb/environment/temperature/config/tempSensor
-// notifications into DomainHardware CompTemp* observations and lets all other eos_native
-// Sysdb / Shark paths fall through unchanged.
-func normalizeEOSTempConfig(base Observation, n *gnmipb.Notification) (Result, bool) {
-	if !looksLikeEOSTempNotification(n) {
-		return Result{}, false
-	}
-
-	var r Result
+func normalizeEOSTempConfig(r *Result, base Observation, n *gnmipb.Notification) {
 	jb := pathBufPool.Get().(*[maxPathElems]*gnmipb.PathElem)
 	defer func() {
 		clear(jb[:])
@@ -269,7 +268,7 @@ func normalizeEOSTempConfig(base Observation, n *gnmipb.Notification) (Result, b
 		if leaf == "description" {
 			desc, err := decodeEOSTempDescription(u.GetVal())
 			if err != nil {
-				recordDecodeError(&r, CompTempDescription, u.GetVal(), err)
+				recordDecodeError(r, CompTempDescription, u.GetVal(), err)
 				continue
 			}
 			o := base
@@ -290,7 +289,7 @@ func normalizeEOSTempConfig(base Observation, n *gnmipb.Notification) (Result, b
 			continue
 		}
 		if err != nil {
-			recordDecodeError(&r, f, u.GetVal(), err)
+			recordDecodeError(r, f, u.GetVal(), err)
 			continue
 		}
 		o := base
@@ -353,6 +352,4 @@ func normalizeEOSTempConfig(base Observation, n *gnmipb.Notification) (Result, b
 			r.Observations = append(r.Observations, o)
 		}
 	}
-
-	return r, true
 }

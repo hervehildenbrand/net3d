@@ -146,6 +146,9 @@ func NormalizeStreamInto(buf []Observation, device string, stream Domain, resp *
 	pe := prefix.GetElem()
 	updates := n.GetUpdate()
 	deletes := n.GetDelete()
+	if (len(pe) > 0 && name(pe[0]) == "Sysdb") || (len(pe) == 0 && (prefix.GetOrigin() == eosNativeOrigin || prefix.GetOrigin() == "")) {
+		updates, deletes = normalizeEOSHardware(&r, base, n)
+	}
 	var prefixClassifiers []ClassifierFunc
 	if len(pe) > 0 {
 		prefixClassifiers = rootClassifiers[name(pe[0])]

@@ -335,3 +335,46 @@ func TestNormalize_eosPSUNative_changesAndDeletes(t *testing.T) {
 		}
 	}
 }
+
+func TestNormalize_eosPSUNative_mixedSysdbPaths(t *testing.T) {
+	power := &gnmipb.Update{Path: gnmitest.Path("environment", "archer", "power", "status", "powerSupply", "PowerSupply2", "state"), Val: gnmitest.Str("powerLoss")}
+	temp := &gnmipb.Update{Path: gnmitest.Path("environment", "temperature", "config", "tempSensor", "TempSensor1", "description"), Val: gnmitest.Str("Inlet")}
+	vxlan := &gnmipb.Update{Path: gnmitest.Path("interface", "status", "eth", "vxlan", "vtiStatus", "Vxlan1", "udpPort"), Val: gnmitest.Uint(4789)}
+	for _, updates := range [][]*gnmipb.Update{{temp, power, vxlan}, {power, temp, vxlan}, {vxlan, temp, power}} {
+		prefix := gnmitest.Path("Sysdb")
+		prefix.Origin = "eos_native"
+		n := &gnmipb.Notification{Prefix: prefix, Update: updates, Delete: []*gnmipb.Path{power.Path}}
+		r := Normalize("eos1", &gnmipb.SubscribeResponse{Response: &gnmipb.SubscribeResponse_Update{Update: n}}, recv)
+		var deleted, restored, thermal, tunnel bool
+		for _, o := range r.Observations {
+			switch o.Field {
+			case PSUNativeState:
+				if o.Delete {
+					deleted = true
+				} else {
+					restored = deleted && o.Str == "powerLoss"
+				}
+			case CompTempDescription:
+				thermal = o.Str == "Inlet"
+			case VXLANUDPPort:
+				tunnel = o.Uint == 4789
+			}
+		}
+		if len(r.Observations) != 4 || !restored || !thermal || !tunnel || r.Unmapped != 0 || r.DecodeErrors != 0 {
+			t.Errorf("first path %v: got %d observations, restored=%t temperature=%t VXLAN=%t, unmapped=%d errors=%d", updates[0].Path, len(r.Observations), restored, thermal, tunnel, r.Unmapped, r.DecodeErrors)
+		}
+	}
+}
+
+func TestNormalize_eosPSUNative_overlongPathsIgnored(t *testing.T) {
+	deep := &gnmipb.Path{Elem: longPath("PowerSupply2", maxPathElems)}
+	n := &gnmipb.Notification{
+		Prefix: gnmitest.Path("Sysdb", "environment", "archer", "power", "status", "powerSupply"),
+		Delete: []*gnmipb.Path{deep},
+		Update: []*gnmipb.Update{{Path: deep, Val: gnmitest.Str("powerLoss")}},
+	}
+	r := Normalize("eos1", &gnmipb.SubscribeResponse{Response: &gnmipb.SubscribeResponse_Update{Update: n}}, recv)
+	if len(r.Observations) != 0 {
+		t.Fatalf("unexpected observations on overlong paths: %+v", r.Observations)
+	}
+}
