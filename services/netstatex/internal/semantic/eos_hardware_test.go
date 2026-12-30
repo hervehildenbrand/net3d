@@ -378,3 +378,29 @@ func TestNormalize_eosPSUNative_overlongPathsIgnored(t *testing.T) {
 		t.Fatalf("unexpected observations on overlong paths: %+v", r.Observations)
 	}
 }
+
+func TestNormalize_eosPSUNative_mixedNotificationCountsOtherPaths(t *testing.T) {
+	jsonVal := func(s string) *gnmipb.TypedValue {
+		return &gnmipb.TypedValue{Value: &gnmipb.TypedValue_JsonVal{JsonVal: []byte(s)}}
+	}
+	n := &gnmipb.Notification{
+		Timestamp: 1000,
+		Prefix:    gnmitest.Path("Sysdb"),
+		Update: []*gnmipb.Update{
+			{Path: gnmitest.Path("hardware", "entmib", "fixedSystem", "powerSupplySlot", "2", "powerSupply"), Val: jsonVal("null")},
+			// Another feed in the same notification: not ours, so it must be counted.
+			{Path: gnmitest.Path("hardware", "entmib", "fixedSystem", "fanTraySlot", "1", "tag"), Val: gnmitest.Str("FanTray")},
+			// A watt reading of the supply status feed: ignored on purpose, never counted.
+			{Path: gnmitest.Path("environment", "archer", "power", "status", "powerSupply", "PowerSupply1", "inputPower"), Val: jsonVal(`{"value":165.25}`)},
+		},
+		Delete: []*gnmipb.Path{gnmitest.Path("environment", "archer", "cooling", "status", "Fan1")},
+	}
+	n.Prefix.Origin = "eos_native"
+	r := Normalize("eos1", &gnmipb.SubscribeResponse{Response: &gnmipb.SubscribeResponse_Update{Update: n}}, recv)
+	if len(r.Observations) != 1 || r.Observations[0].Interface != "PowerSupply2" || r.Observations[0].Field != PSUSlotEmpty || !r.Observations[0].Bool {
+		t.Fatalf("observations = %+v, want only slot 2 empty", r.Observations)
+	}
+	if r.Unmapped != 2 || r.DecodeErrors != 0 {
+		t.Fatalf("unmapped=%d decodeErrs=%d, want 2 (the fan tray update and the cooling delete) and 0", r.Unmapped, r.DecodeErrors)
+	}
+}

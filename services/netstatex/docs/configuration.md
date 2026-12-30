@@ -236,7 +236,7 @@ Under both `telemetry.domains` (fleet defaults) and `devices[].domains`
 | `enabled` | `true` or `false`; omitted inherits the lower layer or platform default |
 | `sample_interval` | positive Go duration (e.g. `30s`, `1m`) overriding the sampling interval on `SAMPLE` streams; `ON_CHANGE`-only streams ignore it (Junos adapters still clamp to their 2 s floor) |
 | `silence_resubscribe` | Go duration; a synced stream that delivers nothing for this long is cancelled and subscribed again, without touching the device's other streams. Default `30m` for `lsdb`, off for every other domain; `0` turns it off. Set it well above the longest normal quiet time: a healthy `ON_CHANGE` stream can be silent for hours |
-| `max_entities` | `hardware` and `qos` only: the most entries kept per device (components; queues plus PFC entries). Entries beyond the limit are ignored without an error, the ones already kept go on updating. Default `0`, unlimited |
+| `max_entities` | `hardware` and `qos` only: the most entries kept per device (components; queues plus PFC entries). Existing entries keep updating. New entries beyond the limit are ignored, except that EOS native power supply feeds can add up to 16 extra components per device to keep alarms visible. Default `0`, unlimited |
 | `drops_only_store` | `qos` only: `true` keeps a queue only once it reports a non-zero drop, WRED or ECN counter. Default `false` |
 | `store_all_components` | `hardware` only: `true` also keeps components the API does not show (ports, transceivers, storage, optics and fan sensor mirrors). Default `false` |
 

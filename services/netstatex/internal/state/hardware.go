@@ -109,15 +109,20 @@ func (hs *hardwareStore) Apply(dev *device, batch []semantic.Observation, ctx *a
 				if hwComponentRelevant(c) {
 					removedHW, touchedHW, journalDirty = true, true, true
 				}
-				delete(hs.components, o.Interface)
-				delete(hs.compTypes, o.Interface)
+				// Keep a known supply's place at the cap, but wait for fresh data.
+				if hs.compTypes[o.Interface] == "POWER_SUPPLY" {
+					*c = hwComponent{name: o.Interface}
+				} else {
+					delete(hs.components, o.Interface)
+					delete(hs.compTypes, o.Interface)
+				}
 				delete(hs.compPending, o.Interface)
 			}
 		}
 		if !native && hs.applyHardwareFact(dev, o) {
 			ctx.markFacts(o.RecvTS)
 		}
-		if touched, changed := hs.applyHardwareEnv(o); touched {
+		if touched, changed := hs.applyHardwareEnv(o, native); touched {
 			touchedHW = true
 			hwAt = o.RecvTS
 			if (o.Delete && (o.Field == "" || o.Field == semantic.CompEntity)) || (native && changed) {
@@ -165,7 +170,10 @@ func cloneFloatPtr(v *float64) *float64 {
 
 func floatPtr(v float64) *float64 { return &v }
 
-func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation) (bool, bool) {
+// Allow a bounded number of EOS supply alarms through a full component table.
+const nativePSUHeadroom = 16
+
+func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation, native bool) (bool, bool) {
 	comp := o.Interface
 	if comp == "" {
 		return false, false
@@ -190,7 +198,8 @@ func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation) (bool, bool) {
 		if !hs.storeAll && isSkippedComponent(hs.compTypes[comp], comp) {
 			return false, false
 		}
-		if !canInsertEntity(len(hs.components), hs.maxEntities) {
+		if !canInsertEntity(len(hs.components), hs.maxEntities) &&
+			(!native || len(hs.components)-hs.maxEntities >= nativePSUHeadroom) {
 			return false, false
 		}
 		if hs.components == nil {
@@ -221,6 +230,10 @@ func (hs *hardwareStore) applyHardwareEnv(o semantic.Observation) (bool, bool) {
 		if o.Delete {
 			c.operStatus = ""
 		} else {
+			// EOS can replay the status without repeating the component type.
+			if hs.compTypes[comp] == "POWER_SUPPLY" {
+				c.compType = "POWER_SUPPLY"
+			}
 			journalChanged = hwStrChanged(&c.operStatus, strings.TrimSpace(o.Str))
 		}
 	case semantic.CompEmpty:
@@ -544,7 +557,7 @@ func eosPSUFault(c *hwComponent) bool {
 	if c.psuSlotEmpty != nil && *c.psuSlotEmpty {
 		return true
 	}
-	return c.psuNativeState != "" && c.psuNativeState != "ok" && c.psuNativeState != "unknown"
+	return c.psuNativeState != "" && !strings.EqualFold(c.psuNativeState, "ok") && !strings.EqualFold(c.psuNativeState, "unknown")
 }
 
 func isPSUComponent(c *hwComponent) bool {

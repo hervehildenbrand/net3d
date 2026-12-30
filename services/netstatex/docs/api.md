@@ -536,6 +536,9 @@ row with `empty: true` and `fault: true` to `psus` and increments
 `psu_fault_count`. This row has no power readings or capacity. An OpenConfig
 empty flag alone does not count as a fault. A reported native supply state
 other than `ok` or `unknown`, such as `powerLoss`, also flags a fault.
+The collector ignores capitalization in these native states. After a reconnect,
+a fresh OpenConfig status can restore a known supply without repeating its
+type. Old native faults and power readings must be reported again.
 Prometheus omits empty rows from `network_psu_healthy`.
 
 - `modules` (`omitempty`) lists components of type `CHASSIS`, `CONTROLLER_CARD`,

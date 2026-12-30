@@ -2172,14 +2172,17 @@ func TestAdapters_eosPSUNativeSubscriptions(t *testing.T) {
 			t.Errorf("arista-eos hardware sub %s = %v, want ON_CHANGE origin=eos_native", p, s)
 		}
 	}
+	// Every other platform, on every stream: none may carry the EOS supply paths.
 	for _, name := range Names() {
-		a, _ := Lookup(name)
-		if name == "arista-eos" || !a.SupportsDomain(semantic.DomainHardware) {
+		if name == "arista-eos" {
 			continue
 		}
-		for p := range subs(t, a, "hardware") {
-			if strings.Contains(p, "powerSupply") {
-				t.Errorf("%s must not subscribe to %s", name, p)
+		a, _ := Lookup(name)
+		for _, st := range a.Streams(opts) {
+			for _, sub := range st.Subscriptions {
+				if p := pathString(sub.GetPath()); strings.Contains(p, "powerSupply") {
+					t.Errorf("%s stream %s must not subscribe to %s", name, st.Name, p)
+				}
 			}
 		}
 	}
