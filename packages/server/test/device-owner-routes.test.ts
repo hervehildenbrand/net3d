@@ -92,6 +92,7 @@ function prom(over: Partial<PrometheusClient> = {}): PrometheusClient {
 }
 
 interface Fixture {
+  deferLab?: boolean
   mgmtHost?: string | null
   main?: Partial<SoTClient>
   lab?: Partial<SoTClient>
@@ -99,7 +100,7 @@ interface Fixture {
   prometheus?: PrometheusClient
 }
 
-/** `main` holds DC1 and `lab` holds LAB1; both sites hold a `sw1`. Both sites are loaded before any assertion. */
+/** `main` holds DC1 and `lab` holds LAB1; both sites hold a `sw1`. Load both unless the test needs a cold start. */
 async function twoInventories(fx: Fixture = {}) {
   const bodies: string[] = []
   const app = buildApp({
@@ -124,7 +125,7 @@ async function twoInventories(fx: Fixture = {}) {
   }
   await get('/api/sites')
   await get('/api/sites/DC1')
-  await get('/api/sites/LAB1')
+  if (!fx.deferLab) await get('/api/sites/LAB1')
   return { app, call, get, bodies }
 }
 
@@ -210,6 +211,28 @@ describe('a device name shared by two inventories', () => {
     expect((await get(`/api/telemetry/history/interface?${q}&site=LAB1`)).available).toBe(false)
     expect(prometheus.queryTargets).not.toHaveBeenCalled()
     expect((await get(`/api/telemetry/history/interface?${q}&site=DC1`)).available).toBe(true)
+  })
+
+  test('test_power_laterSiteTakesOwnership_refreshesLiveAndCachedTotals', async () => {
+    const querySitePower = vi.fn<NonNullable<PrometheusClient['querySitePower']>>(async (_, names, racks) =>
+      ({ names, rack: racks.get('rack-a') }) as never)
+    const queryPowerHistory = vi.fn<NonNullable<PrometheusClient['queryPowerHistory']>>(async ({ devices }) =>
+      ({ watts: devices?.length ? 100 : 0 }) as never)
+    const { get } = await twoInventories({
+      mgmtHost: LAB1_IP, deferLab: true, prometheus: prom({ querySitePower, queryPowerHistory }),
+    })
+    const readings = () => Promise.all([
+      get('/api/telemetry/sites/DC1/power'),
+      get('/api/telemetry/history/power?scope=site&site=DC1'),
+      get('/api/telemetry/history/power?scope=rack&site=DC1&target=rack-a'),
+    ])
+    expect(await readings()).toEqual([{ names: ['sw1'], rack: ['sw1'] }, { watts: 100 }, { watts: 100 }])
+    await get('/api/sites/LAB1')
+    const after = [{ names: [], rack: [] }, { watts: 0 }, { watts: 0 }]
+    expect(await readings()).toEqual(after)
+    expect(await readings()).toEqual(after)
+    expect(querySitePower).toHaveBeenCalledTimes(2)
+    expect(queryPowerHistory).toHaveBeenCalledTimes(4)
   })
 
   test('test_sitePower_sharedName_nonOwnerSiteLeavesTheDeviceOut', async () => {

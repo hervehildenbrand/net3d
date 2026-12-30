@@ -1,4 +1,5 @@
 import Fastify, { LogController, type FastifyInstance, type FastifyRequest, type FastifyServerOptions } from 'fastify'
+import { createHash } from 'node:crypto'
 import type { IncomingHttpHeaders } from 'node:http'
 import path from 'node:path'
 import fastifyStatic from '@fastify/static'
@@ -2189,6 +2190,12 @@ export function buildApp({
       const POWER_DEVICE_SOURCES = new Set<DevicePowerSource>(['netstatex', 'hwmon'])
       const POWER_SITE_CACHE_TTL_MS = 60_000
 
+      // Another inventory can take ownership while a power response is still cached or in flight.
+      const powerMembership = (names: string[], racks?: Map<string, string[]>) => {
+        const byRack = racks && [...racks.keys()].sort().map((rack) => [rack, [...racks.get(rack)!].sort()])
+        return createHash('sha256').update(JSON.stringify([[...names].sort(), byRack])).digest('base64url')
+      }
+
       app.get<{ Params: { site: string } }>(
         '/api/telemetry/sites/:site/power',
         { config: { rateLimit: false } },
@@ -2209,7 +2216,7 @@ export function buildApp({
             )
           }
 
-          const cacheKey = `telemetry:power:site:${site.toLowerCase()}`
+          const cacheKey = `telemetry:power:site:${site.toLowerCase()}:${powerMembership(siteDeviceNames, rackDevicesByRack)}`
           try {
             return await cache.getOrSet(cacheKey, POWER_SITE_CACHE_TTL_MS, () =>
               prometheus.querySitePower!(site, siteDeviceNames, rackDevicesByRack),
@@ -2275,7 +2282,8 @@ export function buildApp({
         }
 
         const ttlMs = HISTORY_RANGE_SPECS[range].cacheTtlMs
-        const cacheKey = `history:power:${rawScope}:${site.toLowerCase()}:${target.toLowerCase()}:${source ?? ''}:${range}`
+        const membership = devices ? `:${powerMembership(devices)}` : ''
+        const cacheKey = `history:power:${rawScope}:${site.toLowerCase()}:${target.toLowerCase()}:${source ?? ''}:${range}${membership}`
         try {
           return await cache.getOrSet(cacheKey, ttlMs, () =>
             prometheus.queryPowerHistory!({
