@@ -186,6 +186,7 @@ function SitesMenuInner({
         position: 'fixed',
         width: 280,
         maxWidth: '85vw',
+        background: '#ffffff',
         zIndex: 45,
         paddingTop: 'env(safe-area-inset-top, 0px)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',

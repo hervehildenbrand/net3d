@@ -968,8 +968,12 @@ export default function SiteDiagram({
         width="100%"
         height="100%"
         viewBox={viewBoxStr}
-        // Fabric board: a double-click refit selects no label, and a block svg leaves no gap that scrolls the page
-        style={{ touchAction: 'none', cursor: glyphDrag ? 'grabbing' : 'grab', ...(fabricOn && { display: 'block', userSelect: 'none' }) }}
+        // Fabric board & mobile: avoid double-click label selection and prevent inline SVG descender gap from creating a page scrollbar
+        style={{
+          touchAction: 'none',
+          cursor: glyphDrag ? 'grabbing' : 'grab',
+          ...((fabricOn || isMobile) && { display: 'block', userSelect: 'none' }),
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

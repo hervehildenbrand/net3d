@@ -245,6 +245,7 @@ describe('SitesMenu WCAG AA contrast', () => {
     expect(html).toContain('z-index:44')
     expect(html).toContain('z-index:45')
     expect(html).toContain('max-width:85vw')
+    expect(html).toContain('background:#ffffff')
     expect(html).toContain('padding:10px 16px')
 
     const setItem = vi.fn()
