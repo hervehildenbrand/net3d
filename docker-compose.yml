@@ -3,7 +3,7 @@
 #   cp .env.example .env        # set NETBOX_URL + NETBOX_TOKEN
 #   docker compose up --build   # then open http://localhost:8080
 #
-# With live telemetry and history (README "Live telemetry"):
+# With live telemetry and history (docs/wiki/Live-Telemetry.md):
 #
 #   cp collector.example.yaml collector.yaml    # your devices
 #   docker compose --profile telemetry up --build
@@ -31,9 +31,9 @@ services:
       # slow on very large instances). Set PREWARM=1 in .env to enable.
       PREWARM: ${PREWARM:-}
       # Live updates (off by default). When set, NetBox/Infrahub webhooks can push
-      # cache invalidations that reach open browsers over SSE — see README "Live updates".
+      # cache invalidations that reach open browsers over SSE — see docs/wiki/Live-Updates.md.
       WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
-      # Live link telemetry (off by default) — see docs/telemetry.md. With the bundled
+      # Live link telemetry (off by default) — see docs/wiki/Telemetry-Contract.md. With the bundled
       # stack: http://netstatex:8080. 127.0.0.1 here is the net3d container itself.
       NETSTATEX_URL: ${NETSTATEX_URL:-}
       NETSTATEX_TOKEN: ${NETSTATEX_TOKEN:-}
@@ -49,7 +49,7 @@ services:
       BGP_EXCLUDED_ASNS:
       BGP_SCRUB_ACTIVE_BPS:
       # Real fiber paths on the map (off by default). The file goes in ./routes:
-      # /data/routes/routes.json — see README "Real fiber paths"
+      # /data/routes/routes.json — see docs/wiki/Fiber-Paths.md
       CIRCUIT_ROUTES_FILE: ${CIRCUIT_ROUTES_FILE:-}
       # Access: API token, LDAP sign-in, reverse proxy — see SECURITY.md
       NET3D_API_TOKEN:
@@ -70,7 +70,7 @@ services:
       SESSION_TTL_SECONDS:
       SESSION_COOKIE_SECURE:
       TRUSTED_ORIGIN_HOSTS:
-      # Layout editors (off by default) — see README "Layout editing". LAYOUT_EDIT=1
+      # Layout editors (off by default) — see docs/wiki/Layout-Editing.md. LAYOUT_EDIT=1
       # allows saving floor plans and the logical layout; LAYOUT_PREVIEW=1 opens the
       # editors without saving. Saved files live in the net3d-layouts volume.
       LAYOUT_EDIT: ${LAYOUT_EDIT:-}
