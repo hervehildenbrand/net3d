@@ -7,6 +7,8 @@ at their true U-positions, connected by one continuous mouse-wheel journey.
 
 > ### 🌐 [Live demo → net3d.routingstate.com](https://net3d.routingstate.com)
 > Explore it in your browser: the bundled showcase fabric, no setup required.
+>
+> 📖 **[Documentation → GitHub Wiki](https://github.com/hervehildenbrand/net3d/wiki)**
 
 <p align="center">
   <img src="docs/images/world.png" alt="World map of sites with inter-DC circuit arcs" width="32%" />
