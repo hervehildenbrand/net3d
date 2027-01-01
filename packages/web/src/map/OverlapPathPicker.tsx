@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useMap, useMapEvents } from 'react-leaflet'
+import { MOBILE_HEADER_CLEARANCE } from '../lib/mobileLayout'
 import { theme } from '../theme'
 import type { ArcLine, LatLng } from './arcLines'
 import { computePickerPosition, filterOverlapRows, type OverlapRowSummary } from './physicalOverlap'
@@ -121,10 +122,13 @@ export function OverlapPathPicker({
   const containerSize = map.getSize?.() ?? { x: 1200, y: 800 }
   const margin = mobile ? 12 : 8
   const pickerW = Math.min(PICKER_W, Math.max(200, containerSize.x - margin * 2))
-  const { left, top } = computePickerPosition(map.latLngToContainerPoint(anchor), containerSize, {
+  const rawPos = computePickerPosition(map.latLngToContainerPoint(anchor), containerSize, {
     w: pickerW,
     h,
   }, margin)
+  const minTop = mobile ? MOBILE_HEADER_CLEARANCE : margin
+  const left = rawPos.left
+  const top = Math.max(minTop, Math.min(rawPos.top, Math.max(minTop, containerSize.y - h - margin)))
 
   return (
     <>

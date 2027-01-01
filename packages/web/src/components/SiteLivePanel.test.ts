@@ -1104,4 +1104,10 @@ describe('SiteLivePanel', () => {
     expect(asideTag).not.toContain('position:absolute')
     expect(html).not.toContain('title="Collapse panel for full-screen 3D hall"')
   })
+
+  test('test_SiteLivePanel_internalTab_marksFilterInputForMobileNoZoom', () => {
+    const html = renderPanel(makeProps({ open: true, initialTab: 'internal', mobile: true }))
+    const inputTag = html.match(/<input\b[^>]*aria-label="Filter internal trunks"[^>]*>/)?.[0] ?? ''
+    expect(inputTag).toContain('class="net3d-mobile-input"')
+  })
 })

@@ -20,6 +20,8 @@ import type { Backend } from '../lib/api'
 import type { FabricHighlightFilter } from '../lib/fabricHighlight'
 import type { FabricPlane, FabricViewMode, SwimlaneLayer } from '../lib/fabricPlane'
 import { loadSitesMenuOpen, saveSitesMenuOpen } from '../lib/sitesMenuStorage'
+import { initialPanelOpenOnViewport } from '../lib/mobileLayout'
+import { readIsMobile } from '../hooks/useIsMobile'
 import {
   linkModeFlags,
   loadReliabilityWindow,
@@ -282,6 +284,13 @@ const NO_LINK_KEYS: readonly string[] = []
 
 // Hysteresis machine lives outside React state — stepping it must not re-render.
 let navMachine = initialNavMachine()
+
+export function resolveInitialSitesMenuOpen(): boolean {
+  return initialPanelOpenOnViewport(
+    loadSitesMenuOpen(),
+    readIsMobile(typeof window !== 'undefined' ? window : undefined),
+  )
+}
 
 export const useAppStore = create<AppState>((set, get) => ({
   activeTrace: null,
@@ -767,7 +776,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   toggleIpLabels: () => set((s) => ({ ipLabelsVisible: !s.ipLabelsVisible })),
   specsHeatmapMetric: null,
   setSpecsMetric: (metric) => set({ specsHeatmapMetric: metric }),
-  sitesMenuOpen: loadSitesMenuOpen(),
+  sitesMenuOpen: resolveInitialSitesMenuOpen(),
   toggleSitesMenu: () => {
     const next = !get().sitesMenuOpen
     saveSitesMenuOpen(next)

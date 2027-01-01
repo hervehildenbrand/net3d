@@ -690,6 +690,7 @@ function BgpDetailPanelInner({
           <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
             <input
               type="text"
+              className="net3d-mobile-input"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="filter peer, ASN, router…"

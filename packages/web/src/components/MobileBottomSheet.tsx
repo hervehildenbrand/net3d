@@ -32,6 +32,15 @@ export interface MobileBottomSheetProps {
   children?: ReactNode
 }
 
+export function resolveSheetDragEnd(
+  current: SheetSnap,
+  deltaY: number,
+  viewportHeight: number,
+  cancelled: boolean,
+): SheetSnap | 'close' {
+  return cancelled ? current : nextSheetSnap(current, deltaY, viewportHeight)
+}
+
 export function MobileBottomSheet({
   title,
   subtitle,
@@ -72,17 +81,19 @@ export function MobileBottomSheet({
     setDragOffset(e.clientY - drag.startY)
   }
 
-  const finishDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+  const finishDrag = (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
     const drag = dragRef.current
     if (!drag || drag.pointerId !== e.pointerId) return
     dragRef.current = null
     const deltaY = e.clientY - drag.startY
     setDragOffset(0)
     const vh = typeof window !== 'undefined' ? window.innerHeight : 800
-    const next = nextSheetSnap(snap, deltaY, vh)
+    const next = resolveSheetDragEnd(snap, deltaY, vh, cancelled)
     if (next === 'close') onClose()
-    else setSnap(next)
+    else if (next !== snap) setSnap(next)
   }
+
+  const cancelDrag = (e: React.PointerEvent<HTMLDivElement>) => finishDrag(e, true)
 
   const toggleSnap = () => setSnap((s) => (s === 'full' ? 'half' : 'full'))
 
@@ -128,8 +139,9 @@ export function MobileBottomSheet({
         <div
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={finishDrag}
+          onPointerUp={(e) => finishDrag(e, false)}
+          onPointerCancel={cancelDrag}
+          onLostPointerCapture={cancelDrag}
           style={{
             flexShrink: 0,
             touchAction: 'none',

@@ -1419,4 +1419,28 @@ describe('applyNavRoute', () => {
     expect(useAppStore.getState().selectedRackId).toBe('r-0601')
     expect(useAppStore.getState().selectedDeviceId).toBeNull()
   })
+
+  test('test_resolveInitialSitesMenuOpen_mobileViewport_startsClosedWithoutWritingStorage', async () => {
+    const mod = await import('./useAppStore')
+    const setItem = vi.fn()
+    const prevWindow = globalThis.window
+    const prevStorage = globalThis.localStorage
+    Object.defineProperty(globalThis, 'window', {
+      value: { innerWidth: 390 },
+      configurable: true,
+      writable: true,
+    })
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: { getItem: () => 'true', setItem, removeItem: vi.fn() },
+      configurable: true,
+      writable: true,
+    })
+    try {
+      expect(mod.resolveInitialSitesMenuOpen()).toBe(false)
+      expect(setItem).not.toHaveBeenCalled()
+    } finally {
+      Object.defineProperty(globalThis, 'window', { value: prevWindow, configurable: true, writable: true })
+      Object.defineProperty(globalThis, 'localStorage', { value: prevStorage, configurable: true, writable: true })
+    }
+  })
 })

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test, vi } from 'vitest'
-import { MobileBottomSheet, nextSheetSnap } from './MobileBottomSheet'
+import { MobileBottomSheet, nextSheetSnap, resolveSheetDragEnd } from './MobileBottomSheet'
 
 describe('MobileBottomSheet', () => {
   test('test_nextSheetSnap_dragUpDown_transitionsBetweenFullHalfAndClose', () => {
@@ -51,5 +51,12 @@ describe('MobileBottomSheet', () => {
     )
     expect(fullHtml).toContain('Compact')
     expect(fullHtml).toContain('data-sheet-backdrop="true"')
+  })
+
+  test('test_resolveSheetDragEnd_cancelledGesture_restoresCurrentSnapWithoutClosing', () => {
+    expect(resolveSheetDragEnd('half', 200, 800, true)).toBe('half')
+    expect(resolveSheetDragEnd('full', 400, 800, true)).toBe('full')
+    expect(resolveSheetDragEnd('half', 200, 800, false)).toBe('close')
+    expect(resolveSheetDragEnd('half', -90, 800, false)).toBe('full')
   })
 })

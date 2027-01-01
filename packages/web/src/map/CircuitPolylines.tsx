@@ -22,6 +22,7 @@ import {
   type ReliabilityWindow,
 } from '@net3d/shared'
 import type { Site } from '../hooks/useSites'
+import { mapHitSizes } from '../lib/mobileLayout'
 import { theme } from '../theme'
 import { dirLive, formatPct, type DirGroup } from '../lib/liveColors'
 import {
@@ -804,10 +805,8 @@ export function isAdditiveClick(ev: Pick<MouseEvent, 'shiftKey' | 'metaKey' | 'c
 }
 
 /** Invisible click strip width: the drawn links are 2–6 px, too thin to hit. */
-const HIT_WEIGHT = 14
-const MOBILE_HIT_WEIGHT = 26
-const HIT_PATH_OPTIONS = { opacity: 0, weight: HIT_WEIGHT } as const
-const MOBILE_HIT_PATH_OPTIONS = { opacity: 0, weight: MOBILE_HIT_WEIGHT } as const
+const HIT_PATH_OPTIONS = { opacity: 0, weight: mapHitSizes(false).lineHitWeight } as const
+const MOBILE_HIT_PATH_OPTIONS = { opacity: 0, weight: mapHitSizes(true).lineHitWeight } as const
 
 /** Memoized stroke Polyline so unchanged pathOptions skip react-leaflet setStyle() DOM mutations on 5s polls. */
 const ArcStrokePolyline = memo(function ArcStrokePolyline({

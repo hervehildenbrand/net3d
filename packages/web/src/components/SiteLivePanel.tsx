@@ -1722,6 +1722,7 @@ export function SiteLivePanel({
 
             <input
               type="search"
+              className="net3d-mobile-input"
               value={internalSearch}
               onChange={(e) => setInternalSearch(e.target.value)}
               placeholder="Filter rack or room…"

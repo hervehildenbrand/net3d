@@ -21,7 +21,7 @@ import {
   MemoDeviceVxlanSection,
   resolvePortNeighborNavigation,
 } from './DevicePanel'
-import { resolveSelectedSiteDevice, resolveSiteHudRightOffset, SITE_STATUS_LINE_STYLE } from './SiteWorkspace'
+import { nextMobileSiteSheetState, resolveSelectedSiteDevice, resolveSiteHudRightOffset, SITE_STATUS_LINE_STYLE } from './SiteWorkspace'
 import { SitesMenu } from './SitesMenu'
 import { LinkDetailPanel } from './LinkDetailPanel'
 import { BgpDetailPanel } from './BgpDetailPanel'
@@ -305,5 +305,41 @@ describe('Port allocation peer navigation', () => {
     expect(rootTag).not.toContain('right:0')
     expect(html).not.toContain('aria-label="Close device inspector"')
     expect(html).toContain('ams-leaf-01')
+  })
+
+  test('test_nextMobileSiteSheetState_selectCloseAndBackTransitions', () => {
+    const withLegendAndOverview = {
+      siteOverviewOpen: true,
+      rackOverviewOpen: false,
+      legendOpen: true,
+      layersOpen: true,
+    }
+    // Selecting a detail closes blocking Legend and Layers so the detail sheet surfaces immediately
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'select-detail')).toEqual({
+      siteOverviewOpen: true,
+      rackOverviewOpen: false,
+      legendOpen: false,
+      layersOpen: false,
+    })
+    // Pressing X Close clears overview too so closing detail never re-opens Overview or Layers
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'close-detail')).toEqual({
+      siteOverviewOpen: false,
+      rackOverviewOpen: false,
+      legendOpen: false,
+      layersOpen: false,
+    })
+    // Explicit back actions reopen the target overview only
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'back-to-site-overview')).toEqual({
+      siteOverviewOpen: true,
+      rackOverviewOpen: false,
+      legendOpen: false,
+      layersOpen: false,
+    })
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'back-to-rack-overview')).toEqual({
+      siteOverviewOpen: false,
+      rackOverviewOpen: true,
+      legendOpen: false,
+      layersOpen: false,
+    })
   })
 })

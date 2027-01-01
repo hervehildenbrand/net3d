@@ -145,6 +145,36 @@ export function resolveSiteHudRightOffset(opts: {
   return 16
 }
 
+export interface MobileSiteSheetState {
+  siteOverviewOpen: boolean
+  rackOverviewOpen: boolean
+  legendOpen: boolean
+  layersOpen: boolean
+}
+
+export type MobileSiteSheetAction =
+  | 'select-detail'
+  | 'close-detail'
+  | 'back-to-site-overview'
+  | 'back-to-rack-overview'
+
+/** Deterministic mobile sheet state transitions for Site/Rack views so Legend/Layers/Overview never get stuck open. */
+export function nextMobileSiteSheetState(
+  state: MobileSiteSheetState,
+  action: MobileSiteSheetAction,
+): MobileSiteSheetState {
+  switch (action) {
+    case 'select-detail':
+      return { ...state, legendOpen: false, layersOpen: false }
+    case 'close-detail':
+      return { siteOverviewOpen: false, rackOverviewOpen: false, legendOpen: false, layersOpen: false }
+    case 'back-to-site-overview':
+      return { siteOverviewOpen: true, rackOverviewOpen: false, legendOpen: false, layersOpen: false }
+    case 'back-to-rack-overview':
+      return { siteOverviewOpen: false, rackOverviewOpen: true, legendOpen: false, layersOpen: false }
+  }
+}
+
 export interface SiteWorkspaceProps {
   sites: Site[] | undefined
   circuitGroups: CircuitGroup[] | undefined
@@ -782,9 +812,32 @@ export function SiteWorkspace({
     if (!siteThermalModel && !sitePowerActive) setMobileSiteLegendOpen(false)
   }, [siteThermalModel, sitePowerActive])
 
+  const applyMobileSheetAction = useCallback((action: MobileSiteSheetAction) => {
+    const next = nextMobileSiteSheetState(
+      {
+        siteOverviewOpen: mobileSiteOverviewOpen,
+        rackOverviewOpen: mobileRackOverviewOpen,
+        legendOpen: mobileSiteLegendOpen,
+        layersOpen: mobileLogicalLayersOpen,
+      },
+      action,
+    )
+    setMobileSiteOverviewOpen(next.siteOverviewOpen)
+    setMobileRackOverviewOpen(next.rackOverviewOpen)
+    setMobileSiteLegendOpen(next.legendOpen)
+    setMobileLogicalLayersOpen(next.layersOpen)
+  }, [mobileSiteOverviewOpen, mobileRackOverviewOpen, mobileSiteLegendOpen, mobileLogicalLayersOpen])
+
   const mobileDetailOpen = Boolean(
     selectedDevice || (selectedLink && !editModeActive) || (selectedBgpStub && !editModeActive),
   )
+
+  useEffect(() => {
+    if (isMobile && mobileDetailOpen) {
+      setMobileSiteLegendOpen(false)
+      setMobileLogicalLayersOpen(false)
+    }
+  }, [isMobile, mobileDetailOpen])
   const mobileLegendAvailable = Boolean(
     siteThermalModel || (flags.powerLegend && !siteThermalModel && sitePowerActive && selectedSiteName && siteDetail),
   )
@@ -1061,11 +1114,14 @@ export function SiteWorkspace({
                 level === 'rack' && selectedDeviceRack
                   ? () => {
                       handleCloseDevice()
-                      setMobileRackOverviewOpen(true)
+                      applyMobileSheetAction('back-to-rack-overview')
                     }
                   : undefined
               }
-              onClose={handleCloseDevice}
+              onClose={() => {
+                handleCloseDevice()
+                applyMobileSheetAction('close-detail')
+              }}
             >
               <Suspense fallback={null}>
                 <LazyDevicePanel
@@ -1080,7 +1136,10 @@ export function SiteWorkspace({
                   sitePowerTelemetry={sitePowerTelemetry}
                   historyAvailable={capabilities.historyAvailable}
                   initialHistoryPort={initialHistoryPort}
-                  onClose={handleCloseDevice}
+                  onClose={() => {
+                    handleCloseDevice()
+                    applyMobileSheetAction('close-detail')
+                  }}
                   mobile
                 />
               </Suspense>
@@ -1092,13 +1151,24 @@ export function SiteWorkspace({
               title={selectedBgpStub.label}
               subtitle={`${selectedBgpStub.site} · BGP`}
               initialSnap="half"
-              onClose={handleCloseBgpStub}
+              backLabel="Overview"
+              onBack={() => {
+                handleCloseBgpStub()
+                applyMobileSheetAction('back-to-site-overview')
+              }}
+              onClose={() => {
+                handleCloseBgpStub()
+                applyMobileSheetAction('close-detail')
+              }}
             >
               <Suspense fallback={null}>
                 <LazyBgpDetailPanel
                   stub={selectedBgpStub}
                   historyAvailable={capabilities.historyAvailable}
-                  onClose={handleCloseBgpStub}
+                  onClose={() => {
+                    handleCloseBgpStub()
+                    applyMobileSheetAction('close-detail')
+                  }}
                   sessionsOverride={bgpStubSessions.sessions}
                   sessionsSource={bgpStubSessions.source}
                   napalmLoading={bgpStubSessions.isLoading}
@@ -1118,9 +1188,12 @@ export function SiteWorkspace({
               backLabel="Overview"
               onBack={() => {
                 handleCloseLink()
-                setMobileSiteOverviewOpen(true)
+                applyMobileSheetAction('back-to-site-overview')
               }}
-              onClose={handleCloseLink}
+              onClose={() => {
+                handleCloseLink()
+                applyMobileSheetAction('close-detail')
+              }}
             >
               <Suspense fallback={null}>
                 <LazyLinkDetailPanel
@@ -1129,7 +1202,10 @@ export function SiteWorkspace({
                   historyAvailable={capabilities.historyAvailable}
                   jumpPeerSite={selectedSiteDcPeer}
                   onJumpToSite={jumpToSite}
-                  onClose={handleCloseLink}
+                  onClose={() => {
+                    handleCloseLink()
+                    applyMobileSheetAction('close-detail')
+                  }}
                   mobile
                 />
               </Suspense>

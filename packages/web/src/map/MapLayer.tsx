@@ -13,6 +13,7 @@ import { markerColorsForRole } from './markerColors'
 import { cartoTileUrl } from './tileUrl'
 import { logicalLines, nodeAnchors, type ArcLine, type LogicalLinesOptions } from './arcLines'
 import { LOGICAL_POD_MIN_ZOOM, placeRouterPods, stackSites } from './logicalCurves'
+import { mapHitSizes } from '../lib/mobileLayout'
 import { SiteStackChooser } from './SiteStackChooser'
 
 /** Below the enter threshold (14), but close enough that entry is likely. */
@@ -33,10 +34,7 @@ export interface MapFocusRequest {
   paddingBottom?: number
 }
 
-/** Transparent hit-target dimensions for site circles and link click strips (enlarged on touch). */
-export function mapHitSizes(isMobile: boolean): { markerHitRadius: number; lineHitWeight: number } {
-  return isMobile ? { markerHitRadius: 22, lineHitWeight: 26 } : { markerHitRadius: 16, lineHitWeight: 14 }
-}
+export { mapHitSizes } from '../lib/mobileLayout'
 
 
 const TILE_URL = cartoTileUrl(import.meta.env.VITE_CARTO_KEY)

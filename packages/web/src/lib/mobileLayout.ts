@@ -60,3 +60,33 @@ export function mobileDiagramInsets(hasControlStrip: boolean): Insets {
 export function shouldAutoExitEditOnMobile(editActive: boolean, dirty: boolean, isMobile: boolean): boolean {
   return isMobile && editActive && !dirty
 }
+
+/** Transparent hit-target dimensions for site circles and link click strips (enlarged on touch). */
+export function mapHitSizes(isMobile: boolean): { markerHitRadius: number; lineHitWeight: number } {
+  return isMobile ? { markerHitRadius: 22, lineHitWeight: 26 } : { markerHitRadius: 16, lineHitWeight: 14 }
+}
+
+export function shouldPauseLinkReliability(opts: {
+  inScene: boolean
+  downDashboardOpen: boolean
+  statusOpen: boolean
+  statusTab: string
+}): boolean {
+  return (
+    (opts.inScene && !(opts.statusOpen && opts.statusTab === 'reliability')) ||
+    opts.downDashboardOpen ||
+    (opts.statusOpen && opts.statusTab !== 'reliability')
+  )
+}
+
+export function canLocateReliabilityLink(level: 'map' | 'site' | 'rack'): boolean {
+  return level === 'map'
+}
+
+export function isMobileBgpExternalAvailable(
+  telemetryAvailable: boolean,
+  bgpVisible: boolean,
+  stubCount: number,
+): boolean {
+  return telemetryAvailable && bgpVisible && stubCount > 0
+}

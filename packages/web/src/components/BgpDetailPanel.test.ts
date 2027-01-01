@@ -437,4 +437,22 @@ describe('BgpDetailPanel', () => {
     expect(shouldShowDownToggle(0, true)).toBe(true)
   })
 
+  test('test_BgpDetailPanel_manySessions_marksFilterInputForMobileNoZoom', () => {
+    const fourSessions = [
+      DECIX_STUB.sessions[0]!,
+      DECIX_STUB.sessions[1]!,
+      { ...DECIX_STUB.sessions[0]!, asn: 64501, name: 'Peer 3' },
+      { ...DECIX_STUB.sessions[0]!, asn: 64502, name: 'Peer 4' },
+    ]
+    const html = renderToStaticMarkup(
+      createElement(BgpDetailPanel, {
+        stub: { ...DECIX_STUB, sessions: fourSessions },
+        onClose: vi.fn(),
+        mobile: true,
+      }),
+    )
+    const inputTag = html.match(/<input\b[^>]*aria-label="Filter BGP sessions"[^>]*>/)?.[0] ?? ''
+    expect(inputTag).toContain('class="net3d-mobile-input"')
+  })
+
 })

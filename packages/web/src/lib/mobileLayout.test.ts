@@ -5,11 +5,15 @@ import {
   MOBILE_BREAKPOINT,
   MOBILE_HEADER_CLEARANCE,
   MOBILE_TOP_BAR_HEIGHT,
+  canLocateReliabilityLink,
   initialPanelOpenOnViewport,
+  isMobileBgpExternalAvailable,
   isMobileViewport,
+  mapHitSizes,
   mobileDiagramInsets,
   resolveMobileOverlay,
   shouldAutoExitEditOnMobile,
+  shouldPauseLinkReliability,
 } from './mobileLayout'
 import { readIsMobile, subscribeIsMobile, useIsMobile } from '../hooks/useIsMobile'
 
@@ -173,5 +177,30 @@ describe('mobileLayout', () => {
     } finally {
       Object.defineProperty(globalThis, 'window', { value: prevWindow, configurable: true, writable: true })
     }
+  })
+
+  test('test_statusPageMobileHelpers_siteAndRackReliabilityPollingAndLocate', () => {
+    // Reliability polling stays active when StatusPage is opened on the Reliability tab from inside a site/rack
+    expect(shouldPauseLinkReliability({ inScene: true, downDashboardOpen: false, statusOpen: true, statusTab: 'reliability' })).toBe(false)
+    expect(shouldPauseLinkReliability({ inScene: true, downDashboardOpen: false, statusOpen: true, statusTab: 'live' })).toBe(true)
+    expect(shouldPauseLinkReliability({ inScene: true, downDashboardOpen: false, statusOpen: false, statusTab: 'live' })).toBe(true)
+    expect(shouldPauseLinkReliability({ inScene: false, downDashboardOpen: true, statusOpen: false, statusTab: 'reliability' })).toBe(true)
+    expect(shouldPauseLinkReliability({ inScene: false, downDashboardOpen: false, statusOpen: false, statusTab: 'live' })).toBe(false)
+
+    expect(canLocateReliabilityLink('map')).toBe(true)
+    expect(canLocateReliabilityLink('site')).toBe(false)
+    expect(canLocateReliabilityLink('rack')).toBe(false)
+  })
+
+  test('test_isMobileBgpExternalAvailable_requiresTelemetryBgpAndStubs', () => {
+    expect(isMobileBgpExternalAvailable(true, true, 2)).toBe(true)
+    expect(isMobileBgpExternalAvailable(false, true, 2)).toBe(false)
+    expect(isMobileBgpExternalAvailable(true, false, 2)).toBe(false)
+    expect(isMobileBgpExternalAvailable(true, true, 0)).toBe(false)
+  })
+
+  test('test_mapHitSizes_singleSourceOfTruth_enlargesOnMobileOnly', () => {
+    expect(mapHitSizes(true)).toEqual({ markerHitRadius: 22, lineHitWeight: 26 })
+    expect(mapHitSizes(false)).toEqual({ markerHitRadius: 16, lineHitWeight: 14 })
   })
 })

@@ -226,3 +226,12 @@ test('test_OverlapPathPicker_mobileMode_clampsWithinNarrowViewport', () => {
   expect(left).toBeGreaterThanOrEqual(8)
   expect(left + width).toBeLessThanOrEqual(312)
 })
+
+test('test_OverlapPathPicker_mobileTopAnchor_clearsMobileHeaderChrome', () => {
+  mapMock.getSize = () => ({ x: 390, y: 844 })
+  // Anchor in the upper strip where default margin=12 would place the picker under MobileTopBar/MobileControlStrip
+  mapMock.latLngToContainerPoint = () => ({ x: 195, y: 40 })
+  const html = render({ mobile: true })
+  const top = Number(/top:(-?[\d.]+)px/.exec(html)![1])
+  expect(top).toBeGreaterThanOrEqual(96)
+})

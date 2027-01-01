@@ -68,7 +68,13 @@ import { MapLegend } from './map/MapLegend'
 import { confirmLeave, guardPopState } from './lib/leaveGuard'
 import { linkModeOf } from './lib/linkMode'
 import { viewFlags } from './lib/logicalView'
-import { MOBILE_HEADER_CLEARANCE, resolveMobileOverlay } from './lib/mobileLayout'
+import {
+  MOBILE_HEADER_CLEARANCE,
+  canLocateReliabilityLink,
+  isMobileBgpExternalAvailable,
+  resolveMobileOverlay,
+  shouldPauseLinkReliability,
+} from './lib/mobileLayout'
 import { currentNavUrl, parseNavRoute, resolveHistorySyncAction, serializeNavRoute } from './lib/urlSync'
 import { computeDeviceSearchLayout, resolveSearchRightClearance, SOURCE_SWITCH_WIDTH } from './lib/topBarLayout'
 import { theme } from './theme'
@@ -205,10 +211,6 @@ export function App() {
     setMobileMapDock('none')
     setMobileHelpOpen(false)
   }, [level])
-
-  useEffect(() => {
-    if (!bgpVisible && mobileMapDock === 'bgp-external') setMobileMapDock('none')
-  }, [bgpVisible, mobileMapDock])
 
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth)
@@ -393,7 +395,7 @@ export function App() {
     reliabilityWindow,
     capabilities.telemetryAvailable && (level === 'map' || (statusOpen && statusTab === 'reliability')),
     {
-      paused: inScene || downDashboardOpen || (statusOpen && statusTab !== 'reliability'),
+      paused: shouldPauseLinkReliability({ inScene, downDashboardOpen, statusOpen, statusTab }),
       fastPoll: reliabilityShown || (statusOpen && statusTab === 'reliability'),
     },
   )
@@ -409,6 +411,14 @@ export function App() {
     () => filterVisibleBgpStubs(bgpTelemetry.stubs, hiddenBgpCategories),
     [bgpTelemetry.stubs, hiddenBgpCategories],
   )
+  const mobileBgpExternalAvailable = isMobileBgpExternalAvailable(
+    capabilities.telemetryAvailable,
+    bgpVisible,
+    bgpTelemetry.stubs.length,
+  )
+  useEffect(() => {
+    if (!mobileBgpExternalAvailable && mobileMapDock === 'bgp-external') setMobileMapDock('none')
+  }, [mobileBgpExternalAvailable, mobileMapDock])
   const selectedBgpStub = useMemo(() => {
     if (!selectedBgpStubId || level !== 'map' || !bgpVisible) return null
     return visibleBgpStubs.find((s) => s.id === selectedBgpStubId) ?? null
@@ -1064,7 +1074,7 @@ export function App() {
               layersOpen={mobileMapOverlay === 'layers'}
               onToggleLayers={handleToggleMobileLayers}
               scrubActiveCount={bgpTelemetry.scrubActiveCount}
-              bgpVisible={bgpVisible}
+              bgpVisible={mobileBgpExternalAvailable}
               alarmsCount={mapAlarms.length}
               alarmsOpen={mobileMapOverlay === 'alarms'}
               onToggleAlarms={handleToggleMobileAlarms}
@@ -1257,7 +1267,7 @@ export function App() {
             </MobileBottomSheet>
           )}
 
-          {level === 'map' && mobileMapOverlay === 'bgp-external' && bgpVisible && (
+          {level === 'map' && mobileMapOverlay === 'bgp-external' && mobileBgpExternalAvailable && (
             <MobileBottomSheet
               title="External traffic"
               subtitle="BGP"
@@ -1489,7 +1499,7 @@ export function App() {
             reliabilityLoading={linkReliability.isLoading}
             reliabilityWindow={reliabilityWindow}
             onReliabilityWindowChange={setReliabilityWindow}
-            onLocateLink={handleLocateReliabilityLink}
+            onLocateLink={canLocateReliabilityLink(level) ? handleLocateReliabilityLink : undefined}
           />
         </Suspense>
       )}
