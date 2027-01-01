@@ -23,6 +23,8 @@ export interface OverlapPathPickerProps {
   onPointerEnter: () => void
   onPointerLeave: () => void
   onClose: () => void
+  /** Mobile viewport (< 768 px): clamp width and position inside narrow phone screens. */
+  mobile?: boolean
 }
 
 /** Rows from which the filter box appears. */
@@ -79,6 +81,7 @@ export function OverlapPathPicker({
   onPointerEnter,
   onPointerLeave,
   onClose,
+  mobile = false,
 }: OverlapPathPickerProps) {
   const map = useMap()
   const ref = useRef<HTMLDivElement>(null)
@@ -115,10 +118,13 @@ export function OverlapPathPicker({
   const shown = hasFilter ? filterOverlapRows(rows, query) : rows
   // sized by all rows, so the popover does not jump while the filter narrows them
   const h = Math.min(PICKER_MAX_H, 44 + (hasFilter ? FILTER_H : 0) + FOOTER_H + rows.length * ROW_H)
-  const { left, top } = computePickerPosition(map.latLngToContainerPoint(anchor), map.getSize?.() ?? { x: 1200, y: 800 }, {
-    w: PICKER_W,
+  const containerSize = map.getSize?.() ?? { x: 1200, y: 800 }
+  const margin = mobile ? 12 : 8
+  const pickerW = Math.min(PICKER_W, Math.max(200, containerSize.x - margin * 2))
+  const { left, top } = computePickerPosition(map.latLngToContainerPoint(anchor), containerSize, {
+    w: pickerW,
     h,
-  })
+  }, margin)
 
   return (
     <>
@@ -142,7 +148,9 @@ export function OverlapPathPicker({
           position: 'absolute',
           left,
           top,
-          width: PICKER_W,
+          width: pickerW,
+          maxWidth: 'calc(100vw - 24px)',
+          boxSizing: 'border-box',
           maxHeight: PICKER_MAX_H,
           zIndex: 1000,
           display: 'flex',
@@ -182,6 +190,7 @@ export function OverlapPathPicker({
         {hasFilter && (
           <input
             ref={filterRef}
+            className="net3d-mobile-input"
             aria-label="Filter links"
             placeholder="filter: site, circuit, carrier…"
             value={query}

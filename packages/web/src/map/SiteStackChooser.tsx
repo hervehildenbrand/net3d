@@ -20,15 +20,29 @@ export function SiteStackChooser({
   names,
   onChoose,
   onHover,
+  mobile = false,
 }: {
   names: readonly string[]
   onChoose: (name: string) => void
   onHover?: (name: string) => void
+  mobile?: boolean
 }) {
+  const btnStyle = mobile
+    ? { ...BUTTON_STYLE, padding: '8px 10px', minHeight: 38, fontSize: 13 }
+    : BUTTON_STYLE
   return (
-    <div style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11, color: theme.text.secondary, minWidth: 120 }}>
+    <div
+      style={{
+        fontFamily: 'ui-monospace, monospace',
+        fontSize: mobile ? 13 : 11,
+        color: theme.text.secondary,
+        minWidth: 120,
+        maxWidth: 'calc(100vw - 48px)',
+        boxSizing: 'border-box',
+      }}
+    >
       {names.map((name) => (
-        <button key={name} type="button" style={BUTTON_STYLE} onClick={() => onChoose(name)} onMouseEnter={() => onHover?.(name)}>
+        <button key={name} type="button" style={btnStyle} onClick={() => onChoose(name)} onMouseEnter={() => onHover?.(name)}>
           {`Open ${name}`}
         </button>
       ))}

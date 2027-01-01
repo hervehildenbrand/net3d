@@ -133,12 +133,14 @@ export function HelpPanel({
   top,
   onClose,
   content = HELP_CONTENT,
+  mobile = false,
 }: {
   level: ViewLevel
   ctx: HelpContext
   top: number
   onClose: () => void
   content?: HelpContent
+  mobile?: boolean
 }) {
   const [pick, setPick] = useState<HelpPick | null>(null)
   const tab = activeHelpTab(level, pick)
@@ -151,13 +153,31 @@ export function HelpPanel({
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
   return (
-    <div role="region" aria-label="Help" style={{ ...card, top, maxHeight: `calc(100vh - ${top + 88}px)` }}>
-      <div style={head}>
-        <strong>Help</strong>
-        <button style={closeBtn} onClick={onClose} aria-label="Close help">
-          ×
-        </button>
-      </div>
+    <div
+      role="region"
+      aria-label="Help"
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '12px 14px',
+              fontFamily: 'system-ui, sans-serif',
+              fontSize: 13,
+              lineHeight: 1.5,
+              color: '#1e293b',
+            }
+          : { ...card, top, maxHeight: `calc(100vh - ${top + 88}px)` }
+      }
+    >
+      {!mobile && (
+        <div style={head}>
+          <strong>Help</strong>
+          <button style={closeBtn} onClick={onClose} aria-label="Close help">
+            ×
+          </button>
+        </div>
+      )}
       <div style={tabRow}>
         {TABS.map((t) => (
           <button

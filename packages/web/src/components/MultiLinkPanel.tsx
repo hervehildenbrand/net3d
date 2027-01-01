@@ -3,7 +3,7 @@ import { formatBps, type CircuitLive } from '@net3d/shared'
 import type { ArcLine } from '../map/arcLines'
 import { lineHealth, severityBadge, summarizeLinks } from '../lib/linkHealth'
 import { dirLive, formatPct } from '../lib/liveTelemetry'
-import { detailPanelStyleAt, Row, Section } from './detailChrome'
+import { detailPanelStyleFor, Row, Section } from './detailChrome'
 
 export interface MultiLinkPanelProps {
   /** Two or more selected links, in pick order. */
@@ -15,6 +15,8 @@ export interface MultiLinkPanelProps {
   onClear: () => void
   /** Optional top inset (px) to clear top-right map chrome. */
   topOffset?: number
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 const badgeStyle = (bg: string, color: string, border: string): CSSProperties => ({
@@ -117,20 +119,22 @@ function LinkCard({
 }
 
 /** Right-side comparison drawer for two or more links selected on the world map. Fetches nothing. */
-function MultiLinkPanelInner({ lines, live, onInspect, onRemove, onClear, topOffset = 0 }: MultiLinkPanelProps) {
+function MultiLinkPanelInner({ lines, live, onInspect, onRemove, onClear, topOffset = 0, mobile = false }: MultiLinkPanelProps) {
   const summary = summarizeLinks(lines, live)
   return (
-    <aside aria-label="Selected links" style={detailPanelStyleAt(topOffset)}>
+    <aside aria-label="Selected links" style={detailPanelStyleFor({ topOffset, mobile })}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 }}>
         <span style={badgeStyle('#eff6ff', '#1d4ed8', '#3b82f6')}>{`${lines.length} LINKS SELECTED`}</span>
-        <button
-          type="button"
-          onClick={onClear}
-          aria-label="Clear selection"
-          style={{ ...buttonStyle, background: '#f1f5f9', borderRadius: 6, padding: '4px 8px', fontSize: 12, fontWeight: 400 }}
-        >
-          ×
-        </button>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onClear}
+            aria-label="Clear selection"
+            style={{ ...buttonStyle, background: '#f1f5f9', borderRadius: 6, padding: '4px 8px', fontSize: 12, fontWeight: 400 }}
+          >
+            ×
+          </button>
+        )}
       </div>
       <Section title="Summary">
         <Row k="Links" v={summary.count} />

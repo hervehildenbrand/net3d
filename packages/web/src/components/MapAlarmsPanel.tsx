@@ -54,6 +54,8 @@ export interface MapAlarmsPanelProps {
   initialFilter?: AlarmFilter
   initialShowAdminDown?: boolean
   nowMs?: number
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 const PART_LABELS: Record<string, string> = {
@@ -199,6 +201,7 @@ function MapAlarmsPanelInner({
   initialFilter = 'crit',
   initialShowAdminDown = false,
   nowMs,
+  mobile = false,
 }: MapAlarmsPanelProps) {
   const [filter, setFilter] = useState<AlarmFilter>(initialFilter)
   const [downCategory, setDownCategory] = useState<WanOutageCategory | 'all'>('all')
@@ -266,39 +269,67 @@ function MapAlarmsPanelInner({
 
   // Zero active alarms: render an honest compact pill (never expand an empty box)
   if (alarms.length === 0) {
-    const pillStyle: React.CSSProperties = {
-      ...DOCK_ANCHOR,
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: 6,
-      padding: '5px 10px',
-      borderRadius: 999,
-      background:
-        banner.mode === 'unreachable'
-          ? '#fef2f2'
-          : banner.mode === 'partial'
-            ? '#fffbeb'
-            : theme.hud.background,
-      border: `1px solid ${
-        banner.mode === 'unreachable'
-          ? '#fca5a5'
-          : banner.mode === 'partial'
-            ? '#fcd34d'
-            : banner.mode === 'ok'
-              ? '#bbf7d0'
-              : theme.hud.border
-      }`,
-      color:
-        banner.mode === 'unreachable'
-          ? '#b91c1c'
-          : banner.mode === 'partial'
-            ? '#92400e'
-            : banner.mode === 'ok'
-              ? '#15803d'
-              : '#64748b',
-      boxShadow: theme.hud.shadow,
-      fontWeight: 600,
-    }
+    const pillStyle: React.CSSProperties = mobile
+      ? {
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 8,
+          width: '100%',
+          boxSizing: 'border-box',
+          padding: '12px 14px',
+          fontFamily: 'ui-monospace, monospace',
+          fontSize: 12,
+          background:
+            banner.mode === 'unreachable'
+              ? '#fef2f2'
+              : banner.mode === 'partial'
+                ? '#fffbeb'
+                : '#ffffff',
+          color:
+            banner.mode === 'unreachable'
+              ? '#b91c1c'
+              : banner.mode === 'partial'
+                ? '#92400e'
+                : banner.mode === 'ok'
+                  ? '#15803d'
+                  : '#64748b',
+          border: 'none',
+          fontWeight: 600,
+        }
+      : {
+          ...DOCK_ANCHOR,
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 6,
+          padding: '5px 10px',
+          borderRadius: 999,
+          background:
+            banner.mode === 'unreachable'
+              ? '#fef2f2'
+              : banner.mode === 'partial'
+                ? '#fffbeb'
+                : theme.hud.background,
+          border: `1px solid ${
+            banner.mode === 'unreachable'
+              ? '#fca5a5'
+              : banner.mode === 'partial'
+                ? '#fcd34d'
+                : banner.mode === 'ok'
+                  ? '#bbf7d0'
+                  : theme.hud.border
+          }`,
+          color:
+            banner.mode === 'unreachable'
+              ? '#b91c1c'
+              : banner.mode === 'partial'
+                ? '#92400e'
+                : banner.mode === 'ok'
+                  ? '#15803d'
+                  : '#64748b',
+          boxShadow: theme.hud.shadow,
+          fontWeight: 600,
+        }
 
     const adminDownCount = wanOutages?.adminDown.length ?? 0
     const historyCount = wanOutages?.history.length ?? 0
@@ -347,8 +378,8 @@ function MapAlarmsPanelInner({
     )
   }
 
-  // Collapsed pill when alarms are present
-  if (!open) {
+  // Collapsed pill when alarms are present (desktop only)
+  if (!mobile && !open) {
     const parts: string[] = []
     if (counts.down > 0) parts.push(`${counts.down} DOWN`)
     if (nonDownCrit > 0) parts.push(`${nonDownCrit} CRIT`)
@@ -423,20 +454,32 @@ function MapAlarmsPanelInner({
   return (
     <aside
       aria-label="Map alarms"
-      style={{
-        ...DOCK_ANCHOR,
-        width: 320,
-        maxWidth: 'calc(100vw - 32px)',
-        maxHeight: 'max(140px, calc(100vh - 440px))',
-        display: 'flex',
-        flexDirection: 'column',
-        background: theme.hud.background,
-        border: `1px solid ${counts.down > 0 ? '#f87171' : nonDownCrit > 0 ? '#fdba74' : theme.hud.border}`,
-        borderRadius: 8,
-        boxShadow: theme.hud.shadow,
-        color: theme.text.primary,
-        overflow: 'hidden',
-      }}
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              display: 'flex',
+              flexDirection: 'column',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11.5,
+              color: theme.text.primary,
+            }
+          : {
+              ...DOCK_ANCHOR,
+              width: 320,
+              maxWidth: 'calc(100vw - 32px)',
+              maxHeight: 'max(140px, calc(100vh - 440px))',
+              display: 'flex',
+              flexDirection: 'column',
+              background: theme.hud.background,
+              border: `1px solid ${counts.down > 0 ? '#f87171' : nonDownCrit > 0 ? '#fdba74' : theme.hud.border}`,
+              borderRadius: 8,
+              boxShadow: theme.hud.shadow,
+              color: theme.text.primary,
+              overflow: 'hidden',
+            }
+      }
     >
       {/* Header */}
       <div
@@ -499,25 +542,27 @@ function MapAlarmsPanelInner({
             </span>
           )}
         </div>
-        <button
-          type="button"
-          onClick={onToggleOpen}
-          aria-label="Collapse map alarms"
-          aria-expanded={true}
-          style={{
-            background: '#ffffff',
-            border: '1px solid #cbd5e1',
-            borderRadius: 4,
-            padding: '1px 6px',
-            cursor: 'pointer',
-            color: '#475569',
-            fontFamily: 'inherit',
-            fontSize: 10.5,
-            lineHeight: 1.3,
-          }}
-        >
-          ▴
-        </button>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onToggleOpen}
+            aria-label="Collapse map alarms"
+            aria-expanded={true}
+            style={{
+              background: '#ffffff',
+              border: '1px solid #cbd5e1',
+              borderRadius: 4,
+              padding: '1px 6px',
+              cursor: 'pointer',
+              color: '#475569',
+              fontFamily: 'inherit',
+              fontSize: 10.5,
+              lineHeight: 1.3,
+            }}
+          >
+            ▴
+          </button>
+        )}
       </div>
 
       {/* Inline partial/degraded telemetry notice */}

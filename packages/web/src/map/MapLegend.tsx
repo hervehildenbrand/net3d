@@ -67,6 +67,7 @@ export function MapLegend({
   hasAlerts,
   reliabilityShown = false,
   reliabilityWindow = '7d',
+  mobile = false,
 }: {
   live: boolean
   /** Whether adjacency layers are available, in either map mode. */
@@ -82,6 +83,8 @@ export function MapLegend({
   reliabilityShown?: boolean
   /** Active reliability rolling window ('24h' | '7d' | '30d'). */
   reliabilityWindow?: ReliabilityWindow
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }) {
   const alertsActive = hasAlerts ?? live
   const kinds = useMemo(() => {
@@ -105,8 +108,22 @@ export function MapLegend({
     overflowWrap: 'anywhere',
   }
   return (
-    <div className={showSources ? 'physical-map-key' : undefined}
-      style={{ ...box, left, ...(showSources && physicalBox) }}>
+    <div
+      className={showSources && !mobile ? 'physical-map-key' : undefined}
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '12px 14px',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 12,
+              color: theme.text.primary,
+              overflowWrap: 'anywhere',
+            }
+          : { ...box, left, ...(showSources && physicalBox) }
+      }
+    >
       {showSources && (
         <div style={{ borderBottom: `1px solid ${theme.hud.border}`, paddingBottom: 5, marginBottom: 5 }}>
           <style>{`

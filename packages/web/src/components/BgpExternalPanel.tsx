@@ -52,6 +52,8 @@ export interface BgpExternalPanelProps {
   initialGroupBy?: BgpExternalGroupBy
   /** Optional history override for deterministic SSR tests (skips hook fetch). */
   historyOverride?: BgpExternalHistoryQueryState
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 /** Mounted only when Prometheus history is actively needed, so no-Prometheus/SSR paths never call useQuery. */
@@ -115,6 +117,7 @@ function BgpExternalPanelInner({
   initialChartMode = 'upstream',
   initialGroupBy = 'pop',
   historyOverride,
+  mobile = false,
 }: BgpExternalPanelProps) {
   const [range, setRange] = useState<BgpExternalRange>(
     () => initialRange ?? (historyAvailable ? '1h' : 'live'),
@@ -148,7 +151,7 @@ function BgpExternalPanelInner({
 
   const hasActiveScrub = summary.scrub.activeCount > 0
 
-  if (!open) {
+  if (!mobile && !open) {
     return (
       <button
         type="button"
@@ -241,25 +244,38 @@ function BgpExternalPanelInner({
     return (
       <section
         aria-label="External Traffic"
-        style={{
-          pointerEvents: 'auto',
-          width: 360,
-          maxWidth: 'calc(100vw - 32px)',
-          flex: '0 1 auto',
-          maxHeight: '100%',
-          minHeight: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          background: theme.hud.background,
-          border: `1px solid ${theme.hud.border}`,
-          borderRadius: 10,
-          boxShadow: theme.hud.shadow,
-          backdropFilter: 'blur(8px)',
-          fontFamily: 'ui-monospace, monospace',
-          fontSize: 11,
-          color: theme.text.primary,
-          overflow: 'hidden',
-        }}
+        style={
+          mobile
+            ? {
+                pointerEvents: 'auto',
+                width: '100%',
+                boxSizing: 'border-box',
+                display: 'flex',
+                flexDirection: 'column',
+                fontFamily: 'ui-monospace, monospace',
+                fontSize: 11,
+                color: theme.text.primary,
+              }
+            : {
+                pointerEvents: 'auto',
+                width: 360,
+                maxWidth: 'calc(100vw - 32px)',
+                flex: '0 1 auto',
+                maxHeight: '100%',
+                minHeight: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                background: theme.hud.background,
+                border: `1px solid ${theme.hud.border}`,
+                borderRadius: 10,
+                boxShadow: theme.hud.shadow,
+                backdropFilter: 'blur(8px)',
+                fontFamily: 'ui-monospace, monospace',
+                fontSize: 11,
+                color: theme.text.primary,
+                overflow: 'hidden',
+              }
+        }
       >
         {/* Fixed header */}
         <div
@@ -297,25 +313,27 @@ function BgpExternalPanelInner({
               </span>
             )}
           </div>
-          <button
-            type="button"
-            onClick={onToggleOpen}
-            aria-expanded={true}
-            aria-label="Collapse external traffic panel"
-            title="Collapse External Traffic panel"
-            style={{
-              border: '1px solid #cbd5e1',
-              background: '#ffffff',
-              color: '#475569',
-              borderRadius: 5,
-              padding: '1px 6px',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              fontSize: 10,
-            }}
-          >
-            ▴
-          </button>
+          {!mobile && (
+            <button
+              type="button"
+              onClick={onToggleOpen}
+              aria-expanded={true}
+              aria-label="Collapse external traffic panel"
+              title="Collapse External Traffic panel"
+              style={{
+                border: '1px solid #cbd5e1',
+                background: '#ffffff',
+                color: '#475569',
+                borderRadius: 5,
+                padding: '1px 6px',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                fontSize: 10,
+              }}
+            >
+              ▴
+            </button>
+          )}
         </div>
 
         {/* Active DDoS Scrubbing alert banner (isolated from global total) */}

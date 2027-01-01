@@ -1309,4 +1309,40 @@ describe('useFleetAlarms helpers', () => {
     expect(html).toContain('45/55 °C')
     expect(html).toContain('shutdown 65°C')
   })
+
+  test('test_MapAlarmsPanel_mobileMode_rendersInlineInsideBottomSheet', () => {
+    const html = renderToStaticMarkup(
+      createElement(MapAlarmsPanel, {
+        alarms: [DOWN_LINK_ALARM],
+        feedStatus: ALL_OK,
+        open: true,
+        onToggleOpen: vi.fn(),
+        focusedAlarmId: null,
+        onZoomAlarm: vi.fn(),
+        onInspectAlarm: vi.fn(),
+        initialFilter: 'all',
+        mobile: true,
+      }),
+    )
+    expect(html).toContain('width:100%')
+    expect(html).not.toContain('top:98px')
+    expect(html).not.toContain('position:absolute')
+    expect(html).not.toContain('aria-label="Collapse map alarms"')
+    expect(html).toContain('ams-core-1 ↔ fra-core-1')
+
+    const emptyHtml = renderToStaticMarkup(
+      createElement(MapAlarmsPanel, {
+        alarms: [],
+        feedStatus: ALL_OK,
+        open: true,
+        onToggleOpen: vi.fn(),
+        focusedAlarmId: null,
+        onZoomAlarm: vi.fn(),
+        onInspectAlarm: vi.fn(),
+        mobile: true,
+      }),
+    )
+    expect(emptyHtml).not.toContain('top:98px')
+    expect(emptyHtml).toContain('All clear')
+  })
 })

@@ -132,7 +132,7 @@ vi.mock('../store/useAppStore', () => ({
 }))
 vi.mock('../hooks/useSitePrefetch', () => ({ useSitePrefetch: () => prefetchSiteMock }))
 
-import { areMapLayerPropsEqual, MapLayer } from './MapLayer'
+import { areMapLayerPropsEqual, mapHitSizes, MapLayer } from './MapLayer'
 
 function flushEffects() {
   for (const p of effectControl.pending) {
@@ -1053,4 +1053,9 @@ test('test_MapLayer_physicalWithGraph_reusesPreparedRoutesAndOnlyExplainsShownPa
   expect(Polyline.mock.calls.filter(([p]) => p.interactive === false).map(([p]) => p.positions)).toEqual([
     [[0, 1], [1, 2]], [[1, 2], [1, 3]], [[1, 3], [0, 4]],
   ])
+})
+
+test('test_mapHitSizes_mobileVsDesktop_enlargesTouchTargets', () => {
+  expect(mapHitSizes(true)).toEqual({ markerHitRadius: 22, lineHitWeight: 26 })
+  expect(mapHitSizes(false)).toEqual({ markerHitRadius: 16, lineHitWeight: 14 })
 })

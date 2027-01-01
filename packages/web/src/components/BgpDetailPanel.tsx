@@ -14,7 +14,7 @@ import {
 import { useInterfaceHistory } from '../hooks/useTrafficHistory'
 import { bgpLiveSummary } from '../map/bgpStubs'
 import { utilColor } from '../lib/liveTelemetry'
-import { detailPanelStyleAt, Row, Section } from './detailChrome'
+import { detailPanelStyleFor, Row, Section } from './detailChrome'
 import { PortHealthDetails } from './PortHealthDetails'
 import { TrafficHistoryChart } from './TrafficHistoryChart'
 
@@ -34,6 +34,8 @@ interface BgpDetailPanelProps {
   nowMs?: number
   /** Optional top inset (px) to clear top-right map chrome. */
   topOffset?: number
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 function categoryBadgeStyle(stub: BgpExternalStub): { label: string; bg: string; color: string; border: string } {
@@ -374,6 +376,7 @@ function BgpDetailPanelInner({
   onRefreshNapalm,
   nowMs,
   topOffset = 0,
+  mobile = false,
 }: BgpDetailPanelProps) {
   const [filter, setFilter] = useState('')
   const [downOnly, setDownOnly] = useState(false)
@@ -416,8 +419,8 @@ function BgpDetailPanelInner({
   }, [activeSessions, filter, downOnly])
 
   return (
-    <aside aria-label="BGP external details" style={detailPanelStyleAt(topOffset)}>
-      {backLabel && (
+    <aside aria-label="BGP external details" style={detailPanelStyleFor({ topOffset, mobile })}>
+      {!mobile && backLabel && (
         <div
           style={{
             display: 'flex',
@@ -483,23 +486,25 @@ function BgpDetailPanelInner({
           </div>
           <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{stub.label}</div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close BGP details"
-          style={{
-            background: '#f1f5f9',
-            border: '1px solid #cbd5e1',
-            borderRadius: 6,
-            padding: '4px 8px',
-            cursor: 'pointer',
-            color: '#334155',
-            fontFamily: 'inherit',
-            fontSize: 12,
-          }}
-        >
-          ✕
-        </button>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close BGP details"
+            style={{
+              background: '#f1f5f9',
+              border: '1px solid #cbd5e1',
+              borderRadius: 6,
+              padding: '4px 8px',
+              cursor: 'pointer',
+              color: '#334155',
+              fontFamily: 'inherit',
+              fontSize: 12,
+            }}
+          >
+            ✕
+          </button>
+        )}
       </div>
 
       {/* Active DDoS Scrubbing Banner */}

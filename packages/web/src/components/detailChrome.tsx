@@ -29,6 +29,21 @@ export function detailPanelStyleAt(topOffset = 0): CSSProperties {
   return { ...detailPanelStyle, top: topOffset, borderTop: '1px solid #cbd5e1' }
 }
 
+/** Flow-embedded body style for MobileBottomSheet when `mobile` is true, else desktop right drawer. */
+export function detailPanelStyleFor(opts: { topOffset?: number; mobile?: boolean } = {}): CSSProperties {
+  if (opts.mobile) {
+    return {
+      width: '100%',
+      padding: '12px 14px',
+      boxSizing: 'border-box',
+      color: '#334155',
+      fontFamily: 'ui-monospace, monospace',
+      fontSize: 12,
+    }
+  }
+  return detailPanelStyleAt(opts.topOffset ?? 0)
+}
+
 export function Section({ title, right, children }: { title: string; right?: ReactNode; children: ReactNode }) {
   return (
     <div style={{ marginBottom: 16 }}>

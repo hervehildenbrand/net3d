@@ -22,7 +22,7 @@ import { lineHealth, severityBadge } from '../lib/linkHealth'
 import { dirLive, formatPct, utilColor } from '../lib/liveTelemetry'
 import { matchArcLineReliability, type ArcLineReliabilityMatch } from '../lib/reliabilityView'
 import { buildOverlapRowSummary } from '../map/physicalOverlap'
-import { detailPanelStyleAt, Row, Section } from './detailChrome'
+import { detailPanelStyleFor, Row, Section } from './detailChrome'
 import { LinkReliabilitySection } from './LinkReliabilitySection'
 import { PortHealthDetails } from './PortHealthDetails'
 import { TrafficHistoryChart } from './TrafficHistoryChart'
@@ -47,6 +47,8 @@ export interface LinkDetailPanelProps {
   onSelectSibling?: (key: string) => void
   /** Optional top inset (px) to clear top-right map chrome. */
   topOffset?: number
+  /** Embedded inside MobileBottomSheet below 768 px (sheet owns chrome/close/back). */
+  mobile?: boolean
 }
 
 const SWITCH_BTN = {
@@ -556,6 +558,7 @@ function LinkDetailPanelInner({
   overlapSiblings,
   onSelectSibling,
   topOffset = 0,
+  mobile = false,
 }: LinkDetailPanelProps) {
   const effectiveReliabilityWindow = reliabilityWindow ?? '7d'
 
@@ -575,8 +578,8 @@ function LinkDetailPanelInner({
     line.rows.length > 0 || Boolean(line.metric) || Boolean(isisTs) || Boolean(line.srLabel) || Boolean(line.lldpUnconfirmed)
 
   return (
-    <aside aria-label="Internal link details" style={detailPanelStyleAt(topOffset)}>
-      {(backLabel || (jumpPeerSite && onJumpToSite)) && (
+    <aside aria-label="Internal link details" style={detailPanelStyleFor({ topOffset, mobile })}>
+      {((!mobile && backLabel) || (jumpPeerSite && onJumpToSite)) && (
         <div
           style={{
             display: 'flex',
@@ -588,7 +591,7 @@ function LinkDetailPanelInner({
             borderBottom: '1px solid #e2e8f0',
           }}
         >
-          {backLabel ? (
+          {!mobile && backLabel ? (
             <button
               type="button"
               onClick={onClose}
@@ -667,23 +670,25 @@ function LinkDetailPanelInner({
             {line.siteA} ↔ {line.siteZ}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close link details"
-          style={{
-            background: '#f1f5f9',
-            border: '1px solid #cbd5e1',
-            borderRadius: 6,
-            padding: '4px 8px',
-            cursor: 'pointer',
-            color: '#334155',
-            fontFamily: 'inherit',
-            fontSize: 12,
-          }}
-        >
-          ✕
-        </button>
+        {!mobile && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close link details"
+            style={{
+              background: '#f1f5f9',
+              border: '1px solid #cbd5e1',
+              borderRadius: 6,
+              padding: '4px 8px',
+              cursor: 'pointer',
+              color: '#334155',
+              fontFamily: 'inherit',
+              fontSize: 12,
+            }}
+          >
+            ✕
+          </button>
+        )}
       </div>
 
       {/* Active alerts callout */}

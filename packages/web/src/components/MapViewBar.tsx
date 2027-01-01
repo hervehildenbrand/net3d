@@ -85,7 +85,7 @@ type MenuProps = Pick<
   MapViewBarProps,
   | 'layers' | 'hidden' | 'onToggleLayer' | 'hasBgp' | 'bgpVisible' | 'onToggleBgp'
   | 'hiddenBgpCategories' | 'onToggleBgpCategories' | 'scrubActiveCount' | 'isError'
-> & { align?: 'left' | 'right' }
+> & { align?: 'left' | 'right'; mobile?: boolean }
 
 const LINK_LABELS: Record<LinkMode, { label: string; title: string }> = {
   traffic: { label: 'Traffic', title: 'Colour links by traffic and show their rates' },
@@ -169,21 +169,32 @@ export function MapLayersMenu({
   layers, hidden, onToggleLayer, hasBgp, bgpVisible, onToggleBgp,
   hiddenBgpCategories, onToggleBgpCategories, scrubActiveCount, isError,
   align = 'left',
+  mobile = false,
 }: MenuProps) {
   const note: CSSProperties = { marginTop: 8, color: theme.text.muted, fontSize: 11 }
   return (
     <div
-      style={{
-        position: 'absolute',
-        top: 'calc(100% + 6px)',
-        ...(align === 'right' ? { right: 0 } : { left: 0 }),
-        width: LAYERS_MENU_WIDTH,
-        boxSizing: 'border-box',
-        padding: 10,
-        fontSize: 13,
-        background: theme.hud.background, border: `1px solid ${theme.hud.border}`,
-        borderRadius: 8, boxShadow: theme.hud.shadow,
-      }}
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '12px 14px',
+              fontSize: 13,
+              fontFamily: 'ui-monospace, monospace',
+            }
+          : {
+              position: 'absolute',
+              top: 'calc(100% + 6px)',
+              ...(align === 'right' ? { right: 0 } : { left: 0 }),
+              width: LAYERS_MENU_WIDTH,
+              boxSizing: 'border-box',
+              padding: 10,
+              fontSize: 13,
+              background: theme.hud.background, border: `1px solid ${theme.hud.border}`,
+              borderRadius: 8, boxShadow: theme.hud.shadow,
+            }
+      }
     >
       <div style={sectionLabel}>Draw links</div>
       {LAYER_ORDER.filter((l) => layers.includes(l)).map((layer) => (
