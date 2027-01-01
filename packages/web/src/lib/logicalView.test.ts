@@ -89,6 +89,7 @@ interface StateInput {
   dcLinksVisible?: boolean
   colorMode?: ColorMode
   physicalMapAllowed?: boolean
+  isMobile?: boolean
 }
 
 function state(s: StateInput) {
@@ -103,6 +104,7 @@ function state(s: StateInput) {
     dcLinksVisible: s.dcLinksVisible ?? false,
     colorMode: (s.colorMode ?? 'none') as ColorMode,
     ...(s.physicalMapAllowed !== undefined ? { physicalMapAllowed: s.physicalMapAllowed } : {}),
+    ...(s.isMobile !== undefined ? { isMobile: s.isMobile } : {}),
   }
 }
 
@@ -487,6 +489,34 @@ describe('viewFlags', () => {
     )
     expect(flags.siteDiagram).toBe(true)
     expect(flags.logicalLayers).toBe(false)
+  })
+
+  test('test_viewFlags_mobileViewport_hidesEditToolbars', () => {
+    const physMobile = viewFlags(
+      state({ level: 'site', viewMode: 'physical', siteDetail: { racks: [rack('r1')] }, isMobile: true }),
+      BOTH_CAPS,
+    )
+    expect(physMobile.editToolbar).toBe(false)
+    expect(physMobile.logicalEditToolbar).toBe(false)
+
+    const logMobile = viewFlags(
+      state({ level: 'site', viewMode: 'logical', siteDetail: { racks: [rack('r1')] }, isMobile: true }),
+      BOTH_CAPS,
+    )
+    expect(logMobile.editToolbar).toBe(false)
+    expect(logMobile.logicalEditToolbar).toBe(false)
+
+    const physDesktop = viewFlags(
+      state({ level: 'site', viewMode: 'physical', siteDetail: { racks: [rack('r1')] }, isMobile: false }),
+      BOTH_CAPS,
+    )
+    expect(physDesktop.editToolbar).toBe(true)
+
+    const logDesktop = viewFlags(
+      state({ level: 'site', viewMode: 'logical', siteDetail: { racks: [rack('r1')] }, isMobile: false }),
+      BOTH_CAPS,
+    )
+    expect(logDesktop.logicalEditToolbar).toBe(true)
   })
 })
 
