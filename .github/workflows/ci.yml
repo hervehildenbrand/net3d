@@ -44,6 +44,9 @@ jobs:
       - name: Showcase cable path tests
         run: python3 showcase/routes/test_demo_kmz.py
 
+      - name: Documentation links
+        run: node --test scripts/check-docs.test.mjs && node scripts/check-docs.mjs
+
       - name: Production build
         run: pnpm build
 
