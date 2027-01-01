@@ -15,7 +15,8 @@ if [ $# -gt 1 ]; then
   exit 2
 fi
 
-repo_root=$(git rev-parse --show-toplevel)
+script_dir=$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo_root=$(git -C "$script_dir" rev-parse --show-toplevel)
 
 if [ -n "${WIKI_URL:-}" ]; then
   wiki_url=$WIKI_URL

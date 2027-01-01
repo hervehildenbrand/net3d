@@ -78,4 +78,24 @@ grep -q 'WIKI_REF:-origin/main' scripts/publish-wiki.sh || {
   exit 1
 }
 
+# 7. Invoking from outside the repo or from another git repo still reads this repo
+head_sha=$(git rev-parse --short HEAD)
+outside_out=$(cd "$tmp" && WIKI_URL="$bare" WIKI_REF=HEAD "$repo_root/scripts/publish-wiki.sh")
+printf '%s\n' "$outside_out" | head -n 1 | grep -qF "source: HEAD @ $head_sha" || {
+  echo "expected script run from outside repo to use $head_sha, got: $outside_out" >&2
+  exit 1
+}
+
+other_repo="$tmp/other-repo"
+mkdir -p "$other_repo/docs/wiki"
+git -C "$other_repo" init --quiet
+printf 'wrong repo\n' > "$other_repo/docs/wiki/Home.md"
+git -C "$other_repo" add docs/wiki/Home.md
+git -C "$other_repo" commit --quiet -m "other repo commit"
+other_out=$(cd "$other_repo" && WIKI_URL="$bare" WIKI_REF=HEAD "$repo_root/scripts/publish-wiki.sh")
+printf '%s\n' "$other_out" | head -n 1 | grep -qF "source: HEAD @ $head_sha" || {
+  echo "expected script run from another repo to use $head_sha, got: $other_out" >&2
+  exit 1
+}
+
 echo "publish-wiki ok"

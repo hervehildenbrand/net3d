@@ -206,3 +206,24 @@ test('checkDocs_duplicateHeading_secondAnchorGetsSuffix', (t) => {
   assert.equal(problems.length, 1)
   assert.match(problems[0], /Home\.md#setup-2/)
 })
+
+test('checkDocs_wikiSiblingLinkNonPlainSyntax_reportsIt', (t) => {
+  const root = makeTree(
+    t,
+    baseFiles({
+      'docs/wiki/Guide.md': [
+        '## Setup',
+        '',
+        'See [titled](Home.md "Start"), [angled](<Home.md>), [padded]( Home.md ),',
+        'and <a href="Home.md">html</a>.',
+        '',
+      ].join('\n'),
+    }),
+  )
+  const problems = checkDocs(root)
+  assert.equal(problems.length, 4)
+  for (const p of problems) {
+    assert.match(p, /Guide\.md/)
+    assert.match(p, /plain \[text\]\(Page\.md\[#anchor\]\)/)
+  }
+})

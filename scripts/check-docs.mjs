@@ -36,6 +36,7 @@ function extractLinks(line) {
     let k = j + 1
     while (k < masked.length && masked[k] === ' ') k++
     let target = ''
+    let plainMarkdown = false
     if (masked[k] === '<') {
       const end = masked.indexOf('>', k + 1)
       if (end === -1) continue
@@ -59,13 +60,14 @@ function extractLinks(line) {
         k++
       }
       target = masked.slice(start, k)
+      plainMarkdown = start === j + 1 && masked[k] === ')'
     }
-    targets.push(target.trim())
+    targets.push({ target: target.trim(), plainMarkdown })
   }
 
   const htmlRe = /<(?:a\b[^>]*?\bhref|img\b[^>]*?\bsrc)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi
   for (const m of masked.matchAll(htmlRe)) {
-    targets.push((m[1] ?? m[2] ?? '').trim())
+    targets.push({ target: (m[1] ?? m[2] ?? '').trim(), plainMarkdown: false })
   }
 
   return targets
@@ -112,8 +114,8 @@ function parseMarkdown(text) {
       anchors.add(n === 0 ? base : `${base}-${n}`)
     }
 
-    for (const target of extractLinks(line)) {
-      links.push({ line: lineNo, target })
+    for (const { target, plainMarkdown } of extractLinks(line)) {
+      links.push({ line: lineNo, target, plainMarkdown })
     }
   }
 
@@ -229,8 +231,8 @@ export function checkDocs(root) {
     problems.push('docs/wiki/_Sidebar.md: missing required wiki page')
   } else {
     const linked = new Set()
-    for (const { target } of wikiPages.get('_Sidebar.md').links) {
-      const m = target.match(SIBLING_LINK_RE)
+    for (const { target, plainMarkdown } of wikiPages.get('_Sidebar.md').links) {
+      const m = plainMarkdown ? target.match(SIBLING_LINK_RE) : null
       if (m) linked.add(m[1])
     }
     for (const name of wikiPages.keys()) {
@@ -243,7 +245,7 @@ export function checkDocs(root) {
   // Rule 2 & Rule 3 on docs/wiki/*.md
   for (const [name, parsed] of wikiPages) {
     const relFile = `docs/wiki/${name}`
-    for (const { line, target } of parsed.links) {
+    for (const { line, target, plainMarkdown } of parsed.links) {
       if (/^https?:\/\//i.test(target)) {
         checkRepoUrl(absRoot, wikiPages, relFile, line, target, problems)
       } else if (/^mailto:/i.test(target)) {
@@ -257,6 +259,12 @@ export function checkDocs(root) {
         const m = target.match(SIBLING_LINK_RE)
         if (!m) {
           problems.push(`${relFile}:${line}: invalid wiki link ${target}`)
+          continue
+        }
+        if (!plainMarkdown) {
+          problems.push(
+            `${relFile}:${line}: sibling wiki link must use plain [text](Page.md[#anchor]) syntax: ${target}`,
+          )
           continue
         }
         const [, sibling, anchor] = m
