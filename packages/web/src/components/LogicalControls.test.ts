@@ -370,3 +370,15 @@ test('test_LogicalLayers_swimlaneToggles_useTheColoursTheViewDraws', () => {
     expect(button, layer).toContain(`background:${theme.swimlane[layer as keyof typeof labels]}`)
   }
 })
+
+test('test_LogicalLayers_mobileMode_rendersFullWidthInsideSheet', () => {
+  const html = renderToStaticMarkup(
+    createElement(LogicalLayers, layersProps({ level: 'site', fabricIndex: sampleFabricIndex, mobile: true })),
+  )
+  const rootTag = html.match(/^<div\b[^>]*>/)?.[0] ?? ''
+  expect(rootTag).toContain('width:100%')
+  expect(rootTag).not.toContain('position:absolute')
+  expect(rootTag).not.toContain('width:210px')
+  expect(html).toContain('Physical')
+  expect(html).toContain('Fabric Highlight')
+})

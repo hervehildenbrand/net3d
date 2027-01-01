@@ -359,4 +359,29 @@ describe('WanDownDashboard', () => {
     expect(html).toMatch(/unavailable|degraded|failed/i)
     expect(html).not.toContain('ALL CLEAR')
   })
+
+  test('test_WanDownDashboard_mobileLayout_wrapsHeaderAndRespectsSafeArea', () => {
+    const html = renderToStaticMarkup(
+      createElement(WanDownDashboard, {
+        data: makeOutages(),
+        isLoading: false,
+        isError: false,
+        onRefresh: vi.fn(),
+        onClose: vi.fn(),
+        onZoomOutage: vi.fn(),
+        onInspectOutage: vi.fn(),
+        nowMs: NOW_MS,
+      }),
+    )
+
+    expect(html).toContain('flex-wrap:wrap')
+    expect(html).toContain('safe-area-inset-top')
+    expect(html).toContain('safe-area-inset-bottom')
+    expect(html).toContain('height:100dvh')
+    expect(html).not.toMatch(/minmax\(\s*\d+px\s*,/i)
+    expect(html).toContain('minmax(min(150px, 100%), 1fr)')
+    expect(html).toContain('net3d-scroll-strip')
+    expect(html).toContain('class="net3d-mobile-input"')
+    expect(html).toContain('min-width:min(220px, 100%)')
+  })
 })

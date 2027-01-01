@@ -37,6 +37,7 @@ export interface SitePowerLegendProps {
   onSelectRack: (rackId: string) => void
   rightOffset?: number
   bottomOffset?: number
+  mobile?: boolean
 }
 
 const feedSwatchStyle = (color: string): React.CSSProperties => ({
@@ -71,6 +72,7 @@ export function SitePowerLegend({
   onSelectRack,
   rightOffset = 16,
   bottomOffset = 16,
+  mobile = false,
 }: SitePowerLegendProps) {
   const [showHistory, setShowHistory] = useState(false)
 
@@ -127,23 +129,34 @@ export function SitePowerLegend({
   return (
     <div
       aria-label="Datacenter power legend"
-      style={{
-        position: 'absolute',
-        bottom: bottomOffset,
-        right: rightOffset,
-        zIndex: 20,
-        width: 260,
-        maxHeight: 'calc(100vh - 96px)',
-        overflowY: 'auto',
-        background: theme.hud.background,
-        border: `1px solid ${theme.hud.border}`,
-        borderRadius: 8,
-        boxShadow: theme.hud.shadow,
-        padding: 10,
-        fontFamily: 'ui-monospace, monospace',
-        fontSize: 11,
-        color: theme.text.primary,
-      }}
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '12px 14px',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11,
+              color: theme.text.primary,
+            }
+          : {
+              position: 'absolute',
+              bottom: bottomOffset,
+              right: rightOffset,
+              zIndex: 20,
+              width: 260,
+              maxHeight: 'calc(100vh - 96px)',
+              overflowY: 'auto',
+              background: theme.hud.background,
+              border: `1px solid ${theme.hud.border}`,
+              borderRadius: 8,
+              boxShadow: theme.hud.shadow,
+              padding: 10,
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11,
+              color: theme.text.primary,
+            }
+      }
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 5 }}>

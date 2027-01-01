@@ -332,4 +332,17 @@ describe('ReliabilityScorecardTab', () => {
     expect(onLocateLink).toHaveBeenCalledTimes(1)
     expect(onLocateLink).toHaveBeenCalledWith(targetLink)
   })
+
+  test('test_ReliabilityScorecardTab_filterInput_usesMobileNoZoomAndClampedMinWidth', () => {
+    const html = renderToStaticMarkup(
+      createElement(ReliabilityScorecardTab, {
+        reliability: makeReliabilityResponse(),
+        isLoading: false,
+        window: '30d',
+      }),
+    )
+    const inputTag = html.match(/<input\b[^>]*aria-label="Filter reliability links"[^>]*>/)?.[0] ?? ''
+    expect(inputTag).toContain('class="net3d-mobile-input"')
+    expect(inputTag).toContain('min-width:min(180px, 100%)')
+  })
 })

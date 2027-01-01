@@ -123,7 +123,7 @@ vi.mock('../hooks/useComputedSiteLayout', () => ({
   useComputedSiteLayout: () => layoutState,
 }))
 
-import { CameraRig } from './CameraRig'
+import { CameraRig, resolveCameraDrawerOffsets } from './CameraRig'
 
 function renderRig() {
   effectControl.cursor = 0
@@ -228,5 +228,33 @@ describe('CameraRig stability guards', () => {
     expect(setLookAtMock).toHaveBeenCalledTimes(2)
     const openCall = setLookAtMock.mock.calls[1] as unknown as number[]
     expect(openCall[3]).toBeLessThan(closedCall[3]!)
+  })
+
+  test('test_resolveCameraDrawerOffsets_mobileViewport_centersCameraIgnoringPanels', () => {
+    expect(
+      resolveCameraDrawerOffsets({
+        isMobile: true,
+        siteDrawerOpen: true,
+        rackDrawerOpen: true,
+        rackSitesMenuOpen: true,
+      }),
+    ).toEqual({
+      siteDrawerOpen: false,
+      rackDrawerOpen: false,
+      rackSitesMenuOpen: false,
+    })
+
+    expect(
+      resolveCameraDrawerOffsets({
+        isMobile: false,
+        siteDrawerOpen: true,
+        rackDrawerOpen: false,
+        rackSitesMenuOpen: true,
+      }),
+    ).toEqual({
+      siteDrawerOpen: true,
+      rackDrawerOpen: false,
+      rackSitesMenuOpen: true,
+    })
   })
 })

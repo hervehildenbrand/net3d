@@ -2408,4 +2408,24 @@ describe('SiteDiagram fabric board planes', () => {
     const editing = render({ editing: true })
     for (const attr of ['data-pod', 'data-spine-rr-pill', 'data-spine-ospf-pill']) expect(editing).not.toContain(attr)
   })
+
+  test('test_SiteDiagram_mobileClassic_setsBlockDisplayToAvoidScrollGap', () => {
+    const prevWindow = globalThis.window
+    Object.defineProperty(globalThis, 'window', {
+      value: { innerWidth: 390 },
+      configurable: true,
+      writable: true,
+    })
+    try {
+      const html = render({ fabricIndex: undefined })
+      const svgTag = html.match(/<svg\b[^>]*data-diagram[^>]*>/)?.[0] ?? ''
+      expect(svgTag).toContain('display:block')
+    } finally {
+      Object.defineProperty(globalThis, 'window', {
+        value: prevWindow,
+        configurable: true,
+        writable: true,
+      })
+    }
+  })
 })

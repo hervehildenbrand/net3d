@@ -44,6 +44,8 @@ export interface ViewFlagsState {
   colorMode: ColorMode
   /** Whether the user is allowed to view the physical global map (defaults to true). */
   physicalMapAllowed?: boolean
+  /** Mobile viewport (< 768 px): desktop layout editors stay hidden. */
+  isMobile?: boolean
 }
 
 export interface ViewFlags {
@@ -202,12 +204,12 @@ export function viewFlags(state: ViewFlagsState, caps: Capabilities): ViewFlags 
   // Hidden in logical mode - fixes v1 defect
   const powerLegend = level === 'site' && !logical && !editModeActive && !!siteDetail?.racks?.length
 
-  // Edit toolbar: shown at site level with loaded site detail, hidden in logical mode
-  const editToolbar = level === 'site' && !logical && !!siteDetail
+  // Edit toolbar: shown at site level with loaded site detail, hidden in logical mode and on mobile
+  const editToolbar = level === 'site' && !logical && !!siteDetail && !state.isMobile
 
   // Logical layout edit toolbar: shown at site level with siteDiagram or while
-  // an edit session is active (so the toolbar survives a site change mid-edit)
-  const logicalEditToolbar = siteDiagram && (!!siteDetail || logicalEditActive)
+  // an edit session is active (so the toolbar survives a site change mid-edit), hidden on mobile
+  const logicalEditToolbar = siteDiagram && (!!siteDetail || logicalEditActive) && !state.isMobile
 
   // ─────────────────────────────────────────────────────────────────────────
   // Polling gates

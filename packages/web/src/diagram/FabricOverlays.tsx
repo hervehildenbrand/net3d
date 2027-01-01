@@ -9,6 +9,7 @@ import type { BorderPod, BorderPodVrf, FabricOverlaySummary, FabricPlane, SpineF
 import type { FabricNodeBadge } from '../lib/fabricHighlight'
 import type { focusOf, Glyph, SiteDiagramLayout } from '../lib/siteDiagramLayout'
 import { LAYERS_PANEL_CLEARANCE } from '../lib/logicalLayoutConstants'
+import { useIsMobile } from '../hooks/useIsMobile'
 import type { Insets } from '../lib/viewBox'
 import { theme } from '../theme'
 
@@ -442,6 +443,7 @@ export interface BorderPodPopoverProps {
  * Positions itself: the diagram layer sits under the Layers panel (zIndex 20), so it must clear it, not overlap it.
  */
 export const BorderPodPopover = memo(function BorderPodPopover({ pod, onSelectVrf, onClose, insets }: BorderPodPopoverProps) {
+  const isMobile = useIsMobile()
   const [query, setQuery] = useState('')
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -465,7 +467,26 @@ export const BorderPodPopover = memo(function BorderPodPopover({ pod, onSelectVr
       data-pod-popover={pod.id}
       role="dialog"
       aria-label={`Border pod ${label} VRFs`}
-      style={{ ...popoverStyle, top: insets.top, right: Math.max(insets.right, LAYERS_PANEL_CLEARANCE) }}
+      style={
+        isMobile
+          ? {
+              ...popoverStyle,
+              top: insets.top,
+              left: 12,
+              right: 12,
+              width: 'auto',
+              maxWidth: 'calc(100vw - 24px)',
+              boxSizing: 'border-box',
+              zIndex: 25,
+            }
+          : {
+              ...popoverStyle,
+              top: insets.top,
+              right: Math.max(insets.right, LAYERS_PANEL_CLEARANCE),
+              maxWidth: 'calc(100vw - 24px)',
+              boxSizing: 'border-box',
+            }
+      }
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <strong style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</strong>
@@ -479,6 +500,7 @@ export const BorderPodPopover = memo(function BorderPodPopover({ pod, onSelectVr
       </div>
       <input
         type="search"
+        className="net3d-mobile-input"
         aria-label="Filter pod VRFs"
         placeholder="Filter VRFs or L3 VNI"
         value={query}

@@ -1312,4 +1312,63 @@ describe('StatusPage helpers & rendering', () => {
     expect(html).not.toContain('ext)')
     expect(html).toMatch(/2 \/ (?:<!-- -->)?<span style="color:#64748b">—<\/span>/)
   })
+
+  test('test_StatusPage_gridTracks_clampMinWidthForNarrowPhones', () => {
+    const status = makeStatus()
+    const liveHtml = renderToStaticMarkup(
+      createElement(StatusPage, {
+        status,
+        isLoading: false,
+        isFetching: false,
+        isError: false,
+        autoRefresh: true,
+        onToggleAutoRefresh: () => {},
+        onRefresh: () => {},
+        onClose: () => {},
+        initialTab: 'live',
+      }),
+    )
+
+    // No multi-card grid uses an unbounded pixel minimum that overflows 320px viewports
+    expect(liveHtml).not.toMatch(/minmax\(\s*\d+px\s*,/i)
+    expect(liveHtml).toContain('minmax(min(320px, 100%), 1fr)')
+    expect(liveHtml).toContain('minmax(min(280px, 100%), 1fr)')
+    expect(liveHtml).toContain('minmax(min(220px, 100%), 1fr)')
+    expect(liveHtml).toContain('minmax(min(180px, 100%), 1fr)')
+    expect(liveHtml).toContain('minmax(min(150px, 100%), 1fr)')
+    expect(liveHtml).toContain('safe-area-inset-top')
+    expect(liveHtml).toContain('safe-area-inset-bottom')
+    expect(liveHtml).toContain('height:100dvh')
+    expect(liveHtml).toContain('net3d-scroll-strip')
+
+    const devicesHtml = renderToStaticMarkup(
+      createElement(StatusPage, {
+        status,
+        isLoading: false,
+        isFetching: false,
+        isError: false,
+        autoRefresh: true,
+        onToggleAutoRefresh: () => {},
+        onRefresh: () => {},
+        onClose: () => {},
+        initialTab: 'devices',
+      }),
+    )
+    expect(devicesHtml).toContain('class="net3d-mobile-input"')
+
+    const registryHtml = renderToStaticMarkup(
+      createElement(StatusPage, {
+        status,
+        isLoading: false,
+        isFetching: false,
+        isError: false,
+        autoRefresh: true,
+        onToggleAutoRefresh: () => {},
+        onRefresh: () => {},
+        onClose: () => {},
+        initialTab: 'registry',
+      }),
+    )
+    expect(registryHtml).toContain('class="net3d-mobile-input"')
+  })
 })

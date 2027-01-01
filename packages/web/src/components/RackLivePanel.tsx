@@ -349,6 +349,8 @@ export interface RackLivePanelProps {
   powerTelemetryAvailable?: boolean
   sitePowerTelemetry?: SitePowerTelemetry
   initialTab?: PanelTab
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 export function RackLivePanel({
@@ -392,6 +394,7 @@ export function RackLivePanel({
   powerTelemetryAvailable = false,
   sitePowerTelemetry,
   initialTab = 'links',
+  mobile = false,
 }: RackLivePanelProps) {
   const storeHoveredDeviceId = useAppStore((s) => s.hoveredDeviceId)
   const storeHoveredCableId = useAppStore((s) => s.hoveredCableId)
@@ -553,8 +556,8 @@ export function RackLivePanel({
   const hasErrors = !hasDown && telemetryAvailable && rackTotal.errorCount > 0
   const hasWarn = !hasDown && !hasErrors && telemetryAvailable && (rackTotal.discardCount > 0 || staleDevicesInRack > 0)
 
-  // Collapsed slim live-rate pill
-  if (!open) {
+  // Collapsed slim live-rate pill (desktop only)
+  if (!mobile && !open) {
     const compactLive =
       telemetryAvailable && rackTotal.hasLive
         ? rackTotal.stale
@@ -640,7 +643,21 @@ export function RackLivePanel({
   }
 
   return (
-    <aside style={drawerStyle}>
+    <aside
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11.5,
+              color: theme.text.primary,
+              display: 'flex',
+              flexDirection: 'column',
+            }
+          : drawerStyle
+      }
+    >
       {/* Header + zero-click live aggregate banner + quick controls */}
       <div style={{ padding: '10px 11px 8px', borderBottom: `1px solid ${theme.hud.border}`, display: 'flex', flexDirection: 'column', gap: 7 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -657,23 +674,25 @@ export function RackLivePanel({
                   : ''}
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onToggleOpen}
-            title="Collapse panel for full-screen 3D"
-            style={{
-              border: `1px solid ${theme.hud.border}`,
-              background: '#f8fafc',
-              color: theme.text.secondary,
-              borderRadius: 4,
-              padding: '2px 7px',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              fontSize: 11,
-            }}
-          >
-            ▸
-          </button>
+          {!mobile && (
+            <button
+              type="button"
+              onClick={onToggleOpen}
+              title="Collapse panel for full-screen 3D"
+              style={{
+                border: `1px solid ${theme.hud.border}`,
+                background: '#f8fafc',
+                color: theme.text.secondary,
+                borderRadius: 4,
+                padding: '2px 7px',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                fontSize: 11,
+              }}
+            >
+              ▸
+            </button>
+          )}
         </div>
 
         {/* Zero-click live bandwidth banner (strictly hidden when telemetryAvailable is false) */}

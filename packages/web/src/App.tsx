@@ -56,11 +56,25 @@ import { HelpControl } from './components/HelpControl'
 import { helpContext } from './help/helpModel'
 import { useEditStore } from './store/useEditStore'
 import { useLogicalEditStore } from './store/useLogicalEditStore'
-import { MapViewBar, resolveMapViewBarRightOffset } from './components/MapViewBar'
+import { useIsMobile } from './hooks/useIsMobile'
+import { MapLayersMenu, MapViewBar, resolveMapViewBarRightOffset } from './components/MapViewBar'
 import { MAP_RIGHT_DRAWER_TOP } from './components/detailChrome'
+import { MobileBottomSheet } from './components/MobileBottomSheet'
+import { MobileControlStrip } from './components/MobileControlStrip'
+import { MobileSearchModal } from './components/MobileSearchModal'
+import { MobileTopBar } from './components/MobileTopBar'
+import { HelpPanel } from './components/HelpPanel'
+import { MapLegend } from './map/MapLegend'
 import { confirmLeave, guardPopState } from './lib/leaveGuard'
 import { linkModeOf } from './lib/linkMode'
 import { viewFlags } from './lib/logicalView'
+import {
+  MOBILE_HEADER_CLEARANCE,
+  canLocateReliabilityLink,
+  isMobileBgpExternalAvailable,
+  resolveMobileOverlay,
+  shouldPauseLinkReliability,
+} from './lib/mobileLayout'
 import { currentNavUrl, parseNavRoute, resolveHistorySyncAction, serializeNavRoute } from './lib/urlSync'
 import { computeDeviceSearchLayout, resolveSearchRightClearance, SOURCE_SWITCH_WIDTH } from './lib/topBarLayout'
 import { theme } from './theme'
@@ -115,6 +129,7 @@ export function App() {
   const applyNavRoute = useAppStore((s) => s.applyNavRoute)
   const focusDevice = useAppStore((s) => s.focusDevice)
   const sitesMenuOpen = useAppStore((s) => s.sitesMenuOpen)
+  const setSitesMenuOpen = useAppStore((s) => s.setSitesMenuOpen)
   const viewMode = useAppStore((s) => s.viewMode)
   const setViewMode = useAppStore((s) => s.setViewMode)
   const hiddenLogical = useAppStore((s) => s.hiddenLogical)
@@ -167,6 +182,35 @@ export function App() {
   const popstateRef = useRef(false)
   const [viewportWidth, setViewportWidth] = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1440))
   const [userMenuWidth, setUserMenuWidth] = useState(0)
+  const isMobile = useIsMobile()
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const [mobileLayersOpen, setMobileLayersOpen] = useState(false)
+  const [mobileLegendOpen, setMobileLegendOpen] = useState(false)
+  const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
+  const [mobileMapDock, setMobileMapDock] = useState<'none' | 'alarms' | 'bgp-external'>('none')
+  const [mobileTitleRackName, setMobileTitleRackName] = useState<string | null>(null)
+  const prevIsMobileRef = useRef<boolean | null>(null)
+
+  useEffect(() => {
+    if (isMobile && prevIsMobileRef.current !== true) {
+      setSitesMenuOpen(false, false)
+    }
+    if (!isMobile && prevIsMobileRef.current === true) {
+      setMobileSearchOpen(false)
+      setMobileLayersOpen(false)
+      setMobileLegendOpen(false)
+      setMobileHelpOpen(false)
+      setMobileMapDock('none')
+    }
+    prevIsMobileRef.current = isMobile
+  }, [isMobile, setSitesMenuOpen])
+
+  useEffect(() => {
+    setMobileLayersOpen(false)
+    setMobileLegendOpen(false)
+    setMobileMapDock('none')
+    setMobileHelpOpen(false)
+  }, [level])
 
   useEffect(() => {
     const onResize = () => setViewportWidth(window.innerWidth)
@@ -256,7 +300,7 @@ export function App() {
   const [statusIncludeDevices, setStatusIncludeDevices] = useState(false)
   const [downDashboardOpen, setDownDashboardOpen] = useState(false)
   const overlayOpen = statusOpen || downDashboardOpen
-  const statusSummaryQuery = useStatusSummary({ paused: level !== 'map' || overlayOpen })
+  const statusSummaryQuery = useStatusSummary({ paused: (!isMobile && level !== 'map') || overlayOpen })
   const systemStatusQuery = useSystemStatus(statusOpen, statusAutoRefresh, statusIncludeDevices)
   const handleToggleStatusAutoRefresh = useCallback(() => setStatusAutoRefresh((v) => !v), [])
   const handleCloseStatus = useCallback(() => {
@@ -277,14 +321,17 @@ export function App() {
   const handleCloseDownDashboard = useCallback(() => {
     setDownDashboardOpen(false)
   }, [])
+  const prevStatusLevelRef = useRef(level)
   useEffect(() => {
-    if (level !== 'map') {
+    const levelChanged = prevStatusLevelRef.current !== level
+    prevStatusLevelRef.current = level
+    if ((!isMobile && level !== 'map') || levelChanged) {
       setStatusOpen(false)
       setStatusIncludeDevices(false)
       setStatusTab('live')
       setDownDashboardOpen(false)
     }
-  }, [level])
+  }, [level, isMobile])
   const handleSelectSearchDevice = useCallback(
     (e: DeviceIndexEntry) => {
       if (!confirmLeave(layoutCanSave)) return
@@ -320,10 +367,11 @@ export function App() {
           dcLinksVisible: true,
           colorMode: 'role',
           physicalMapAllowed: canViewPhysicalMap,
+          isMobile,
         },
         capabilities,
       ),
-    [viewMode, level, capabilities, canViewPhysicalMap],
+    [viewMode, level, capabilities, canViewPhysicalMap, isMobile],
   )
   const inScene = flags.inScene
 
@@ -347,7 +395,7 @@ export function App() {
     reliabilityWindow,
     capabilities.telemetryAvailable && (level === 'map' || (statusOpen && statusTab === 'reliability')),
     {
-      paused: inScene || downDashboardOpen || (statusOpen && statusTab !== 'reliability'),
+      paused: shouldPauseLinkReliability({ inScene, downDashboardOpen, statusOpen, statusTab }),
       fastPoll: reliabilityShown || (statusOpen && statusTab === 'reliability'),
     },
   )
@@ -363,6 +411,14 @@ export function App() {
     () => filterVisibleBgpStubs(bgpTelemetry.stubs, hiddenBgpCategories),
     [bgpTelemetry.stubs, hiddenBgpCategories],
   )
+  const mobileBgpExternalAvailable = isMobileBgpExternalAvailable(
+    capabilities.telemetryAvailable,
+    bgpVisible,
+    bgpTelemetry.stubs.length,
+  )
+  useEffect(() => {
+    if (!mobileBgpExternalAvailable && mobileMapDock === 'bgp-external') setMobileMapDock('none')
+  }, [mobileBgpExternalAvailable, mobileMapDock])
   const selectedBgpStub = useMemo(() => {
     if (!selectedBgpStubId || level !== 'map' || !bgpVisible) return null
     return visibleBgpStubs.find((s) => s.id === selectedBgpStubId) ?? null
@@ -494,15 +550,22 @@ export function App() {
     (alarm: MapAlarm, opts?: { inspect?: boolean }) => {
       setOverlapStackKeys(null)
       const inspect = Boolean(opts?.inspect)
-      const paddingRight = inspect ? 466 : 352
+      const mobileBottom =
+        typeof window !== 'undefined' ? Math.round(window.innerHeight * 0.52) : 400
+      const paddingLeft = isMobile ? 16 : leftOffset
+      const paddingRight = isMobile ? 16 : inspect ? 466 : 352
+      const paddingTop = isMobile ? MOBILE_HEADER_CLEARANCE + 8 : undefined
+      const paddingBottom = isMobile ? mobileBottom : undefined
       const focusPoint = (pt: [number, number] | null) => {
         if (!pt) return
         setFocusRequest((prev) => ({
           seq: (prev?.seq ?? 0) + 1,
           bounds: [pt, pt],
           maxZoom: 8,
-          paddingLeft: leftOffset,
+          paddingLeft,
           paddingRight,
+          paddingTop,
+          paddingBottom,
         }))
       }
       if (alarm.target.type === 'link') {
@@ -513,11 +576,16 @@ export function App() {
             seq: (prev?.seq ?? 0) + 1,
             bounds,
             maxZoom: 11,
-            paddingLeft: leftOffset,
+            paddingLeft,
             paddingRight,
+            paddingTop,
+            paddingBottom,
           }))
         }
         if (inspect) {
+          setMobileLayersOpen(false)
+          setMobileLegendOpen(false)
+          setMobileHelpOpen(false)
           setDetailOpenedFromAlarms(true)
           selectLinkKey(alarm.target.linkKey)
         } else {
@@ -540,6 +608,9 @@ export function App() {
       revealBgpCategory(alarm.target.category)
       focusPoint(alarm.target.latLng)
       if (inspect) {
+        setMobileLayersOpen(false)
+        setMobileLegendOpen(false)
+        setMobileHelpOpen(false)
         setDetailOpenedFromExternal(false)
         setDetailOpenedFromAlarms(true)
         selectBgpStub(alarm.target.stubId)
@@ -547,7 +618,7 @@ export function App() {
         setFocusedAlarmId(alarm.id)
       }
     },
-    [leftOffset, unhideLogicalLayers, revealBgpCategory, selectLinkKey, selectBgpStub, setFocusedAlarmId, deviceIndex, focusDevice, zoomToSite],
+    [isMobile, leftOffset, unhideLogicalLayers, revealBgpCategory, selectLinkKey, selectBgpStub, setFocusedAlarmId, deviceIndex, focusDevice, zoomToSite],
   )
   const handleInspectAlarm = useCallback(
     (alarm: MapAlarm) => handleZoomAlarm(alarm, { inspect: true }),
@@ -573,19 +644,26 @@ export function App() {
       if (!match) return
       const bounds = computeLinkBounds(match.paths.whole)
       if (bounds) {
+        const mobileBottom =
+          typeof window !== 'undefined' ? Math.round(window.innerHeight * 0.52) : 400
         setFocusRequest((prev) => ({
           seq: (prev?.seq ?? 0) + 1,
           bounds,
           maxZoom: 11,
-          paddingLeft: leftOffset,
-          paddingRight: 466,
+          paddingLeft: isMobile ? 16 : leftOffset,
+          paddingRight: isMobile ? 16 : 466,
+          paddingTop: isMobile ? MOBILE_HEADER_CLEARANCE + 8 : undefined,
+          paddingBottom: isMobile ? mobileBottom : undefined,
         }))
       }
+      setMobileLayersOpen(false)
+      setMobileLegendOpen(false)
+      setMobileHelpOpen(false)
       setDetailOpenedFromAlarms(false)
       setOverlapStackKeys(null)
       selectLinkKey(match.key)
     },
-    [handleCloseStatus, unhideLogicalLayers, mapAllArcLines, leftOffset, selectLinkKey],
+    [handleCloseStatus, unhideLogicalLayers, mapAllArcLines, isMobile, leftOffset, selectLinkKey],
   )
   const handleZoomOutage = useCallback(
     (record: WanOutageRecord) => {
@@ -635,6 +713,11 @@ export function App() {
     (id: string | null) => {
       setDetailOpenedFromAlarms(false)
       setDetailOpenedFromExternal(false)
+      if (id) {
+        setMobileLayersOpen(false)
+        setMobileLegendOpen(false)
+        setMobileHelpOpen(false)
+      }
       selectBgpStub(id)
     },
     [selectBgpStub],
@@ -653,6 +736,9 @@ export function App() {
       if (stub) revealBgpCategory(stub.category)
       setDetailOpenedFromAlarms(false)
       setDetailOpenedFromExternal(true)
+      setMobileLayersOpen(false)
+      setMobileLegendOpen(false)
+      setMobileHelpOpen(false)
       setHoveredExternalStubIds(EMPTY_STUB_IDS)
       selectBgpStub(stubId)
     },
@@ -670,6 +756,11 @@ export function App() {
   const handleSelectMapLink = useCallback(
     (key: string | null, opts?: { additive?: boolean; overlapKeys?: readonly string[] | null }) => {
       setDetailOpenedFromAlarms(false)
+      if (key) {
+        setMobileLayersOpen(false)
+        setMobileLegendOpen(false)
+        setMobileHelpOpen(false)
+      }
       if (key && opts?.additive) {
         setOverlapStackKeys(null)
         setSelectedLinkKeys(toggleKey(resolvedLinkKeys, key))
@@ -741,6 +832,128 @@ export function App() {
     [viewportWidth, leftSearchClearance, rightSearchClearance],
   )
 
+  const mobileMapOverlay = resolveMobileOverlay({
+    sitesOpen: sitesMenuOpen,
+    searchOpen: mobileSearchOpen,
+    detailOpen: level === 'map' && mapDetailDrawerOpen,
+    helpOpen: mobileHelpOpen,
+    legendOpen: level === 'map' && mobileLegendOpen,
+    layersOpen: level === 'map' && mobileLayersOpen,
+    dockOpen: level === 'map' ? mobileMapDock : 'none',
+  })
+
+  const closeMobileTransientSheets = useCallback(() => {
+    setMobileSearchOpen(false)
+    setMobileLayersOpen(false)
+    setMobileLegendOpen(false)
+    setMobileHelpOpen(false)
+    setMobileMapDock('none')
+  }, [])
+
+  const handleToggleMobileSites = useCallback(() => {
+    if (sitesMenuOpen) {
+      setSitesMenuOpen(false, false)
+    } else {
+      closeMobileTransientSheets()
+      setSitesMenuOpen(true, false)
+    }
+  }, [sitesMenuOpen, setSitesMenuOpen, closeMobileTransientSheets])
+
+  const handleOpenMobileSearch = useCallback(() => {
+    setSitesMenuOpen(false, false)
+    closeMobileTransientSheets()
+    setMobileSearchOpen(true)
+  }, [setSitesMenuOpen, closeMobileTransientSheets])
+
+  const handleMobileBack = useCallback(() => {
+    if (level === 'rack' && selectedSiteName) {
+      zoomToSite(selectedSiteName)
+      return
+    }
+    if (!confirmLeave(layoutCanSave)) return
+    zoomToMap()
+  }, [level, selectedSiteName, zoomToSite, layoutCanSave, zoomToMap])
+
+  const handleOpenStatusOverlay = useCallback(() => {
+    setDownDashboardOpen(false)
+    setStatusIncludeDevices(false)
+    setStatusTab('live')
+    setStatusOpen(true)
+  }, [])
+
+  const handleToggleMobileLayers = useCallback(() => {
+    setMobileLayersOpen((v) => {
+      const next = !v
+      if (next) {
+        setSitesMenuOpen(false, false)
+        setMobileSearchOpen(false)
+        setMobileLegendOpen(false)
+        setMobileHelpOpen(false)
+        setMobileMapDock('none')
+      }
+      return next
+    })
+  }, [setSitesMenuOpen])
+
+  const handleToggleMobileLegend = useCallback(() => {
+    setMobileLegendOpen((v) => {
+      const next = !v
+      if (next) {
+        setSitesMenuOpen(false, false)
+        setMobileSearchOpen(false)
+        setMobileLayersOpen(false)
+        setMobileHelpOpen(false)
+        setMobileMapDock('none')
+      }
+      return next
+    })
+  }, [setSitesMenuOpen])
+
+  const handleToggleMobileAlarms = useCallback(() => {
+    setMobileLayersOpen(false)
+    setMobileLegendOpen(false)
+    setMobileHelpOpen(false)
+    setMobileSearchOpen(false)
+    setSitesMenuOpen(false, false)
+    if (mobileMapOverlay === 'alarms') {
+      setMobileMapDock('none')
+    } else {
+      if (mapDetailDrawerOpen) {
+        selectLinkKey(null)
+        selectBgpStub(null)
+      }
+      setMobileMapDock('alarms')
+    }
+  }, [mobileMapOverlay, mapDetailDrawerOpen, selectLinkKey, selectBgpStub, setSitesMenuOpen])
+
+  const handleToggleMobileExternal = useCallback(() => {
+    setMobileLayersOpen(false)
+    setMobileLegendOpen(false)
+    setMobileHelpOpen(false)
+    setMobileSearchOpen(false)
+    setSitesMenuOpen(false, false)
+    if (mobileMapOverlay === 'bgp-external') {
+      setMobileMapDock('none')
+    } else {
+      if (mapDetailDrawerOpen) {
+        selectLinkKey(null)
+        selectBgpStub(null)
+      }
+      setMobileMapDock('bgp-external')
+    }
+  }, [mobileMapOverlay, mapDetailDrawerOpen, selectLinkKey, selectBgpStub, setSitesMenuOpen])
+
+  const handleOpenMobileHelp = useCallback(() => {
+    setSitesMenuOpen(false, false)
+    setMobileSearchOpen(false)
+    setMobileLayersOpen(false)
+    setMobileLegendOpen(false)
+    setMobileMapDock('none')
+    setMobileHelpOpen(true)
+  }, [setSitesMenuOpen])
+
+  const currentLinkMode = linkModeOf({ liveHidden, metricShown, reliabilityShown })
+
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', background: '#fafbfc' }}>
       {/* Leaflet world map — always mounted so its state survives scene visits.
@@ -784,11 +997,12 @@ export function App() {
             focusedLinkKey={focusedLinkKey}
             onSelectLinkKey={handleSelectMapLink}
             onClearFocus={() => setFocusedAlarmId(null)}
-            alarmsPanelOpen={showAlarmsPanel && alarmsPanelOpen && mapAlarms.length > 0}
-            bgpPanelOpen={showBgpExternalPanel && bgpExternalPanelOpen}
+            alarmsPanelOpen={!isMobile && showAlarmsPanel && alarmsPanelOpen && mapAlarms.length > 0}
+            bgpPanelOpen={!isMobile && showBgpExternalPanel && bgpExternalPanelOpen}
             externalHighlightedStubIds={hoveredExternalStubIds}
             focusRequest={focusRequest}
             arcLines={mapArcLines}
+            mobile={isMobile}
           />
         )}
       </div>
@@ -808,59 +1022,466 @@ export function App() {
             leftOffset={leftOffset}
             authHudOffset={authHudOffset}
             statusOpen={statusOpen}
+            isMobile={isMobile}
+            mobileTopOverlayActive={sitesMenuOpen || mobileSearchOpen || mobileHelpOpen}
+            onRackNameChange={setMobileTitleRackName}
           />
         </Suspense>
       )}
 
-      {/* Sites menu (left edge): all sites grouped by region, one click from any level. */}
-      {sites && <SitesMenu sites={sites} canSaveLayout={layoutCanSave} sources={capabilities.sources} />}
-
-      <UserMenu
-        leftOffset={leftOffset}
-        canSaveLayout={layoutCanSave}
-        compact={viewportWidth < 1380}
-        onWidthChange={setUserMenuWidth}
-      />
-
-      <div style={{ ...hudStyle, top: 16 + authHudOffset, left: leftOffset, pointerEvents: 'none' }}>
-        <strong style={{ color: '#1e293b' }}>net3d</strong>
-        <span style={{ marginLeft: 8, color: liveUpdateStatus === 'live' ? '#15803d' : '#64748b' }}>
-          data: {liveUpdateStatus}
-        </span>
-        <HelpControl level={level} ctx={helpCtx} editing={floorEditing || logicalEditing} />
-        <div>
-          {isLoading && 'loading sites…'}
-          {error && (
-            <span style={{ color: '#b91c1c' }}>
-              {/* The store says `netbox` on an Infrahub-only install served at /api: trust the server there. */}
-              ⚠ {connectionErrorMessage(error, backend === 'infrahub' ? 'infrahub' : capabilities.backend)}
-            </span>
-          )}
-          {sites &&
-            level === 'map' &&
-            `${sites.length} sites — ${sites.filter((s) => s.latitude !== null).length} on map — ${circuitGroups?.length ?? 0} DC links`}
-        </div>
-      </div>
-
-      {/* Top right at map level: the source switch (when both sources answer), then the Status pill; opens full-screen StatusPage overlay on click. */}
-      {level === 'map' && (
-        <div
-          style={{ position: 'absolute', top: 16, right: 16, zIndex: 20, display: 'flex', alignItems: 'center', gap: 8 }}
-        >
-          <SourceSwitch compact={sourceSwitchCompact} />
-          <StatusButton
-            summary={statusSummaryQuery.data}
-            isLoading={statusSummaryQuery.isLoading}
-            isError={statusSummaryQuery.isError}
-            onOpen={() => {
-              setDownDashboardOpen(false)
-              setStatusIncludeDevices(false)
-              setStatusTab('live')
-              setStatusOpen(true)
-            }}
-          />
-        </div>
+      {/* Sites menu: slide-over on mobile, fixed left rail on desktop. */}
+      {sites && (
+        <SitesMenu
+          sites={sites}
+          canSaveLayout={layoutCanSave}
+          sources={capabilities.sources}
+          mobile={isMobile}
+        />
       )}
+
+      {isMobile ? (
+        <>
+          <MobileTopBar
+            level={level}
+            siteName={selectedSiteName}
+            rackName={mobileTitleRackName}
+            liveActive={liveUpdateStatus === 'live'}
+            liveLabel={`data: ${liveUpdateStatus}`}
+            statusSummary={statusSummaryQuery.data}
+            statusLoading={statusSummaryQuery.isLoading}
+            statusError={statusSummaryQuery.isError}
+            sitesMenuOpen={sitesMenuOpen}
+            canSaveLayout={layoutCanSave}
+            onToggleSitesMenu={handleToggleMobileSites}
+            onBack={handleMobileBack}
+            onOpenSearch={handleOpenMobileSearch}
+            onOpenStatus={handleOpenStatusOverlay}
+            onOpenHelp={handleOpenMobileHelp}
+          />
+
+          {level === 'map' && (
+            <MobileControlStrip
+              mode="map"
+              showViewSwitch={flags.viewSwitch}
+              viewMode={viewMode}
+              onSetViewMode={setViewMode}
+              telemetryAvailable={capabilities.telemetryAvailable}
+              linkMode={currentLinkMode}
+              onSetLinkMode={setLinkMode}
+              reliabilityWindow={reliabilityWindow}
+              onSetReliabilityWindow={setReliabilityWindow}
+              showLayers={flags.logicalLayers}
+              layersOpen={mobileMapOverlay === 'layers'}
+              onToggleLayers={handleToggleMobileLayers}
+              scrubActiveCount={bgpTelemetry.scrubActiveCount}
+              bgpVisible={mobileBgpExternalAvailable}
+              alarmsCount={mapAlarms.length}
+              alarmsOpen={mobileMapOverlay === 'alarms'}
+              onToggleAlarms={handleToggleMobileAlarms}
+              externalOpen={mobileMapOverlay === 'bgp-external'}
+              onToggleExternal={handleToggleMobileExternal}
+              legendOpen={mobileMapOverlay === 'legend'}
+              onToggleLegend={handleToggleMobileLegend}
+            />
+          )}
+
+          {level === 'map' && (isLoading || error) && (
+            <div
+              style={{
+                position: 'absolute',
+                top: `calc(${MOBILE_HEADER_CLEARANCE + 6}px + env(safe-area-inset-top, 0px))`,
+                left: 12,
+                right: 12,
+                zIndex: 26,
+                padding: '8px 10px',
+                borderRadius: 8,
+                background: 'rgba(255, 255, 255, 0.96)',
+                border: `1px solid ${theme.hud.border}`,
+                fontFamily: 'ui-monospace, monospace',
+                fontSize: 12,
+                color: error ? '#b91c1c' : '#475569',
+                boxShadow: theme.hud.shadow,
+              }}
+            >
+              {isLoading && 'loading sites…'}
+              {error && `⚠ ${connectionErrorMessage(error, backend === 'infrahub' ? 'infrahub' : capabilities.backend)}`}
+            </div>
+          )}
+
+          <MobileSearchModal
+            open={mobileSearchOpen}
+            sites={sites ?? []}
+            sources={capabilities.sources}
+            devices={searchIndex?.devices ?? EMPTY_DEVICES}
+            indexedSites={deviceIndex?.indexedSites ?? 0}
+            totalSites={deviceIndex?.totalSites ?? 0}
+            prewarmEnabled={deviceIndex?.prewarmEnabled ?? false}
+            deviceIndexLoading={deviceIndexLoading}
+            deviceIndexError={deviceIndexError}
+            onSelectSite={(name) => {
+              if (confirmLeave(layoutCanSave)) zoomToSite(name)
+            }}
+            onSelectDevice={handleSelectSearchDevice}
+            onClose={() => setMobileSearchOpen(false)}
+          />
+
+          {mobileMapOverlay === 'help' && (
+            <MobileBottomSheet title="Help" initialSnap="full" onClose={() => setMobileHelpOpen(false)}>
+              <HelpPanel level={level} ctx={helpCtx} top={0} onClose={() => setMobileHelpOpen(false)} mobile />
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'legend' && (
+            <MobileBottomSheet title="Map key" initialSnap="half" onClose={() => setMobileLegendOpen(false)}>
+              <MapLegend
+                live={!!circuitLive?.size && !liveHidden}
+                hasAlerts={!!circuitLive?.size}
+                logical={Boolean(mapDrawGraph)}
+                physical={!flags.logical}
+                lines={mapArcLines}
+                bgp={bgpVisible}
+                reliabilityShown={capabilities.telemetryAvailable && reliabilityShown}
+                reliabilityWindow={reliabilityWindow}
+                mobile
+              />
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'layers' && (
+            <MobileBottomSheet title="Map layers" initialSnap="half" onClose={() => setMobileLayersOpen(false)}>
+              <MapLayersMenu
+                layers={logicalView.data?.layers ?? []}
+                hidden={hiddenLogical}
+                onToggleLayer={toggleHiddenLogical}
+                hasBgp={bgpTelemetry.hasBgp}
+                bgpVisible={bgpVisible}
+                onToggleBgp={toggleBgpVisible}
+                hiddenBgpCategories={hiddenBgpCategories}
+                onToggleBgpCategories={toggleBgpCategories}
+                scrubActiveCount={bgpTelemetry.scrubActiveCount}
+                isError={logicalView.isError}
+                mobile
+              />
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'detail' && selectedBgpStub && (
+            <MobileBottomSheet
+              title={selectedBgpStub.label}
+              subtitle={`${selectedBgpStub.site} · BGP`}
+              initialSnap="half"
+              backLabel={detailOpenedFromAlarms ? 'Alarms' : detailOpenedFromExternal ? 'External' : undefined}
+              onBack={detailOpenedFromAlarms || detailOpenedFromExternal ? handleCloseBgpStub : undefined}
+              onClose={() => {
+                handleCloseBgpStub()
+                setMobileMapDock('none')
+              }}
+            >
+              <Suspense fallback={null}>
+                <LazyBgpDetailPanel
+                  stub={selectedBgpStub}
+                  historyAvailable={capabilities.historyAvailable}
+                  onClose={handleCloseBgpStub}
+                  sessionsOverride={bgpStubSessions.sessions}
+                  sessionsSource={bgpStubSessions.source}
+                  napalmLoading={bgpStubSessions.isLoading}
+                  napalmError={bgpStubSessions.isError}
+                  onRefreshNapalm={bgpStubSessions.refetch}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'detail' && selectedLink && (
+            <MobileBottomSheet
+              title={selectedLink.title}
+              subtitle={`${selectedLink.siteA} ↔ ${selectedLink.siteZ}`}
+              initialSnap="half"
+              backLabel={detailOpenedFromAlarms ? 'Alarms' : undefined}
+              onBack={detailOpenedFromAlarms ? handleCloseLink : undefined}
+              onClose={() => {
+                handleCloseLink()
+                setMobileMapDock('none')
+              }}
+            >
+              <Suspense fallback={null}>
+                <LazyLinkDetailPanel
+                  line={selectedLink}
+                  live={circuitLive}
+                  historyAvailable={capabilities.historyAvailable}
+                  reliabilityLinks={capabilities.telemetryAvailable ? linkReliability.data?.links : undefined}
+                  reliabilityWindow={reliabilityWindow}
+                  onReliabilityWindowChange={setReliabilityWindow}
+                  onClose={handleCloseLink}
+                  overlapSiblings={overlapSiblings}
+                  onSelectSibling={selectLinkKey}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'detail' && selectedLinks.length >= 2 && (
+            <MobileBottomSheet
+              title={`${selectedLinks.length} links selected`}
+              initialSnap="half"
+              onClose={() => {
+                handleCloseLink()
+                setMobileMapDock('none')
+              }}
+            >
+              <Suspense fallback={null}>
+                <LazyMultiLinkPanel
+                  lines={selectedLinks}
+                  live={circuitLive}
+                  onInspect={selectLinkKey}
+                  onRemove={handleRemoveLink}
+                  onClear={handleCloseLink}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'alarms' && capabilities.telemetryAvailable && (
+            <MobileBottomSheet
+              title={`Alarms (${mapAlarms.length})`}
+              initialSnap="half"
+              onClose={() => setMobileMapDock('none')}
+            >
+              <MapAlarmsPanel
+                alarms={mapAlarms}
+                feedStatus={alarmFeedStatus}
+                open={true}
+                onToggleOpen={() => setMobileMapDock('none')}
+                focusedAlarmId={resolvedFocusedAlarmId}
+                onZoomAlarm={handleZoomAlarm}
+                onInspectAlarm={handleInspectAlarm}
+                wanOutages={wanOutages.data}
+                onOpenDownDashboard={handleOpenDownDashboard}
+                onZoomOutage={handleZoomOutage}
+                onInspectOutage={handleInspectOutage}
+                mobile
+              />
+            </MobileBottomSheet>
+          )}
+
+          {level === 'map' && mobileMapOverlay === 'bgp-external' && mobileBgpExternalAvailable && (
+            <MobileBottomSheet
+              title="External traffic"
+              subtitle="BGP"
+              initialSnap="half"
+              onClose={() => setMobileMapDock('none')}
+            >
+              <Suspense fallback={null}>
+                <LazyBgpExternalPanel
+                  stubs={bgpTelemetry.stubs}
+                  liveSamples={bgpLiveSamples}
+                  historyAvailable={capabilities.historyAvailable}
+                  open={true}
+                  onToggleOpen={() => setMobileMapDock('none')}
+                  onHoverStubs={handleHoverExternalStubs}
+                  onSelectStub={handleSelectExternalStub}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
+        </>
+      ) : (
+        <>
+          <UserMenu
+            leftOffset={leftOffset}
+            canSaveLayout={layoutCanSave}
+            compact={viewportWidth < 1380}
+            onWidthChange={setUserMenuWidth}
+          />
+
+          <div style={{ ...hudStyle, top: 16 + authHudOffset, left: leftOffset, pointerEvents: 'none' }}>
+            <strong style={{ color: '#1e293b' }}>net3d</strong>
+            <span style={{ marginLeft: 8, color: liveUpdateStatus === 'live' ? '#15803d' : '#64748b' }}>
+              data: {liveUpdateStatus}
+            </span>
+            <HelpControl level={level} ctx={helpCtx} editing={floorEditing || logicalEditing} />
+            <div>
+              {isLoading && 'loading sites…'}
+              {error && (
+                <span style={{ color: '#b91c1c' }}>
+                  {/* The store says `netbox` on an Infrahub-only install served at /api: trust the server there. */}
+                  ⚠ {connectionErrorMessage(error, backend === 'infrahub' ? 'infrahub' : capabilities.backend)}
+                </span>
+              )}
+              {sites &&
+                level === 'map' &&
+                `${sites.length} sites — ${sites.filter((s) => s.latitude !== null).length} on map — ${circuitGroups?.length ?? 0} DC links`}
+            </div>
+          </div>
+
+          {/* Top right at map level: the source switch (when both sources answer), then the Status pill; opens full-screen StatusPage overlay on click. */}
+          {level === 'map' && (
+            <div
+              style={{ position: 'absolute', top: 16, right: 16, zIndex: 20, display: 'flex', alignItems: 'center', gap: 8 }}
+            >
+              <SourceSwitch compact={sourceSwitchCompact} />
+              <StatusButton
+                summary={statusSummaryQuery.data}
+                isLoading={statusSummaryQuery.isLoading}
+                isError={statusSummaryQuery.isError}
+                onOpen={handleOpenStatusOverlay}
+              />
+            </div>
+          )}
+
+          {/* Global device finder — persistent (top-center) so any device is reachable
+              from any level. Selecting one stages a zoom to its rack. */}
+          <DeviceSearch
+            devices={searchIndex?.devices ?? EMPTY_DEVICES}
+            indexedSites={deviceIndex?.indexedSites ?? 0}
+            totalSites={deviceIndex?.totalSites ?? 0}
+            prewarmEnabled={deviceIndex?.prewarmEnabled ?? false}
+            isLoading={deviceIndexLoading}
+            isError={deviceIndexError}
+            onSelect={handleSelectSearchDevice}
+            layout={deviceSearchLayout}
+          />
+
+          {selectedBgpStub && (
+            <Suspense fallback={null}>
+              <LazyBgpDetailPanel
+                topOffset={MAP_RIGHT_DRAWER_TOP}
+                stub={selectedBgpStub}
+                historyAvailable={capabilities.historyAvailable}
+                backLabel={
+                  detailOpenedFromAlarms
+                    ? '← Alarms'
+                    : detailOpenedFromExternal
+                      ? '← External'
+                      : undefined
+                }
+                onClose={handleCloseBgpStub}
+                sessionsOverride={bgpStubSessions.sessions}
+                sessionsSource={bgpStubSessions.source}
+                napalmLoading={bgpStubSessions.isLoading}
+                napalmError={bgpStubSessions.isError}
+                onRefreshNapalm={bgpStubSessions.refetch}
+              />
+            </Suspense>
+          )}
+
+          {selectedLink && (
+            <Suspense fallback={null}>
+              <LazyLinkDetailPanel
+                topOffset={MAP_RIGHT_DRAWER_TOP}
+                line={selectedLink}
+                live={circuitLive}
+                historyAvailable={capabilities.historyAvailable}
+                reliabilityLinks={capabilities.telemetryAvailable ? linkReliability.data?.links : undefined}
+                reliabilityWindow={reliabilityWindow}
+                onReliabilityWindowChange={setReliabilityWindow}
+                backLabel={detailOpenedFromAlarms ? '← Alarms' : undefined}
+                onClose={handleCloseLink}
+                overlapSiblings={overlapSiblings}
+                onSelectSibling={selectLinkKey}
+              />
+            </Suspense>
+          )}
+
+          {selectedLinks.length >= 2 && (
+            <Suspense fallback={null}>
+              <LazyMultiLinkPanel
+                topOffset={MAP_RIGHT_DRAWER_TOP}
+                lines={selectedLinks}
+                live={circuitLive}
+                onInspect={selectLinkKey}
+                onRemove={handleRemoveLink}
+                onClear={handleCloseLink}
+              />
+            </Suspense>
+          )}
+
+          {sites && flags.siteSearch && (
+            <SiteSearch sites={sites} onSelect={zoomToSite} sources={capabilities.sources} />
+          )}
+
+          {showAlarmsPanel && (
+            <MapAlarmsPanel
+              alarms={mapAlarms}
+              feedStatus={alarmFeedStatus}
+              open={alarmsPanelOpen}
+              onToggleOpen={toggleAlarmsPanel}
+              focusedAlarmId={resolvedFocusedAlarmId}
+              onZoomAlarm={handleZoomAlarm}
+              onInspectAlarm={handleInspectAlarm}
+              wanOutages={wanOutages.data}
+              onOpenDownDashboard={handleOpenDownDashboard}
+              onZoomOutage={handleZoomOutage}
+              onInspectOutage={handleInspectOutage}
+            />
+          )}
+
+          {showBgpExternalPanel && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 98,
+                right: 16,
+                bottom: 16,
+                zIndex: 25,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-end',
+                pointerEvents: 'none',
+              }}
+            >
+              <Suspense fallback={null}>
+                <LazyBgpExternalPanel
+                  stubs={bgpTelemetry.stubs}
+                  liveSamples={bgpLiveSamples}
+                  historyAvailable={capabilities.historyAvailable}
+                  open={bgpExternalPanelOpen}
+                  onToggleOpen={toggleBgpExternalPanel}
+                  onHoverStubs={handleHoverExternalStubs}
+                  onSelectStub={handleSelectExternalStub}
+                />
+              </Suspense>
+            </div>
+          )}
+
+          {/* Map-level view toolbar; site level owns its own inside LazySiteWorkspace. */}
+          {level === 'map' && (
+            <MapViewBar
+              leftOffset={leftOffset}
+              topOffset={authHudOffset}
+              rightOffset={mapViewBarRightOffset}
+              viewSwitch={flags.viewSwitch}
+              viewMode={viewMode}
+              onSwitchView={setViewMode}
+              onViewHover={() => {
+                if (chunkForSwitchHover(viewMode) === 'diagram') void preloadSiteDiagram()
+                else void preloadSiteScene()
+              }}
+              telemetry={flags.logicalLayers}
+              linkMode={currentLinkMode}
+              onLinkMode={setLinkMode}
+              reliabilityWindow={reliabilityWindow}
+              onReliabilityWindow={setReliabilityWindow}
+              layers={logicalView.data?.layers ?? []}
+              hidden={hiddenLogical}
+              onToggleLayer={toggleHiddenLogical}
+              hasBgp={bgpTelemetry.hasBgp}
+              bgpVisible={bgpVisible}
+              onToggleBgp={toggleBgpVisible}
+              hiddenBgpCategories={hiddenBgpCategories}
+              onToggleBgpCategories={toggleBgpCategories}
+              scrubActiveCount={bgpTelemetry.scrubActiveCount}
+              isError={logicalView.isError}
+              inspectorOpen={mapDetailDrawerOpen}
+            />
+          )}
+        </>
+      )}
+
       {statusOpen && !downDashboardOpen && (
         <Suspense fallback={null}>
           <LazyStatusPage
@@ -878,7 +1499,7 @@ export function App() {
             reliabilityLoading={linkReliability.isLoading}
             reliabilityWindow={reliabilityWindow}
             onReliabilityWindowChange={setReliabilityWindow}
-            onLocateLink={handleLocateReliabilityLink}
+            onLocateLink={canLocateReliabilityLink(level) ? handleLocateReliabilityLink : undefined}
           />
         </Suspense>
       )}
@@ -894,153 +1515,6 @@ export function App() {
             onInspectOutage={handleInspectOutage}
           />
         </Suspense>
-      )}
-
-      {/* Global device finder — persistent (top-center) so any device is reachable
-          from any level. Selecting one stages a zoom to its rack. */}
-      <DeviceSearch
-        devices={searchIndex?.devices ?? EMPTY_DEVICES}
-        indexedSites={deviceIndex?.indexedSites ?? 0}
-        totalSites={deviceIndex?.totalSites ?? 0}
-        prewarmEnabled={deviceIndex?.prewarmEnabled ?? false}
-        isLoading={deviceIndexLoading}
-        isError={deviceIndexError}
-        onSelect={handleSelectSearchDevice}
-        layout={deviceSearchLayout}
-      />
-
-      {selectedBgpStub && (
-        <Suspense fallback={null}>
-          <LazyBgpDetailPanel
-            topOffset={MAP_RIGHT_DRAWER_TOP}
-            stub={selectedBgpStub}
-            historyAvailable={capabilities.historyAvailable}
-            backLabel={
-              detailOpenedFromAlarms
-                ? '← Alarms'
-                : detailOpenedFromExternal
-                  ? '← External'
-                  : undefined
-            }
-            onClose={handleCloseBgpStub}
-            sessionsOverride={bgpStubSessions.sessions}
-            sessionsSource={bgpStubSessions.source}
-            napalmLoading={bgpStubSessions.isLoading}
-            napalmError={bgpStubSessions.isError}
-            onRefreshNapalm={bgpStubSessions.refetch}
-          />
-        </Suspense>
-      )}
-
-      {selectedLink && (
-        <Suspense fallback={null}>
-          <LazyLinkDetailPanel
-            topOffset={MAP_RIGHT_DRAWER_TOP}
-            line={selectedLink}
-            live={circuitLive}
-            historyAvailable={capabilities.historyAvailable}
-            reliabilityLinks={capabilities.telemetryAvailable ? linkReliability.data?.links : undefined}
-            reliabilityWindow={reliabilityWindow}
-            onReliabilityWindowChange={setReliabilityWindow}
-            backLabel={detailOpenedFromAlarms ? '← Alarms' : undefined}
-            onClose={handleCloseLink}
-            overlapSiblings={overlapSiblings}
-            onSelectSibling={selectLinkKey}
-          />
-        </Suspense>
-      )}
-
-      {selectedLinks.length >= 2 && (
-        <Suspense fallback={null}>
-          <LazyMultiLinkPanel
-            topOffset={MAP_RIGHT_DRAWER_TOP}
-            lines={selectedLinks}
-            live={circuitLive}
-            onInspect={selectLinkKey}
-            onRemove={handleRemoveLink}
-            onClear={handleCloseLink}
-          />
-        </Suspense>
-      )}
-
-      {sites && flags.siteSearch && (
-        <SiteSearch sites={sites} onSelect={zoomToSite} sources={capabilities.sources} />
-      )}
-
-      {showAlarmsPanel && (
-        <MapAlarmsPanel
-          alarms={mapAlarms}
-          feedStatus={alarmFeedStatus}
-          open={alarmsPanelOpen}
-          onToggleOpen={toggleAlarmsPanel}
-          focusedAlarmId={resolvedFocusedAlarmId}
-          onZoomAlarm={handleZoomAlarm}
-          onInspectAlarm={handleInspectAlarm}
-          wanOutages={wanOutages.data}
-          onOpenDownDashboard={handleOpenDownDashboard}
-          onZoomOutage={handleZoomOutage}
-          onInspectOutage={handleInspectOutage}
-        />
-      )}
-
-      {showBgpExternalPanel && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 98,
-            right: 16,
-            bottom: 16,
-            zIndex: 25,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-end',
-            pointerEvents: 'none',
-          }}
-        >
-          <Suspense fallback={null}>
-            <LazyBgpExternalPanel
-              stubs={bgpTelemetry.stubs}
-              liveSamples={bgpLiveSamples}
-              historyAvailable={capabilities.historyAvailable}
-              open={bgpExternalPanelOpen}
-              onToggleOpen={toggleBgpExternalPanel}
-              onHoverStubs={handleHoverExternalStubs}
-              onSelectStub={handleSelectExternalStub}
-            />
-          </Suspense>
-        </div>
-      )}
-
-      {/* Map-level view toolbar; site level owns its own inside LazySiteWorkspace. */}
-      {level === 'map' && (
-        <MapViewBar
-          leftOffset={leftOffset}
-          topOffset={authHudOffset}
-          rightOffset={mapViewBarRightOffset}
-          viewSwitch={flags.viewSwitch}
-          viewMode={viewMode}
-          onSwitchView={setViewMode}
-          onViewHover={() => {
-            if (chunkForSwitchHover(viewMode) === 'diagram') void preloadSiteDiagram()
-            else void preloadSiteScene()
-          }}
-          telemetry={flags.logicalLayers}
-          linkMode={linkModeOf({ liveHidden, metricShown, reliabilityShown })}
-          onLinkMode={setLinkMode}
-          reliabilityWindow={reliabilityWindow}
-          onReliabilityWindow={setReliabilityWindow}
-          layers={logicalView.data?.layers ?? []}
-          hidden={hiddenLogical}
-          onToggleLayer={toggleHiddenLogical}
-          hasBgp={bgpTelemetry.hasBgp}
-          bgpVisible={bgpVisible}
-          onToggleBgp={toggleBgpVisible}
-          hiddenBgpCategories={hiddenBgpCategories}
-          onToggleBgpCategories={toggleBgpCategories}
-          scrubActiveCount={bgpTelemetry.scrubActiveCount}
-          isError={logicalView.isError}
-          inspectorOpen={mapDetailDrawerOpen}
-        />
       )}
     </div>
   )

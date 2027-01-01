@@ -93,7 +93,12 @@ export default function SiteScene({
   sitePowerTelemetry, powerTelemetryAvailable, powerScale, focusedPowerRoom, siteThermalModel,
 }: SiteSceneProps) {
   return (
-    <Canvas frameloop="demand" camera={{ position: [8, 8, 12], fov: 50 }}>
+    <Canvas
+      frameloop="demand"
+      dpr={[1, 2]}
+      style={{ touchAction: 'none' }}
+      camera={{ position: [8, 8, 12], fov: 50 }}
+    >
         <ambientLight intensity={0.9} />
         <PulseClockProvider>
           {selectedSiteName && siteDetail && (

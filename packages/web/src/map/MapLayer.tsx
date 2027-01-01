@@ -13,6 +13,7 @@ import { markerColorsForRole } from './markerColors'
 import { cartoTileUrl } from './tileUrl'
 import { logicalLines, nodeAnchors, type ArcLine, type LogicalLinesOptions } from './arcLines'
 import { LOGICAL_POD_MIN_ZOOM, placeRouterPods, stackSites } from './logicalCurves'
+import { mapHitSizes } from '../lib/mobileLayout'
 import { SiteStackChooser } from './SiteStackChooser'
 
 /** Below the enter threshold (14), but close enough that entry is likely. */
@@ -29,7 +30,11 @@ export interface MapFocusRequest {
   maxZoom: number
   paddingLeft: number
   paddingRight: number
+  paddingTop?: number
+  paddingBottom?: number
 }
+
+export { mapHitSizes } from '../lib/mobileLayout'
 
 
 const TILE_URL = cartoTileUrl(import.meta.env.VITE_CARTO_KEY)
@@ -137,8 +142,8 @@ function MapFocusController({ request }: { request: MapFocusRequest | null | und
     if (!req || typeof map.flyToBounds !== 'function') return
     let padLeft = req.paddingLeft
     let padRight = req.paddingRight
-    let padTop = 72
-    let padBottom = 64
+    let padTop = req.paddingTop ?? 72
+    let padBottom = req.paddingBottom ?? 64
     const size = typeof map.getSize === 'function' ? map.getSize() : null
     if (size && Number.isFinite(size.x) && Number.isFinite(size.y)) {
       const maxH = Math.max(0, size.x - 120)
@@ -199,6 +204,7 @@ interface MapSceneContentProps {
   reliabilityShown: boolean
   reliabilityLinks?: readonly BackboneLinkReliability[]
   reliabilityWindow?: ReliabilityWindow
+  mobile: boolean
 }
 
 const HIT_CIRCLE_OPTIONS = { stroke: false, fill: true, fillOpacity: 0 } as const
@@ -235,6 +241,7 @@ const SiteMarkersPane = memo(function SiteMarkersPane({
   setMapView,
   onSiteSelect,
   zoom,
+  mobile = false,
 }: {
   visibleSites: Site[]
   zoom: number
@@ -243,7 +250,9 @@ const SiteMarkersPane = memo(function SiteMarkersPane({
   prefetchSite: (name: string) => void
   setMapView: (view: { center: [number, number]; zoom: number }) => void
   onSiteSelect: (name: string) => void
+  mobile?: boolean
 }) {
+  const { markerHitRadius } = mapHitSizes(mobile)
   const map = useMap()
   const actionRef = useRef({ prefetchSite, setMapView, onSiteSelect, map })
   actionRef.current = { prefetchSite, setMapView, onSiteSelect, map }
@@ -323,7 +332,7 @@ const SiteMarkersPane = memo(function SiteMarkersPane({
             <CircleMarker
               key={`hit-${s.id ?? s.name}`}
               center={center}
-              radius={16}
+              radius={markerHitRadius}
               pathOptions={HIT_CIRCLE_OPTIONS}
               eventHandlers={eventHandlers}
             >
@@ -334,7 +343,7 @@ const SiteMarkersPane = memo(function SiteMarkersPane({
           )
         }
         return (
-          <CircleMarker key={`stack-${names.join('|')}`} center={center} radius={16} pathOptions={HIT_CIRCLE_OPTIONS}>
+          <CircleMarker key={`stack-${names.join('|')}`} center={center} radius={markerHitRadius} pathOptions={HIT_CIRCLE_OPTIONS}>
             <Tooltip direction="top" offset={[0, -6]}>
               <div style={{ fontFamily: 'ui-monospace, monospace', fontSize: 11 }}>
                 {`${names.length} sites here: ${names.join(', ')}`}
@@ -344,7 +353,7 @@ const SiteMarkersPane = memo(function SiteMarkersPane({
             </Tooltip>
             {/* Explicit pane: inside the "sites" pane (z 401) the marker-pane pills (z 600) cover the list. */}
             <Popup pane="popupPane">
-              <SiteStackChooser names={names} onChoose={onChoose} onHover={onStackHover} />
+              <SiteStackChooser names={names} onChoose={onChoose} onHover={onStackHover} mobile={mobile} />
             </Popup>
           </CircleMarker>
         )
@@ -386,6 +395,7 @@ function MapSceneContent({
   reliabilityShown,
   reliabilityLinks,
   reliabilityWindow,
+  mobile,
 }: MapSceneContentProps) {
   const setMapView = useAppStore((s) => s.setMapView)
   const prefetchSite = useSitePrefetch()
@@ -470,6 +480,7 @@ function MapSceneContent({
           reliabilityShown={reliabilityShown}
           reliabilityLinks={reliabilityLinks}
           reliabilityWindow={reliabilityWindow}
+          mobile={mobile}
         />
       </Pane>
       <SiteMarkersPane
@@ -480,6 +491,7 @@ function MapSceneContent({
         prefetchSite={prefetchSite}
         setMapView={setMapView}
         onSiteSelect={onSiteSelect}
+        mobile={mobile}
       />
       {/* Mount vector overlays unconditionally so their Leaflet <Pane> L.SVG renderers never unmount & leak listeners on toggle. */}
       <BgpOverlay
@@ -546,6 +558,8 @@ export interface MapLayerProps {
   reliabilityLinks?: readonly BackboneLinkReliability[]
   /** Active rolling window for reliability lens & legend. */
   reliabilityWindow?: ReliabilityWindow
+  /** Mobile viewport (< 768 px): enlarged tap targets, tap-only overlap list, externalized legend. */
+  mobile?: boolean
 }
 
 /** Freeze MapLayer reconciliation while both prev & next renders are occluded behind Site/Rack/StatusPage. */
@@ -589,6 +603,7 @@ function MapLayerImpl({
   reliabilityShown = false,
   reliabilityLinks,
   reliabilityWindow,
+  mobile = false,
 }: MapLayerProps) {
   const [zoom, setZoom] = useState(3)
   const geocoded = useMemo(() => sites.filter((s) => s.latitude !== null && s.longitude !== null), [sites])
@@ -662,19 +677,22 @@ function MapLayerImpl({
         reliabilityShown={reliabilityShown}
         reliabilityLinks={reliabilityLinks}
         reliabilityWindow={reliabilityWindow}
+        mobile={mobile}
       />
     </MapContainer>
-    <MapLegend
-      live={!!circuitLive?.size && !liveHidden}
-      hasAlerts={!!circuitLive?.size}
-      logical={!!graph}
-      physical={!logical}
-      lines={baseLines}
-      logicalPods={logical && Boolean(graph) && zoom >= LOGICAL_POD_MIN_ZOOM}
-      bgp={bgpVisible}
-      reliabilityShown={reliabilityShown}
-      reliabilityWindow={reliabilityWindow}
-    />
+    {!mobile && (
+      <MapLegend
+        live={!!circuitLive?.size && !liveHidden}
+        hasAlerts={!!circuitLive?.size}
+        logical={!!graph}
+        physical={!logical}
+        lines={baseLines}
+        logicalPods={logical && Boolean(graph) && zoom >= LOGICAL_POD_MIN_ZOOM}
+        bgp={bgpVisible}
+        reliabilityShown={reliabilityShown}
+        reliabilityWindow={reliabilityWindow}
+      />
+    )}
     </>
   )
 }

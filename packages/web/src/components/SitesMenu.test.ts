@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { groupSitesByRegion, menuSites, NO_REGION, SitesMenu } from './SitesMenu'
+import { closeSitesMenuForMobile, groupSitesByRegion, menuSites, NO_REGION, SitesMenu } from './SitesMenu'
 import type { Site } from '../hooks/useSites'
 import { useAppStore } from '../store/useAppStore'
 import { theme } from '../theme'
@@ -234,5 +234,39 @@ describe('SitesMenu WCAG AA contrast', () => {
     expect(html).toContain('aria-label="Show sites menu"')
     expect(html).toContain('title="Show sites menu"')
     expect(html).toContain('aria-expanded="false"')
+  })
+
+  test('test_SitesMenu_mobileOpen_rendersBackdropAndSlideOverWithoutPersistingClose', () => {
+    useAppStore.setState({ sitesMenuOpen: false })
+    expect(renderToStaticMarkup(createElement(SitesMenu, { sites: sampleSites, mobile: true }))).toBe('')
+
+    useAppStore.setState({ sitesMenuOpen: true })
+    const html = renderToStaticMarkup(createElement(SitesMenu, { sites: sampleSites, mobile: true }))
+    expect(html).toContain('z-index:44')
+    expect(html).toContain('z-index:45')
+    expect(html).toContain('max-width:85vw')
+    expect(html).toContain('background:#ffffff')
+    expect(html).toContain('padding:10px 16px')
+
+    const setItem = vi.fn()
+    const prevStorage = globalThis.localStorage
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: { getItem: vi.fn(), setItem, removeItem: vi.fn() },
+      configurable: true,
+      writable: true,
+    })
+    try {
+      const onClose = vi.fn()
+      closeSitesMenuForMobile(useAppStore.getState().setSitesMenuOpen, onClose)
+      expect(useAppStore.getState().sitesMenuOpen).toBe(false)
+      expect(onClose).toHaveBeenCalledTimes(1)
+      expect(setItem).not.toHaveBeenCalled()
+    } finally {
+      Object.defineProperty(globalThis, 'localStorage', {
+        value: prevStorage,
+        configurable: true,
+        writable: true,
+      })
+    }
   })
 })

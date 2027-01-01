@@ -128,6 +128,7 @@ function FabricHighlightSection({
         <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 6 }}>
           <input
             type="search"
+            className="net3d-mobile-input"
             aria-label="Search VRF, VNI, VLAN, or ESI"
             placeholder="VRF, VNI, VLAN, ESI…"
             value={query}
@@ -453,6 +454,8 @@ export interface LogicalLayersProps {
   swimlaneLayers?: ReadonlySet<SwimlaneLayer>
   /** Initial open state for the collapsible Fabric Highlight section (default true). */
   initialFabricOpen?: boolean
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 /**
@@ -475,6 +478,7 @@ export function LogicalLayers({
   hideNonFabricRacks: hideNonFabricRacksProp,
   hiddenNonFabricCount = 0,
   swimlaneLayers: swimlaneLayersProp,
+  mobile = false,
 }: LogicalLayersProps) {
   const storeFabricHighlight = useAppStore((s) => s.fabricHighlight)
   const setStoreFabricHighlight = useAppStore((s) => s.setFabricHighlight)
@@ -502,7 +506,20 @@ export function LogicalLayers({
   const noTopology = layers.length === 0 && !isError
 
   return (
-    <div style={{ ...panelStyle, top: 16, right: 16 }}>
+    <div
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '12px 14px',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 13,
+              color: theme.text.primary,
+            }
+          : { ...panelStyle, top: 16, right: 16 }
+      }
+    >
       <div style={sectionLabel}>Layers</div>
       {LAYER_ORDER.filter((l) => layers.includes(l)).map((layer) => {
         const on = !hidden.has(layer)

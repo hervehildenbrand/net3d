@@ -7,13 +7,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { compactBps, naturalCompare, safeName, type LinkDirs, type LogicalEdge, type LogicalGraph, type SiteFabricIndex, type SiteTelemetry } from '@net3d/shared'
 import { useAppStore } from '../store/useAppStore'
+import { useIsMobile } from '../hooks/useIsMobile'
 import { evaluateFabricHighlight, formatFabricTooltipRows, type FabricHighlightFilter } from '../lib/fabricHighlight'
 import { classifyFabricSite, type FabricSiteBreakdown, type HeatBucketTone, type MlagVtepPair, type ProtoTone } from '../lib/fabricPlane'
 import { DRAG_THRESHOLD } from '../lib/logicalEdit'
 import { nodeClickAction, nodeTooltipRows, riserLive, siteEdgeDirs } from '../lib/logicalView'
 import { layoutSiteDiagram, type RackInput } from '../lib/siteDiagramLayout'
+import { computePinchStep, reanchorPanAfterPinch, stepZoomButton, type TouchPoint } from '../lib/touchPinch'
 import { fitView, panBy, revealBox, scaleOf, wheelFactor, zoomAt, type Box, type Insets } from '../lib/viewBox'
 import { theme } from '../theme'
+import { DiagramZoomControls } from './DiagramZoomControls'
 import { TONE, clipText, fitText, peerWanRates, podWanRates, textEm } from './FabricOverlays'
 
 /** Props shared by the alternative fabric views (2–4); each view may add its own optional overrides. */
@@ -77,10 +80,14 @@ const safeInsets = (vp: { w: number; h: number }, insets: Insets): Insets =>
   vp.w - insets.left - insets.right < 1 || vp.h - insets.top - insets.bottom < 1 ? { top: 0, right: 0, bottom: 0, left: 0 } : insets
 
 export function FabricCanvasSvg({ content, fit: fitBox = content, reveal, insets, tooltip, onBackgroundClick, overlay, children }: FabricCanvasSvgProps) {
+  const isMobile = useIsMobile()
   const svgRef = useRef<SVGSVGElement>(null)
   const [viewport, setViewport] = useState(windowSize)
   const [view, setView] = useState<Box | null>(null) // null = auto-fit
   const dragRef = useRef<{ startX: number; startY: number; startView: Box; moved: boolean } | null>(null)
+  const activePointersRef = useRef<Map<number, TouchPoint>>(new Map())
+  const wasPinchingRef = useRef(false)
+  const pinchViewRef = useRef<Box | null>(null)
   const clickSuppressed = useRef(false)
 
   // Never dividing by a zero-sized viewport or an inset larger than it
@@ -124,23 +131,75 @@ export function FabricCanvasSvg({ content, fit: fitBox = content, reveal, insets
     return () => svg.removeEventListener('wheel', handleWheel)
   }, [])
 
+  const localPoint = (e: React.PointerEvent): TouchPoint => {
+    const rect = svgRef.current?.getBoundingClientRect()
+    return rect ? { x: e.clientX - rect.left, y: e.clientY - rect.top } : { x: e.clientX, y: e.clientY }
+  }
+
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (e.button !== 0) return
-    dragRef.current = { startX: e.clientX, startY: e.clientY, startView: computedView, moved: false }
+    if (e.button !== 0 && e.pointerType === 'mouse') return
+    const pt = localPoint(e)
+    activePointersRef.current.set(e.pointerId, pt)
+    ;(e.target as Element).setPointerCapture?.(e.pointerId)
+    if (activePointersRef.current.size >= 2) {
+      dragRef.current = null
+      wasPinchingRef.current = true
+      clickSuppressed.current = true
+      pinchViewRef.current = pinchViewRef.current ?? computedView
+      return
+    }
+    wasPinchingRef.current = false
+    pinchViewRef.current = null
+    dragRef.current = { startX: pt.x, startY: pt.y, startView: computedView, moved: false }
     clickSuppressed.current = false
-    ;(e.target as Element).setPointerCapture(e.pointerId)
   }
   const handlePointerMove = (e: React.PointerEvent) => {
+    const pointers = activePointersRef.current
+    if (pointers.size >= 2 && pointers.has(e.pointerId)) {
+      const entries = [...pointers.entries()]
+      const [idA, prevA] = entries[0]!
+      const [idB, prevB] = entries[1]!
+      const pt = localPoint(e)
+      const nextA = e.pointerId === idA ? pt : prevA
+      const nextB = e.pointerId === idB ? pt : prevB
+      pointers.set(e.pointerId, pt)
+      if (e.pointerId === idA || e.pointerId === idB) {
+        const baseView = pinchViewRef.current ?? computedView
+        const nextView = computePinchStep(prevA, prevB, nextA, nextB, baseView, vp, minScale, MAX_SCALE)
+        pinchViewRef.current = nextView
+        setView(nextView)
+      }
+      return
+    }
     const d = dragRef.current
     if (!d) return
-    const dx = e.clientX - d.startX
-    const dy = e.clientY - d.startY
+    const pt = localPoint(e)
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, pt)
+    const dx = pt.x - d.startX
+    const dy = pt.y - d.startY
     if (!d.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return
     d.moved = true
     clickSuppressed.current = true
-    setView(panBy(d.startView, viewport, dx, dy))
+    const nextView = panBy(d.startView, vp, dx, dy)
+    pinchViewRef.current = nextView
+    setView(nextView)
   }
-  const endPan = () => {
+  const endPan = (e: React.PointerEvent) => {
+    const pointers = activePointersRef.current
+    pointers.delete(e.pointerId)
+    if (wasPinchingRef.current) {
+      if (pointers.size === 1) {
+        dragRef.current = reanchorPanAfterPinch(pointers, pinchViewRef.current ?? computedView)
+        return
+      }
+      if (pointers.size === 0) {
+        wasPinchingRef.current = false
+        pinchViewRef.current = null
+        dragRef.current = null
+        return
+      }
+      return
+    }
     dragRef.current = null
   }
 
@@ -192,6 +251,13 @@ export function FabricCanvasSvg({ content, fit: fitBox = content, reveal, insets
         </div>
       )}
       {overlay}
+      {isMobile && (
+        <DiagramZoomControls
+          onZoomIn={() => setView((v) => stepZoomButton(v ?? computedView, vp, 'in', minScale, MAX_SCALE))}
+          onZoomOut={() => setView((v) => stepZoomButton(v ?? computedView, vp, 'out', minScale, MAX_SCALE))}
+          onFit={() => setView(null)}
+        />
+      )}
     </div>
   )
 }

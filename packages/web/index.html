@@ -2,11 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>net3d — infrastructure in 3D</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%230b1f33'/><circle cx='10' cy='6' r='2' fill='%2326d0ff'/></svg>" />
     <style>
-      html, body, #root { margin: 0; height: 100%; background: #fafbfc; }
+      html, body, #root { margin: 0; height: 100%; height: 100dvh; background: #fafbfc; overscroll-behavior: none; }
+      .net3d-scroll-strip { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .net3d-scroll-strip::-webkit-scrollbar { display: none; }
+      @media (max-width: 767px) {
+        body { -webkit-tap-highlight-color: transparent; }
+        .net3d-mobile-input { font-size: 16px !important; }
+      }
       .net3d-map-hidden,
       .net3d-map-hidden *,
       .net3d-map-hidden *::before,

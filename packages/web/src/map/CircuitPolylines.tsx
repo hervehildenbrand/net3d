@@ -22,6 +22,7 @@ import {
   type ReliabilityWindow,
 } from '@net3d/shared'
 import type { Site } from '../hooks/useSites'
+import { mapHitSizes } from '../lib/mobileLayout'
 import { theme } from '../theme'
 import { dirLive, formatPct, type DirGroup } from '../lib/liveColors'
 import {
@@ -730,6 +731,8 @@ interface ArcLayerProps {
   zoom?: number
   /** Physical mode: resting on or clicking stacked links lists them all; no link is singled out for being on top. */
   overlapPicker?: boolean
+  /** Mobile viewport (< 768 px): enlarged hit strip and tap-only overlap picker (no hover auto-open). */
+  mobile?: boolean
 }
 
 /**
@@ -802,8 +805,8 @@ export function isAdditiveClick(ev: Pick<MouseEvent, 'shiftKey' | 'metaKey' | 'c
 }
 
 /** Invisible click strip width: the drawn links are 2–6 px, too thin to hit. */
-const HIT_WEIGHT = 14
-const HIT_PATH_OPTIONS = { opacity: 0, weight: HIT_WEIGHT } as const
+const HIT_PATH_OPTIONS = { opacity: 0, weight: mapHitSizes(false).lineHitWeight } as const
+const MOBILE_HIT_PATH_OPTIONS = { opacity: 0, weight: mapHitSizes(true).lineHitWeight } as const
 
 /** Memoized stroke Polyline so unchanged pathOptions skip react-leaflet setStyle() DOM mutations on 5s polls. */
 const ArcStrokePolyline = memo(function ArcStrokePolyline({
@@ -851,6 +854,7 @@ const ArcHitPolyline = memo(function ArcHitPolyline({
   onHoverLeave,
   onTooltipOpen,
   layerRef,
+  mobile = false,
   children,
 }: {
   piece: LatLng[]
@@ -863,6 +867,7 @@ const ArcHitPolyline = memo(function ArcHitPolyline({
   onHoverLeave: (key: string) => void
   onTooltipOpen: (key: string, e?: HitEvent) => void
   layerRef?: (layer: unknown) => void
+  mobile?: boolean
   children?: React.ReactNode
 }) {
   const lineRef = useRef(line)
@@ -878,7 +883,7 @@ const ArcHitPolyline = memo(function ArcHitPolyline({
   const lineKey = line.key
   const eventHandlers = useMemo(() => {
     const click = (e?: HitEvent) => toggleRef.current(lineRef.current, e)
-    if (!hoverSpotlight && !overlapProbe) return { click }
+    if (mobile || (!hoverSpotlight && !overlapProbe)) return { click }
     const hover = {
       click,
       mouseover: (e?: HitEvent) => enterRef.current(lineKey, e),
@@ -887,12 +892,12 @@ const ArcHitPolyline = memo(function ArcHitPolyline({
     return overlapProbe
       ? { ...hover, mousemove: hover.mouseover, tooltipopen: (e?: HitEvent) => tipRef.current(lineKey, e) }
       : hover
-  }, [hoverSpotlight, overlapProbe, lineKey])
+  }, [mobile, hoverSpotlight, overlapProbe, lineKey])
   return (
     <Polyline
       ref={layerRef as never}
       positions={piece}
-      pathOptions={HIT_PATH_OPTIONS}
+      pathOptions={mobile ? MOBILE_HIT_PATH_OPTIONS : HIT_PATH_OPTIONS}
       bubblingMouseEvents={false}
       eventHandlers={eventHandlers}
     >
@@ -927,6 +932,7 @@ export function ArcLayer({
   reliabilityWindow = '7d',
   zoom: zoomProp = 6,
   overlapPicker = false,
+  mobile = false,
 }: ArcLayerProps) {
   const map = useMap()
   // Build fake Site[] from circles for ArcLabels (fallback path)
@@ -1497,6 +1503,7 @@ export function ArcLayer({
                 line={l}
                 hoverSpotlight={hoverSpotlight || pickerOn}
                 overlapProbe={pickerOn}
+                mobile={mobile}
                 onToggleLine={handleToggleLine}
                 onHoverEnter={handleHoverEnter}
                 onHoverLeave={handleHoverLeave}
@@ -1591,6 +1598,7 @@ export function ArcLayer({
             choose(line, { overlapKeys: pickerRows.map((r) => r.key) })
           }}
           onClose={closePicker}
+          mobile={mobile}
         />
       )}
     </>

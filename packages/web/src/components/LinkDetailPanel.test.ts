@@ -1019,4 +1019,22 @@ describe('LinkDetailPanel overlap sibling switcher', () => {
     rows[2]!.props!.onClick!()
     expect(onSelectSibling).toHaveBeenLastCalledWith('C3')
   })
+
+  test('test_LinkDetailPanel_mobileMode_rendersEmbeddedFullWidthWithoutDesktopDrawer', () => {
+    const html = renderToStaticMarkup(
+      createElement(LinkDetailPanel, {
+        line: SAMPLE_LINE,
+        live: SAMPLE_LIVE,
+        onClose: vi.fn(),
+        nowMs: Date.parse('2026-11-29T22:00:00Z'),
+        mobile: true,
+      }),
+    )
+    const asideTag = html.match(/^<aside\b[^>]*>/)?.[0] ?? ''
+    expect(asideTag).toContain('width:100%')
+    expect(asideTag).not.toContain('width:450px')
+    expect(asideTag).not.toContain('position:absolute')
+    expect(html).not.toContain('aria-label="Close link details"')
+    expect(html).toContain('ams-core-1 ↔ ory-core-1')
+  })
 })

@@ -17,6 +17,7 @@ import {
 import { formatWatts } from '../lib/units'
 import { sourceName } from '../lib/api'
 import { computeVirtualWindow, type VirtualWindow } from '../lib/virtualWindow'
+import { useIsMobile } from '../hooks/useIsMobile'
 import { theme } from '../theme'
 import { ReliabilityScorecardTab } from './ReliabilityScorecardTab'
 
@@ -310,7 +311,7 @@ function MetricCard({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))',
           gap: '3px 10px',
           paddingTop: 5,
           borderTop: '1px solid #e2e8f0',
@@ -412,6 +413,7 @@ function StatusPageInner({
   onReliabilityWindowChange,
   onLocateLink,
 }: StatusPageProps) {
+  const isMobile = useIsMobile()
   const [tab, setTab] = useState<StatusTab>(initialTab)
   const effectiveTab: StatusTab =
     tab === 'reliability' && status && !status.collector.configured ? 'live' : tab
@@ -580,6 +582,7 @@ function StatusPageInner({
       style={{
         position: 'fixed',
         inset: 0,
+        height: '100dvh',
         zIndex: 45,
         background: '#f8fafc',
         color: '#1e293b',
@@ -587,7 +590,12 @@ function StatusPageInner({
         fontSize: 11.5,
         lineHeight: 1.4,
         overflowY: 'auto',
-        padding: 16,
+        paddingTop: isMobile
+          ? 'calc(12px + env(safe-area-inset-top, 0px))'
+          : 'calc(16px + env(safe-area-inset-top, 0px))',
+        paddingRight: isMobile ? 10 : 16,
+        paddingBottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
+        paddingLeft: isMobile ? 10 : 16,
         boxSizing: 'border-box',
       }}
     >
@@ -654,7 +662,7 @@ function StatusPageInner({
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))',
                 gap: 6,
                 marginBottom: 12,
               }}
@@ -751,7 +759,7 @@ function StatusPageInner({
                 </div>
               )
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 8, marginBottom: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 8, marginBottom: 10 }}>
                 {/* KPI 1: Memory & Runtime */}
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: 6, padding: '9px 11px', display: 'flex', flexDirection: 'column', gap: 4 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.6, color: '#64748b' }}>
@@ -1047,7 +1055,11 @@ function StatusPageInner({
 
             {/* Tabbed Panel */}
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: 8, overflow: 'hidden' }}>
-              <div role="tablist" style={{ display: 'flex', background: '#f8fafc', borderBottom: '1px solid #cbd5e1', overflowX: 'auto' }}>
+              <div
+                role="tablist"
+                className="net3d-scroll-strip"
+                style={{ display: 'flex', background: '#f8fafc', borderBottom: '1px solid #cbd5e1', overflowX: 'auto' }}
+              >
                 {(
                   [
                     ['live', `Device Metrics (${status.activeFamilies.length})`],
@@ -1086,6 +1098,7 @@ function StatusPageInner({
                         padding: '8px 12px',
                         cursor: 'pointer',
                         whiteSpace: 'nowrap',
+                        flexShrink: 0,
                       }}
                     >
                       {label}
@@ -1098,7 +1111,7 @@ function StatusPageInner({
                 {/* TAB 1: LIVE DEVICE METRICS */}
                 {effectiveTab === 'live' && (
                   <>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 8, marginBottom: 10 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 8, marginBottom: 10 }}>
                       {status.rollups.interfaces && (() => {
                         const r = status.rollups.interfaces
                         const dom = domainByName.get('interface')
@@ -1716,7 +1729,7 @@ function StatusPageInner({
                     )}
 
                     {/* Non-gNMI Sources Strip */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 6 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 6 }}>
                       {status.nonGnmiSources.map((src) => (
                         <div key={src.id} style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: 6, padding: '7px 9px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4, fontWeight: 700, fontSize: 10.5, color: '#0f172a' }}>
@@ -1738,13 +1751,14 @@ function StatusPageInner({
                     <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', marginBottom: 8 }}>
                       <input
                         type="text"
+                        className="net3d-mobile-input"
                         value={devSearch}
                         onChange={(e) => setDevSearch(e.target.value)}
                         placeholder="Filter device, site, platform, error…"
                         aria-label="Filter devices"
                         style={{
                           flex: 1,
-                          minWidth: 160,
+                          minWidth: 'min(160px, 100%)',
                           padding: '5px 9px',
                           border: '1px solid #cbd5e1',
                           borderRadius: 6,
@@ -1752,6 +1766,7 @@ function StatusPageInner({
                           color: '#1e293b',
                           fontFamily: 'inherit',
                           fontSize: 11,
+                          boxSizing: 'border-box',
                         }}
                       />
                       {(
@@ -2066,13 +2081,14 @@ function StatusPageInner({
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
                       <input
                         type="text"
+                        className="net3d-mobile-input"
                         value={regSearch}
                         onChange={(e) => setRegSearch(e.target.value)}
                         placeholder="Filter metric name, domain, or description…"
                         aria-label="Filter metrics"
                         style={{
                           flex: 1,
-                          minWidth: 160,
+                          minWidth: 'min(160px, 100%)',
                           padding: '5px 9px',
                           border: '1px solid #cbd5e1',
                           borderRadius: 6,
@@ -2080,6 +2096,7 @@ function StatusPageInner({
                           color: '#1e293b',
                           fontFamily: 'inherit',
                           fontSize: 11,
+                          boxSizing: 'border-box',
                         }}
                       />
                       <span style={{ color: '#64748b', fontSize: 9.5 }}>

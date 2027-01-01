@@ -11,6 +11,7 @@ import {
   type WanOutageRecord,
   type WanOutagesResponse,
 } from '@net3d/shared'
+import { useIsMobile } from '../hooks/useIsMobile'
 import { wanCategoryBadgeStyle } from '../lib/wanOutageView'
 import { theme } from '../theme'
 
@@ -455,6 +456,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
   initialTab = 'active',
   nowMs,
 }: WanDownDashboardProps) {
+  const isMobile = useIsMobile()
   const [tab, setTab] = useState<DownDashboardTab>(initialTab)
   const [category, setCategory] = useState<DashboardCategoryFilter>('all')
   const [query, setQuery] = useState('')
@@ -517,10 +519,16 @@ export const WanDownDashboard = memo(function WanDownDashboard({
       style={{
         position: 'fixed',
         inset: 0,
+        height: '100dvh',
         zIndex: 55,
         background: 'rgba(15, 23, 42, 0.42)',
         overflowY: 'auto',
-        padding: 16,
+        paddingTop: isMobile
+          ? 'calc(10px + env(safe-area-inset-top, 0px))'
+          : 'calc(16px + env(safe-area-inset-top, 0px))',
+        paddingRight: isMobile ? 8 : 16,
+        paddingBottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
+        paddingLeft: isMobile ? 8 : 16,
         boxSizing: 'border-box',
         fontFamily: FONT,
         fontSize: 11.5,
@@ -536,7 +544,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
           border: '1px solid #cbd5e1',
           borderRadius: 10,
           boxShadow: '0 16px 40px rgba(15, 23, 42, 0.22)',
-          padding: 14,
+          padding: isMobile ? 10 : 14,
         }}
       >
         {/* Header Bar */}
@@ -615,7 +623,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))',
             gap: 8,
             marginBottom: 10,
           }}
@@ -702,6 +710,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
           {/* Tab Bar */}
           <div
             role="tablist"
+            className="net3d-scroll-strip"
             style={{
               display: 'flex',
               background: '#f8fafc',
@@ -735,6 +744,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
                     padding: '9px 14px',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   {label}
@@ -772,7 +782,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', maxWidth: '100%', flex: isMobile ? '1 1 100%' : undefined }}>
               {tab === 'history' && (
                 <div role="group" aria-label="History time window" style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                   {HISTORY_WINDOWS.map((win) => (
@@ -790,12 +800,15 @@ export const WanDownDashboard = memo(function WanDownDashboard({
 
               <input
                 type="search"
+                className="net3d-mobile-input"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search site, device, provider, ASN, CID…"
                 aria-label="Search WAN outages"
                 style={{
-                  minWidth: 220,
+                  minWidth: 'min(220px, 100%)',
+                  maxWidth: '100%',
+                  flex: isMobile ? '1 1 100%' : undefined,
                   padding: '4px 8px',
                   borderRadius: 5,
                   border: '1px solid #cbd5e1',
@@ -803,6 +816,7 @@ export const WanDownDashboard = memo(function WanDownDashboard({
                   color: '#0f172a',
                   fontFamily: 'inherit',
                   fontSize: 10.5,
+                  boxSizing: 'border-box',
                 }}
               />
             </div>

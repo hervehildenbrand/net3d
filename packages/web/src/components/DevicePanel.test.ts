@@ -1,7 +1,11 @@
-import { describe, expect, test } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, expect, test, vi } from 'vitest'
 import type { CircuitGroup, SiteTelemetry } from '@net3d/shared'
 import {
   buildPortNeighborNavMap,
+  DevicePanel,
   DEVICE_PANEL_HEADER_STYLE,
   formatDevicePosition,
   MemoDeviceAlarmsSection,
@@ -17,7 +21,7 @@ import {
   MemoDeviceVxlanSection,
   resolvePortNeighborNavigation,
 } from './DevicePanel'
-import { resolveSelectedSiteDevice, resolveSiteHudRightOffset, SITE_STATUS_LINE_STYLE } from './SiteWorkspace'
+import { nextMobileSiteSheetState, resolveSelectedSiteDevice, resolveSiteHudRightOffset, SITE_STATUS_LINE_STYLE } from './SiteWorkspace'
 import { SitesMenu } from './SitesMenu'
 import { LinkDetailPanel } from './LinkDetailPanel'
 import { BgpDetailPanel } from './BgpDetailPanel'
@@ -265,5 +269,77 @@ describe('Port allocation peer navigation', () => {
     expect(resolveSelectedSiteDevice(detail, 'rack', 'logical', 'r-0601', 'd2')?.device.id).toBe('d2')
     // In logical site view, searching across all racks still works
     expect(resolveSelectedSiteDevice(detail, 'site', 'logical', null, 'd1')?.device.id).toBe('d1')
+  })
+
+  test('test_DevicePanel_mobileMode_rendersFullWidthWithoutRightDrawer', () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const html = renderToStaticMarkup(
+      createElement(
+        QueryClientProvider,
+        { client },
+        createElement(DevicePanel, {
+          device: {
+            id: 'd1',
+            name: 'ams-leaf-01',
+            roleName: 'switch_leaf',
+            roleColor: '2563eb',
+            manufacturer: 'Arista',
+            model: 'DCS-7050SX3',
+            position: 40,
+            face: 'FRONT',
+            uHeight: 1,
+            isFullDepth: true,
+            status: 'active',
+          },
+          cables: [],
+          napalmAvailable: false,
+          onClose: vi.fn(),
+          mobile: true,
+        }),
+      ),
+    )
+    const rootTag = html.match(/^<div\b[^>]*>/)?.[0] ?? ''
+    expect(rootTag).toContain('width:100%')
+    expect(rootTag).not.toContain('width:380px')
+    expect(rootTag).not.toContain('position:absolute')
+    expect(rootTag).not.toContain('right:0')
+    expect(html).not.toContain('aria-label="Close device inspector"')
+    expect(html).toContain('ams-leaf-01')
+  })
+
+  test('test_nextMobileSiteSheetState_selectCloseAndBackTransitions', () => {
+    const withLegendAndOverview = {
+      siteOverviewOpen: true,
+      rackOverviewOpen: false,
+      legendOpen: true,
+      layersOpen: true,
+    }
+    // Selecting a detail closes blocking Legend and Layers so the detail sheet surfaces immediately
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'select-detail')).toEqual({
+      siteOverviewOpen: true,
+      rackOverviewOpen: false,
+      legendOpen: false,
+      layersOpen: false,
+    })
+    // Pressing X Close clears overview too so closing detail never re-opens Overview or Layers
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'close-detail')).toEqual({
+      siteOverviewOpen: false,
+      rackOverviewOpen: false,
+      legendOpen: false,
+      layersOpen: false,
+    })
+    // Explicit back actions reopen the target overview only
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'back-to-site-overview')).toEqual({
+      siteOverviewOpen: true,
+      rackOverviewOpen: false,
+      legendOpen: false,
+      layersOpen: false,
+    })
+    expect(nextMobileSiteSheetState(withLegendAndOverview, 'back-to-rack-overview')).toEqual({
+      siteOverviewOpen: false,
+      rackOverviewOpen: true,
+      legendOpen: false,
+      layersOpen: false,
+    })
   })
 })

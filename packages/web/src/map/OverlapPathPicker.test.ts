@@ -215,3 +215,23 @@ test('test_OverlapPathPicker_queryMatchingNothing_saysNoMatch', () => {
   expect(html).toContain('0 of 8')
   expect(html).not.toContain('role="option"')
 })
+
+test('test_OverlapPathPicker_mobileMode_clampsWithinNarrowViewport', () => {
+  mapMock.getSize = () => ({ x: 320, y: 568 })
+  mapMock.latLngToContainerPoint = () => ({ x: 300, y: 520 })
+  const html = render({ mobile: true })
+  expect(html).toContain('max-width:calc(100vw - 24px)')
+  const left = Number(/left:(-?[\d.]+)px/.exec(html)![1])
+  const width = Number(/width:([\d.]+)px/.exec(html)![1])
+  expect(left).toBeGreaterThanOrEqual(8)
+  expect(left + width).toBeLessThanOrEqual(312)
+})
+
+test('test_OverlapPathPicker_mobileTopAnchor_clearsMobileHeaderChrome', () => {
+  mapMock.getSize = () => ({ x: 390, y: 844 })
+  // Anchor in the upper strip where default margin=12 would place the picker under MobileTopBar/MobileControlStrip
+  mapMock.latLngToContainerPoint = () => ({ x: 195, y: 40 })
+  const html = render({ mobile: true })
+  const top = Number(/top:(-?[\d.]+)px/.exec(html)![1])
+  expect(top).toBeGreaterThanOrEqual(96)
+})

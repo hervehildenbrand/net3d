@@ -705,13 +705,14 @@ function ReliabilityScorecardTabInner({
       <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
         <input
           type="text"
+          className="net3d-mobile-input"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Filter circuit, site, router, port, or carrier…"
           aria-label="Filter reliability links"
           style={{
             flex: 1,
-            minWidth: 180,
+            minWidth: 'min(180px, 100%)',
             padding: '5px 9px',
             border: '1px solid #cbd5e1',
             borderRadius: 6,
@@ -719,6 +720,7 @@ function ReliabilityScorecardTabInner({
             color: '#1e293b',
             fontFamily: 'inherit',
             fontSize: 11,
+            boxSizing: 'border-box',
           }}
         />
         {(

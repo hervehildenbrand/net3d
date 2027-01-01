@@ -46,6 +46,8 @@ interface LogicalArcsProps {
   reliabilityLinks?: readonly BackboneLinkReliability[]
   /** Active rolling window for reliability lens & tooltip labels. */
   reliabilityWindow?: ReliabilityWindow
+  /** Mobile viewport (< 768 px): enlarged hit strip and tap-only overlap picker. */
+  mobile?: boolean
 }
 
 /** The world map's links: real fiber routes in Physical mode, zoom-adaptive curved schematic in Logical mode. */
@@ -72,6 +74,7 @@ export function LogicalArcs({
   reliabilityShown = false,
   reliabilityLinks,
   reliabilityWindow,
+  mobile = false,
 }: LogicalArcsProps) {
   const [hoveredRouterId, setHoveredRouterId] = useState<string | null>(null)
   const [pinnedRouterId, setPinnedRouterId] = useState<string | null>(null)
@@ -180,6 +183,7 @@ export function LogicalArcs({
         reliabilityShown={reliabilityShown}
         reliabilityLinks={reliabilityLinks}
         reliabilityWindow={reliabilityWindow}
+        mobile={mobile}
       />
       <RouterPodOverlay
         pods={podsActive && podLayout ? podLayout.pods : []}

@@ -2218,6 +2218,7 @@ export function DevicePanel({
   initialHistoryPort = null,
   nowMs,
   onClose,
+  mobile = false,
 }: {
   device: SiteDevice
   cables: SiteCable[]
@@ -2244,6 +2245,8 @@ export function DevicePanel({
   /** Optional clock override for deterministic timestamp tests. */
   nowMs?: number
   onClose: () => void
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }) {
   const [expandedHistoryPort, setExpandedHistoryPort] = useState<string | null>(initialHistoryPort)
   const [showAllOptics, setShowAllOptics] = useState(false)
@@ -2419,8 +2422,34 @@ export function DevicePanel({
   const active = device.status === 'active'
 
   return (
-    <div style={panel}>
-      <div style={DEVICE_PANEL_HEADER_STYLE}>
+    <div
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              color: '#334155',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 12,
+              padding: 0,
+            }
+          : panel
+      }
+    >
+      <div
+        style={
+          mobile
+            ? {
+                padding: '10px 14px 8px',
+                borderBottom: '1px solid #e2e8f0',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 8,
+              }
+            : DEVICE_PANEL_HEADER_STYLE
+        }
+      >
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
           <strong style={{ color: '#1e293b', fontSize: 14, overflowWrap: 'anywhere' }}>{device.name}</strong>
           <span
@@ -2436,38 +2465,40 @@ export function DevicePanel({
             {device.status}
           </span>
         </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-          {level === 'rack' && rack && (
+        {!mobile && (
+          <span style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+            {level === 'rack' && rack && (
+              <button
+                type="button"
+                onClick={onClose}
+                title="Back to rack live overview"
+                style={{
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: 4,
+                  color: '#475569',
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                  fontSize: 10,
+                  padding: '2px 6px',
+                }}
+              >
+                ← rack
+              </button>
+            )}
             <button
               type="button"
+              aria-label="Close device inspector"
               onClick={onClose}
-              title="Back to rack live overview"
-              style={{
-                background: '#f8fafc',
-                border: '1px solid #cbd5e1',
-                borderRadius: 4,
-                color: '#475569',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                fontSize: 10,
-                padding: '2px 6px',
-              }}
+              style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 16 }}
             >
-              ← rack
+              ✕
             </button>
-          )}
-          <button
-            type="button"
-            aria-label="Close device inspector"
-            onClick={onClose}
-            style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 16 }}
-          >
-            ✕
-          </button>
-        </span>
+          </span>
+        )}
       </div>
 
-      <div style={{ padding: '14px 18px 16px' }}>
+      <div style={{ padding: mobile ? '12px 14px 16px' : '14px 18px 16px' }}>
       <Section title={sourceName(backend)}>
         <Row k="role" v={device.roleName} />
         <Row k="model" v={`${device.manufacturer} ${device.model}`} />
