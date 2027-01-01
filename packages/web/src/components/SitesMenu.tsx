@@ -95,25 +95,41 @@ const openBtnStyle: React.CSSProperties = {
   lineHeight: 1,
 }
 
+/** Close the mobile slide-over drawer without overwriting desktop localStorage preference. */
+export function closeSitesMenuForMobile(
+  setSitesMenuOpen: (open: boolean, persist?: boolean) => void,
+  onClose?: () => void,
+): void {
+  setSitesMenuOpen(false, false)
+  onClose?.()
+}
+
 /** Left sidebar: sites with active devices, by region; clicking one flies into its floor plan. */
 function SitesMenuInner({
   sites,
   canSaveLayout = false,
   sources,
+  mobile = false,
+  onClose,
 }: {
   sites: Site[]
   canSaveLayout?: boolean
   /** The merged inventories; with two or more, each site row names its own. */
   sources?: readonly SourceStatus[]
+  /** Below 768 px: render as slide-over drawer owned by MobileTopBar, never persisting close. */
+  mobile?: boolean
+  onClose?: () => void
 }) {
   const open = useAppStore((s) => s.sitesMenuOpen)
   const toggle = useAppStore((s) => s.toggleSitesMenu)
+  const setSitesMenuOpen = useAppStore((s) => s.setSitesMenuOpen)
   const zoomToSite = useAppStore((s) => s.zoomToSite)
   const selectedSiteName = useAppStore((s) => s.selectedSiteName)
 
   const regionEntries = useMemo(() => [...groupSitesByRegion(menuSites(sites)).entries()], [sites])
 
   if (!open) {
+    if (mobile) return null
     return (
       <button
         type="button"
@@ -128,6 +144,11 @@ function SitesMenuInner({
     )
   }
 
+  const handleClose = () => {
+    if (mobile) closeSitesMenuForMobile(setSitesMenuOpen, onClose)
+    else toggle()
+  }
+
   const tagOf = (s: Site) => {
     const tag = sourceTag(s, sources)
     return tag && <span {...sourceTagProps(tag)}>{tag.label}</span>
@@ -137,9 +158,16 @@ function SitesMenuInner({
     <div
       key={s.id}
       onClick={() => {
-        if (confirmSiteChange(s.name, canSaveLayout)) zoomToSite(s.name)
+        if (confirmSiteChange(s.name, canSaveLayout)) {
+          zoomToSite(s.name)
+          if (mobile) closeSitesMenuForMobile(setSitesMenuOpen, onClose)
+        }
       }}
-      style={siteRowStyle(selectedSiteName === s.name)}
+      style={
+        mobile
+          ? { ...siteRowStyle(selectedSiteName === s.name), padding: '10px 16px' }
+          : siteRowStyle(selectedSiteName === s.name)
+      }
       onMouseEnter={(e) => {
         if (selectedSiteName !== s.name) e.currentTarget.style.background = '#f1f5f9'
       }}
@@ -152,14 +180,35 @@ function SitesMenuInner({
     </div>
   )
 
-  return (
-    <div style={menuStyle}>
+  const drawerStyle: React.CSSProperties = mobile
+    ? {
+        ...menuStyle,
+        position: 'fixed',
+        width: 280,
+        maxWidth: '85vw',
+        zIndex: 45,
+        paddingTop: 'env(safe-area-inset-top, 0px)',
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        boxSizing: 'border-box',
+      }
+    : menuStyle
+
+  const panel = (
+    <div style={drawerStyle}>
       <div style={headerStyle}>
         <span>sites</span>
         <button
           type="button"
-          onClick={toggle}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: theme.text.secondary, fontSize: 15, lineHeight: 1, padding: 2 }}
+          onClick={handleClose}
+          style={{
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            color: theme.text.secondary,
+            fontSize: 15,
+            lineHeight: 1,
+            padding: mobile ? 8 : 2,
+          }}
           title="Hide sites menu"
           aria-label="Hide sites menu"
         >
@@ -175,6 +224,24 @@ function SitesMenuInner({
         ))}
       </div>
     </div>
+  )
+
+  if (!mobile) return panel
+
+  return (
+    <>
+      <div
+        data-sites-backdrop="true"
+        onClick={handleClose}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(15, 23, 42, 0.32)',
+          zIndex: 44,
+        }}
+      />
+      {panel}
+    </>
   )
 }
 
