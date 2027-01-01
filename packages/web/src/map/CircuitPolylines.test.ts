@@ -417,83 +417,89 @@ test('test_ArcLayer_metricOff_noLabelsWithoutLiveData', () => {
 })
 
 test('test_ArcTooltip_rendersIsisUptimeAsymmetricWarningOpticsAndHealthAlerts', () => {
-  const nodes = [mkNode('AMS1-core-01', 'AMS1'), mkNode('FRA1-core-01', 'FRA1')]
-  const edge: LogicalEdge = {
-    ...mkEdge(
-      'AMS1-core-01',
-      'FRA1-core-01',
-      { physical: { up: 1, total: 1, label: '' }, isis: { up: 1, total: 1, label: 'L2 UP' } },
-      [portPair('C1', 'et-0/0/1', 'et-0/0/0')],
-    ),
-    isisMetric: { a: 10, b: 100 },
-    isisUpSince: '2026-08-19T22:06:06Z',
-    isisOneWay: true,
-    lldpUnconfirmed: true,
-  }
-  const lines = logicalLines({ nodes, edges: [edge] }, ANCHORS, SITES, GROUPS, new Set())
-  const live = new Map<string, CircuitLive>([
-    [
-      'C1',
-      {
-        pct: 10,
-        bps: 10_000_000_000,
-        stale: false,
-        dirs: { AMS1: { bps: 10_000_000_000, pct: 10 }, FRA1: { bps: 5_000_000_000, pct: 5 } },
-        health: {
-          severity: 'warn',
-          mtuMismatch: true,
-          alerts: ['MTU mismatch (1514 vs 9216)'],
-          ends: [
-            {
-              site: 'AMS1',
-              device: 'AMS1-core-01',
-              iface: 'et-0/0/1',
-              operState: 'UP',
-              capacityBps: 100_000_000_000,
-              rxBps: 5_000_000_000,
-              txBps: 10_000_000_000,
-              stale: false,
-              rxPps: 500_000,
-              txPps: 900_000,
-              avgRxPktBytes: 1250,
-              avgTxPktBytes: 1388,
-              rxErrors: 0,
-              txErrors: 0,
-              rxDiscards: 0,
-              txDiscards: 0,
-              rxErrorsRate: 0,
-              txErrorsRate: 0,
-              rxDiscardsRate: 0,
-              txDiscardsRate: 0,
-              carrierTransitions: 1,
-              mtu: 1514,
-              optic: {
-                pmd: '100GBASE-LR4',
-                vendorPart: null,
-                lanes: 4,
-                rxMinDbm: -2.1,
-                rxMaxDbm: -1.4,
-                txMinDbm: 0.4,
-                txMaxDbm: 0.9,
-                rxLos: false,
-                txFault: false,
-                severity: 'ok',
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date('2026-08-25T12:00:00Z'))
+  try {
+    const nodes = [mkNode('AMS1-core-01', 'AMS1'), mkNode('FRA1-core-01', 'FRA1')]
+    const edge: LogicalEdge = {
+      ...mkEdge(
+        'AMS1-core-01',
+        'FRA1-core-01',
+        { physical: { up: 1, total: 1, label: '' }, isis: { up: 1, total: 1, label: 'L2 UP' } },
+        [portPair('C1', 'et-0/0/1', 'et-0/0/0')],
+      ),
+      isisMetric: { a: 10, b: 100 },
+      isisUpSince: '2026-08-19T22:06:06Z',
+      isisOneWay: true,
+      lldpUnconfirmed: true,
+    }
+    const lines = logicalLines({ nodes, edges: [edge] }, ANCHORS, SITES, GROUPS, new Set())
+    const live = new Map<string, CircuitLive>([
+      [
+        'C1',
+        {
+          pct: 10,
+          bps: 10_000_000_000,
+          stale: false,
+          dirs: { AMS1: { bps: 10_000_000_000, pct: 10 }, FRA1: { bps: 5_000_000_000, pct: 5 } },
+          health: {
+            severity: 'warn',
+            mtuMismatch: true,
+            alerts: ['MTU mismatch (1514 vs 9216)'],
+            ends: [
+              {
+                site: 'AMS1',
+                device: 'AMS1-core-01',
+                iface: 'et-0/0/1',
+                operState: 'UP',
+                capacityBps: 100_000_000_000,
+                rxBps: 5_000_000_000,
+                txBps: 10_000_000_000,
+                stale: false,
+                rxPps: 500_000,
+                txPps: 900_000,
+                avgRxPktBytes: 1250,
+                avgTxPktBytes: 1388,
+                rxErrors: 0,
+                txErrors: 0,
+                rxDiscards: 0,
+                txDiscards: 0,
+                rxErrorsRate: 0,
+                txErrorsRate: 0,
+                rxDiscardsRate: 0,
+                txDiscardsRate: 0,
+                carrierTransitions: 1,
+                mtu: 1514,
+                optic: {
+                  pmd: '100GBASE-LR4',
+                  vendorPart: null,
+                  lanes: 4,
+                  rxMinDbm: -2.1,
+                  rxMaxDbm: -1.4,
+                  txMinDbm: 0.4,
+                  txMaxDbm: 0.9,
+                  rxLos: false,
+                  txFault: false,
+                  severity: 'ok',
+                },
               },
-            },
-          ],
+            ],
+          },
         },
-      },
-    ],
-  ])
-  tooltipChildren.length = 0
-  renderToStaticMarkup(createElement(ArcLayer, { lines, live, circles: [] }))
-  const html = renderToStaticMarkup(createElement('div', null, ...tooltipChildren))
-  expect(html).toContain('19 Aug 22:06')
-  expect(html).toContain('Asymmetric IS-IS metric')
-  expect(html).toContain('One-way IS-IS')
-  expect(html).toContain('LLDP unconfirmed')
-  expect(html).toContain('100GBASE-LR4')
-  expect(html).toContain('MTU mismatch (1514 vs 9216)')
+      ],
+    ])
+    tooltipChildren.length = 0
+    renderToStaticMarkup(createElement(ArcLayer, { lines, live, circles: [] }))
+    const html = renderToStaticMarkup(createElement('div', null, ...tooltipChildren))
+    expect(html).toContain('19 Aug 22:06')
+    expect(html).toContain('Asymmetric IS-IS metric')
+    expect(html).toContain('One-way IS-IS')
+    expect(html).toContain('LLDP unconfirmed')
+    expect(html).toContain('100GBASE-LR4')
+    expect(html).toContain('MTU mismatch (1514 vs 9216)')
+  } finally {
+    vi.useRealTimers()
+  }
 })
 
 test('test_ArcLayer_activeErrorRate_rendersPulsingHaloOrangeStrokeAndClickableErrorBadge', () => {
