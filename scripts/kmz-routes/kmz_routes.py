@@ -5,7 +5,7 @@
 
 Asks a running net3d for its sites and circuits, finds each circuit ID in the folder names of
 the file, and follows the drawn lines from one site to the other. Prints what it matched and
-what it did not. README "Real fiber paths" explains the options. Needs Python 3.9+, no packages.
+what it did not. docs/wiki/Fiber-Paths.md explains the options. Needs Python 3.9+, no packages.
 """
 from __future__ import annotations
 
@@ -305,7 +305,7 @@ def main(argv=None) -> None:
     ap.add_argument("--net3d", default="http://localhost:8080", help="address of your net3d (default: %(default)s)")
     ap.add_argument("--out", default="routes/routes.json", help="file to write (default: %(default)s)")
     ap.add_argument("--folder", action="append", default=[], help="look for circuit IDs only inside this folder; repeatable")
-    ap.add_argument("--overrides", help="JSON file with corrections, see the README")
+    ap.add_argument("--overrides", help="JSON file with corrections, see docs/wiki/Fiber-Paths.md")
     args = ap.parse_args(argv)
 
     fixes = {}

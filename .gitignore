@@ -30,11 +30,11 @@ specs/
 /scripts/dev-restart.sh
 /deploy/
 
-# self-host telemetry (README "Live telemetry"): local config, may hold credentials
+# self-host telemetry (docs/wiki/Live-Telemetry.md): local config, may hold credentials
 /collector.yaml
 /collector-certs/
 
-# cable maps are often confidential (README "Real fiber paths")
+# cable maps are often confidential (docs/wiki/Fiber-Paths.md)
 *.kmz
 *.kml
 /docker-compose.override.yml

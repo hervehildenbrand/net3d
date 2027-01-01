@@ -133,8 +133,8 @@ dual-backend setup and its limits.
 ## 6. Fiber paths on the map (optional)
 
 [`routes/demo_kmz.py`](routes/demo_kmz.py) writes a KMZ with a path for nearly every showcase
-circuit, along an **invented** cable network: no operator's real cable. The converter from the main
-README ("Real fiber paths") turns it into map routes, exactly as it does with a carrier's file. With
+circuit, along an **invented** cable network: no operator's real cable. The converter described in
+[Fiber Paths](../docs/wiki/Fiber-Paths.md) turns it into map routes, exactly as it does with a carrier's file. With
 the showcase running:
 
 ```bash

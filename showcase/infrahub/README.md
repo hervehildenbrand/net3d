@@ -4,8 +4,8 @@ A local [Infrahub](https://docs.infrahub.app) instance holding the **same demo
 topology** as the NetBox showcase, so net3d can be pointed at either source of
 truth and render the same globe / sites / racks / power / circuits.
 
-The net3d server picks its backend at startup via `SOT_BACKEND` (see the repo
-README); this directory only stands up Infrahub and loads it with data.
+The net3d server picks its backend at startup via `SOT_BACKEND` (see
+[Connecting NetBox or Infrahub](../../docs/wiki/Connecting-NetBox-or-Infrahub.md)); this directory only stands up Infrahub and loads it with data.
 
 ## Stack
 

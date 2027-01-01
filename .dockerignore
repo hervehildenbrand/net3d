@@ -23,7 +23,7 @@ deploy/
 .superpowers/
 coverage/
 tmp/
-# self-host telemetry files (README "Live telemetry"): runtime-only, never baked in
+# self-host telemetry files (docs/wiki/Live-Telemetry.md): runtime-only, never baked in
 collector.yaml
 collector-certs/
 # fiber paths are mounted at run time, never baked in

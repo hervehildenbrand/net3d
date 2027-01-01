@@ -33,6 +33,7 @@ All of these run in CI, so run them locally first:
 pnpm test                # vitest across every package
 pnpm typecheck           # tsc --noEmit across every package
 pnpm lint                # dropped promises and broken React hooks; warnings do not fail
+node scripts/check-docs.mjs   # links in README.md and the wiki pages
 ```
 
 ## Local dev notes
@@ -73,6 +74,16 @@ backend has its own client. Everything downstream depends only on `SoTClient`.
 `packages/shared` is intentionally framework-free and **must stay test-covered** — add
 or update tests alongside any logic change there. The proxy holds the NetBox token; it
 must never be exposed to the browser.
+
+## Documentation
+
+- The README stays short: what net3d is, how to start, where to read more.
+- Everything else is a page in `docs/wiki/`. Link another page as `Page-Name.md`, and a file of
+  the repository by its full `https://github.com/hervehildenbrand/net3d/blob/main/…` address.
+- A new page needs a line in `docs/wiki/_Sidebar.md`.
+- `node scripts/check-docs.mjs` checks the links. CI runs it.
+- After a merge to `main`, a maintainer copies the pages to the GitHub wiki:
+  `scripts/publish-wiki.sh` shows what would change, `scripts/publish-wiki.sh --push` publishes.
 
 ## Pull requests
 

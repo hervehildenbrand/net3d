@@ -2,7 +2,7 @@
 
 A dependency-free Node script that stands in for a live-telemetry collector, so the
 showcase's fictional routers and switches can show live data in every view. It serves the
-read-only endpoints net3d reads (the contract is in [docs/telemetry.md](../../docs/telemetry.md)):
+read-only endpoints net3d reads (the contract is in [the telemetry contract](../../docs/wiki/Telemetry-Contract.md)):
 
 - **Devices and ports:** device facts and stream states, port rates, counters and descriptions, optics
 - **Topology:** LLDP neighbours, IS-IS adjacencies and link-state database (`SIM_LSDB`), OSPF
