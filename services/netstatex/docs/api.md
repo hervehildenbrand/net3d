@@ -322,7 +322,7 @@ consistent view of the sources. Nothing pushes topology changes; see
   no source holds), so look each end up in `nodes` rather than assume it is there.
 - **Label rules.** A prefix-SID's `label` is its value when `flags` includes
   `VALUE`; otherwise it is `srgb.base + index`, and only when the node carries
-  exactly one SRGB block and the index falls inside its range — `null` otherwise.
+  exactly one SRGB block and the index falls inside its range (`null` otherwise).
   An adj-SID's `label` is its value when flagged `VALUE`, else `null`.
 - **Ceilings.** A Junos LSP fragment collapses parallel links to one neighbour
   entry (the last-written metric and addresses survive; every adj-SID does too).
@@ -350,7 +350,7 @@ consistent view of the sources. Nothing pushes topology changes; see
   configured with `isis_lsdb: true`, and goes `STALE` only when its own stream
   drops, same as `lldp`/`optics`/`isis`. It goes `LIVE` from its first
   notification, about 20 s before the source appears in the topology's
-  `sources` — the committed copy readers see is only swapped in when the
+  `sources`: the committed copy readers see is only swapped in when the
   stream syncs. `sources` therefore lists only devices whose LSDB has synced
   at least once: `[]` means none has yet, or none is configured. `synced_at`
   is the source's last full (re)sync; updates between syncs apply in place
@@ -1124,7 +1124,7 @@ Connect to `/api/v1/stream` and send a subscribe request. Every message carries
 ```
 
 - `devices`: device names, or `["*"]`/omitted for all. An unknown device name is an error.
-- `metrics`: required, must not be empty. Names from `/api/v1/metrics`; `interface.*`, `lldp.*`, `optics.*`, `isis.*`, `ospf.*`, `bfd.*`, `hardware.*`, `bgp.*`, `lsdb.*`, `alarms.*`, `resources.*`, `ntp.*`, `qos.*`, `pipeline.*`, `forwarding.*`, `evpn.*`, and `vxlan.*` expand to a whole domain (registered names `bgp.*` and `lsdb.*` pass expansion and subscribe validation, while live/snapshot WebSocket streaming covers the fifteen non-REST-only domains — `interface`, `lldp`, `optics`, `isis`, `ospf`, `bfd`, `hardware`, `alarms`, `resources`, `ntp`, `qos`, `pipeline`, `forwarding`, `evpn`, and `vxlan` — plus `device_update`). Only the requested interface/optics fields appear in updates.
+- `metrics`: required, must not be empty. Names from `/api/v1/metrics`; `interface.*`, `lldp.*`, `optics.*`, `isis.*`, `ospf.*`, `bfd.*`, `hardware.*`, `bgp.*`, `lsdb.*`, `alarms.*`, `resources.*`, `ntp.*`, `qos.*`, `pipeline.*`, `forwarding.*`, `evpn.*`, and `vxlan.*` expand to a whole domain (registered names `bgp.*` and `lsdb.*` pass expansion and subscribe validation, while live/snapshot WebSocket streaming covers the fifteen non-REST-only domains: `interface`, `lldp`, `optics`, `isis`, `ospf`, `bfd`, `hardware`, `alarms`, `resources`, `ntp`, `qos`, `pipeline`, `forwarding`, `evpn`, and `vxlan`, plus `device_update`). Only the requested interface/optics fields appear in updates.
 - `snapshot`: send current state before live updates (each such message carries `"snapshot": true`).
 - `min_interval_ms`: minimum delay between flushes to this client. Updates are coalesced per entity, so a slow or throttled client receives the latest value, never a backlog.
 

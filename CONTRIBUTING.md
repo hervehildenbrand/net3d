@@ -7,7 +7,7 @@ get a development environment running and land a change.
 
 - **Node.js ≥ 22** (required by pnpm 11)
 - **[pnpm](https://pnpm.io) 11** (the repo pins `pnpm@11.6.0` via `packageManager`)
-- A NetBox instance (tested against **3.7.x and 4.x**) and a read-access API token — or use the
+- A NetBox instance (tested against **3.7.x and 4.x**) and a read-access API token, or use the
   bundled showcase (see below) if you just want to run the app against demo data. net3d can
   also read from **Infrahub** (`SOT_BACKEND=infrahub`); both share one `SoTClient` seam.
 
@@ -41,13 +41,13 @@ node scripts/check-docs.mjs   # links in README.md and the wiki pages
 `pnpm dev` runs two watchers: Vite (web) on **5173** and the API server on **3001**.
 A few things that save head-scratching:
 
-- Open **`http://localhost:5173`** (Vite binds IPv6 — `127.0.0.1` may not resolve).
+- Open **`http://localhost:5173`** (Vite binds IPv6; `127.0.0.1` may not resolve).
 - The server holds an in-memory NetBox cache and a prewarm loop, so a **clean restart
   wipes the cache** and the first site load re-warms (slower until it does).
 - HMR handles ordinary edits. **Restart `pnpm dev`** after switching branches, or after
   adding/removing files or changing `packages/shared` exports (it's consumed as raw
   source, so the module graph shifts). If the app 404s, hangs, or shows stale code,
-  a restart usually fixes it — killing anything stuck on ports 5173/3001 first.
+  a restart usually fixes it, killing anything stuck on ports 5173/3001 first.
 
 ## Project layout
 
@@ -71,7 +71,7 @@ The `packages/server/src/sot/` directory holds the backend seam: `client.ts` def
 `SoTClient` interface, `factory.ts` picks NetBox or Infrahub from `SOT_BACKEND`, and each
 backend has its own client. Everything downstream depends only on `SoTClient`.
 
-`packages/shared` is intentionally framework-free and **must stay test-covered** — add
+`packages/shared` is intentionally framework-free and **must stay test-covered**: add
 or update tests alongside any logic change there. The proxy holds the NetBox token; it
 must never be exposed to the browser.
 
@@ -92,7 +92,7 @@ must never be exposed to the browser.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for messages
   (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`). Keep commits atomic and each one a
   working state.
-- Keep diffs focused — one logical change per PR.
+- Keep diffs focused: one logical change per PR.
 - Write tests first where practical, and make sure `pnpm test`, `pnpm typecheck` and `pnpm lint` are
   green before opening the PR.
 

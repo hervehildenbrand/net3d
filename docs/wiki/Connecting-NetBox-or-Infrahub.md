@@ -10,7 +10,7 @@
      distinguishes a bad token, an unresolvable host, a refused connection, an
      untrusted TLS certificate, and a disabled GraphQL API.
 
-   (Set `SKIP_NETBOX_CHECK=1` — or the backend-agnostic `SKIP_SOT_CHECK=1` — to boot
+   (Set `SKIP_NETBOX_CHECK=1`, or the backend-agnostic `SKIP_SOT_CHECK=1`, to boot
    without the preflight, e.g. when the backend isn't up yet.)
 
 ## Using Infrahub instead
@@ -28,8 +28,8 @@ INFRAHUB_BRANCH=main                         # optional, defaults to "main"
 The server's boot preflight then reports the Infrahub connection instead of NetBox.
 NAPALM/LLDP live features stay hidden (they have no Infrahub equivalent), and the
 patch-panel cable trace shows a "not available on this backend" note (Infrahub has no
-front/rear-port model); everything else — map, sites, racks, cabling, specs heatmap,
-power chains — works identically. A local
+front/rear-port model); everything else (map, sites, racks, cabling, specs heatmap,
+power chains) works identically. A local
 Infrahub demo stack lives in [`showcase/infrahub/`](https://github.com/hervehildenbrand/net3d/tree/main/showcase/infrahub); run it with
 `pnpm dev:showcase-infrahub`.
 

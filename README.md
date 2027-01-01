@@ -1,7 +1,7 @@
 # net3d
 
-**Zoom from the world map into a rack unit.** net3d turns your network source of truth —
-[NetBox](https://netbox.dev) or [Infrahub](https://opsmill.com) — into an explorable
+**Zoom from the world map into a rack unit.** net3d turns your network source of truth,
+[NetBox](https://netbox.dev) or [Infrahub](https://opsmill.com), into an explorable
 visualization: a real-tile world map of your sites, 3D buildings with your racks, devices
 at their true U-positions, connected by one continuous mouse-wheel journey.
 

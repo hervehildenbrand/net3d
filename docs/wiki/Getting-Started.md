@@ -2,7 +2,7 @@
 
 - **Node.js ≥ 22** and [pnpm](https://pnpm.io) 11 (via `corepack enable`). Node 22 is
   required by pnpm 11; Node 20 will fail to install.
-- A backend — **either**:
+- A backend (**either**):
   - a **NetBox** instance, tested against **3.7.x and 4.x**, reachable over HTTP(S),
     with the **GraphQL API enabled** (NetBox's default) and a **read-only API token**; **or**
   - an **Infrahub** instance (set `SOT_BACKEND=infrahub`), reachable over HTTP(S) with an

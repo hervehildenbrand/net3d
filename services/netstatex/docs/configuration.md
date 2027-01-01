@@ -150,7 +150,7 @@ rejected login on every call.
 `isis_lsdb: true` subscribes to the whole IS-IS link-state database and feeds
 `/api/v1/isis/topology` (see [api.md](api.md#is-is-topology)); it rejects on any
 platform but `juniper-junos` and `juniper-junos-evo` (EOS 4.34 exports an empty
-OpenConfig LSDB). Configure two route-reflector-style sources — the LSDB is the
+OpenConfig LSDB). Configure two route-reflector-style sources: the LSDB is the
 same database everywhere in the area, and a second source recovers most of the
 leaves the first one drops as orphans. A disconnected source no longer
 contributes to the topology while another source is `LIVE`. A source that
@@ -159,7 +159,7 @@ stays `LIVE`) keeps serving its last LSDB as current until the stream is
 subscribed again after 30 minutes of silence (`silence_resubscribe`, see
 [Telemetry domains](#telemetry-domains)); until then its stale LSPs are
 superseded only as the other source's sequence numbers keep advancing past
-them, per LSP — an LSP purged while it was the only stalling source lingers,
+them, per LSP: an LSP purged while it was the only stalling source lingers,
 and its node's `sources` then names only that stale source. A single
 configured source has no second copy to fall back on at all.
 
@@ -243,13 +243,13 @@ Under both `telemetry.domains` (fleet defaults) and `devices[].domains`
 Settings layer from lowest to highest precedence:
 
 1. **Platform adapter defaults** (table below).
-2. **Fleet-wide `telemetry.domains.<domain>`** — automatically skipped on devices
+2. **Fleet-wide `telemetry.domains.<domain>`**: automatically skipped on devices
    whose platform does not support that domain, so one global block works across
    heterogeneous fleets.
-3. **Per-device legacy aliases** — `isis_lsdb: true` enables `lsdb`, and
+3. **Per-device legacy aliases**: `isis_lsdb: true` enables `lsdb`, and
    `bgp: true` enables `bgp`. Both remain fully supported for backward
    compatibility.
-4. **Per-device `devices[].domains.<domain>`** — overrides both fleet defaults
+4. **Per-device `devices[].domains.<domain>`**: overrides both fleet defaults
    and legacy aliases for that device.
 
 Supported and default-on domains by platform (validated directly against the
@@ -497,6 +497,6 @@ min by (device, interface) (network_optic_rx_power_dbm) < -12
 NetStateX ships these queries rather than a dashboard JSON: no dashboard has been
 tested against a running Grafana. The queries
 above are the part a dashboard would wrap, and they are covered by the collector
-tests. Build the panels you need on top of them — utilization from the ratio
+tests. Build the panels you need on top of them: utilization from the ratio
 series, error rate from `rate()` over the `_errors_total` counters, and telemetry
 health from `network_interface_telemetry_live` and `netstatex_stale_devices`.

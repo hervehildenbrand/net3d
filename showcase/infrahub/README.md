@@ -1,4 +1,4 @@
-# net3d showcase — Infrahub
+# net3d showcase: Infrahub
 
 A local [Infrahub](https://docs.infrahub.app) instance holding the **same demo
 topology** as the NetBox showcase, so net3d can be pointed at either source of
@@ -21,7 +21,7 @@ coexists with the NetBox showcase on :8088:
 | `task-manager` / `task-manager-db` | Prefect workflow engine + its Postgres |
 | `task-worker` | Prefect worker (1 replica) |
 
-Admin token (demo only): `06438eb2-8019-4776-878c-0941b1f1d1ec` — login `admin` / `infrahub`.
+Admin token (demo only): `06438eb2-8019-4776-878c-0941b1f1d1ec` (login `admin` / `infrahub`).
 
 ## 1. Bring it up + load the schema
 
@@ -32,7 +32,7 @@ python3 -m venv .venv && ./.venv/bin/pip install "infrahub-sdk[all]"   # provide
 ```
 
 First boot bootstraps Neo4j + Prefect (~1-3 min). The Neo4j healthcheck only
-probes HTTP :7474, so the server may restart once before Bolt :7687 is ready —
+probes HTTP :7474, so the server may restart once before Bolt :7687 is ready;
 the `restart: unless-stopped` policy recovers it automatically.
 
 The DCIM schema (`schema/dcim.yml`) is a focused model in the `Dcim`/`Circuit`
@@ -91,7 +91,7 @@ With both showcases seeded, compare a seeded site across backends:
 ```bash
 # NetBox backend running on :3001
 curl -s http://localhost:3001/api/sites/AMS1 | jq -S '{racks: (.racks|length), cables: (.cables|length), feeds: (.power.feeds|length)}'
-# restart against Infrahub, then the same — counts/shape should match
+# restart against Infrahub, then the same: counts/shape should match
 ```
 
 ## Teardown

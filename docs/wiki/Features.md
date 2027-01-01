@@ -27,8 +27,8 @@
   a site auto-discovers **LLDP neighbors via the NetBox NAPALM plugin** for every
   network-role device (switch/leaf/spine/router/firewall; the app never contacts
   devices directly), and entering a rack covers that rack's remaining devices. Links
-  missing from NetBox render as dashed cyan cables — an undocumented fabric still
-  shows up — and documented cables always win per link. Discovery reports successful,
+  missing from NetBox render as dashed cyan cables (an undocumented fabric still
+  shows up), and documented cables always win per link. Discovery reports successful,
   failed, and pending devices; **Retry failed** repeats only unsuccessful requests.
   Opening a rack also reads the port descriptions of its active leaves: from the
   telemetry collector when it reports them, otherwise through NAPALM `get_interfaces`
@@ -38,19 +38,19 @@
   of truth. Described links exist in the rack view and the device panel only. The
   showcase and the public demo never show them: the simulator sends no descriptions
   and the demo has no NAPALM.
-- 🔎 **Cable trace through patch panels** (NetBox): click any connected port — on a
-  switch, a server, or a patch panel itself — and the full end-to-end path lights up
+- 🔎 **Cable trace through patch panels** (NetBox): click any connected port (on a
+  switch, a server, or a patch panel itself) and the full end-to-end path lights up
   in 3D, following NetBox's front↔rear port pass-throughs across racks. The device
   panel draws the route hop by hop (panels included), with keyboard-accessible
   buttons to follow the cable rack to rack, and the traced run glows on the overhead
   tray in the site view. Infrahub has no patch-panel model, so that backend states the gap
-  explicitly — the contrast is part of the demo.
+  explicitly; the contrast is part of the demo.
 - 📟 **Live device panel**: NAPALM facts, environment sensors, interface up/down
   states (auto-refresh), live green/red cable coloring, and an LLDP-vs-NetBox audit.
 - 🪶 **Graceful degradation**: without the NAPALM plugin, all live features hide and
   the app runs on documented data alone.
-- 📊 **Specs heatmap**: color racks and devices by hardware density — CPU cores, RAM, or
-  storage from device-type fields — aggregated per rack so dense compute stands out.
+- 📊 **Specs heatmap**: color racks and devices by hardware density (CPU cores, RAM, or
+  storage from device-type fields), aggregated per rack so dense compute stands out.
 - ⚡ **Power-chain tracing**: follow a device's feed back through PDUs and power feeds to
   its source, with the whole chain highlighted in the rack.
 - 🔋 **Live & historical power load** (opt-in): with the bundled telemetry stack, a
@@ -68,7 +68,7 @@
   identified explicitly, and background refresh failures keep existing topology
   visible with a stale-data notice.
 - ⚡ **Live updates** (opt-in): point a NetBox or Infrahub webhook at net3d and edits in
-  your source of truth appear in the 3D view within a second or two — the server busts
+  your source of truth appear in the 3D view within a second or two: the server busts
   its cache and pushes an invalidation to every open browser over SSE. Connection
   status is visible, reconnecting catches up on missed changes, and a 60-second
   visible-tab refresh provides a fallback when SSE is unavailable or disconnected.

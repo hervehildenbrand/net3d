@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security issues **privately** — do not open a public issue.
+Please report security issues **privately**; do not open a public issue.
 
 - Preferred: **GitHub Security Advisories** → the repository's **Security** tab →
   *"Report a vulnerability"*.
@@ -19,12 +19,12 @@ This project tracks `main`; security fixes land there. There is no separate LTS 
 
 net3d never writes to your source of truth or to devices. The only state a user can change through it is its own layout files, and only when `LAYOUT_EDIT=1` (off by default); besides that it writes only its own disk cache (`CACHE_PERSIST`) and, with telemetry, its outage and reliability history. The bundled collector ([its own policy](services/netstatex/SECURITY.md)) only reads from devices: it never uses gNMI `Set`.
 
-Its API and bundled UI are **unauthenticated by default** — it is meant to run on `127.0.0.1` (development) or **behind a TLS reverse proxy that handles authentication** (production). If you expose it without a proxy, anyone who can reach it can read all NetBox data the server is configured to fetch (sites, racks, devices, IPs, topology, power, and live NAPALM output).
+Its API and bundled UI are **unauthenticated by default**: it is meant to run on `127.0.0.1` (development) or **behind a TLS reverse proxy that handles authentication** (production). If you expose it without a proxy, anyone who can reach it can read all NetBox data the server is configured to fetch (sites, racks, devices, IPs, topology, power, and live NAPALM output).
 
 Hardening built in:
 
 - **Binds to `127.0.0.1`** unless `HOST=0.0.0.0` is set explicitly.
-- **Optional LDAP authentication (`LDAP_URL`)** — when configured with `LDAP_URL`,
+- **Optional LDAP authentication (`LDAP_URL`)**: when configured with `LDAP_URL`,
   `LDAP_BASE_DN`, `LDAP_BIND_USER_DN`, `LDAP_BIND_USER_PASSWORD`, and `SESSION_SECRET`
   (plus optional `LDAP_SUPER_ADMIN_GROUPS` / `LDAP_ADMIN_GROUPS` for elevated roles),
   every `/api/*` route (including `/api/meta` and `/api/events`, excluding `/api/health`,
@@ -40,7 +40,7 @@ Hardening built in:
     and per-`(IP, username)` failed-login throttling (NAT-friendly).
   - The web UI gates on `/api/auth/session` and renders only the login screen until
     authenticated, clearing cached data immediately on logout or session expiry.
-- **Optional bearer token** — set `NET3D_API_TOKEN` and every `/api/*` route (except
+- **Optional bearer token**: set `NET3D_API_TOKEN` and every `/api/*` route (except
   `/api/health`) requires `Authorization: Bearer <token>`. Because a browser cannot
   hold a secret, use this when net3d is consumed as an API, or when an
   authenticating reverse proxy injects the header after authenticating the user.

@@ -190,11 +190,11 @@ known operational state stands.
 Each device has one health state per enabled semantic domain, and a device lists
 only the domains it actually streams. Only `interface` goes stale by arrival
 timer (`stale_after` and optional `PerInterfaceStaleness`). All other enabled
-domains — `ON_CHANGE` streams (`lldp`, `isis`, `lsdb`, `bfd`, `ospf`, `evpn`,
+domains, including `ON_CHANGE` streams (`lldp`, `isis`, `lsdb`, `bfd`, `ospf`, `evpn`,
 `vxlan`, and `alarms` on vendor adapters) as well as low-rate `SAMPLE` streams (`optics`,
 `bgp`, `system`, `hardware`, `resources`, `ntp`, `qos`, `pipeline`,
-`forwarding`, and `alarms` on `openconfig`)
-— go `STALE` only when their own stream drops, because an `ON_CHANGE` stream
+`forwarding`, and `alarms` on `openconfig`),
+go `STALE` only when their own stream drops, because an `ON_CHANGE` stream
 can be legitimately silent for hours and a device with no neighbors,
 adjacencies, sessions, or active alarms sends nothing at all. When a rate-bearing
 domain (`interface`, `qos`, or `pipeline`) goes stale every rate baseline for
