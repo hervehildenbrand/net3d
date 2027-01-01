@@ -6,6 +6,7 @@ import { SITES_MENU_WIDTH } from '../components/SitesMenu'
 import { LAYERS_PANEL_CLEARANCE } from '../lib/logicalLayoutConstants'
 import { fitView, scaleOf, type Box } from '../lib/viewBox'
 import { ALT_FONT, ALT_VIEW_REF, FabricCanvasSvg, bestCols } from './FabricCanvasSvg'
+import { DiagramZoomControls } from './DiagramZoomControls'
 import { FabricMatrixView, matrixLayout } from './FabricMatrixView'
 import { FabricSplitView, splitLayout } from './FabricSplitView'
 import { FabricSwimlaneView, swimlaneLayout } from './FabricSwimlaneView'
@@ -188,5 +189,21 @@ describe('alt view layouts fill the reference frame', () => {
       expect(Math.min(...pillSizes), name).toBe(ALT_FONT.main)
       for (const text of mains) expect(fontOf(html, text), `${name}: ${text}`).toBeGreaterThanOrEqual(ALT_FONT.main)
     }
+  })
+
+  test('test_DiagramZoomControls_rendersAccessibleTouchButtons', () => {
+    const html = renderToStaticMarkup(
+      createElement(DiagramZoomControls, {
+        onZoomIn: () => {},
+        onZoomOut: () => {},
+        onFit: () => {},
+      }),
+    )
+    expect(html).toContain('aria-label="Zoom in"')
+    expect(html).toContain('aria-label="Zoom out"')
+    expect(html).toContain('aria-label="Fit diagram"')
+    expect(html).toContain('width:40px')
+    expect(html).toContain('height:40px')
+    expect(html).toContain('safe-area-inset-bottom')
   })
 })

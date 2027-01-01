@@ -53,6 +53,7 @@ import {
 } from '../lib/logicalView'
 import type { LinkDirs, LogicalEdge, SiteFabricIndex } from '@net3d/shared'
 import { useAppStore } from '../store/useAppStore'
+import { useIsMobile } from '../hooks/useIsMobile'
 import { hasSiteFabricIndexData, isDatacenterFabricIndex } from '../hooks/useSiteFabricIndex'
 import {
   deviceFabricFaultBadge,
@@ -92,6 +93,8 @@ import {
   type LeafPlaneRow,
 } from '../lib/fabricPlane'
 import { BorderPodPopover, BorderPods, FABRIC_FONT, SpineFabricBadges, VxlanOverlayRibbon, fitFirst, fitText, glyphOpacity, podHeaderBoxes, podWanRates, textEm } from './FabricOverlays'
+import { DiagramZoomControls } from './DiagramZoomControls'
+import { computePinchStep, reanchorPanAfterPinch, stepZoomButton, type TouchPoint } from '../lib/touchPinch'
 
 export { glyphOpacity }
 
@@ -285,8 +288,12 @@ export default function SiteDiagram({
   const [tooltip, setTooltip] = useState<{ x: number; y: number; kind: 'node' | 'edge'; id: string } | null>(null)
   const [openPodId, setOpenPodId] = useState<string | null>(null)
 
-  // Pan drag state
+  // Pan drag and multi-touch pinch state
+  const isMobile = useIsMobile()
   const dragRef = useRef<{ startX: number; startY: number; startView: Box; moved: boolean } | null>(null)
+  const activePointersRef = useRef<Map<number, TouchPoint>>(new Map())
+  const wasPinchingRef = useRef(false)
+  const pinchViewRef = useRef<Box | null>(null)
   const clickSuppressed = useRef(false)
 
   // Glyph drag state (edit mode)
@@ -683,13 +690,18 @@ export default function SiteDiagram({
     return moveDrag(g, clientX, clientY, at, laneAt(layout, at.x, at.y))
   }
 
-  // Pointer handlers (pan and glyph drag)
+  const localPoint = (e: React.PointerEvent): TouchPoint => {
+    const rect = svgRef.current?.getBoundingClientRect()
+    return rect ? { x: e.clientX - rect.left, y: e.clientY - rect.top } : { x: e.clientX, y: e.clientY }
+  }
+
+  // Pointer handlers (pan, two-finger pinch, and glyph drag)
   // Do NOT wrap in useCallback — they must not close over a stale layout
   const handlePointerDown = (e: React.PointerEvent) => {
     // End any leftover glyph drag first, whatever the button: a missed pointerup
     // must not let another button's release commit it
     endGlyphDrag()
-    if (e.button !== 0) return
+    if (e.button !== 0 && e.pointerType === 'mouse') return
 
     // In edit mode, check if we're starting a glyph drag
     if (editing) {
@@ -702,11 +714,24 @@ export default function SiteDiagram({
       }
     }
 
-    // Pan drag
+    const pt = localPoint(e)
+    activePointersRef.current.set(e.pointerId, pt)
+    ;(e.target as Element).setPointerCapture?.(e.pointerId)
     const currentView = view ?? fitView(layout.bounds, viewport, insets)
-    dragRef.current = { startX: e.clientX, startY: e.clientY, startView: currentView, moved: false }
+
+    if (activePointersRef.current.size >= 2) {
+      dragRef.current = null
+      wasPinchingRef.current = true
+      clickSuppressed.current = true
+      pinchViewRef.current = pinchViewRef.current ?? currentView
+      return
+    }
+
+    // Pan drag
+    wasPinchingRef.current = false
+    pinchViewRef.current = null
+    dragRef.current = { startX: pt.x, startY: pt.y, startView: currentView, moved: false }
     clickSuppressed.current = false
-    ;(e.target as Element).setPointerCapture(e.pointerId)
   }
 
   const handlePointerMove = (e: React.PointerEvent) => {
@@ -734,15 +759,55 @@ export default function SiteDiagram({
       return
     }
 
+    const pointers = activePointersRef.current
+    if (pointers.size >= 2 && pointers.has(e.pointerId)) {
+      const entries = [...pointers.entries()]
+      const [idA, prevA] = entries[0]!
+      const [idB, prevB] = entries[1]!
+      const pt = localPoint(e)
+      const nextA = e.pointerId === idA ? pt : prevA
+      const nextB = e.pointerId === idB ? pt : prevB
+      pointers.set(e.pointerId, pt)
+      if (e.pointerId === idA || e.pointerId === idB) {
+        const baseView = pinchViewRef.current ?? computedView
+        const nextView = computePinchStep(prevA, prevB, nextA, nextB, baseView, viewport, minScale, MAX_SCALE)
+        pinchViewRef.current = nextView
+        setView(nextView)
+      }
+      return
+    }
+
     // Pan drag
     if (!dragRef.current) return
-    const dx = e.clientX - dragRef.current.startX
-    const dy = e.clientY - dragRef.current.startY
+    const pt = localPoint(e)
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, pt)
+    const dx = pt.x - dragRef.current.startX
+    const dy = pt.y - dragRef.current.startY
     if (!dragRef.current.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return
     dragRef.current.moved = true
     clickSuppressed.current = true
     const newView = panBy(dragRef.current.startView, viewport, dx, dy)
+    pinchViewRef.current = newView
     setView(newView)
+  }
+
+  const releasePointer = (pointerId: number) => {
+    const pointers = activePointersRef.current
+    pointers.delete(pointerId)
+    if (wasPinchingRef.current) {
+      if (pointers.size === 1) {
+        dragRef.current = reanchorPanAfterPinch(pointers, pinchViewRef.current ?? computedView)
+        return
+      }
+      if (pointers.size === 0) {
+        wasPinchingRef.current = false
+        pinchViewRef.current = null
+        dragRef.current = null
+        return
+      }
+      return
+    }
+    dragRef.current = null
   }
 
   const handlePointerUp = (e: React.PointerEvent) => {
@@ -759,20 +824,19 @@ export default function SiteDiagram({
       return
     }
 
-    // Pan drag
-    dragRef.current = null
+    releasePointer(e.pointerId)
   }
 
-  const handlePointerCancel = () => {
+  const handlePointerCancel = (e: React.PointerEvent) => {
     // End both drags without committing
     endGlyphDrag()
-    dragRef.current = null
+    releasePointer(e.pointerId)
   }
 
-  const handleLostPointerCapture = () => {
+  const handleLostPointerCapture = (e: React.PointerEvent) => {
     // End both drags without committing
     endGlyphDrag()
-    dragRef.current = null
+    releasePointer(e.pointerId)
   }
 
   // Double-click to fit
@@ -911,6 +975,9 @@ export default function SiteDiagram({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
         onLostPointerCapture={handleLostPointerCapture}
+        onClickCapture={(e) => {
+          if (clickSuppressed.current) e.stopPropagation()
+        }}
         onDoubleClick={handleDoubleClick}
       >
         {/* Background click target */}
@@ -1080,6 +1147,14 @@ export default function SiteDiagram({
 
       {/* Pod VRF popover over the diagram, inside the HUD insets */}
       {openPod && <BorderPodPopover key={openPod.id} pod={openPod} onSelectVrf={handleSelectPodVrf} onClose={handleClosePod} insets={insets} />}
+
+      {isMobile && !editing && (
+        <DiagramZoomControls
+          onZoomIn={() => setView((v) => stepZoomButton(v ?? computedView, viewport, 'in', minScale, MAX_SCALE))}
+          onZoomOut={() => setView((v) => stepZoomButton(v ?? computedView, viewport, 'out', minScale, MAX_SCALE))}
+          onFit={() => setView(null)}
+        />
+      )}
     </div>
   )
 }
