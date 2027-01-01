@@ -345,13 +345,13 @@ Server-side rules:
 
 When `NETSTATEX_URL` is configured, the world map surfaces live link and external BGP issues directly in a collapsible right-hand **Alarms & Issues** panel (docked below Site Search and above Layers) and highlights down links on the map canvas:
 
-- **Blinking red down-link highlight:** Any internal backbone/circuit arc or external BGP spoke blinks crimson with an outer halo and `⚠ DOWN` / `⚠ k/n DOWN` / `⚠ IGP DOWN` pill whenever a line goes down — specifically:
+- **Blinking red down-link highlight:** Any internal backbone/circuit arc or external BGP spoke blinks crimson with an outer halo and `⚠ DOWN` / `⚠ k/n DOWN` / `⚠ IGP DOWN` pill whenever a line goes down, specifically:
   - physical port `oper_state: "DOWN"` (when `admin_state` is not `"DOWN"`), optical `RX LOS`, or `TX fault`, or
   - confirmed IS-IS / OSPF adjacency down (`down: true`) or one-way IS-IS adjacency, or
   - non-standby external BGP stub with `0/N` established sessions.
   Blinking stays active across stale samples while down and clears automatically once both the physical port and routing layer cleanly recover. Toggling **Live bandwidth** off hides utilization colors/beads while keeping down-link and error alerts visible.
 - **Admin-down suppression:** Intentionally shut interfaces (`admin_state: "DOWN"`) render with a muted `ADMIN DOWN` badge in detail drawers and do not trigger down-link blinking or optical alarms. When every monitored port on a link/stub is admin-down, routing-layer down alarms are suppressed as well.
-- **Device-authoritative optical DOM alarms & optic type badges:** Optical RX/TX low and high power alarms/warnings are evaluated strictly from device-reported hardware DOM flags (Junos native `/junos/system/linecard/optics`) or the transceiver's own EEPROM thresholds (OpenConfig `/components/component/transceiver/thresholds` on Arista EOS 4.32+ and Junos, and native `Cisco-IOS-XR-controller-optics-oper` on IOS-XR 25.2.2). When a device reports neither DOM flags nor EEPROM thresholds (such as EOS 4.28), raw RX/TX dBm readings are still shown without inventing hardcoded thresholds; hardware `RX LOS` and `TX fault` flags always alarm. Transceivers without DOM support — such as copper SFPs or legacy 1G optics reporting degenerate all-zero/collapsed/inverted thresholds (e.g. `0.0 / 0.0 dBm`), contradictory per-lane low+high flags, or explicit `dom_supported: false` — have their DOM thresholds, placeholder readings, and DOM power alarms ignored cleanly (labeled `DOM unsupported` / `DOM n/a` in detail drawers and tooltips) while still honoring hardware `RX LOS` / `TX fault`. Optic type pills (e.g. `10G-SFP+-LR`, `QSFP-100G-SWDM4`, `SFP-25G-SR`, `QSFP-100G-ZR4`, `1G-SFP-1000BASE-T`) are derived from `ethernet_pmd`, automatically falling back to recognizable reach/type tokens in `vendor_part` when platforms report `ETH_UNDEFINED` (dropping `OTHER`/`UNSUPPORTED` placeholders), with the raw `vendor_part` surfaced in hover tooltips. Alarm reasons include the device's `warn / alm` thresholds inline, and both the Alarms panel and Link/BGP detail drawers render optic type pills alongside a segmented threshold gauge (red alarm / amber warning / green nominal zones with live RX/TX lane markers) whenever EEPROM thresholds are available.
+- **Device-authoritative optical DOM alarms & optic type badges:** Optical RX/TX low and high power alarms/warnings are evaluated strictly from device-reported hardware DOM flags (Junos native `/junos/system/linecard/optics`) or the transceiver's own EEPROM thresholds (OpenConfig `/components/component/transceiver/thresholds` on Arista EOS 4.32+ and Junos, and native `Cisco-IOS-XR-controller-optics-oper` on IOS-XR 25.2.2). When a device reports neither DOM flags nor EEPROM thresholds (such as EOS 4.28), raw RX/TX dBm readings are still shown without inventing hardcoded thresholds; hardware `RX LOS` and `TX fault` flags always alarm. Transceivers without DOM support (such as copper SFPs or legacy 1G optics reporting degenerate all-zero/collapsed/inverted thresholds, e.g. `0.0 / 0.0 dBm`, contradictory per-lane low+high flags, or explicit `dom_supported: false`) have their DOM thresholds, placeholder readings, and DOM power alarms ignored cleanly (labeled `DOM unsupported` / `DOM n/a` in detail drawers and tooltips) while still honoring hardware `RX LOS` / `TX fault`. Optic type pills (e.g. `10G-SFP+-LR`, `QSFP-100G-SWDM4`, `SFP-25G-SR`, `QSFP-100G-ZR4`, `1G-SFP-1000BASE-T`) are derived from `ethernet_pmd`, automatically falling back to recognizable reach/type tokens in `vendor_part` when platforms report `ETH_UNDEFINED` (dropping `OTHER`/`UNSUPPORTED` placeholders), with the raw `vendor_part` surfaced in hover tooltips. Alarm reasons include the device's `warn / alm` thresholds inline, and both the Alarms panel and Link/BGP detail drawers render optic type pills alongside a segmented threshold gauge (red alarm / amber warning / green nominal zones with live RX/TX lane markers) whenever EEPROM thresholds are available.
 - **Zoom-to-issue & Inspect:** Clicking an alarm card or **Zoom** auto-unhides required logical layers (or enables the BGP category), frames the affected link or PoP cleanly without crossing the 3D site-entry zoom threshold (`maxZoom <= 11`), and adds a focus halo. **Inspect** zooms and opens the link or BGP detail drawer with a `← Alarms` back button.
 - **Missing parts are named:** `/api/telemetry/alarms`, `/circuits`, `/sites/:site/devices`, `/sites/:site/power` and `/topology/*` carry `unavailable: ["<part>", …]` when a collector endpoint (or Prometheus query) behind them failed; the field is absent when everything answered. The panel shows them, for example `⚠ Partial telemetry: device alarms, BFD unavailable`. The last good routing and BGP answer of a failing endpoint is reused for up to 60 s; with the server caches on top, the browser can see it for up to about 105 s.
 - **Honest degraded states:** The panel never shows `✓ All clear` during initial loading (`Checking alarms…`) or collector outages (`⚠ Telemetry unreachable` / `⚠ Telemetry partial`).
@@ -364,7 +364,7 @@ exact hit, a case-insensitive lookup runs, and then a collector name ending in `
 stands for a SoT name without the lane (e.g. the collector's `Ethernet49/1` matches
 SoT's `ethernet49`). Beyond these fallbacks there is no normalisation and no
 subinterface folding: report the physical port the cable lands on. A site view asks for every device at that site that appears in the collector's
-device list — both racked devices and active **unracked** site devices
+device list, both racked devices and active **unracked** site devices
 (`SiteDetail.unrackedDevices`, e.g. MPLS routers modeled in NetBox with a site
 but no rack assignment). Unracked devices participate in live telemetry, device
 facts/hardware health, global search, and the Site Logical View
@@ -582,9 +582,9 @@ also finds `Ethernet49/1`, and `Po5` finds `Port-Channel5`.
 | `GET /api/telemetry/history/circuit` | Resolves cached NetBox circuit `cids` (max 12) oriented `fromSite → toSite`, flipping the far end if the near end is unmonitored or has no data for that port, with optional `ends` fallback for LLDP-only links | 30 s (`1h`) to 600 s (`30d`) |
 
 When `historyAvailable` is true, charts appear on:
-1. **World Map WAN links** — clicking a link opens a right-hand traffic history drawer (with per-circuit selector when multiple circuits share an arc).
-2. **BGP External drawer** — a Traffic History section appears below Physical Links (with aggregate/per-link switching).
-3. **Device Panel & Rack Live Panel** — compact chart icons on each port/link expand an inline traffic chart (automatically mirroring the connected switch port for unmonitored servers, including through passive patch panels).
+1. **World Map WAN links:** clicking a link opens a right-hand traffic history drawer (with per-circuit selector when multiple circuits share an arc).
+2. **BGP External drawer:** a Traffic History section appears below Physical Links (with aggregate/per-link switching).
+3. **Device Panel & Rack Live Panel:** compact chart icons on each port/link expand an inline traffic chart (automatically mirroring the connected switch port for unmonitored servers, including through passive patch panels).
 
 Security: the browser never sends raw PromQL; all label values are escaped server-side, responses strip scrape metadata (`instance`, `job`) and IPs, and tokens remain server-side only.
 
@@ -693,7 +693,7 @@ UI surfaces (hidden automatically when `NETSTATEX_URL` is unset):
 
 ## WAN Down Outage Tracker & Dashboard
 
-When `NETSTATEX_URL` is configured, net3d reconciles active WAN link outages server-side across all five WAN categories — **Backbone (`backbone`)**, **Transit (`transit`)**, **IXP (`ixp`)**, **Private Peering (`pni`)**, and **DDoS Scrubbing (`scrub`)** — tracking exact UTC onset, live duration, administrative shutdowns, and recovery history across server restarts.
+When `NETSTATEX_URL` is configured, net3d reconciles active WAN link outages server-side across all five WAN categories (**Backbone (`backbone`)**, **Transit (`transit`)**, **IXP (`ixp`)**, **Private Peering (`pni`)**, and **DDoS Scrubbing (`scrub`)**), tracking exact UTC onset, live duration, administrative shutdowns, and recovery history across server restarts.
 
 ### Configuration & persistence
 
@@ -720,7 +720,7 @@ The top-right **Status** pill on the world map shows live collector health (e.g.
 
 | Route | Purpose | Cache TTL | Upstream impact |
 |---|---|---|---|
-| `GET /api/status/summary` | Powers the compact top-right Status pill | 15 s (`status:summary`) | Calls only `netstatex` `GET /api/v1/health` + cached SoT/Prometheus metadata — **never** scrapes `/metrics` or bulk endpoints. |
+| `GET /api/status/summary` | Powers the compact top-right Status pill | 15 s (`status:summary`) | Calls only `netstatex` `GET /api/v1/health` + cached SoT/Prometheus metadata; **never** scrapes `/metrics` or bulk endpoints. |
 | `GET /api/status` | Full Status page (polled every 15 s while open; 3 s while a cold `/metrics` scrape is warming) | 10 s (`status:full`); `/metrics` refreshed in background every 60 s when `PREWARM=1` (SWR, never blocks UI) | Streams `${NETSTATEX_URL}/metrics` line-by-line (constant buffer, 20 s timeout, single-flight, graceful 404/503 degradation) for collector self-metrics and fleet/per-device interface & optics rollups, and reuses existing bulk telemetry caches (`devices`, `bfd`, `hardware`, `resources`, `alarms`, `ntp`, `events`, LLDP/IS-IS/OSPF summaries). BGP comes from `GET /api/v1/bgp/summary` with its own 5 s cache; a collector without that endpoint (404) is asked for the full `/api/v1/bgp/neighbors` list instead. |
 
 ### Privacy & degradation guarantees
@@ -736,11 +736,11 @@ The top-right **Status** pill on the world map shows live collector health (e.g.
 
 net3d opts into `netstatex`'s additive, backward-compatible query parameters and summary routes so status and site views avoid transferring unused nested payloads while keeping default `/api/v1/*` JSON contracts unchanged:
 
-- `GET /api/v1/evpn?summary=true` — omits `instances[]` while keeping counts, `vxlan_enabled`, `telemetry_state`, `last_update`, and `esis[]`. Older collectors that ignore the query parameter still work unchanged because net3d strips `instances[]`.
-- `GET /api/v1/vxlan?summary=true` (Status page) — omits both `tunnels[]` and `vnis[]`; `GET /api/v1/vxlan?include_tunnels=false` (site fabric views) omits duplicated `tunnels[]` while keeping `vnis[]`. Optional `?devices=d1,d2` narrows results server-side.
-- `GET /api/v1/bgp/neighbors[?devices=d1,d2&network_instance=VRF]` — filters before cloning when callers know the target routers or VRF.
-- `GET /api/v1/bgp/summary` — returns per-device `BGPDeviceSummaryDTO` rollups for the Status page (`peer_count`, `established_count`, `down_count`, optional prefix/notification/queue totals, `last_update`). Against an older collector returning `404`, net3d falls back transparently to `/api/v1/bgp/neighbors`.
-- `GET /api/v1/stats` — optionally exposes `runtime.heap_live_bytes`, `runtime.total_alloc_bytes` (used to derive `allocBytesPerSec`), and `telemetry.by_stream` (`updates_total`, `unmapped_total`, `prefiltered_total`, `decode_errors_total`).
+- `GET /api/v1/evpn?summary=true`: omits `instances[]` while keeping counts, `vxlan_enabled`, `telemetry_state`, `last_update`, and `esis[]`. Older collectors that ignore the query parameter still work unchanged because net3d strips `instances[]`.
+- `GET /api/v1/vxlan?summary=true` (Status page): omits both `tunnels[]` and `vnis[]`; `GET /api/v1/vxlan?include_tunnels=false` (site fabric views) omits duplicated `tunnels[]` while keeping `vnis[]`. Optional `?devices=d1,d2` narrows results server-side.
+- `GET /api/v1/bgp/neighbors[?devices=d1,d2&network_instance=VRF]`: filters before cloning when callers know the target routers or VRF.
+- `GET /api/v1/bgp/summary`: returns per-device `BGPDeviceSummaryDTO` rollups for the Status page (`peer_count`, `established_count`, `down_count`, optional prefix/notification/queue totals, `last_update`). Against an older collector returning `404`, net3d falls back transparently to `/api/v1/bgp/neighbors`.
+- `GET /api/v1/stats`: optionally exposes `runtime.heap_live_bytes`, `runtime.total_alloc_bytes` (used to derive `allocBytesPerSec`), and `telemetry.by_stream` (`updates_total`, `unmapped_total`, `prefiltered_total`, `decode_errors_total`).
 
 ### Contract boundary: in-process gNMI vs external sidecars
 

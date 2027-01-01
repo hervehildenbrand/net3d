@@ -66,7 +66,7 @@ explicit and avoid central `switch` fan-out. Use `internal/semantic/ospf.go` and
      values at normalization, e.g., converting NTP milliseconds or nanoseconds
      to seconds).
    - Implement `internal/semantic/<dom>.go` with a `ClassifierFunc` registered
-     in `init()` via `RegisterClassifier("<yang-root>", fn)` — or
+     in `init()` via `RegisterClassifier("<yang-root>", fn)`, or
      `RegisterNotificationNormalizer(origin, root, fn)` if the vendor model
      needs cross-update state within a notification.
    - Add public metric names to `Metrics` in `internal/semantic/registry.go` if
@@ -176,7 +176,7 @@ The size target is 100 devices by 100 interfaces at one-second sampling in
 under one core and under 500 MB. It is measured two ways, because the obvious way
 gives a misleading memory figure.
 
-### Out of process — the number that counts
+### Out of process: the number that counts
 
 `scripts/scale-rss.sh` builds `cmd/gnmifake`, a load-generating gNMI target that
 serves one notification per interface per second with eight counter leaves each
@@ -194,15 +194,15 @@ Measured on an Apple M-series laptop, EOS adapter, 60 s window:
 | | Observed | Target |
 |---|---|---|
 | Peak RSS (`ps`) | **92 MiB** | under 500 MB |
-| RSS at end (process's own `process_resident_memory_bytes`) | 92 MiB | — |
+| RSS at end (process's own `process_resident_memory_bytes`) | 92 MiB | - |
 | CPU | 22.2 s over 60 s = **0.37 cores** | under one core |
 | Throughput | 620,200 updates, 0 decode errors | keep up |
-| Coverage | 10,000 of 10,000 interfaces with a live rx rate | — |
+| Coverage | 10,000 of 10,000 interfaces with a live rx rate | - |
 
 Both targets hold with room to spare. The external and self-reported RSS agree, so
 neither measurement is hiding anything from the other.
 
-### In process — correctness, and a lesson about measuring
+### In process: correctness, and a lesson about measuring
 
 `TestScale` drives the same load through the in-memory fake, one `gnmitest` server
 per device. It is gated behind `NETSTATEX_SCALE=1` to stay out of `make test` and
@@ -212,8 +212,8 @@ CI, and must run without `-race`.
 NETSTATEX_SCALE=1 go test -run TestScale ./internal/engine -v -timeout 5m
 ```
 
-It asserts correctness only — every interface materialized with a rate, zero decode
-errors, zero unmapped — and logs CPU and memory without asserting them. Its memory
+It asserts correctness only (every interface materialized with a rate, zero decode
+errors, zero unmapped) and logs CPU and memory without asserting them. Its memory
 figure is **not** NetStateX's: peak RSS read 624 MiB, and a heap profile
 (`-memprofile`, then `go tool pprof -inuse_space -top`) put 202 MiB of the live heap
 in `bufconn.newPipe`, the hundred in-memory listeners of the harness itself, with

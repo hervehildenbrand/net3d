@@ -51,7 +51,7 @@ has "DC links" visible and cable colouring set to "live". All live views share a
 logarithmic colour scale (0.01 · 0.1 · 1 · 10 · 100 %) so low-utilisation links remain
 visually distinct. The map polls `GET /api/telemetry/circuits` every 5 s while visible
 (foreground only). Circuits go live when their terminations are cabled directly to
-router interfaces — see
+router interfaces; see
 [the telemetry contract](Telemetry-Contract.md#how-rates-are-matched-to-cables).
 
 **Diagnostics and device health** (a collector that lacks one of these endpoints just

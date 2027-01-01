@@ -1,4 +1,4 @@
-# Cloned third-party stack (retrieved by setup.sh) — not vendored.
+# Cloned third-party stack (retrieved by setup.sh); not vendored.
 netbox/
 # Python virtualenv for the seed script
 seed/.venv/

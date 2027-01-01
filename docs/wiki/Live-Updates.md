@@ -11,12 +11,12 @@ delivery, so the endpoint is safe to expose alongside the API):
 
 - **NetBox 4.x**: create a *Webhook* (URL `https://<net3d-host>/api/webhooks/netbox`,
   secret = `WEBHOOK_SECRET`) plus *Event Rules* for create/update/delete on sites,
-  devices, racks, cables, power panels and power feeds — or run the idempotent
+  devices, racks, cables, power panels and power feeds, or run the idempotent
   [`showcase/seed/register_webhooks.py`](https://github.com/hervehildenbrand/net3d/blob/main/showcase/seed/register_webhooks.py) against
   your instance (`NETBOX_URL`/`NETBOX_TOKEN`/`WEBHOOK_SECRET`/`WEBHOOK_CALLBACK` env vars).
 - **NetBox 3.7**: a single *Webhook* object carries the content types and events; same
   URL and secret.
-- **Infrahub**: standard webhooks, one per event type × node kind — run
+- **Infrahub**: standard webhooks, one per event type × node kind; run
   [`showcase/infrahub/register_webhooks.py`](https://github.com/hervehildenbrand/net3d/blob/main/showcase/infrahub/register_webhooks.py).
 
 The browser subscribes to `GET /api/events` (SSE) and refetches exactly what changed:

@@ -135,7 +135,7 @@ systemctl reload netstatex
 
 `/ready` returns `503` until at least one device syncs, then latches to `200`
 for the process lifetime. It is a start-up signal only: once ready, it stays
-ready even if every device later goes stale. This is deliberate — removing the
+ready even if every device later goes stale. This is deliberate: removing the
 collector because telemetry went stale would remove the only thing reporting the
 staleness.
 
@@ -261,7 +261,7 @@ device needs.
   AAA on the router.
 - **IOS XR restricted accounts**: a small custom taskgroup (e.g. 7 read tasks)
   fails Subscribe with `PermissionDenied`. Use IOS XR's built-in `group read-only-tg`
-  instead — it grants strictly `READ` tasks (zero write/execute/debug) and allows
+  instead; it grants strictly `READ` tasks (zero write/execute/debug) and allows
   Subscribe across all seven domains (verified on N540-24Z8Q2C-M).
 - **IOS XR freshly minted self-signed certificates and unsynced clocks**: when
   `grpc` is enabled on a router whose clock is ahead of UTC, `emsd` sets the
@@ -510,11 +510,11 @@ Example JSON log line:
 
 **Notable log patterns:**
 
-- `needs_restart=[server telemetry]` — configuration sections that differ but
+- `needs_restart=[server telemetry]`: configuration sections that differ but
   require a restart to apply.
-- `gnmi stream disconnected` at level WARN — the device dropped or timed out;
+- `gnmi stream disconnected` at level WARN: the device dropped or timed out;
   reconnect is automatic.
-- `gnmi stream synced` at level INFO — the device completed initial sync.
+- `gnmi stream synced` at level INFO: the device completed initial sync.
 
 ## Reconnect Behaviour
 

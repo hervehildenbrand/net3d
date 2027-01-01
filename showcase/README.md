@@ -17,7 +17,7 @@ your own NetBox. It models a fictional hyperscale operator:
 Everything here is fake; no production data is used.
 
 > Want to demo the **Infrahub** backend instead? A parallel stack with the same fabric
-> lives in [`infrahub/`](infrahub/) — see [`infrahub/README.md`](infrahub/README.md) and
+> lives in [`infrahub/`](infrahub/); see [`infrahub/README.md`](infrahub/README.md) and
 > run the app with `pnpm dev:showcase-infrahub`. With both seeded,
 > `pnpm dev:showcase-dual-live` runs both with live data and a button to switch.
 
@@ -64,7 +64,7 @@ python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
 ./.venv/bin/python seed.py
 ```
 
-Idempotent and resumable — re-running skips sites whose racks already exist.
+Idempotent and resumable: re-running skips sites whose racks already exist.
 Full seed of all 20 sites takes ~10–20 min (bulk REST creates).
 
 Each inter-DC circuit end is also cabled straight to its own WAN port on a core
@@ -111,7 +111,7 @@ python3 showcase/seed/register_webhooks.py     # NetBox: Webhook + EventRules
 python3 showcase/infrahub/register_webhooks.py # Infrahub (dual setup only, :3002 instance)
 ```
 
-The callback defaults to `http://host.docker.internal:3001/api/webhooks/netbox` — the
+The callback defaults to `http://host.docker.internal:3001/api/webhooks/netbox`, the
 NetBox container POSTing back to the dev server on the host. Broadcasts are debounced
 ~1 s, so bulk edits/reseeds coalesce instead of stampeding the browser with refetches.
 

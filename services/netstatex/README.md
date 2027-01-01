@@ -54,18 +54,18 @@ See [docs/platforms.md](docs/platforms.md) for the compatibility matrix and
 
 Before adopting, know that NetStateX:
 
-- stores **current state only** — use Prometheus for history
+- stores **current state only**: use Prometheus for history
   ([scope](docs/limitations.md#scope-by-design))
-- is a **single process with in-memory state** — no HA or clustering
+- is a **single process with in-memory state**: no HA or clustering
   ([state and availability](docs/limitations.md#state-and-availability))
-- offers **one shared bearer token** — no per-client auth, roles or rate limits
+- offers **one shared bearer token**: no per-client auth, roles or rate limits
   ([API contract](docs/limitations.md#api-contract))
-- **never writes to devices** — read-only gNMI, no `Set`
+- **never writes to devices**: read-only gNMI, no `Set`
   ([scope](docs/limitations.md#scope-by-design))
-- **requires Junos or Evolved for IS-IS topology** — other platforms can report
+- **requires Junos or Evolved for IS-IS topology**: other platforms can report
   adjacencies, not the LSDB
   ([IS-IS](docs/limitations.md#is-is))
-- has **no container HEALTHCHECK** — use orchestrator HTTP probes
+- has **no container HEALTHCHECK**: use orchestrator HTTP probes
   ([container](docs/limitations.md#container))
 
 The full list is in [docs/limitations.md](docs/limitations.md).
@@ -116,7 +116,7 @@ The domain argument to `subscribe` and `snapshot` is one of: `interface`
 (while `test-target`, REST, and Prometheus also cover `hardware`, `system`,
 `bgp`, `alarms`, `resources`, `ntp`, `qos`, `pipeline`, `forwarding`, `evpn`,
 and `vxlan`; WebSocket covers all of those except `bgp`, `lsdb`, and `system`,
-which are REST and Prometheus only — `system` facts travel on `device_update`).
+which are REST and Prometheus only; `system` facts travel on `device_update`).
 
 `-filter` accepts a comma-separated list of conditions, all of which must match
 (AND). Repeat `-filter` to keep a row when any of the filters matches (OR).

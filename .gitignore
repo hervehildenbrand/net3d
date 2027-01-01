@@ -15,14 +15,14 @@ coverage/
 *.swp
 
 # misc
-# incl. packages/server/.cache/net3d — persisted SoT cache (per-instance)
+# incl. packages/server/.cache/net3d: persisted SoT cache (per-instance)
 .cache/
-# user-edited floor plans (packages/server/.data/net3d-layouts) — local user data
+# user-edited floor plans (packages/server/.data/net3d-layouts): local user data
 .data/
 tmp/
 *.tgz
 
-# internal planning notes — kept local, not published
+# internal planning notes (kept local, not published)
 specs/
 
 # local-only operator tooling & dev ergonomics (kept out of the public repo)
