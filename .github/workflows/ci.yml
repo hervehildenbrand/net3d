@@ -47,6 +47,9 @@ jobs:
       - name: Documentation links
         run: node --test scripts/check-docs.test.mjs && node scripts/check-docs.mjs
 
+      - name: Wiki publish script
+        run: bash scripts/publish-wiki.test.sh
+
       - name: Production build
         run: pnpm build
 
