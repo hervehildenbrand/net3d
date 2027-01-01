@@ -1,5 +1,3 @@
-# Live telemetry: the collector contract
-
 net3d can colour cables, map circuit arcs and room DC links by live utilisation, and
 show per-port rates in the device panel. The rates come from a **telemetry collector**
 that the net3d **server** polls over HTTP. The feature is optional: without a
@@ -18,14 +16,13 @@ five fields per interface, plus one optional field (`description`), so any colle
 | `BGP_SCRUB_ACTIVE_BPS` | Optional. Traffic threshold in bits per second above which a DDoS scrubbing (`VRF_SCRUB`) stub switches from standby to pulsing active alert. Defaults to `100000` (100 kbps). Non-zero BGP prefixes on a scrub link also trigger active alert regardless of bps. |
 
 The variable names come from NetStateX, the collector bundled in
-[`services/netstatex/`](../services/netstatex/); they work with any collector.
+[`services/netstatex/`](https://github.com/hervehildenbrand/net3d/tree/main/services/netstatex); they work with any collector.
 
 With `NETSTATEX_URL` set, `GET /api/meta` includes `"telemetryAvailable": true` and the
 Layers panel offers the **live** cable colouring. Unset, the key is absent, the
 telemetry routes don't exist (`404`) and the browser makes no telemetry requests.
 
-For a Docker Compose setup, see [Live telemetry](../README.md#live-telemetry-optional)
-in the README.
+For a Docker Compose setup, see [Live Telemetry](Live-Telemetry.md).
 
 ## Endpoints the collector serves
 
@@ -80,7 +77,7 @@ At map level, the **Physical | Logical** switch changes how the backbone topolog
 on the Leaflet canvas:
 
 - **Physical mode:** draws each routed circuit using the path in `CIRCUIT_ROUTES_FILE`
-  ([made from a KMZ](../README.md#real-fiber-paths-optional)),
+  ([made from a KMZ](Fiber-Paths.md)),
   including any inferred sections. Unrouted pairs use illustrative great-circle arcs.
   Parallel arcs between the same two sites fan slightly apart, while routed paths stay fixed.
   The map also shows live two-way rate beads, IS-IS metrics, alarms, BGP external stubs,
@@ -164,7 +161,7 @@ first matching rule wins, in this order:
 | `core`, `router`, `edge` | core row |
 | anything else | core row if it speaks an IGP; otherwise counted in its rack's server chip when it has at least one link (a device with no link is not drawn) |
 
-A saved rule for the exact role name overrides this table, and rows can be added in the editor when layout editing is enabled (see "Layout editing" in the README).
+A saved rule for the exact role name overrides this table, and rows can be added in the editor when layout editing is enabled (see [Layout Editing](Layout-Editing.md)).
 
 Devices that belong to another site are always peers, on the top row.
 
@@ -533,13 +530,13 @@ colour scale from 0.01 % to 100 %.
 
 ## Implementations
 
-- **NetStateX** ([`services/netstatex/`](../services/netstatex/)), the bundled gNMI collector
+- **NetStateX** ([`services/netstatex/`](https://github.com/hervehildenbrand/net3d/tree/main/services/netstatex)), the bundled gNMI collector
   for Arista EOS, Juniper Junos and Cisco IOS XR, implements this contract and every optional
-  endpoint below. Its own API is described in [api.md](../services/netstatex/docs/api.md).
+  endpoint below. Its own API is described in [api.md](https://github.com/hervehildenbrand/net3d/blob/main/services/netstatex/docs/api.md).
 
 ## Reference simulator
 
-[`showcase/telemetry-sim/`](../showcase/telemetry-sim/) is a dependency-free Node
+[`showcase/telemetry-sim/`](https://github.com/hervehildenbrand/net3d/tree/main/showcase/telemetry-sim) is a dependency-free Node
 implementation of exactly these two endpoints (plus a lightweight `/prom/api/v1/{query,query_range}`
 stand-in for historical traffic graphs). The showcase runs it
 (`pnpm dev:showcase-live`) to show live and historical data without real routers, and it is the
