@@ -219,6 +219,8 @@ export interface SiteLivePanelProps {
   deviceTelemetry?: SiteDevicesTelemetry
   initialTab?: SiteTab
   initialLayersOpen?: boolean
+  /** Embedded inside MobileBottomSheet below 768 px. */
+  mobile?: boolean
 }
 
 export function SiteLivePanel({
@@ -264,6 +266,7 @@ export function SiteLivePanel({
   deviceTelemetry,
   initialTab = 'all',
   initialLayersOpen = false,
+  mobile = false,
 }: SiteLivePanelProps) {
   const storeHoveredRackId = useAppStore((s) => s.hoveredRackId)
   const storeHoveredSiteLinkKey = useAppStore((s) => s.hoveredSiteLinkKey)
@@ -547,8 +550,8 @@ export function SiteLivePanel({
     nextRackEma,
   ])
 
-  // Collapsed slim dual live-rate pill
-  if (!open) {
+  // Collapsed slim dual live-rate pill (desktop only)
+  if (!mobile && !open) {
     const dcSummary =
       telemetryAvailable && (totals.dcOutBps !== null || totals.dcInBps !== null)
         ? `DC ↑${compactBps(totals.dcOutBps ?? 0)} ↓${compactBps(totals.dcInBps ?? 0)}`
@@ -926,7 +929,22 @@ export function SiteLivePanel({
   }
 
   return (
-    <aside aria-label="Site live operations panel" style={drawerStyle}>
+    <aside
+      aria-label="Site live operations panel"
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11.5,
+              color: theme.text.primary,
+              display: 'flex',
+              flexDirection: 'column',
+            }
+          : drawerStyle
+      }
+    >
       {/* Header + dual live KPI banner + controls */}
       <div style={{ padding: '10px 11px 8px', borderBottom: `1px solid ${theme.hud.border}`, display: 'flex', flexDirection: 'column', gap: 7 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -939,23 +957,25 @@ export function SiteLivePanel({
               {totals.totalPowerW > 0 ? ` · ${formatWatts(totals.totalPowerW)}` : ''}
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onToggleOpen}
-            title="Collapse panel for full-screen 3D hall"
-            style={{
-              border: `1px solid ${theme.hud.border}`,
-              background: '#f8fafc',
-              color: theme.text.secondary,
-              borderRadius: 4,
-              padding: '2px 7px',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              fontSize: 11,
-            }}
-          >
-            ▸
-          </button>
+          {!mobile && (
+            <button
+              type="button"
+              onClick={onToggleOpen}
+              title="Collapse panel for full-screen 3D hall"
+              style={{
+                border: `1px solid ${theme.hud.border}`,
+                background: '#f8fafc',
+                color: theme.text.secondary,
+                borderRadius: 4,
+                padding: '2px 7px',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                fontSize: 11,
+              }}
+            >
+              ▸
+            </button>
+          )}
         </div>
 
         {/* Dual Zero-Click Live Bandwidth Banner (strictly hidden when telemetryAvailable is false) */}

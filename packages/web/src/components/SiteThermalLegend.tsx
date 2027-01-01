@@ -45,6 +45,7 @@ export function SiteThermalLegend({
   onSelectZone,
   rightOffset = 16,
   bottomOffset = 16,
+  mobile = false,
 }: {
   model: SiteThermalModel
   focusedZoneId: string | null
@@ -53,6 +54,7 @@ export function SiteThermalLegend({
   onSelectZone: (zoneId: string | null) => void
   rightOffset?: number
   bottomOffset?: number
+  mobile?: boolean
 }) {
   const { domain, metric, scale, hotZones, corridors, monitoredRacks, totalRacks, unmonitoredCageCount } = model
   const chipMode = metric === 'peak'
@@ -72,21 +74,32 @@ export function SiteThermalLegend({
   return (
     <div
       aria-label="Datacenter thermal heatmap legend"
-      style={{
-        position: 'absolute',
-        bottom: bottomOffset,
-        right: rightOffset,
-        zIndex: 20,
-        width: 248,
-        background: theme.hud.background,
-        border: `1px solid ${theme.hud.border}`,
-        borderRadius: 8,
-        boxShadow: theme.hud.shadow,
-        padding: 10,
-        fontFamily: 'ui-monospace, monospace',
-        fontSize: 11,
-        color: theme.text.primary,
-      }}
+      style={
+        mobile
+          ? {
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '12px 14px',
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11,
+              color: theme.text.primary,
+            }
+          : {
+              position: 'absolute',
+              bottom: bottomOffset,
+              right: rightOffset,
+              zIndex: 20,
+              width: 248,
+              background: theme.hud.background,
+              border: `1px solid ${theme.hud.border}`,
+              borderRadius: 8,
+              boxShadow: theme.hud.shadow,
+              padding: 10,
+              fontFamily: 'ui-monospace, monospace',
+              fontSize: 11,
+              color: theme.text.primary,
+            }
+      }
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <span style={{ fontWeight: 700 }}>{title}</span>

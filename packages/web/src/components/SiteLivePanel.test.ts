@@ -1095,4 +1095,13 @@ describe('SiteLivePanel', () => {
     const racksHtml = renderPanel(makeProps({ initialTab: 'racks', deviceTelemetry: devTel }))
     expect(racksHtml).toContain('2 DP!')
   })
+
+  test('test_SiteLivePanel_mobileMode_rendersFullWidthBody', () => {
+    const html = renderPanel(makeProps({ open: true, mobile: true }))
+    const asideTag = html.match(/^<aside\b[^>]*>/)?.[0] ?? ''
+    expect(asideTag).toContain('width:100%')
+    expect(asideTag).not.toContain('width:340px')
+    expect(asideTag).not.toContain('position:absolute')
+    expect(html).not.toContain('title="Collapse panel for full-screen 3D hall"')
+  })
 })

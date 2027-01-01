@@ -1,7 +1,11 @@
-import { describe, expect, test } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { describe, expect, test, vi } from 'vitest'
 import type { CircuitGroup, SiteTelemetry } from '@net3d/shared'
 import {
   buildPortNeighborNavMap,
+  DevicePanel,
   DEVICE_PANEL_HEADER_STYLE,
   formatDevicePosition,
   MemoDeviceAlarmsSection,
@@ -265,5 +269,41 @@ describe('Port allocation peer navigation', () => {
     expect(resolveSelectedSiteDevice(detail, 'rack', 'logical', 'r-0601', 'd2')?.device.id).toBe('d2')
     // In logical site view, searching across all racks still works
     expect(resolveSelectedSiteDevice(detail, 'site', 'logical', null, 'd1')?.device.id).toBe('d1')
+  })
+
+  test('test_DevicePanel_mobileMode_rendersFullWidthWithoutRightDrawer', () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const html = renderToStaticMarkup(
+      createElement(
+        QueryClientProvider,
+        { client },
+        createElement(DevicePanel, {
+          device: {
+            id: 'd1',
+            name: 'ams-leaf-01',
+            roleName: 'switch_leaf',
+            roleColor: '2563eb',
+            manufacturer: 'Arista',
+            model: 'DCS-7050SX3',
+            position: 40,
+            face: 'FRONT',
+            uHeight: 1,
+            isFullDepth: true,
+            status: 'active',
+          },
+          cables: [],
+          napalmAvailable: false,
+          onClose: vi.fn(),
+          mobile: true,
+        }),
+      ),
+    )
+    const rootTag = html.match(/^<div\b[^>]*>/)?.[0] ?? ''
+    expect(rootTag).toContain('width:100%')
+    expect(rootTag).not.toContain('width:380px')
+    expect(rootTag).not.toContain('position:absolute')
+    expect(rootTag).not.toContain('right:0')
+    expect(html).not.toContain('aria-label="Close device inspector"')
+    expect(html).toContain('ams-leaf-01')
   })
 })

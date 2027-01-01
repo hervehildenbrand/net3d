@@ -3,12 +3,34 @@ import { CameraControls } from '@react-three/drei'
 import { thresholdsForSpan } from '@net3d/shared'
 import { useAppStore } from '../store/useAppStore'
 import { useEditStore } from '../store/useEditStore'
+import { useIsMobile } from '../hooks/useIsMobile'
 import { useSiteDetail } from '../hooks/useSiteDetail'
 import { useComputedSiteLayout } from '../hooks/useComputedSiteLayout'
 import { computeRackCameraPose } from '../lib/rackCabinet'
 import { computeSiteCameraPose } from '../lib/siteHall'
 
 const SIGNAL_INTERVAL_MS = 120
+
+/** On mobile (< 768 px), panels use bottom sheets rather than side drawers so the 3D scene stays centered. */
+export function resolveCameraDrawerOffsets(opts: {
+  isMobile: boolean
+  siteDrawerOpen: boolean
+  rackDrawerOpen: boolean
+  rackSitesMenuOpen: boolean
+}): {
+  siteDrawerOpen: boolean
+  rackDrawerOpen: boolean
+  rackSitesMenuOpen: boolean
+} {
+  if (opts.isMobile) {
+    return { siteDrawerOpen: false, rackDrawerOpen: false, rackSitesMenuOpen: false }
+  }
+  return {
+    siteDrawerOpen: opts.siteDrawerOpen,
+    rackDrawerOpen: opts.rackDrawerOpen,
+    rackSitesMenuOpen: opts.rackSitesMenuOpen,
+  }
+}
 
 export function CameraRig() {
   const controls = useRef<CameraControls>(null)
@@ -35,6 +57,17 @@ export function CameraRig() {
   const rackDrawerOpen = rackPanelOpen || !!selectedDeviceId
   // Scope sidebar dependency to rack level so toggling SitesMenu never yanks an orbited site camera.
   const rackSitesMenuOpen = level === 'rack' && sitesMenuOpen
+  const isMobile = useIsMobile()
+  const {
+    siteDrawerOpen: effectiveSiteDrawerOpen,
+    rackDrawerOpen: effectiveRackDrawerOpen,
+    rackSitesMenuOpen: effectiveRackSitesMenuOpen,
+  } = resolveCameraDrawerOffsets({
+    isMobile,
+    siteDrawerOpen,
+    rackDrawerOpen,
+    rackSitesMenuOpen,
+  })
   const editModeActive = useEditStore((s) => s.editModeActive)
   const topDownView = useEditStore((s) => s.topDownView)
   const { data: siteDetail } = useSiteDetail(level !== 'map' ? siteName : null)
@@ -154,7 +187,7 @@ export function CameraRig() {
     if (!c) return
 
     if (level === 'site' && layoutKey && !editModeActive) {
-      const pose = computeSiteCameraPose(boundsRef.current, siteView, siteDrawerOpen)
+      const pose = computeSiteCameraPose(boundsRef.current, siteView, effectiveSiteDrawerOpen)
       beginTransition(
         c.setLookAt(
           pose.position[0],
@@ -172,7 +205,7 @@ export function CameraRig() {
     if (level === 'rack' && rackId && hasRackPlacement) {
       const p = placementsRef.current.find((pl) => pl.rackId === rackId)
       if (!p) return
-      const pose = computeRackCameraPose(p, rackView, rackDrawerOpen, rackSitesMenuOpen)
+      const pose = computeRackCameraPose(p, rackView, effectiveRackDrawerOpen, effectiveRackSitesMenuOpen)
       beginTransition(
         c.setLookAt(
           pose.position[0],
@@ -189,12 +222,12 @@ export function CameraRig() {
     level,
     siteName,
     siteView,
-    siteDrawerOpen,
+    effectiveSiteDrawerOpen,
     editModeActive,
     rackId,
     rackView,
-    rackDrawerOpen,
-    rackSitesMenuOpen,
+    effectiveRackDrawerOpen,
+    effectiveRackSitesMenuOpen,
     layoutKey,
     hasRackPlacement,
     beginTransition,

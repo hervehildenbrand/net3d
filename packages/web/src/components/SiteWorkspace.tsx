@@ -74,8 +74,11 @@ import { confirmLeave, confirmSiteChange } from '../lib/leaveGuard'
 import { effectiveRackCableMode, effectiveSiteCableMode, findDevice, graphInput, viewFlags } from '../lib/logicalView'
 import { effectiveRules } from '../lib/logicalEdit'
 import { effectiveFabricViewMode, filterFabricRacks } from '../lib/fabricRacks'
+import { MOBILE_HEADER_CLEARANCE, mobileDiagramInsets, resolveMobileOverlay, shouldAutoExitEditOnMobile } from '../lib/mobileLayout'
 import { serializeNavRoute } from '../lib/urlSync'
 import { theme } from '../theme'
+import { MobileBottomSheet } from './MobileBottomSheet'
+import { MobileControlStrip } from './MobileControlStrip'
 import { SceneErrorBoundary } from './SceneErrorBoundary'
 import { SiteStatus } from './SiteStatus'
 import { LldpHud } from './LldpHud'
@@ -154,6 +157,9 @@ export interface SiteWorkspaceProps {
   leftOffset: number
   authHudOffset: number
   statusOpen: boolean
+  isMobile?: boolean
+  mobileTopOverlayActive?: boolean
+  onRackNameChange?: (rackName: string | null) => void
 }
 
 export function SiteWorkspace({
@@ -168,6 +174,9 @@ export function SiteWorkspace({
   leftOffset,
   authHudOffset,
   statusOpen,
+  isMobile = false,
+  mobileTopOverlayActive = false,
+  onRackNameChange,
 }: SiteWorkspaceProps) {
   const level = useAppStore((s) => s.level)
   const selectedSiteName = useAppStore((s) => s.selectedSiteName)
@@ -250,12 +259,30 @@ export function SiteWorkspace({
   const backend = useAppStore((s) => s.backend)
 
   const editModeActive = useEditStore((s) => s.editModeActive)
+  const editDirty = useEditStore((s) => s.dirty)
   const editSiteName = useEditStore((s) => s.siteName)
   const exitEditMode = useEditStore((s) => s.exitEditMode)
   const logicalEditActive = useLogicalEditStore((s) => s.active)
   const logicalEditDirty = useLogicalEditStore((s) => s.dirty)
   const logicalEditRules = useLogicalEditStore((s) => s.rules)
   const exitLogicalEdit = useLogicalEditStore((s) => s.exit)
+
+  const [mobileSiteOverviewOpen, setMobileSiteOverviewOpen] = useState(false)
+  const [mobileRackOverviewOpen, setMobileRackOverviewOpen] = useState(false)
+  const [mobileLogicalLayersOpen, setMobileLogicalLayersOpen] = useState(false)
+  const [mobileSiteLegendOpen, setMobileSiteLegendOpen] = useState(false)
+
+  useEffect(() => {
+    if (shouldAutoExitEditOnMobile(editModeActive, editDirty, isMobile)) exitEditMode()
+    if (shouldAutoExitEditOnMobile(logicalEditActive, logicalEditDirty, isMobile)) exitLogicalEdit()
+  }, [isMobile, editModeActive, editDirty, exitEditMode, logicalEditActive, logicalEditDirty, exitLogicalEdit])
+
+  useEffect(() => {
+    setMobileSiteOverviewOpen(false)
+    setMobileRackOverviewOpen(false)
+    setMobileLogicalLayersOpen(false)
+    setMobileSiteLegendOpen(false)
+  }, [level, selectedSiteName, viewMode, isMobile])
 
   const {
     data: siteDetail,
@@ -268,6 +295,11 @@ export function SiteWorkspace({
   const canUseLogicalSite = capabilities.telemetryAvailable || capabilities.napalmAvailable
   const selectedRack = siteDetail?.racks.find((r) => r.id === selectedRackId)
   const selectedPlacement = placements.find((p) => p.rackId === selectedRackId)
+
+  useEffect(() => {
+    onRackNameChange?.(level === 'rack' ? (selectedRack?.name ?? null) : null)
+  }, [level, selectedRack?.name, onRackNameChange])
+  useEffect(() => () => onRackNameChange?.(null), [onRackNameChange])
 
   const selectedDeviceResult = useMemo(
     () => resolveSelectedSiteDevice(siteDetail, level, viewMode, selectedRackId, selectedDeviceId),
@@ -430,10 +462,11 @@ export function SiteWorkspace({
           cableColorMode,
           dcLinksVisible,
           colorMode,
+          isMobile,
         },
         capabilities,
       ),
-    [viewMode, level, siteDetail, selectedDevice, editModeActive, logicalEditActive, cableColorMode, dcLinksVisible, colorMode, capabilities],
+    [viewMode, level, siteDetail, selectedDevice, editModeActive, logicalEditActive, cableColorMode, dcLinksVisible, colorMode, isMobile, capabilities],
   )
 
   useEffect(() => {
@@ -589,9 +622,16 @@ export function SiteWorkspace({
   const handleSelectInternalLink = useCallback(
     (key: string | null) => {
       selectSiteInternalLink(key)
+      if (isMobile) {
+        if (key) {
+          setMobileSiteLegendOpen(false)
+          setMobileSiteOverviewOpen(true)
+        }
+        return
+      }
       if (key && !useAppStore.getState().sitePanelOpen) toggleSitePanel()
     },
-    [selectSiteInternalLink, toggleSitePanel],
+    [isMobile, selectSiteInternalLink, toggleSitePanel],
   )
   const handleRackCableClick = useCallback(
     (cableId: string) => {
@@ -703,6 +743,7 @@ export function SiteWorkspace({
   }, [level, selectedLink, selectedSiteName])
 
   const fabricViewMode = useAppStore((s) => s.fabricViewMode)
+  const setFabricViewMode = useAppStore((s) => s.setFabricViewMode)
   const hideNonFabricRacks = useAppStore((s) => s.hideNonFabricRacks)
   const activeFabricViewMode = effectiveFabricViewMode(fabricViewMode, fabricIndex, logicalEditActive)
   const FabricAltView = activeFabricViewMode === 'board' ? null : FABRIC_ALT_VIEWS[activeFabricViewMode]
@@ -721,16 +762,49 @@ export function SiteWorkspace({
   const fabricSite = isDatacenterFabricIndex(fabricIndex)
   const diagramInsets = useMemo(
     () =>
-      logicalEditActive
-        ? { top: 100 + authHudOffset, right: LOGICAL_RULES_PANEL_WIDTH + 32, bottom: 76, left: leftOffset + 8 }
-        : { top: 280, right: fabricSite ? LAYERS_PANEL_CLEARANCE : 16, bottom: layoutCanEdit ? 60 : 16, left: leftOffset + 8 },
-    [logicalEditActive, authHudOffset, leftOffset, layoutCanEdit, fabricSite],
+      isMobile
+        ? mobileDiagramInsets(true)
+        : logicalEditActive
+          ? { top: 100 + authHudOffset, right: LOGICAL_RULES_PANEL_WIDTH + 32, bottom: 76, left: leftOffset + 8 }
+          : { top: 280, right: fabricSite ? LAYERS_PANEL_CLEARANCE : 16, bottom: layoutCanEdit ? 60 : 16, left: leftOffset + 8 },
+    [isMobile, logicalEditActive, authHudOffset, leftOffset, layoutCanEdit, fabricSite],
   )
   // The alt fabric views start just under the top-left HUD (view switch) and stop left of the Layers panel
   const altViewInsets = useMemo(
-    () => ({ ...diagramInsets, top: ALT_VIEW_TOP + authHudOffset, right: LAYERS_PANEL_CLEARANCE }),
-    [diagramInsets, authHudOffset],
+    () =>
+      isMobile
+        ? mobileDiagramInsets(true)
+        : { ...diagramInsets, top: ALT_VIEW_TOP + authHudOffset, right: LAYERS_PANEL_CLEARANCE },
+    [isMobile, diagramInsets, authHudOffset],
   )
+
+  useEffect(() => {
+    if (!siteThermalModel && !sitePowerActive) setMobileSiteLegendOpen(false)
+  }, [siteThermalModel, sitePowerActive])
+
+  const mobileDetailOpen = Boolean(
+    selectedDevice || (selectedLink && !editModeActive) || (selectedBgpStub && !editModeActive),
+  )
+  const mobileLegendAvailable = Boolean(
+    siteThermalModel || (flags.powerLegend && !siteThermalModel && sitePowerActive && selectedSiteName && siteDetail),
+  )
+  const mobileSiteOverlay = resolveMobileOverlay({
+    sitesOpen: mobileTopOverlayActive,
+    searchOpen: false,
+    helpOpen: false,
+    detailOpen: mobileDetailOpen,
+    legendOpen: mobileSiteLegendOpen && mobileLegendAvailable,
+    layersOpen: mobileLogicalLayersOpen && Boolean(flags.logicalLayers && logicalView.data),
+    dockOpen:
+      level === 'site' && !flags.logical && mobileSiteOverviewOpen
+        ? 'site-overview'
+        : level === 'rack' && mobileRackOverviewOpen
+          ? 'rack-overview'
+          : 'none',
+  })
+
+  const mobileDirtyEditPreserved =
+    isMobile && ((editModeActive && editDirty) || (logicalEditActive && logicalEditDirty))
 
   const handleDropRole = useCallback(
     (role: string, to: Parameters<ReturnType<typeof useLogicalEditStore.getState>['setRolePlacement']>[1]) =>
@@ -861,12 +935,88 @@ export function SiteWorkspace({
         )}
       </div>
 
-      {/* Site/Rack sub-header HUD lines aligned directly beneath the net3d title */}
-      <div style={{ ...hudStyle, top: 16 + authHudOffset, left: leftOffset, right: hudRightOffset, pointerEvents: 'none' }}>
-        <strong style={{ visibility: 'hidden' }}>net3d</strong>
-        <div>
-          {selectedSiteName && (
-            <div style={SITE_STATUS_LINE_STYLE}>
+      {isMobile ? (
+        <>
+          {level === 'rack' ? (
+            <MobileControlStrip
+              mode="rack"
+              rackView={rackView}
+              onSetRackView={setRackView}
+              overviewOpen={mobileSiteOverlay === 'rack-overview'}
+              onToggleOverview={() => {
+                if (mobileSiteOverlay === 'rack-overview') {
+                  setMobileRackOverviewOpen(false)
+                } else {
+                  if (selectedDevice) handleCloseDevice()
+                  setMobileRackOverviewOpen(true)
+                }
+              }}
+            />
+          ) : flags.logical ? (
+            <MobileControlStrip
+              mode="site-logical"
+              showViewSwitch={flags.viewSwitch}
+              viewMode={viewMode}
+              onSetViewMode={setViewMode}
+              isFabricSite={fabricSite}
+              fabricViewMode={activeFabricViewMode}
+              onSetFabricViewMode={setFabricViewMode}
+              showLayers={Boolean(flags.logicalLayers && logicalView.data)}
+              layersOpen={mobileSiteOverlay === 'layers'}
+              onToggleLayers={() => setMobileLogicalLayersOpen((v) => !v)}
+            />
+          ) : (
+            <MobileControlStrip
+              mode="site-physical"
+              showViewSwitch={flags.viewSwitch}
+              viewMode={viewMode}
+              onSetViewMode={setViewMode}
+              siteView={siteView}
+              onSetSiteView={setSiteView}
+              siteLens={siteThermalActive ? 'thermal' : sitePowerActive ? 'power' : siteLens}
+              onSetSiteLens={(lens) => {
+                if (lens === 'thermal') toggleSiteThermal()
+                else if (lens === 'power') handleToggleSitePower()
+                else setSiteLens(lens)
+              }}
+              showThermal={capabilities.telemetryAvailable}
+              showPower={sitePowerAvailable}
+              overviewOpen={mobileSiteOverlay === 'site-overview'}
+              onToggleOverview={() => {
+                setMobileSiteLegendOpen(false)
+                if (mobileSiteOverlay === 'site-overview') {
+                  setMobileSiteOverviewOpen(false)
+                } else {
+                  if (selectedLink) handleCloseLink()
+                  if (selectedBgpStub) handleCloseBgpStub()
+                  setMobileSiteOverviewOpen(true)
+                }
+              }}
+              legendOpen={mobileSiteOverlay === 'legend'}
+              onToggleLegend={() => {
+                setMobileSiteOverviewOpen(false)
+                setMobileSiteLegendOpen((v) => !v)
+              }}
+            />
+          )}
+
+          {(siteLoading || siteError) && selectedSiteName && (
+            <div
+              style={{
+                position: 'absolute',
+                top: `calc(${MOBILE_HEADER_CLEARANCE + 6}px + env(safe-area-inset-top, 0px))`,
+                left: 12,
+                right: 12,
+                zIndex: 26,
+                padding: '6px 10px',
+                borderRadius: 8,
+                background: 'rgba(255, 255, 255, 0.96)',
+                border: `1px solid ${theme.hud.border}`,
+                fontFamily: 'ui-monospace, monospace',
+                fontSize: 12,
+                boxShadow: theme.hud.shadow,
+              }}
+            >
               <SiteStatus
                 siteName={selectedSiteName}
                 loading={siteLoading}
@@ -875,458 +1025,776 @@ export function SiteWorkspace({
                 rackCount={siteDetail?.racks.length}
                 onRetry={() => void retrySite()}
               />
-              {level === 'rack' && selectedRack && ` / ${selectedRack.name}`}
             </div>
           )}
-          <div style={{ marginLeft: 84 }}>
-            <LldpHud discovery={lldp} undocumentedLinks={lldpSegments.length} />
-            {level === 'rack' && <DescribedHud links={described} />}
-          </div>
-        </div>
-      </div>
 
-      {selectedBgpStub && !editModeActive && (
-        <Suspense fallback={null}>
-          <LazyBgpDetailPanel
-            stub={selectedBgpStub}
-            historyAvailable={capabilities.historyAvailable}
-            onClose={handleCloseBgpStub}
-            sessionsOverride={bgpStubSessions.sessions}
-            sessionsSource={bgpStubSessions.source}
-            napalmLoading={bgpStubSessions.isLoading}
-            napalmError={bgpStubSessions.isError}
-            onRefreshNapalm={bgpStubSessions.refetch}
-          />
-        </Suspense>
-      )}
+          {mobileDirtyEditPreserved && (
+            <div
+              role="status"
+              style={{
+                position: 'absolute',
+                top: `calc(${MOBILE_HEADER_CLEARANCE + 6}px + env(safe-area-inset-top, 0px))`,
+                left: 12,
+                right: 12,
+                zIndex: 27,
+                padding: '7px 10px',
+                borderRadius: 8,
+                background: '#fffbeb',
+                border: '1px solid #fcd34d',
+                color: '#92400e',
+                fontFamily: 'ui-monospace, monospace',
+                fontSize: 11,
+                fontWeight: 600,
+              }}
+            >
+              Unsaved layout edits preserved — widen window to ≥768 px to save or discard.
+            </div>
+          )}
 
-      {selectedLink && !editModeActive && (
-        <Suspense fallback={null}>
-          <LazyLinkDetailPanel
-            line={selectedLink}
-            live={circuitLive}
-            historyAvailable={capabilities.historyAvailable}
-            backLabel="← Site overview"
-            jumpPeerSite={selectedSiteDcPeer}
-            onJumpToSite={jumpToSite}
-            onClose={handleCloseLink}
-          />
-        </Suspense>
-      )}
+          {mobileSiteOverlay === 'detail' && selectedDevice && (
+            <MobileBottomSheet
+              title={selectedDevice.name}
+              subtitle={selectedDeviceRack ? `${selectedSiteName ?? ''} · ${selectedDeviceRack.name}` : selectedSiteName ?? undefined}
+              initialSnap="full"
+              backLabel={level === 'rack' && selectedDeviceRack ? 'Rack' : undefined}
+              onBack={
+                level === 'rack' && selectedDeviceRack
+                  ? () => {
+                      handleCloseDevice()
+                      setMobileRackOverviewOpen(true)
+                    }
+                  : undefined
+              }
+              onClose={handleCloseDevice}
+            >
+              <Suspense fallback={null}>
+                <LazyDevicePanel
+                  device={selectedDevice}
+                  cables={rackCables}
+                  rack={selectedDeviceRack}
+                  napalmAvailable={capabilities.napalmAvailable}
+                  telemetry={telemetry}
+                  telemetryPending={telemetryPending}
+                  liveDevice={deviceTelemetry?.devices[selectedDevice.name]}
+                  gnmiLldp={capabilities.telemetryAvailable ? lldp.byDevice[selectedDevice.name] : undefined}
+                  sitePowerTelemetry={sitePowerTelemetry}
+                  historyAvailable={capabilities.historyAvailable}
+                  initialHistoryPort={initialHistoryPort}
+                  onClose={handleCloseDevice}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
 
-      {level === 'site' && !flags.logical && !editModeActive && siteDetail && siteSummary && !selectedLink && !selectedBgpStub && (
-        <Suspense fallback={null}>
-          <LazySiteLivePanel
-            key={selectedSiteName}
-            racks={siteDetail.racks}
-            summary={siteSummary}
-            open={sitePanelOpen}
-            onToggleOpen={toggleSitePanel}
-            telemetryAvailable={capabilities.telemetryAvailable}
-            historyAvailable={capabilities.historyAvailable}
-            cableColorMode={effectiveCableMode}
-            onCableColorMode={setCableColorMode}
-            colorMode={colorMode}
-            onColorMode={setColorMode}
-            highlightedRoles={highlightedRoles}
-            onToggleRole={toggleHighlightedRole}
-            onClearRoles={clearHighlightedRoles}
-            specsMetric={specsHeatmapMetric}
-            onSpecsMetric={setSpecsMetric}
-            subnets={siteSubnets}
-            dcLinksVisible={dcLinksVisible}
-            onToggleDcLinks={toggleDcLinks}
-            internalLinksVisible={internalLinksVisible}
-            onToggleInternalLinks={toggleInternalLinks}
-            bgpVisible={bgpVisible}
-            onToggleBgp={toggleBgpVisible}
-            siteThermalActive={siteThermalActive}
-            onToggleSiteThermal={toggleSiteThermal}
-            powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
-            sitePowerAvailable={sitePowerAvailable}
-            sitePowerActive={sitePowerActive}
-            onToggleSitePower={handleToggleSitePower}
-            sitePowerTelemetry={sitePowerTelemetry}
-            onHoverRack={setHoveredRack}
-            onHoverSiteLink={setHoveredSiteLink}
-            selectedSiteInternalKey={selectedSiteInternalKey}
-            onSelectInternalLink={selectSiteInternalLink}
-            onSelectDcLink={selectLinkKey}
-            onSelectBgpStub={selectBgpStub}
-            onSelectRack={zoomToRack}
-            onJumpToSite={jumpToSite}
-            deviceTelemetry={deviceTelemetry}
-          />
-        </Suspense>
-      )}
+          {mobileSiteOverlay === 'detail' && !selectedDevice && selectedBgpStub && !editModeActive && (
+            <MobileBottomSheet
+              title={selectedBgpStub.label}
+              subtitle={`${selectedBgpStub.site} · BGP`}
+              initialSnap="half"
+              onClose={handleCloseBgpStub}
+            >
+              <Suspense fallback={null}>
+                <LazyBgpDetailPanel
+                  stub={selectedBgpStub}
+                  historyAvailable={capabilities.historyAvailable}
+                  onClose={handleCloseBgpStub}
+                  sessionsOverride={bgpStubSessions.sessions}
+                  sessionsSource={bgpStubSessions.source}
+                  napalmLoading={bgpStubSessions.isLoading}
+                  napalmError={bgpStubSessions.isError}
+                  onRefreshNapalm={bgpStubSessions.refetch}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
 
-      {selectedDevice && (
-        <Suspense fallback={null}>
-          <LazyDevicePanel
-            device={selectedDevice}
-            cables={rackCables}
-            rack={selectedDeviceRack}
-            napalmAvailable={capabilities.napalmAvailable}
-            telemetry={telemetry}
-            telemetryPending={telemetryPending}
-            liveDevice={deviceTelemetry?.devices[selectedDevice.name]}
-            gnmiLldp={capabilities.telemetryAvailable ? lldp.byDevice[selectedDevice.name] : undefined}
-            sitePowerTelemetry={sitePowerTelemetry}
-            historyAvailable={capabilities.historyAvailable}
-            initialHistoryPort={initialHistoryPort}
-            onClose={handleCloseDevice}
-          />
-        </Suspense>
-      )}
+          {mobileSiteOverlay === 'detail' && !selectedDevice && !selectedBgpStub && selectedLink && !editModeActive && (
+            <MobileBottomSheet
+              title={selectedLink.title}
+              subtitle={`${selectedLink.siteA} ↔ ${selectedLink.siteZ}`}
+              initialSnap="half"
+              backLabel="Overview"
+              onBack={() => {
+                handleCloseLink()
+                setMobileSiteOverviewOpen(true)
+              }}
+              onClose={handleCloseLink}
+            >
+              <Suspense fallback={null}>
+                <LazyLinkDetailPanel
+                  line={selectedLink}
+                  live={circuitLive}
+                  historyAvailable={capabilities.historyAvailable}
+                  jumpPeerSite={selectedSiteDcPeer}
+                  onJumpToSite={jumpToSite}
+                  onClose={handleCloseLink}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
 
-      {level === 'rack' && selectedRack && siteDetail && rackSummary && !selectedDevice && (
-        <Suspense fallback={null}>
-          <LazyRackLivePanel
-            rack={selectedRack}
-            allSiteRacks={siteDetail.racks}
-            cables={rackCables}
-            summary={rackSummary}
-            open={rackPanelOpen}
-            onToggleOpen={toggleRackPanel}
-            telemetryAvailable={capabilities.telemetryAvailable}
-            historyAvailable={capabilities.historyAvailable}
-            onInspectPortHistory={handleInspectPortHistory}
-            cableColorMode={effectiveCableMode}
-            onCableColorMode={setCableColorMode}
-            colorMode={colorMode}
-            onColorMode={setColorMode}
-            highlightedRoles={highlightedRoles}
-            onToggleRole={toggleHighlightedRole}
-            onClearRoles={clearHighlightedRoles}
-            specsMetric={specsHeatmapMetric}
-            onSpecsMetric={setSpecsMetric}
-            hiddenStatuses={hiddenStatuses}
-            onToggleHiddenStatus={toggleHiddenStatus}
-            subnets={siteSubnets}
-            powerVisible={powerVisible}
-            onTogglePower={togglePower}
-            connectivityVisible={connectivityVisible}
-            onToggleConnectivity={toggleConnectivity}
-            ipLabelsVisible={ipLabelsVisible}
-            onToggleIpLabels={toggleIpLabels}
-            onHoverDevice={setHoveredDevice}
-            onHoverCable={setHoveredCable}
-            activeTraceCableIds={activeTraceCableIds}
-            onSelectDevice={selectDevice}
-            onClickCable={handleRackCableClick}
-            onJumpToRack={handleJumpToRack}
-            deviceTelemetry={deviceTelemetry}
-            siteName={selectedSiteName}
-            powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
-            sitePowerTelemetry={sitePowerTelemetry}
-          />
-        </Suspense>
-      )}
+          {mobileSiteOverlay === 'site-overview' &&
+            level === 'site' &&
+            !flags.logical &&
+            !editModeActive &&
+            siteDetail &&
+            siteSummary && (
+              <MobileBottomSheet
+                title={selectedSiteName ?? 'Site overview'}
+                initialSnap="half"
+                onClose={() => setMobileSiteOverviewOpen(false)}
+              >
+                <Suspense fallback={null}>
+                  <LazySiteLivePanel
+                    key={selectedSiteName}
+                    racks={siteDetail.racks}
+                    summary={siteSummary}
+                    open={true}
+                    onToggleOpen={() => setMobileSiteOverviewOpen(false)}
+                    telemetryAvailable={capabilities.telemetryAvailable}
+                    historyAvailable={capabilities.historyAvailable}
+                    cableColorMode={effectiveCableMode}
+                    onCableColorMode={setCableColorMode}
+                    colorMode={colorMode}
+                    onColorMode={setColorMode}
+                    highlightedRoles={highlightedRoles}
+                    onToggleRole={toggleHighlightedRole}
+                    onClearRoles={clearHighlightedRoles}
+                    specsMetric={specsHeatmapMetric}
+                    onSpecsMetric={setSpecsMetric}
+                    subnets={siteSubnets}
+                    dcLinksVisible={dcLinksVisible}
+                    onToggleDcLinks={toggleDcLinks}
+                    internalLinksVisible={internalLinksVisible}
+                    onToggleInternalLinks={toggleInternalLinks}
+                    bgpVisible={bgpVisible}
+                    onToggleBgp={toggleBgpVisible}
+                    siteThermalActive={siteThermalActive}
+                    onToggleSiteThermal={toggleSiteThermal}
+                    powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+                    sitePowerAvailable={sitePowerAvailable}
+                    sitePowerActive={sitePowerActive}
+                    onToggleSitePower={handleToggleSitePower}
+                    sitePowerTelemetry={sitePowerTelemetry}
+                    onHoverRack={setHoveredRack}
+                    onHoverSiteLink={setHoveredSiteLink}
+                    selectedSiteInternalKey={selectedSiteInternalKey}
+                    onSelectInternalLink={selectSiteInternalLink}
+                    onSelectDcLink={selectLinkKey}
+                    onSelectBgpStub={selectBgpStub}
+                    onSelectRack={zoomToRack}
+                    onJumpToSite={jumpToSite}
+                    deviceTelemetry={deviceTelemetry}
+                    mobile
+                  />
+                </Suspense>
+              </MobileBottomSheet>
+            )}
 
-      {flags.viewSwitch && (
-        <ViewModeSwitch
-          available={flags.viewSwitch}
-          viewMode={viewMode}
-          level={level}
-          leftOffset={leftOffset}
-          topOffset={authHudOffset}
-          inEditMode={editModeActive}
-          onSwitch={setViewMode}
-          onMouseEnter={() => {
-            if (chunkForSwitchHover(viewMode) === 'diagram') void preloadSiteDiagram()
-            else void preloadSiteScene()
-          }}
-        />
-      )}
+          {mobileSiteOverlay === 'rack-overview' && level === 'rack' && selectedRack && siteDetail && rackSummary && (
+            <MobileBottomSheet
+              title={selectedRack.name}
+              subtitle={selectedSiteName ?? undefined}
+              initialSnap="half"
+              onClose={() => setMobileRackOverviewOpen(false)}
+            >
+              <Suspense fallback={null}>
+                <LazyRackLivePanel
+                  rack={selectedRack}
+                  allSiteRacks={siteDetail.racks}
+                  cables={rackCables}
+                  summary={rackSummary}
+                  open={true}
+                  onToggleOpen={() => setMobileRackOverviewOpen(false)}
+                  telemetryAvailable={capabilities.telemetryAvailable}
+                  historyAvailable={capabilities.historyAvailable}
+                  onInspectPortHistory={handleInspectPortHistory}
+                  cableColorMode={effectiveCableMode}
+                  onCableColorMode={setCableColorMode}
+                  colorMode={colorMode}
+                  onColorMode={setColorMode}
+                  highlightedRoles={highlightedRoles}
+                  onToggleRole={toggleHighlightedRole}
+                  onClearRoles={clearHighlightedRoles}
+                  specsMetric={specsHeatmapMetric}
+                  onSpecsMetric={setSpecsMetric}
+                  hiddenStatuses={hiddenStatuses}
+                  onToggleHiddenStatus={toggleHiddenStatus}
+                  subnets={siteSubnets}
+                  powerVisible={powerVisible}
+                  onTogglePower={togglePower}
+                  connectivityVisible={connectivityVisible}
+                  onToggleConnectivity={toggleConnectivity}
+                  ipLabelsVisible={ipLabelsVisible}
+                  onToggleIpLabels={toggleIpLabels}
+                  onHoverDevice={setHoveredDevice}
+                  onHoverCable={setHoveredCable}
+                  activeTraceCableIds={activeTraceCableIds}
+                  onSelectDevice={selectDevice}
+                  onClickCable={handleRackCableClick}
+                  onJumpToRack={handleJumpToRack}
+                  deviceTelemetry={deviceTelemetry}
+                  siteName={selectedSiteName}
+                  powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+                  sitePowerTelemetry={sitePowerTelemetry}
+                  mobile
+                />
+              </Suspense>
+            </MobileBottomSheet>
+          )}
 
-      {flags.logicalLayers && logicalView.data && (
-        <LogicalLayers
-          level={level}
-          layers={logicalView.data.layers}
-          hidden={hiddenLogical}
-          onToggle={toggleHiddenLogical}
-          hasLive={flags.siteDiagram && logicalView.live.hasLive}
-          isError={logicalView.isError}
-          fabricIndex={fabricIndex}
-          fabricViewMode={activeFabricViewMode}
-          hiddenNonFabricCount={hiddenNonFabricCount}
-        />
-      )}
+          {mobileSiteOverlay === 'layers' && flags.logicalLayers && logicalView.data && (
+            <MobileBottomSheet
+              title="Logical layers"
+              initialSnap="half"
+              onClose={() => setMobileLogicalLayersOpen(false)}
+            >
+              <LogicalLayers
+                level={level}
+                layers={logicalView.data.layers}
+                hidden={hiddenLogical}
+                onToggle={toggleHiddenLogical}
+                hasLive={flags.siteDiagram && logicalView.live.hasLive}
+                isError={logicalView.isError}
+                fabricIndex={fabricIndex}
+                fabricViewMode={activeFabricViewMode}
+                hiddenNonFabricCount={hiddenNonFabricCount}
+                mobile
+              />
+            </MobileBottomSheet>
+          )}
 
-      {flags.layersPanel && siteDetail && (
-        <Suspense fallback={null}>
-          <LazyLayersPanel
-            level={level}
-            racks={level === 'rack' && selectedRack ? [selectedRack] : siteDetail.racks}
-            metricRacks={siteDetail.racks}
-            colorMode={colorMode}
-            onColorMode={setColorMode}
-            highlightedRoles={highlightedRoles}
-            onToggleRole={toggleHighlightedRole}
-            onClearRoles={clearHighlightedRoles}
-            specsMetric={specsHeatmapMetric}
-            onSpecsMetric={setSpecsMetric}
-            hiddenStatuses={hiddenStatuses}
-            onToggleHiddenStatus={toggleHiddenStatus}
-            subnets={siteSubnets}
-            cableColorMode={cableColorMode}
-            onCableColorMode={setCableColorMode}
-            powerVisible={powerVisible}
-            onTogglePower={togglePower}
-            connectivityVisible={connectivityVisible}
-            onToggleConnectivity={toggleConnectivity}
-            dcLinksVisible={dcLinksVisible}
-            onToggleDcLinks={toggleDcLinks}
-            ipLabelsVisible={ipLabelsVisible}
-            onToggleIpLabels={toggleIpLabels}
-            telemetryAvailable={capabilities.telemetryAvailable}
-            powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
-          />
-        </Suspense>
-      )}
+          {mobileSiteOverlay === 'legend' && siteThermalModel && (
+            <MobileBottomSheet
+              title="Thermal legend"
+              initialSnap="half"
+              onClose={() => setMobileSiteLegendOpen(false)}
+            >
+              <SiteThermalLegend
+                model={siteThermalModel}
+                focusedZoneId={focusedThermalZoneId}
+                onMetricChange={setThermalMetric}
+                onScaleChange={setThermalScale}
+                onSelectZone={setFocusedThermalZoneId}
+                mobile
+              />
+            </MobileBottomSheet>
+          )}
 
-      {siteThermalModel && (
-        <SiteThermalLegend
-          model={siteThermalModel}
-          focusedZoneId={focusedThermalZoneId}
-          onMetricChange={setThermalMetric}
-          onScaleChange={setThermalScale}
-          onSelectZone={setFocusedThermalZoneId}
-          rightOffset={legendRightOffset}
-        />
-      )}
-
-      {flags.powerLegend && !siteThermalModel && sitePowerActive && selectedSiteName && siteDetail && (
-        <SitePowerLegend
-          siteName={selectedSiteName}
-          sitePower={sitePowerTelemetry}
-          powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
-          racks={siteDetail.racks}
-          power={siteDetail.power}
-          cables={siteDetail.cables}
-          scale={powerScale}
-          domain={powerDomain}
-          focusedRoom={focusedPowerRoom}
-          feedsVisible={sitePowerFeedsVisible}
-          onToggleFeeds={toggleSitePowerFeeds}
-          chain={
-            powerChain && selectedPowerSource
-              ? {
-                  sourceName: selectedPowerSource.name,
-                  rackCount: powerChain.rackIds.size,
-                  deviceCount: powerChain.deviceNames.size,
-                }
-              : null
-          }
-          onClearChain={() => setPowerSource(null)}
-          onScaleChange={setPowerScale}
-          onSelectRoom={setFocusedPowerRoom}
-          onSelectRack={zoomToRack}
-          rightOffset={legendRightOffset}
-        />
-      )}
-
-      {flags.editToolbar && selectedSiteName && siteDetail && (
-        <Suspense fallback={null}>
-          <LazyEditToolbar
-            key={selectedSiteName}
-            siteName={selectedSiteName}
-            racks={siteDetail.racks}
-            leftOffset={leftOffset}
-            authHudOffset={authHudOffset}
-          />
-        </Suspense>
-      )}
-
-      {flags.logicalEditToolbar && (
-        <Suspense fallback={null}>
-          <LazyLogicalEditToolbar racks={siteDetail?.racks} graph={logicalView.data?.graph ?? null} />
-        </Suspense>
-      )}
-
-      <button
-        onClick={() => {
-          if (!confirmLeave(layoutCanSave)) return
-          level === 'rack' && selectedSiteName ? zoomToSite(selectedSiteName) : zoomToMap()
-        }}
-        style={{
-          ...hudStyle,
-          top: 56 + authHudOffset,
-          left: leftOffset,
-          background: '#ffffff',
-          color: '#1e293b',
-          border: '1px solid #cbd5e1',
-          borderRadius: 6,
-          padding: '6px 12px',
-          cursor: 'pointer',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-        }}
-      >
-        {level === 'rack' ? '← site' : '← map'}
-      </button>
-
-      {level === 'site' && !flags.logical && !editModeActive && siteDetail && (
-        <>
-          <div
-            role="group"
-            aria-label="Site camera presets"
-            style={{
-              ...hudStyle,
-              top: (flags.viewSwitch ? 136 : 96) + authHudOffset,
-              left: leftOffset,
-              display: 'inline-flex',
-              background: '#ffffff',
-              border: '1px solid #cbd5e1',
-              borderRadius: 6,
-              overflow: 'hidden',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-            }}
-          >
-            {(
-              [
-                ['iso', '3/4'],
-                ['top', 'Top'],
-                ['front', 'Front'],
-                ['side', 'Side'],
-              ] as [SiteView, string][]
-            ).map(([view, label], idx) => {
-              const on = siteView === view
-              return (
-                <button
-                  key={view}
-                  type="button"
-                  onClick={() => setSiteView(view)}
-                  title={`Snap 3D site camera to ${label} view`}
-                  style={{
-                    background: on ? '#0891b2' : '#ffffff',
-                    color: on ? '#ffffff' : '#1e293b',
-                    border: 0,
-                    borderRight: idx < 3 ? '1px solid #cbd5e1' : 0,
-                    padding: '5px 9px',
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                    fontSize: 12,
-                    fontWeight: on ? 600 : 400,
-                  }}
-                >
-                  {label}
-                </button>
-              )
-            })}
-          </div>
-          <div
-            role="group"
-            aria-label="Site traffic lens"
-            style={{
-              ...hudStyle,
-              top: (flags.viewSwitch ? 136 : 96) + 36 + authHudOffset,
-              left: leftOffset,
-              display: 'inline-flex',
-              background: '#ffffff',
-              border: '1px solid #cbd5e1',
-              borderRadius: 6,
-              overflow: 'hidden',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-            }}
-          >
-            {(
-              [
-                ['all', 'All'],
-                ['dc', 'DC & Edge'],
-                ['internal', 'Internal'],
-                ...(capabilities.telemetryAvailable ? ([['thermal', 'Thermal']] as [SiteLens, string][]) : []),
-                ...(sitePowerAvailable ? ([['power', 'Power']] as [SiteLens, string][]) : []),
-              ] as [SiteLens, string][]
-            ).map(([lens, label], idx, list) => {
-              const on = isSiteLensButtonActive(lens, siteLens, siteThermalActive, sitePowerActive)
-              const activeBg = lens === 'thermal' ? theme.alert.error : lens === 'power' ? '#ea580c' : '#0891b2'
-              return (
-                <button
-                  key={lens}
-                  type="button"
-                  onClick={() =>
-                    lens === 'thermal'
-                      ? toggleSiteThermal()
-                      : lens === 'power'
-                        ? handleToggleSitePower()
-                        : setSiteLens(lens)
+          {mobileSiteOverlay === 'legend' &&
+            !siteThermalModel &&
+            flags.powerLegend &&
+            sitePowerActive &&
+            selectedSiteName &&
+            siteDetail && (
+              <MobileBottomSheet
+                title="Power legend"
+                initialSnap="half"
+                onClose={() => setMobileSiteLegendOpen(false)}
+              >
+                <SitePowerLegend
+                  siteName={selectedSiteName}
+                  sitePower={sitePowerTelemetry}
+                  powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+                  racks={siteDetail.racks}
+                  power={siteDetail.power}
+                  cables={siteDetail.cables}
+                  scale={powerScale}
+                  domain={powerDomain}
+                  focusedRoom={focusedPowerRoom}
+                  feedsVisible={sitePowerFeedsVisible}
+                  onToggleFeeds={toggleSitePowerFeeds}
+                  chain={
+                    powerChain && selectedPowerSource
+                      ? {
+                          sourceName: selectedPowerSource.name,
+                          rackCount: powerChain.rackIds.size,
+                          deviceCount: powerChain.deviceNames.size,
+                        }
+                      : null
                   }
-                  title={
-                    lens === 'thermal'
-                      ? 'Toggle 3D datacenter thermal plume heat map'
-                      : lens === 'power'
-                        ? 'Toggle 3D datacenter power view (live load & A/B feeds)'
-                        : `Focus 3D site view on ${label}`
-                  }
-                  style={{
-                    background: on ? activeBg : '#ffffff',
-                    color: on ? '#ffffff' : '#1e293b',
-                    border: 0,
-                    borderRight: idx < list.length - 1 ? '1px solid #cbd5e1' : 0,
-                    padding: '5px 9px',
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                    fontSize: 12,
-                    fontWeight: on ? 600 : 400,
-                  }}
-                >
-                  {label}
-                </button>
-              )
-            })}
-          </div>
+                  onClearChain={() => setPowerSource(null)}
+                  onScaleChange={setPowerScale}
+                  onSelectRoom={setFocusedPowerRoom}
+                  onSelectRack={zoomToRack}
+                  mobile
+                />
+              </MobileBottomSheet>
+            )}
         </>
-      )}
+      ) : (
+        <>
+          {/* Site/Rack sub-header HUD lines aligned directly beneath the net3d title */}
+          <div style={{ ...hudStyle, top: 16 + authHudOffset, left: leftOffset, right: hudRightOffset, pointerEvents: 'none' }}>
+            <strong style={{ visibility: 'hidden' }}>net3d</strong>
+            <div>
+              {selectedSiteName && (
+                <div style={SITE_STATUS_LINE_STYLE}>
+                  <SiteStatus
+                    siteName={selectedSiteName}
+                    loading={siteLoading}
+                    fetching={siteFetching}
+                    error={siteError}
+                    rackCount={siteDetail?.racks.length}
+                    onRetry={() => void retrySite()}
+                  />
+                  {level === 'rack' && selectedRack && ` / ${selectedRack.name}`}
+                </div>
+              )}
+              <div style={{ marginLeft: 84 }}>
+                <LldpHud discovery={lldp} undocumentedLinks={lldpSegments.length} />
+                {level === 'rack' && <DescribedHud links={described} />}
+              </div>
+            </div>
+          </div>
 
-      {level === 'rack' && (
-        <div
-          role="group"
-          aria-label="Cabinet camera presets"
-          style={{
-            ...hudStyle,
-            top: 96 + authHudOffset,
-            left: leftOffset,
-            display: 'inline-flex',
-            background: '#ffffff',
-            border: '1px solid #cbd5e1',
-            borderRadius: 6,
-            overflow: 'hidden',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-          }}
-        >
-          {(
-            [
-              ['iso', '3/4'],
-              ['front', 'Front'],
-              ['rear', 'Rear'],
-              ['left', 'Left'],
-              ['right', 'Right'],
-            ] as [RackView, string][]
-          ).map(([view, label], idx) => {
-            const on = rackView === view
-            return (
-              <button
-                key={view}
-                type="button"
-                onClick={() => setRackView(view)}
-                title={`Snap 3D cabinet camera to ${label} view`}
+          {selectedBgpStub && !editModeActive && (
+            <Suspense fallback={null}>
+              <LazyBgpDetailPanel
+                stub={selectedBgpStub}
+                historyAvailable={capabilities.historyAvailable}
+                onClose={handleCloseBgpStub}
+                sessionsOverride={bgpStubSessions.sessions}
+                sessionsSource={bgpStubSessions.source}
+                napalmLoading={bgpStubSessions.isLoading}
+                napalmError={bgpStubSessions.isError}
+                onRefreshNapalm={bgpStubSessions.refetch}
+              />
+            </Suspense>
+          )}
+
+          {selectedLink && !editModeActive && (
+            <Suspense fallback={null}>
+              <LazyLinkDetailPanel
+                line={selectedLink}
+                live={circuitLive}
+                historyAvailable={capabilities.historyAvailable}
+                backLabel="← Site overview"
+                jumpPeerSite={selectedSiteDcPeer}
+                onJumpToSite={jumpToSite}
+                onClose={handleCloseLink}
+              />
+            </Suspense>
+          )}
+
+          {level === 'site' && !flags.logical && !editModeActive && siteDetail && siteSummary && !selectedLink && !selectedBgpStub && (
+            <Suspense fallback={null}>
+              <LazySiteLivePanel
+                key={selectedSiteName}
+                racks={siteDetail.racks}
+                summary={siteSummary}
+                open={sitePanelOpen}
+                onToggleOpen={toggleSitePanel}
+                telemetryAvailable={capabilities.telemetryAvailable}
+                historyAvailable={capabilities.historyAvailable}
+                cableColorMode={effectiveCableMode}
+                onCableColorMode={setCableColorMode}
+                colorMode={colorMode}
+                onColorMode={setColorMode}
+                highlightedRoles={highlightedRoles}
+                onToggleRole={toggleHighlightedRole}
+                onClearRoles={clearHighlightedRoles}
+                specsMetric={specsHeatmapMetric}
+                onSpecsMetric={setSpecsMetric}
+                subnets={siteSubnets}
+                dcLinksVisible={dcLinksVisible}
+                onToggleDcLinks={toggleDcLinks}
+                internalLinksVisible={internalLinksVisible}
+                onToggleInternalLinks={toggleInternalLinks}
+                bgpVisible={bgpVisible}
+                onToggleBgp={toggleBgpVisible}
+                siteThermalActive={siteThermalActive}
+                onToggleSiteThermal={toggleSiteThermal}
+                powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+                sitePowerAvailable={sitePowerAvailable}
+                sitePowerActive={sitePowerActive}
+                onToggleSitePower={handleToggleSitePower}
+                sitePowerTelemetry={sitePowerTelemetry}
+                onHoverRack={setHoveredRack}
+                onHoverSiteLink={setHoveredSiteLink}
+                selectedSiteInternalKey={selectedSiteInternalKey}
+                onSelectInternalLink={selectSiteInternalLink}
+                onSelectDcLink={selectLinkKey}
+                onSelectBgpStub={selectBgpStub}
+                onSelectRack={zoomToRack}
+                onJumpToSite={jumpToSite}
+                deviceTelemetry={deviceTelemetry}
+              />
+            </Suspense>
+          )}
+
+          {selectedDevice && (
+            <Suspense fallback={null}>
+              <LazyDevicePanel
+                device={selectedDevice}
+                cables={rackCables}
+                rack={selectedDeviceRack}
+                napalmAvailable={capabilities.napalmAvailable}
+                telemetry={telemetry}
+                telemetryPending={telemetryPending}
+                liveDevice={deviceTelemetry?.devices[selectedDevice.name]}
+                gnmiLldp={capabilities.telemetryAvailable ? lldp.byDevice[selectedDevice.name] : undefined}
+                sitePowerTelemetry={sitePowerTelemetry}
+                historyAvailable={capabilities.historyAvailable}
+                initialHistoryPort={initialHistoryPort}
+                onClose={handleCloseDevice}
+              />
+            </Suspense>
+          )}
+
+          {level === 'rack' && selectedRack && siteDetail && rackSummary && !selectedDevice && (
+            <Suspense fallback={null}>
+              <LazyRackLivePanel
+                rack={selectedRack}
+                allSiteRacks={siteDetail.racks}
+                cables={rackCables}
+                summary={rackSummary}
+                open={rackPanelOpen}
+                onToggleOpen={toggleRackPanel}
+                telemetryAvailable={capabilities.telemetryAvailable}
+                historyAvailable={capabilities.historyAvailable}
+                onInspectPortHistory={handleInspectPortHistory}
+                cableColorMode={effectiveCableMode}
+                onCableColorMode={setCableColorMode}
+                colorMode={colorMode}
+                onColorMode={setColorMode}
+                highlightedRoles={highlightedRoles}
+                onToggleRole={toggleHighlightedRole}
+                onClearRoles={clearHighlightedRoles}
+                specsMetric={specsHeatmapMetric}
+                onSpecsMetric={setSpecsMetric}
+                hiddenStatuses={hiddenStatuses}
+                onToggleHiddenStatus={toggleHiddenStatus}
+                subnets={siteSubnets}
+                powerVisible={powerVisible}
+                onTogglePower={togglePower}
+                connectivityVisible={connectivityVisible}
+                onToggleConnectivity={toggleConnectivity}
+                ipLabelsVisible={ipLabelsVisible}
+                onToggleIpLabels={toggleIpLabels}
+                onHoverDevice={setHoveredDevice}
+                onHoverCable={setHoveredCable}
+                activeTraceCableIds={activeTraceCableIds}
+                onSelectDevice={selectDevice}
+                onClickCable={handleRackCableClick}
+                onJumpToRack={handleJumpToRack}
+                deviceTelemetry={deviceTelemetry}
+                siteName={selectedSiteName}
+                powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+                sitePowerTelemetry={sitePowerTelemetry}
+              />
+            </Suspense>
+          )}
+
+          {flags.viewSwitch && (
+            <ViewModeSwitch
+              available={flags.viewSwitch}
+              viewMode={viewMode}
+              level={level}
+              leftOffset={leftOffset}
+              topOffset={authHudOffset}
+              inEditMode={editModeActive}
+              onSwitch={setViewMode}
+              onMouseEnter={() => {
+                if (chunkForSwitchHover(viewMode) === 'diagram') void preloadSiteDiagram()
+                else void preloadSiteScene()
+              }}
+            />
+          )}
+
+          {flags.logicalLayers && logicalView.data && (
+            <LogicalLayers
+              level={level}
+              layers={logicalView.data.layers}
+              hidden={hiddenLogical}
+              onToggle={toggleHiddenLogical}
+              hasLive={flags.siteDiagram && logicalView.live.hasLive}
+              isError={logicalView.isError}
+              fabricIndex={fabricIndex}
+              fabricViewMode={activeFabricViewMode}
+              hiddenNonFabricCount={hiddenNonFabricCount}
+            />
+          )}
+
+          {flags.layersPanel && siteDetail && (
+            <Suspense fallback={null}>
+              <LazyLayersPanel
+                level={level}
+                racks={level === 'rack' && selectedRack ? [selectedRack] : siteDetail.racks}
+                metricRacks={siteDetail.racks}
+                colorMode={colorMode}
+                onColorMode={setColorMode}
+                highlightedRoles={highlightedRoles}
+                onToggleRole={toggleHighlightedRole}
+                onClearRoles={clearHighlightedRoles}
+                specsMetric={specsHeatmapMetric}
+                onSpecsMetric={setSpecsMetric}
+                hiddenStatuses={hiddenStatuses}
+                onToggleHiddenStatus={toggleHiddenStatus}
+                subnets={siteSubnets}
+                cableColorMode={cableColorMode}
+                onCableColorMode={setCableColorMode}
+                powerVisible={powerVisible}
+                onTogglePower={togglePower}
+                connectivityVisible={connectivityVisible}
+                onToggleConnectivity={toggleConnectivity}
+                dcLinksVisible={dcLinksVisible}
+                onToggleDcLinks={toggleDcLinks}
+                ipLabelsVisible={ipLabelsVisible}
+                onToggleIpLabels={toggleIpLabels}
+                telemetryAvailable={capabilities.telemetryAvailable}
+                powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+              />
+            </Suspense>
+          )}
+
+          {siteThermalModel && (
+            <SiteThermalLegend
+              model={siteThermalModel}
+              focusedZoneId={focusedThermalZoneId}
+              onMetricChange={setThermalMetric}
+              onScaleChange={setThermalScale}
+              onSelectZone={setFocusedThermalZoneId}
+              rightOffset={legendRightOffset}
+            />
+          )}
+
+          {flags.powerLegend && !siteThermalModel && sitePowerActive && selectedSiteName && siteDetail && (
+            <SitePowerLegend
+              siteName={selectedSiteName}
+              sitePower={sitePowerTelemetry}
+              powerTelemetryAvailable={capabilities.powerTelemetryAvailable}
+              racks={siteDetail.racks}
+              power={siteDetail.power}
+              cables={siteDetail.cables}
+              scale={powerScale}
+              domain={powerDomain}
+              focusedRoom={focusedPowerRoom}
+              feedsVisible={sitePowerFeedsVisible}
+              onToggleFeeds={toggleSitePowerFeeds}
+              chain={
+                powerChain && selectedPowerSource
+                  ? {
+                      sourceName: selectedPowerSource.name,
+                      rackCount: powerChain.rackIds.size,
+                      deviceCount: powerChain.deviceNames.size,
+                    }
+                  : null
+              }
+              onClearChain={() => setPowerSource(null)}
+              onScaleChange={setPowerScale}
+              onSelectRoom={setFocusedPowerRoom}
+              onSelectRack={zoomToRack}
+              rightOffset={legendRightOffset}
+            />
+          )}
+
+          {flags.editToolbar && selectedSiteName && siteDetail && (
+            <Suspense fallback={null}>
+              <LazyEditToolbar
+                key={selectedSiteName}
+                siteName={selectedSiteName}
+                racks={siteDetail.racks}
+                leftOffset={leftOffset}
+                authHudOffset={authHudOffset}
+              />
+            </Suspense>
+          )}
+
+          {flags.logicalEditToolbar && (
+            <Suspense fallback={null}>
+              <LazyLogicalEditToolbar racks={siteDetail?.racks} graph={logicalView.data?.graph ?? null} />
+            </Suspense>
+          )}
+
+          <button
+            onClick={() => {
+              if (!confirmLeave(layoutCanSave)) return
+              level === 'rack' && selectedSiteName ? zoomToSite(selectedSiteName) : zoomToMap()
+            }}
+            style={{
+              ...hudStyle,
+              top: 56 + authHudOffset,
+              left: leftOffset,
+              background: '#ffffff',
+              color: '#1e293b',
+              border: '1px solid #cbd5e1',
+              borderRadius: 6,
+              padding: '6px 12px',
+              cursor: 'pointer',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+            }}
+          >
+            {level === 'rack' ? '← site' : '← map'}
+          </button>
+
+          {level === 'site' && !flags.logical && !editModeActive && siteDetail && (
+            <>
+              <div
+                role="group"
+                aria-label="Site camera presets"
                 style={{
-                  background: on ? '#0891b2' : '#ffffff',
-                  color: on ? '#ffffff' : '#1e293b',
-                  border: 0,
-                  borderRight: idx < 4 ? '1px solid #cbd5e1' : 0,
-                  padding: '6px 9px',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                  fontSize: 12,
-                  fontWeight: on ? 600 : 400,
+                  ...hudStyle,
+                  top: (flags.viewSwitch ? 136 : 96) + authHudOffset,
+                  left: leftOffset,
+                  display: 'inline-flex',
+                  background: '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: 6,
+                  overflow: 'hidden',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
                 }}
               >
-                {label}
-              </button>
-            )
-          })}
-        </div>
+                {(
+                  [
+                    ['iso', '3/4'],
+                    ['top', 'Top'],
+                    ['front', 'Front'],
+                    ['side', 'Side'],
+                  ] as [SiteView, string][]
+                ).map(([view, label], idx) => {
+                  const on = siteView === view
+                  return (
+                    <button
+                      key={view}
+                      type="button"
+                      onClick={() => setSiteView(view)}
+                      title={`Snap 3D site camera to ${label} view`}
+                      style={{
+                        background: on ? '#0891b2' : '#ffffff',
+                        color: on ? '#ffffff' : '#1e293b',
+                        border: 0,
+                        borderRight: idx < 3 ? '1px solid #cbd5e1' : 0,
+                        padding: '5px 9px',
+                        cursor: 'pointer',
+                        fontFamily: 'inherit',
+                        fontSize: 12,
+                        fontWeight: on ? 600 : 400,
+                      }}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+              <div
+                role="group"
+                aria-label="Site traffic lens"
+                style={{
+                  ...hudStyle,
+                  top: (flags.viewSwitch ? 136 : 96) + 36 + authHudOffset,
+                  left: leftOffset,
+                  display: 'inline-flex',
+                  background: '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: 6,
+                  overflow: 'hidden',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+                }}
+              >
+                {(
+                  [
+                    ['all', 'All'],
+                    ['dc', 'DC & Edge'],
+                    ['internal', 'Internal'],
+                    ...(capabilities.telemetryAvailable ? ([['thermal', 'Thermal']] as [SiteLens, string][]) : []),
+                    ...(sitePowerAvailable ? ([['power', 'Power']] as [SiteLens, string][]) : []),
+                  ] as [SiteLens, string][]
+                ).map(([lens, label], idx, list) => {
+                  const on = isSiteLensButtonActive(lens, siteLens, siteThermalActive, sitePowerActive)
+                  const activeBg = lens === 'thermal' ? theme.alert.error : lens === 'power' ? '#ea580c' : '#0891b2'
+                  return (
+                    <button
+                      key={lens}
+                      type="button"
+                      onClick={() =>
+                        lens === 'thermal'
+                          ? toggleSiteThermal()
+                          : lens === 'power'
+                            ? handleToggleSitePower()
+                            : setSiteLens(lens)
+                      }
+                      title={
+                        lens === 'thermal'
+                          ? 'Toggle 3D datacenter thermal plume heat map'
+                          : lens === 'power'
+                            ? 'Toggle 3D datacenter power view (live load & A/B feeds)'
+                            : `Focus 3D site view on ${label}`
+                      }
+                      style={{
+                        background: on ? activeBg : '#ffffff',
+                        color: on ? '#ffffff' : '#1e293b',
+                        border: 0,
+                        borderRight: idx < list.length - 1 ? '1px solid #cbd5e1' : 0,
+                        padding: '5px 9px',
+                        cursor: 'pointer',
+                        fontFamily: 'inherit',
+                        fontSize: 12,
+                        fontWeight: on ? 600 : 400,
+                      }}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+            </>
+          )}
+
+          {level === 'rack' && (
+            <div
+              role="group"
+              aria-label="Cabinet camera presets"
+              style={{
+                ...hudStyle,
+                top: 96 + authHudOffset,
+                left: leftOffset,
+                display: 'inline-flex',
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
+                borderRadius: 6,
+                overflow: 'hidden',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
+              }}
+            >
+              {(
+                [
+                  ['iso', '3/4'],
+                  ['front', 'Front'],
+                  ['rear', 'Rear'],
+                  ['left', 'Left'],
+                  ['right', 'Right'],
+                ] as [RackView, string][]
+              ).map(([view, label], idx) => {
+                const on = rackView === view
+                return (
+                  <button
+                    key={view}
+                    type="button"
+                    onClick={() => setRackView(view)}
+                    title={`Snap 3D cabinet camera to ${label} view`}
+                    style={{
+                      background: on ? '#0891b2' : '#ffffff',
+                      color: on ? '#ffffff' : '#1e293b',
+                      border: 0,
+                      borderRight: idx < 4 ? '1px solid #cbd5e1' : 0,
+                      padding: '6px 9px',
+                      cursor: 'pointer',
+                      fontFamily: 'inherit',
+                      fontSize: 12,
+                      fontWeight: on ? 600 : 400,
+                    }}
+                  >
+                    {label}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+        </>
       )}
     </>
   )

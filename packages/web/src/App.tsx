@@ -182,6 +182,7 @@ export function App() {
   const [mobileLegendOpen, setMobileLegendOpen] = useState(false)
   const [mobileHelpOpen, setMobileHelpOpen] = useState(false)
   const [mobileMapDock, setMobileMapDock] = useState<'none' | 'alarms' | 'bgp-external'>('none')
+  const [mobileTitleRackName, setMobileTitleRackName] = useState<string | null>(null)
   const prevIsMobileRef = useRef<boolean | null>(null)
 
   useEffect(() => {
@@ -1011,6 +1012,9 @@ export function App() {
             leftOffset={leftOffset}
             authHudOffset={authHudOffset}
             statusOpen={statusOpen}
+            isMobile={isMobile}
+            mobileTopOverlayActive={sitesMenuOpen || mobileSearchOpen || mobileHelpOpen}
+            onRackNameChange={setMobileTitleRackName}
           />
         </Suspense>
       )}
@@ -1030,7 +1034,7 @@ export function App() {
           <MobileTopBar
             level={level}
             siteName={selectedSiteName}
-            rackName={null}
+            rackName={mobileTitleRackName}
             liveActive={liveUpdateStatus === 'live'}
             liveLabel={`data: ${liveUpdateStatus}`}
             statusSummary={statusSummaryQuery.data}
