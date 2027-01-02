@@ -54,6 +54,7 @@ import {
   type HistoryRange,
   type LinkOpticSummary,
   type LldpNeighbor,
+  type LldpPortMismatch,
   groupTraceHops,
   isInterfaceEnd,
   portLive,
@@ -195,6 +196,11 @@ export function gnmiInterfacesForPanel(
     })
 }
 
+/** Label for a documented cable whose expected device answers on another port. */
+export function lldpPortMismatchLabel(m: LldpPortMismatch): string {
+  return `sees ${m.neighbor.split('.')[0]}:${m.neighborPort}, documented port ${m.documentedPort}`
+}
+
 export function LldpAudit({
   device,
   cables,
@@ -248,6 +254,13 @@ export function LldpAudit({
           v={<span style={{ color: '#16a34a' }}>✓ {m.neighbor.split('.')[0]}:{m.neighborPort}</span>}
         />
       ))}
+      {diff.portMismatches.map((m) => (
+        <Row
+          key={m.cableId}
+          k={m.localInterface}
+          v={<span style={{ color: '#d97706' }}>⚠ {lldpPortMismatchLabel(m)}</span>}
+        />
+      ))}
       {diff.cableOnly.map((c) => (
         <Row
           key={c.cableId}
@@ -270,7 +283,7 @@ export function LldpAudit({
           }
         />
       ))}
-      {diff.matches.length + diff.cableOnly.length + diff.lldpOnly.length === 0 && (
+      {diff.matches.length + diff.portMismatches.length + diff.cableOnly.length + diff.lldpOnly.length === 0 && (
         <div style={{ color: '#94a3b8' }}>no LLDP neighbors and no documented interface cables</div>
       )}
     </>
