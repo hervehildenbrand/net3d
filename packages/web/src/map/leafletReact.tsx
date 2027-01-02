@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useLayoutEffect,
   useMemo,
@@ -40,6 +41,7 @@ interface LeafletContextValue {
   map: LeafletMap
   pane?: string
   layer?: Layer
+  registerPaneTeardown?: (fn: () => void) => () => void
 }
 
 interface LeafletMapInternal extends LeafletMap {
@@ -122,20 +124,23 @@ function latLngChanged(prev: LatLngExpression, next: LatLngExpression): boolean 
   return a[0] !== b[0] || a[1] !== b[1]
 }
 
-function setRef<T>(ref: Ref<T> | undefined, value: T | null): void {
-  if (!ref) return
-  if (typeof ref === 'function') {
-    ref(value)
-  } else {
-    ref.current = value
-  }
-}
-
 function useRefBinding<T>(ref: Ref<T> | undefined, instance: T | null): void {
   useLayoutEffect(() => {
     if (!instance || !ref) return
-    setRef(ref, instance)
-    return () => setRef(ref, null)
+    if (typeof ref === 'function') {
+      const cleanup = ref(instance)
+      return () => {
+        if (typeof cleanup === 'function') {
+          cleanup()
+        } else {
+          ref(null)
+        }
+      }
+    }
+    ref.current = instance
+    return () => {
+      ref.current = null
+    }
   }, [ref, instance])
 }
 
@@ -238,7 +243,7 @@ export interface TileLayerProps extends TileLayerOptions {
 /** Mounts a Leaflet tile layer and updates url, opacity, and zIndex in place. */
 export function TileLayer({ url, pane, opacity, zIndex, ...rest }: TileLayerProps) {
   const ctx = useLeafletContext('TileLayer')
-  const { map } = ctx
+  const { map, registerPaneTeardown } = ctx
   const effectivePane = pane ?? ctx.pane
   const latestUrlRef = useRef(url)
   const latestOptionsRef = useRef<TileLayerOptions>({ ...rest, opacity, zIndex })
@@ -261,14 +266,22 @@ export function TileLayer({ url, pane, opacity, zIndex, ...rest }: TileLayerProp
     prevOpacityRef.current = startOptions.opacity
     prevZIndexRef.current = startOptions.zIndex
     instance.addTo(map)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
+    let removed = false
+    const teardown = () => {
+      if (removed) return
+      removed = true
       if (map.hasLayer(instance)) {
         map.removeLayer(instance)
       }
     }
-  }, [map, effectivePane])
+    const unregister = registerPaneTeardown?.(teardown)
+    setLayer(instance)
+    return () => {
+      setLayer(null)
+      unregister?.()
+      teardown()
+    }
+  }, [map, effectivePane, registerPaneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || url === prevUrlRef.current) return
@@ -305,17 +318,26 @@ export interface PaneProps {
  */
 export function Pane({ name, pane, style, className, children }: PaneProps) {
   const ctx = useLeafletContext('Pane')
-  const { map } = ctx
+  const { map, registerPaneTeardown: registerParentTeardown } = ctx
   const parentPane = pane ?? ctx.pane
   const paneElRef = useRef<HTMLElement | null>(null)
   const styleRef = useRef<CSSProperties | undefined>(style)
   const classNameRef = useRef<string | undefined>(className)
   const prevStyleRef = useRef<CSSProperties | undefined>(undefined)
   const prevClassRef = useRef<string | undefined>(undefined)
+  const childTeardownsRef = useRef(new Set<() => void>())
   const [readyPane, setReadyPane] = useState<string | null>(null)
 
   styleRef.current = style
   classNameRef.current = className
+
+  const registerPaneTeardown = useCallback((fn: () => void) => {
+    const teardowns = childTeardownsRef.current
+    teardowns.add(fn)
+    return () => {
+      teardowns.delete(fn)
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const existing = map.getPane(name)
@@ -328,10 +350,18 @@ export function Pane({ name, pane, style, className, children }: PaneProps) {
     prevStyleRef.current = styleRef.current
     syncClassList(el, undefined, classNameRef.current)
     prevClassRef.current = classNameRef.current
-    setReadyPane(name)
 
-    return () => {
-      setReadyPane(null)
+    const teardowns = childTeardownsRef.current
+    let removed = false
+    // Tear down descendant layers before removing the pane renderer and DOM element because
+    // React runs parent useLayoutEffect cleanups before child cleanups.
+    const teardown = () => {
+      if (removed) return
+      removed = true
+      for (const fn of [...teardowns]) {
+        fn()
+      }
+      teardowns.clear()
       if (!created) {
         syncStyle(el, prevStyleRef.current, undefined)
         syncClassList(el, prevClassRef.current, undefined)
@@ -349,11 +379,19 @@ export function Pane({ name, pane, style, className, children }: PaneProps) {
           delete internal._panes[name]
         }
       }
+    }
+    const unregister = registerParentTeardown?.(teardown)
+    setReadyPane(name)
+
+    return () => {
+      setReadyPane(null)
+      unregister?.()
+      teardown()
       prevStyleRef.current = undefined
       prevClassRef.current = undefined
       paneElRef.current = null
     }
-  }, [map, name, parentPane])
+  }, [map, name, parentPane, registerParentTeardown])
 
   useLayoutEffect(() => {
     const el = paneElRef.current
@@ -369,8 +407,8 @@ export function Pane({ name, pane, style, className, children }: PaneProps) {
   }, [readyPane, name, style, className])
 
   const contextValue = useMemo<LeafletContextValue | null>(
-    () => (readyPane === name ? { map, pane: name } : null),
-    [map, readyPane, name],
+    () => (readyPane === name ? { map, pane: name, registerPaneTeardown } : null),
+    [map, readyPane, name, registerPaneTeardown],
   )
 
   return contextValue ? (
@@ -405,7 +443,7 @@ export function CircleMarker({
   ref,
 }: CircleMarkerProps) {
   const ctx = useLeafletContext('CircleMarker')
-  const { map } = ctx
+  const { map, registerPaneTeardown } = ctx
   const effectivePane = pane ?? ctx.pane
   const latestCenterRef = useRef(center)
   const latestRadiusRef = useRef(radius)
@@ -442,14 +480,22 @@ export function CircleMarker({
     prevPathOptionsRef.current = startPathOptions
     prevClassRef.current = startClass
     instance.addTo(map)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
+    let removed = false
+    const teardown = () => {
+      if (removed) return
+      removed = true
       if (map.hasLayer(instance)) {
         map.removeLayer(instance)
       }
     }
-  }, [map, effectivePane, interactive, bubblingMouseEvents])
+    const unregister = registerPaneTeardown?.(teardown)
+    setLayer(instance)
+    return () => {
+      setLayer(null)
+      unregister?.()
+      teardown()
+    }
+  }, [map, effectivePane, interactive, bubblingMouseEvents, registerPaneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || !latLngChanged(prevCenterRef.current, center)) return
@@ -514,7 +560,7 @@ export function Marker({
   ref,
 }: MarkerProps) {
   const ctx = useLeafletContext('Marker')
-  const { map } = ctx
+  const { map, registerPaneTeardown } = ctx
   const effectivePane = pane ?? ctx.pane
   const latestPosRef = useRef(position)
   const latestIconRef = useRef(icon)
@@ -548,14 +594,22 @@ export function Marker({
     prevOpacityRef.current = startOpacity
     prevZIndexOffsetRef.current = startZIndexOffset
     instance.addTo(map)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
+    let removed = false
+    const teardown = () => {
+      if (removed) return
+      removed = true
       if (map.hasLayer(instance)) {
         map.removeLayer(instance)
       }
     }
-  }, [map, effectivePane, interactive])
+    const unregister = registerPaneTeardown?.(teardown)
+    setLayer(instance)
+    return () => {
+      setLayer(null)
+      unregister?.()
+      teardown()
+    }
+  }, [map, effectivePane, interactive, registerPaneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || !latLngChanged(prevPosRef.current, position)) return
@@ -619,7 +673,7 @@ export function Polyline({
   ref,
 }: PolylineProps) {
   const ctx = useLeafletContext('Polyline')
-  const { map } = ctx
+  const { map, registerPaneTeardown } = ctx
   const effectivePane = pane ?? ctx.pane
   const latestPositionsRef = useRef(positions)
   const latestPathOptionsRef = useRef(pathOptions)
@@ -650,14 +704,22 @@ export function Polyline({
     prevPathOptionsRef.current = startPathOptions
     prevClassRef.current = startClass
     instance.addTo(map)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
+    let removed = false
+    const teardown = () => {
+      if (removed) return
+      removed = true
       if (map.hasLayer(instance)) {
         map.removeLayer(instance)
       }
     }
-  }, [map, effectivePane, interactive, bubblingMouseEvents])
+    const unregister = registerPaneTeardown?.(teardown)
+    setLayer(instance)
+    return () => {
+      setLayer(null)
+      unregister?.()
+      teardown()
+    }
+  }, [map, effectivePane, interactive, bubblingMouseEvents, registerPaneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || positions === prevPositionsRef.current) return

@@ -947,6 +947,7 @@ describe('leafletReact', () => {
       ),
     )
     expect(mockState.polylines).toHaveLength(1)
+    expect(refCalls).toEqual([poly, null, poly])
     expect(poly.setLatLngs).not.toHaveBeenCalled()
     expect(poly.setStyle).not.toHaveBeenCalled()
     expect(poly._el.classList.contains('link-down-blink-line')).toBe(true)
@@ -966,6 +967,7 @@ describe('leafletReact', () => {
       ),
     )
     expect(mockState.polylines).toHaveLength(1)
+    expect(refCalls).toEqual([poly, null, poly, null])
     expect(poly.setLatLngs).toHaveBeenCalledWith(pos2)
     // dashArray: undefined must be preserved so Leaflet clears stroke-dasharray.
     expect(poly.setStyle).toHaveBeenCalledWith(opts2)
@@ -976,7 +978,124 @@ describe('leafletReact', () => {
 
     render(React.createElement(MapContainer, null))
     expect(map.removeLayer).toHaveBeenCalledWith(poly)
-    expect(refCalls.at(-1)).toBeNull()
+    expect(refCalls).toEqual([poly, null, poly, null])
+  })
+
+  test('test_pane_unmountWithChildLayers_removesChildrenBeforeRendererAndPane', () => {
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(
+          Pane,
+          { name: 'circuits', style: { zIndex: 399 } },
+          React.createElement(Polyline, {
+            positions: [
+              [0, 0],
+              [1, 1],
+            ],
+          }),
+          React.createElement(CircleMarker, { center: [0, 0], radius: 5 }),
+        ),
+      ),
+    )
+
+    const map = mockState.maps[0]!
+    const paneEl = map.getPane('circuits')!
+    const poly = mockState.polylines[0]!
+    const circle = mockState.circleMarkers[0]!
+    const fakeRenderer = new MockLayer()
+    fakeRenderer.addTo(map)
+    map._paneRenderers.circuits = fakeRenderer
+
+    const order: string[] = []
+    const origRemoveLayer = map.removeLayer.getMockImplementation()!
+    map.removeLayer.mockImplementation((layer: MockLayer) => {
+      if (layer === poly) order.push('polyline')
+      else if (layer === circle) order.push('circle')
+      else if (layer === fakeRenderer) order.push('renderer')
+      else order.push('other')
+      return origRemoveLayer(layer)
+    })
+    const origPaneRemove = paneEl.remove.bind(paneEl)
+    paneEl.remove = () => {
+      order.push('pane-dom')
+      origPaneRemove()
+    }
+
+    render(React.createElement(MapContainer, null))
+
+    expect(order.indexOf('polyline')).toBeGreaterThanOrEqual(0)
+    expect(order.indexOf('circle')).toBeGreaterThanOrEqual(0)
+    expect(order.indexOf('renderer')).toBeGreaterThan(order.indexOf('polyline'))
+    expect(order.indexOf('renderer')).toBeGreaterThan(order.indexOf('circle'))
+    expect(order.indexOf('pane-dom')).toBeGreaterThan(order.indexOf('renderer'))
+    expect(order.filter((x) => x === 'polyline')).toHaveLength(1)
+    expect(order.filter((x) => x === 'circle')).toHaveLength(1)
+    expect(order.filter((x) => x === 'renderer')).toHaveLength(1)
+    expect(map._paneRenderers.circuits).toBeUndefined()
+    expect(map.getPane('circuits')).toBeUndefined()
+  })
+
+  test('test_mapContainer_unmountWithCreatedPaneAndChildren_cleansUpSafely', () => {
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(
+          Pane,
+          { name: 'circuits', style: { zIndex: 399 } },
+          React.createElement(Polyline, {
+            positions: [
+              [0, 0],
+              [1, 1],
+            ],
+          }),
+          React.createElement(CircleMarker, { center: [0, 0], radius: 5 }),
+        ),
+      ),
+    )
+
+    const map = mockState.maps[0]!
+    const paneEl = map.getPane('circuits')!
+    const fakeRenderer = new MockLayer()
+    fakeRenderer.addTo(map)
+    map._paneRenderers.circuits = fakeRenderer
+
+    act(() => {
+      root.unmount()
+    })
+
+    expect(map.remove).toHaveBeenCalledTimes(1)
+    expect(map.removeLayer).not.toHaveBeenCalled()
+    expect(map._paneRenderers.circuits).toBeUndefined()
+    expect(paneEl.parentNode).toBeNull()
+    root = createRoot(host as unknown as HTMLElement)
+  })
+
+  test('test_marker_callbackRefCleanupFunction_invokesCleanupInsteadOfNull', () => {
+    const refCalls: (L.Marker | null)[] = []
+    const cleanup = vi.fn()
+    const callbackRef = (instance: L.Marker | null) => {
+      refCalls.push(instance)
+      return cleanup
+    }
+
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(Marker, { ref: callbackRef, position: [10, 20] }),
+      ),
+    )
+    const m = mockState.markers[0]!
+    expect(refCalls).toEqual([m])
+    expect(cleanup).not.toHaveBeenCalled()
+
+    // Unmount: React 19 invokes the returned cleanup instead of calling ref(null).
+    render(React.createElement(MapContainer, null))
+    expect(cleanup).toHaveBeenCalledTimes(1)
+    expect(refCalls).toEqual([m])
   })
 
   test('test_tooltipAndPopup_portalContentUpdatesWithoutRebindingAndRespectsDefaultPane', () => {
