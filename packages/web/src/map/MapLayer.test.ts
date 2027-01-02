@@ -104,7 +104,7 @@ vi.mock('react', async (importOriginal) => {
   }
 })
 
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletReact', () => ({
   CircleMarker,
   Marker,
   MapContainer,

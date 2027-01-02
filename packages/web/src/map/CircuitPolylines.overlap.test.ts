@@ -61,7 +61,7 @@ vi.mock('react', async (importOriginal) => {
   }
 })
 vi.mock('leaflet', () => ({ divIcon: (opts: Record<string, unknown>) => opts }))
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletReact', () => ({
   Marker,
   Pane: ({ children }: { children?: unknown }) => children ?? null,
   Polyline,

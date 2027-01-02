@@ -16,7 +16,7 @@ const { CircleMarker, Marker, Pane, Tooltip, divIconMock } = vi.hoisted(() => ({
 }))
 
 vi.mock('leaflet', () => ({ divIcon: divIconMock }))
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletReact', () => ({
   CircleMarker,
   Marker,
   Pane,

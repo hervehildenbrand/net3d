@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ComponentProps, type ReactNode } from 'react'
-import { Marker } from 'react-leaflet'
+import { Marker } from './leafletReact'
 import { divIcon, type DivIcon, type LeafletEventHandlerFnMap, type Marker as LeafletMarker } from 'leaflet'
 
 export interface StableHtmlMarkerProps {
@@ -67,7 +67,7 @@ export function patchMarkerHtmlInPlace(
 }
 
 /**
- * Thin react-leaflet `<Marker>` wrapper that allocates ONE `divIcon` once on initial mount
+ * Thin leafletReact `<Marker>` wrapper that allocates ONE `divIcon` once on initial mount
  * and patches `innerHTML` in place when `html` changes, avoiding Leaflet `setIcon()` DOM teardowns
  * and preserving CSS pulse phase and click reliability.
  */

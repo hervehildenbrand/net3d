@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CircleMarker, MapContainer, Pane, Popup, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet'
+import { CircleMarker, MapContainer, Pane, Popup, TileLayer, Tooltip, useMap, useMapEvents } from './leafletReact'
 import 'leaflet/dist/leaflet.css'
 import { computeMapBounds, type BackboneLinkReliability, type BgpExternalStub, type CircuitGroup, type CircuitLive, type CircuitRoutes, type LogicalGraph, type LogicalLayer, type ReliabilityWindow } from '@net3d/shared'
 import type { Site } from '../hooks/useSites'
@@ -411,8 +411,8 @@ function MapSceneContent({
   useMapEvents(zoomEvents)
   const effectiveZoom = typeof map.getZoom === 'function' ? map.getZoom() : zoom
 
-  // Toggle `.map-logical-mode` directly on Leaflet's container DOM because react-leaflet's
-  // MapContainer freezes its `className` prop on initial mount.
+  // Toggle `.map-logical-mode` directly on Leaflet's container DOM so the local Leaflet bridge
+  // preserves caller-owned className tokens independently.
   useEffect(() => {
     const container = typeof map.getContainer === 'function' ? map.getContainer() : null
     if (!container) return
