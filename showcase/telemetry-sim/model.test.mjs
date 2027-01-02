@@ -19,6 +19,7 @@ import {
   hardwareAt,
   hash,
   interfacesAt,
+  isCoreDevice,
   isFabricSwitch,
   isisAdjacenciesAt,
   isStale,
@@ -776,6 +777,7 @@ test('test_eventsAt_healthJournal_emitsAlarmAndNtpWithRfc5737PeerIp', () => {
   const majorAlarm = alarms.find((a) => a.state === 'ACTIVE' && a.severity === 'MAJOR')
   const unsyncedNtp = ntp.find((n) => n.synchronized === false)
   assert.equal(alarmEvt.device, majorAlarm.device, 'alarm event device matches MAJOR alarm device in alarmsAt(inv)')
+  assert.equal(alarmEvt.neighbor_id, majorAlarm.id, 'alarm event id matches MAJOR alarm id in alarmsAt(inv)')
   assert.equal(syncEvt.device, unsyncedNtp.device, 'ntp synchronized event device matches unsynced device in ntpAt(inv)')
 
   // Custom monitoredRoles excludes non-matching roles just like buildInventory
@@ -1450,4 +1452,49 @@ test('test_interfacesAt_occasionalErrors_addToThePortCounters', () => {
   const erring = interfacesAt(inv, EDGE_ROUTER, T_LIVE, undefined, () => ({ count: 3, rate: 0.3 }))[0]
   assert.equal(erring.rx_errors, plain.rx_errors + 3)
   assert.equal(erring.rx_errors_rate, 0.3)
+})
+
+const coreFirstInv = buildInventory([site(4.9, [['ams1-core-01', 'Core'], ['ams1-core-02', 'Core'], ['ams1-core-03', 'Core'], ['ams1-leaf-01', 'Leaf']], [
+  { id: '1', a: port('ams1-core-01', 'et-0/0/0'), b: port('ams1-core-02', 'et-0/0/0') },
+  { id: '2', a: port('ams1-core-02', 'et-0/0/1'), b: port('ams1-core-03', 'et-0/0/0') },
+  { id: '3', a: port('ams1-core-03', 'et-0/0/1'), b: port('ams1-leaf-01', 'Ethernet49') },
+])])
+
+const leafFirstInv = buildInventory([site(4.9, [['ams1-leaf-01', 'Leaf'], ['ams1-core-01', 'Core'], ['ams1-leaf-02', 'Leaf']], [
+  { id: '1', a: port('ams1-leaf-01', 'Ethernet49'), b: port('ams1-core-01', 'et-0/0/0') },
+  { id: '2', a: port('ams1-core-01', 'et-0/0/1'), b: port('ams1-leaf-02', 'Ethernet49') },
+])])
+
+const onlyDevice = 'ams1-leaf-01'
+const oneDeviceInv = buildInventory([site(4.9, [[onlyDevice, 'Leaf']], [
+  { id: '1', a: port(onlyDevice, 'Ethernet1'), b: port(onlyDevice, 'Ethernet2') },
+])])
+
+test('test_alarmsAt_coreRouters_neverGetAristaOrXrNames', () => {
+  assert.deepEqual([...coreFirstInv.keys()].slice(0, 3), ['ams1-core-01', 'ams1-core-02', 'ams1-core-03'])
+  for (const a of alarmsAt(coreFirstInv, T).filter((a) => isCoreDevice(a.device))) {
+    assert.doesNotMatch(a.resource, /^(Ethernet|PowerSupply|TempSensor|0\/)/, `${a.device}: ${a.resource}`)
+    assert.doesNotMatch(a.id, /^0\/RP0/)
+  }
+})
+
+test('test_alarmsAt_opticAlarm_namesAPortTheDeviceHas', () => {
+  const optic = alarmsAt(coreFirstInv, T).find((a) => a.id === 'CHASSIS:OPTIC_WARN')
+  assert.ok(coreFirstInv.get(optic.device).has(optic.resource))
+})
+
+test('test_alarmsAt_fabricSwitchSupplyAlarm_usesAristaSupplyName', () => {
+  assert.equal([...leafFirstInv.keys()][0], 'ams1-leaf-01')
+  assert.equal(alarmsAt(leafFirstInv, T)[0].resource, 'PowerSupply1')
+})
+
+test('test_alarmsAt_fabricSwitchTempAlarm_usesAristaSensorName', () => {
+  assert.equal([...leafFirstInv.keys()][2], 'ams1-leaf-02')
+  assert.equal(alarmsAt(leafFirstInv, T).find((a) => a.id === 'CHASSIS:TEMP_RESOLVED').resource, 'TempSensor1')
+})
+
+test('test_alarmsAt_singleDeviceInventory_returnsOnlyThatDevice', () => {
+  const alarms = alarmsAt(oneDeviceInv, T)
+  assert.ok(alarms.length > 0)
+  assert.ok(alarms.every((a) => a.device === onlyDevice))
 })
