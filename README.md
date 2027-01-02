@@ -102,3 +102,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 net3d is under the [MIT](LICENSE) licence. The bundled NetStateX collector in
 [`services/netstatex/`](services/netstatex/) is under the
 [Apache License 2.0](services/netstatex/LICENSE).
+
+Third-party runtime dependencies and their licence notices are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (and
+[`services/netstatex/THIRD_PARTY_NOTICES.md`](services/netstatex/THIRD_PARTY_NOTICES.md)
+for the standalone collector image).
