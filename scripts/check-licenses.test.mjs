@@ -354,6 +354,76 @@ test('classifyLicenseText_nonOsiAndCopyleftMarkers_failClosed', () => {
   assert.equal(classifyLicenseText('Server Side Public License Version 1\n'), 'UNKNOWN')
 })
 
+test('classifyLicenseText_iscConditionalVariant_failsClosed', () => {
+  const conditionalIsc = `Copyright (c) 2025 Example Author
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that you include
+a link to our sponsor site in every binary build.
+`
+  assert.equal(classifyLicenseText(conditionalIsc), 'UNKNOWN')
+  assert.equal(evaluateLicenseExpression(classifyLicenseText(conditionalIsc)).allowed, false)
+})
+
+test('collectJsDependencies_multiPartLicenseFilenamesAndUnlicense_handled', (t) => {
+  const gplSuffixRoot = makeTree(t, {
+    ...makeMinimalLockfile({ omitLicense: true, includeLicenseFile: true }),
+    'node_modules/.pnpm/webgl-constants@1.1.1/node_modules/webgl-constants/LICENSE-GPL-3.0':
+      'GNU General Public License Version 3\n',
+  })
+  const gplSuffixDep = collectJsDependencies(gplSuffixRoot).find((d) => d.name === 'webgl-constants')
+  assert.equal(gplSuffixDep.license, 'UNKNOWN')
+  assert.equal(evaluateLicenseExpression(gplSuffixDep.license).allowed, false)
+
+  for (const [filename, content, expected] of [
+    ['COPYING.GPLv3', 'GNU General Public License Version 3\n', 'UNKNOWN'],
+    ['LICENSE-GPL-2.0.txt', 'GNU General Public License Version 2\n', 'UNKNOWN'],
+    ['COPYING.LESSER', 'GNU Lesser General Public License Version 2.1\n', 'UNKNOWN'],
+    ['LICENSE-Apache-2.0', APACHE2_TEXT, 'Apache-2.0 AND MIT'],
+    ['LICENSE-BSD-3-Clause', BSD3_TEXT, 'BSD-3-Clause AND MIT'],
+    ['LICENSE-GUIDE.md', 'Custom proprietary notes unrelated to licensing.\n', 'MIT'],
+  ]) {
+    const dir = makeTree(t, {
+      ...makeMinimalLockfile({ omitLicense: true, includeLicenseFile: true }),
+      [`node_modules/.pnpm/webgl-constants@1.1.1/node_modules/webgl-constants/${filename}`]: content,
+    })
+    const dep = collectJsDependencies(dir).find((d) => d.name === 'webgl-constants')
+    assert.equal(dep.license, expected, filename)
+  }
+
+  for (const filename of ['UNLICENSE', 'UNLICENSE.txt']) {
+    const dir = makeTree(t, {
+      ...makeMinimalLockfile({ omitLicense: true, includeLicenseFile: false }),
+      [`node_modules/.pnpm/webgl-constants@1.1.1/node_modules/webgl-constants/${filename}`]:
+        'This is free and unencumbered software released into the public domain.\n',
+    })
+    const dep = collectJsDependencies(dir).find((d) => d.name === 'webgl-constants')
+    assert.equal(dep.license, 'Unlicense', filename)
+    assert.equal(evaluateLicenseExpression(dep.license).allowed, true, filename)
+  }
+})
+
+test('parsePnpmLockfile_missingSnapshotEntry_throwsClearError', () => {
+  const lockfile = [
+    "lockfileVersion: '9.0'",
+    'importers:',
+    '  packages/web:',
+    '    dependencies:',
+    '      parent-pkg:',
+    '        specifier: 1.0.0',
+    '        version: 1.0.0',
+    'snapshots:',
+    '  parent-pkg@1.0.0:',
+    '    dependencies:',
+    '      missing-child: 2.3.4',
+  ].join('\n')
+
+  assert.throws(
+    () => parsePnpmLockfile(lockfile),
+    /Missing snapshot entry in pnpm-lock\.yaml: "missing-child@2\.3\.4"/,
+  )
+})
+
 test('collectJsDependencies_siblingDisallowedOrUnrecognizedLicenseFile_notMaskedByMit', (t) => {
   const gplRoot = makeTree(t, {
     ...makeMinimalLockfile({ omitLicense: true, includeLicenseFile: true }),
@@ -545,7 +615,7 @@ test('collectJsDependencies_explicitDisallowedLicense_notOverriddenByLicenseFile
 })
 
 test('collectJsDependencies_legacyLicensesArray_resolved', (t) => {
-  const root = makeTree(t, {
+  const allowedRoot = makeTree(t, {
     'pnpm-lock.yaml': [
       "lockfileVersion: '9.0'",
       'importers:',
@@ -560,11 +630,34 @@ test('collectJsDependencies_legacyLicensesArray_resolved', (t) => {
     'node_modules/.pnpm/legacy-pkg@1.0.0/node_modules/legacy-pkg/package.json': JSON.stringify({
       name: 'legacy-pkg',
       version: '1.0.0',
-      licenses: [{ type: 'MIT' }, { type: 'BSD-3-Clause' }],
+      licenses: [{ type: 'MIT' }, { type: 'Apache-2.0' }],
     }),
   })
-  const deps = collectJsDependencies(root)
-  assert.equal(deps[0].license, 'MIT OR BSD-3-Clause')
+  const allowedDeps = collectJsDependencies(allowedRoot)
+  assert.equal(allowedDeps[0].license, 'MIT AND Apache-2.0')
+  assert.equal(evaluateLicenseExpression(allowedDeps[0].license).allowed, true)
+
+  const mixedRoot = makeTree(t, {
+    'pnpm-lock.yaml': [
+      "lockfileVersion: '9.0'",
+      'importers:',
+      '  packages/web:',
+      '    dependencies:',
+      '      legacy-pkg:',
+      '        specifier: 1.0.0',
+      '        version: 1.0.0',
+      'snapshots:',
+      '  legacy-pkg@1.0.0: {}',
+    ].join('\n'),
+    'node_modules/.pnpm/legacy-pkg@1.0.0/node_modules/legacy-pkg/package.json': JSON.stringify({
+      name: 'legacy-pkg',
+      version: '1.0.0',
+      licenses: [{ type: 'MIT' }, { type: 'GPL-3.0-only' }],
+    }),
+  })
+  const mixedDeps = collectJsDependencies(mixedRoot)
+  assert.equal(mixedDeps[0].license, 'MIT AND GPL-3.0-only')
+  assert.equal(evaluateLicenseExpression(mixedDeps[0].license).allowed, false)
 })
 
 test('collectJsDependencies_missingInstalledPackage_throwsClearError', (t) => {

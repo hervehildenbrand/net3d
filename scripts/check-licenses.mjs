@@ -36,7 +36,7 @@ const GO_BUILD_ENV = {
 }
 
 const LICENSE_FILE_RE =
-  /^(?:license|licence|copying)(?:[-_.](?:md|txt|rst|mit|bsd|bsd2|bsd3|apache|apache2|isc|0bsd|cc0|unlicense|gpl|lgpl|agpl|mpl|lesser|proprietary|v?\d+))?$/i
+  /^(?:(?:license|licence|copying)(?:[-_.](?:md|txt|rst|mit|bsd|bsd2|bsd3|apache|apache2|isc|0bsd|cc0|unlicense|gplv?\d*|lgplv?\d*|agplv?\d*|mplv?\d*|lesser|clause|only|or|later|proprietary|v?\d+))*|unlicense(?:[-_.](?:md|txt|rst))?)$/i
 const DISALLOWED_LICENSE_TEXT_PATTERNS = [
   /\ball advertising materials mentioning features\b/,
   /\bused for good, not evil\b/,
@@ -234,7 +234,7 @@ export function classifyLicenseText(text) {
       )
     ) {
       matched.push('ISC')
-    } else {
+    } else if (!/\bprovided that\b/.test(normalized)) {
       matched.push('0BSD')
     }
   }
@@ -478,9 +478,10 @@ export function parsePnpmLockfile(text) {
     const key = stack.pop()
     if (visited.has(key)) continue
     visited.add(key)
-    const deps = snapshots.get(key)
-    if (!deps) continue
-    for (const depKey of deps) stack.push(depKey)
+    if (!snapshots.has(key)) {
+      throw new Error(`Missing snapshot entry in pnpm-lock.yaml: "${key}"`)
+    }
+    for (const depKey of snapshots.get(key)) stack.push(depKey)
   }
 
   const byPkgVersion = new Map()
@@ -530,7 +531,7 @@ function readDeclaredLicense(pkgJson) {
       .filter((entry) => typeof entry === 'string' && entry.trim() !== '')
       .map((entry) => entry.trim())
     if (types.length === 1) return types[0]
-    if (types.length > 1) return types.join(' OR ')
+    if (types.length > 1) return types.join(' AND ')
   }
   return ''
 }
