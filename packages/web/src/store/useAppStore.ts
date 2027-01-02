@@ -19,8 +19,8 @@ import type { PowerSource } from '../lib/powerChain'
 import type { Backend } from '../lib/api'
 import type { FabricHighlightFilter } from '../lib/fabricHighlight'
 import type { FabricPlane, FabricViewMode, SwimlaneLayer } from '../lib/fabricPlane'
-import { loadSitesMenuOpen, saveSitesMenuOpen } from '../lib/sitesMenuStorage'
-import { initialPanelOpenOnViewport } from '../lib/mobileLayout'
+import { hasSitesMenuChoice, loadSitesMenuOpen, saveSitesMenuOpen } from '../lib/sitesMenuStorage'
+import { initialPanelOpenOnViewport, isCompactViewport } from '../lib/mobileLayout'
 import { readIsMobile } from '../hooks/useIsMobile'
 import {
   linkModeFlags,
@@ -286,10 +286,17 @@ const NO_LINK_KEYS: readonly string[] = []
 let navMachine = initialNavMachine()
 
 export function resolveInitialSitesMenuOpen(): boolean {
-  return initialPanelOpenOnViewport(
-    loadSitesMenuOpen(),
-    readIsMobile(typeof window !== 'undefined' ? window : undefined),
-  )
+  const win = typeof window !== 'undefined' ? window : undefined
+  const compact = win !== undefined && isCompactViewport(win.innerWidth)
+  // On compact viewports, start closed unless the user explicitly saved a choice.
+  const desktopDefault = compact ? hasSitesMenuChoice() && loadSitesMenuOpen() : loadSitesMenuOpen()
+  return initialPanelOpenOnViewport(desktopDefault, readIsMobile(win))
+}
+
+export function resolveInitialAlarmsPanelOpen(): boolean {
+  const win = typeof window !== 'undefined' ? window : undefined
+  const compact = win !== undefined && isCompactViewport(win.innerWidth)
+  return initialPanelOpenOnViewport(!compact, readIsMobile(win))
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -402,7 +409,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       next.delete(category)
       return { bgpVisible: true, hiddenBgpCategories: next }
     }),
-  alarmsPanelOpen: true,
+  alarmsPanelOpen: resolveInitialAlarmsPanelOpen(),
   toggleAlarmsPanel: () => set((s) => ({ alarmsPanelOpen: !s.alarmsPanelOpen })),
   bgpExternalPanelOpen: true,
   toggleBgpExternalPanel: () => set((s) => ({ bgpExternalPanelOpen: !s.bgpExternalPanelOpen })),

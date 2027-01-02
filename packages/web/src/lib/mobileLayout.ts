@@ -1,6 +1,7 @@
 import type { Insets } from './viewBox'
 
 export const MOBILE_BREAKPOINT = 768
+export const COMPACT_BREAKPOINT = 1280
 export const MOBILE_TOP_BAR_HEIGHT = 48
 export const MOBILE_CONTROL_STRIP_HEIGHT = 44
 export const MOBILE_HEADER_CLEARANCE = 96
@@ -32,6 +33,10 @@ export interface MobileOverlayInput {
 
 export function isMobileViewport(width: number): boolean {
   return width < MOBILE_BREAKPOINT
+}
+
+export function isCompactViewport(width: number): boolean {
+  return width < COMPACT_BREAKPOINT
 }
 
 export function initialPanelOpenOnViewport(desktopDefault: boolean, isMobile: boolean): boolean {

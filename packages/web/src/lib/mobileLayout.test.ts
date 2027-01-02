@@ -2,11 +2,13 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test, vi } from 'vitest'
 import {
+  COMPACT_BREAKPOINT,
   MOBILE_BREAKPOINT,
   MOBILE_HEADER_CLEARANCE,
   MOBILE_TOP_BAR_HEIGHT,
   canLocateReliabilityLink,
   initialPanelOpenOnViewport,
+  isCompactViewport,
   isMobileBgpExternalAvailable,
   isMobileViewport,
   mapHitSizes,
@@ -23,6 +25,12 @@ describe('mobileLayout', () => {
     expect(isMobileViewport(MOBILE_BREAKPOINT - 1)).toBe(true)
     expect(isMobileViewport(MOBILE_BREAKPOINT)).toBe(false)
     expect(isMobileViewport(1440)).toBe(false)
+  })
+
+  test('test_isCompactViewport_boundaryWidths_trueBelow1280Only', () => {
+    expect(isCompactViewport(1024)).toBe(true)
+    expect(isCompactViewport(COMPACT_BREAKPOINT - 1)).toBe(true)
+    expect(isCompactViewport(COMPACT_BREAKPOINT)).toBe(false)
   })
 
   test('test_initialPanelOpenOnViewport_mobileViewport_startsClosed', () => {

@@ -2,6 +2,16 @@
 
 const STORAGE_KEY = 'net3d-sites-menu-open'
 
+/** Whether a menu state choice has been saved in storage. */
+export function hasSitesMenuChoice(): boolean {
+  try {
+    if (typeof localStorage === 'undefined') return false
+    return localStorage.getItem(STORAGE_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
 /** Read the persisted menu state; defaults to open when unset/invalid. */
 export function loadSitesMenuOpen(): boolean {
   try {
