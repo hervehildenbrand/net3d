@@ -36,7 +36,24 @@ const GO_BUILD_ENV = {
 }
 
 const LICENSE_FILE_RE =
-  /^(?:license|licence|copying)(?:[-_.](?:md|txt|rst|mit|bsd|apache|isc|0bsd|cc0|unlicense|v?\d+))?$/i
+  /^(?:license|licence|copying)(?:[-_.](?:md|txt|rst|mit|bsd|bsd2|bsd3|apache|apache2|isc|0bsd|cc0|unlicense|gpl|lgpl|agpl|mpl|lesser|proprietary|v?\d+))?$/i
+const DISALLOWED_LICENSE_TEXT_PATTERNS = [
+  /\ball advertising materials mentioning features\b/,
+  /\bused for good, not evil\b/,
+  /\bgnu general public license\b/,
+  /\bgnu lesser general public license\b/,
+  /\bgnu library general public license\b/,
+  /\bgnu affero general public license\b/,
+  /\bmozilla public license\b/,
+  /\bcreative commons attribution\b/,
+  /\bbusiness source license\b/,
+  /\bserver side public license\b/,
+  /\belastic license\b/,
+  /\bcommon development and distribution license\b/,
+  /\beclipse public license\b/,
+  /\bcommons clause\b/,
+  /\bdo not use (?:this|the) software to\b/,
+]
 const NOTICE_FILE_RE = /^notice(?:\.(?:md|txt|rst))?$/i
 const MAX_NOTICE_LINES = 8
 
@@ -192,6 +209,10 @@ export function classifyLicenseText(text) {
     return /2\.1\b/.test(normalized) ? 'Hippocratic-2.1' : 'UNKNOWN'
   }
 
+  for (const pattern of DISALLOWED_LICENSE_TEXT_PATTERNS) {
+    if (pattern.test(normalized)) return 'UNKNOWN'
+  }
+
   const matched = []
 
   if (
@@ -234,10 +255,15 @@ export function classifyLicenseText(text) {
     }
   }
 
-  if (
-    /apache license version 2\.0/.test(normalized) ||
-    /licensed under the apache license, version 2\.0/.test(normalized)
-  ) {
+  const isApacheFull =
+    /apache license version 2\.0/.test(normalized) &&
+    /terms and conditions for use, reproduction, and distribution/.test(normalized)
+  const isApacheShortNotice =
+    /licensed under the apache license, version 2\.0/.test(normalized) &&
+    /you may not use this file except in compliance with the license/.test(normalized) &&
+    /without warranties or conditions of any kind/.test(normalized) &&
+    /https?:\/\/www\.apache\.org\/licenses\/license-2\.0/.test(normalized)
+  if (isApacheFull || isApacheShortNotice) {
     matched.push('Apache-2.0')
   }
 
@@ -342,6 +368,15 @@ export function extractNoticeSummary(dir, pkgJson = undefined) {
   return 'No copyright line found in package metadata.'
 }
 
+function toSnapshotKey(name, version) {
+  const peerIdx = version.indexOf('(')
+  const base = peerIdx === -1 ? version : version.slice(0, peerIdx)
+  if (base.lastIndexOf('@') > 0) {
+    return version
+  }
+  return `${name}@${version}`
+}
+
 function splitNameAndVersion(snapshotKey) {
   const peerIdx = snapshotKey.indexOf('(')
   const base = peerIdx === -1 ? snapshotKey : snapshotKey.slice(0, peerIdx)
@@ -399,7 +434,7 @@ export function parsePnpmLockfile(text) {
         if (versionMatch && currentPkgName) {
           const version = unquoteYaml(versionMatch[1])
           if (!version.startsWith('link:')) {
-            prodRoots.push(`${currentPkgName}@${version}`)
+            prodRoots.push(toSnapshotKey(currentPkgName, version))
           }
           currentPkgName = ''
         }
@@ -428,7 +463,7 @@ export function parsePnpmLockfile(text) {
           const name = unquoteYaml(entryMatch[1])
           const version = unquoteYaml(entryMatch[2])
           if (!version.startsWith('link:')) {
-            snapshots.get(snapKey).push(`${name}@${version}`)
+            snapshots.get(snapKey).push(toSnapshotKey(name, version))
           }
         }
       }
@@ -501,8 +536,15 @@ function readDeclaredLicense(pkgJson) {
 function classifyDirLicense(dir) {
   const files = listMatchingFiles(dir, LICENSE_FILE_RE)
   if (files.length === 0) return 'UNKNOWN'
-  const combined = files.map((filePath) => readFileSync(filePath, 'utf8')).join('\n\n')
-  return classifyLicenseText(combined)
+  const unique = new Set()
+  for (const filePath of files) {
+    const lic = classifyLicenseText(readFileSync(filePath, 'utf8'))
+    if (!evaluateLicenseExpression(lic).allowed) {
+      return lic
+    }
+    unique.add(lic)
+  }
+  return [...unique].sort(compareStrings).join(' AND ')
 }
 
 export function collectJsDependencies(root) {

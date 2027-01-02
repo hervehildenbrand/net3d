@@ -113,6 +113,8 @@ const APACHE2_TEXT = `                                 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
 
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
    APPENDIX: How to apply the Apache License to your work.
 
       Copyright [yyyy] [name of copyright owner]
@@ -141,6 +143,52 @@ Copyright (c) 2011-2019 Canonical Ltd
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+`
+
+const BSD4_TEXT = `Copyright (c) 1995 Example University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice.
+2. Redistributions in binary form must reproduce the above copyright notice.
+3. All advertising materials mentioning features or use of this software must
+display the following acknowledgement: This product includes software developed
+by Example University.
+4. Neither the name of Example University nor the names of its contributors may
+be used to endorse or promote products derived from this software without
+specific prior written permission.
+`
+
+const JSON_LICENSE_TEXT = `Copyright (c) 2002 JSON.org
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+The Software shall be used for Good, not Evil.
+`
+
+const APACHE_MENTION_PROPRIETARY_TEXT = `Proprietary License
+
+Copyright (c) 2025 Example Corp. All rights reserved.
+This component is not open source. Certain upstream interfaces referenced here
+are licensed under the Apache License, Version 2.0.
 `
 
 const HIPPOCRATIC_TEXT = `Hippocratic License Version 2.1
@@ -291,6 +339,94 @@ test('classifyLicenseText_knownPermissiveAndDisallowedTexts_classified', () => {
   )
   assert.equal(classifyLicenseText(HIPPOCRATIC_TEXT), 'Hippocratic-2.1')
   assert.equal(classifyLicenseText('Custom proprietary terms only.'), 'UNKNOWN')
+})
+
+test('classifyLicenseText_nonOsiAndCopyleftMarkers_failClosed', () => {
+  assert.equal(classifyLicenseText(BSD4_TEXT), 'UNKNOWN')
+  assert.equal(classifyLicenseText(JSON_LICENSE_TEXT), 'UNKNOWN')
+  assert.equal(classifyLicenseText(APACHE_MENTION_PROPRIETARY_TEXT), 'UNKNOWN')
+  assert.equal(classifyLicenseText('GNU General Public License Version 3\n'), 'UNKNOWN')
+  assert.equal(classifyLicenseText('GNU Lesser General Public License Version 2.1\n'), 'UNKNOWN')
+  assert.equal(classifyLicenseText('GNU Affero General Public License Version 3\n'), 'UNKNOWN')
+  assert.equal(classifyLicenseText('Mozilla Public License Version 2.0\n'), 'UNKNOWN')
+  assert.equal(classifyLicenseText('Creative Commons Attribution 4.0 International\n'), 'UNKNOWN')
+  assert.equal(classifyLicenseText('Business Source License 1.1\n'), 'UNKNOWN')
+  assert.equal(classifyLicenseText('Server Side Public License Version 1\n'), 'UNKNOWN')
+})
+
+test('collectJsDependencies_siblingDisallowedOrUnrecognizedLicenseFile_notMaskedByMit', (t) => {
+  const gplRoot = makeTree(t, {
+    ...makeMinimalLockfile({ omitLicense: true, includeLicenseFile: true }),
+    'node_modules/.pnpm/webgl-constants@1.1.1/node_modules/webgl-constants/COPYING':
+      'GNU General Public License Version 3\n',
+  })
+  const gplDep = collectJsDependencies(gplRoot).find((d) => d.name === 'webgl-constants')
+  assert.equal(gplDep.license, 'UNKNOWN')
+  assert.equal(evaluateLicenseExpression(gplDep.license).allowed, false)
+
+  const customRoot = makeTree(t, {
+    ...makeMinimalLockfile({ omitLicense: true, includeLicenseFile: true }),
+    'node_modules/.pnpm/webgl-constants@1.1.1/node_modules/webgl-constants/COPYING':
+      'Custom proprietary terms for commercial redistribution only.\n',
+  })
+  const customDep = collectJsDependencies(customRoot).find((d) => d.name === 'webgl-constants')
+  assert.equal(customDep.license, 'UNKNOWN')
+  assert.equal(evaluateLicenseExpression(customDep.license).allowed, false)
+})
+
+test('parsePnpmLockfile_npmAliases_resolveRealPackageAndTransitiveDeps', () => {
+  const lockfile = [
+    "lockfileVersion: '9.0'",
+    '',
+    'importers:',
+    '',
+    '  packages/web:',
+    '    dependencies:',
+    '      direct-alias:',
+    '        specifier: npm:direct-real@^1.0.0',
+    '        version: direct-real@1.0.0',
+    '      wrapper-pkg:',
+    '        specifier: 2.0.0',
+    '        version: 2.0.0',
+    '',
+    'snapshots:',
+    '',
+    '  direct-real@1.0.0:',
+    '    dependencies:',
+    '      direct-leaf: 0.1.0',
+    '',
+    '  direct-leaf@0.1.0: {}',
+    '',
+    '  wrapper-pkg@2.0.0:',
+    '    dependencies:',
+    '      string-width-cjs: string-width@4.2.3',
+    "      scoped-alias: '@scope/real-pkg@1.2.3(react@19.0.0)'",
+    '',
+    '  string-width@4.2.3:',
+    '    dependencies:',
+    '      emoji-regex: 8.0.0',
+    '',
+    '  emoji-regex@8.0.0: {}',
+    '',
+    "  '@scope/real-pkg@1.2.3(react@19.0.0)':",
+    '    dependencies:',
+    '      scoped-leaf: 3.0.0',
+    '',
+    '  scoped-leaf@3.0.0: {}',
+    '',
+  ].join('\n')
+
+  const parsed = parsePnpmLockfile(lockfile)
+  const keys = parsed.map((p) => `${p.name}@${p.version}`).sort()
+  assert.deepEqual(keys, [
+    '@scope/real-pkg@1.2.3',
+    'direct-leaf@0.1.0',
+    'direct-real@1.0.0',
+    'emoji-regex@8.0.0',
+    'scoped-leaf@3.0.0',
+    'string-width@4.2.3',
+    'wrapper-pkg@2.0.0',
+  ])
 })
 
 test('extractNoticeSummary_filtersBoilerplateAndSanitizesEmDash', (t) => {
