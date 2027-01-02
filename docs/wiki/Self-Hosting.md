@@ -37,6 +37,24 @@ WEB_DIST="$PWD/packages/web/dist" \
 `pnpm start` runs the Fastify server; with `WEB_DIST` set it also serves the built UI.
 Put it behind your own TLS / reverse proxy.
 
+## Upgrading
+
+The container image now runs as the unprivileged `node` user (uid 1000, gid 1000) instead
+of `root`. If your layout volume was created by an older image, its files are still owned
+by `root` and need a one-time ownership fix before starting the new version:
+
+```sh
+docker compose run --rm --user root --entrypoint chown net3d -R 1000:1000 /app/packages/server/.data
+```
+
+The numeric IDs are used because a host usually has no `node` user. If you mount host
+folders instead of a named volume (`LAYOUT_DIR`, `CACHE_DIR`), run `chown -R 1000:1000`
+on those folders.
+
+If you skip this step, the server still starts and answers `/api/health`, but logs
+`cannot write` for each unwritable folder. Saving a layout then returns an error, and the
+disk cache and history are not kept.
+
 ## Security
 
 net3d never writes to your source of truth or to devices, and its API is **unauthenticated by default**. It binds to `127.0.0.1` and is meant to sit **behind a TLS reverse proxy that handles authentication** in production. Exposed without one, anyone who can reach it can read all NetBox data the server fetches (devices, IPs, topology, power, live NAPALM).

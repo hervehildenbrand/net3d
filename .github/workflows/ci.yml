@@ -90,6 +90,28 @@ jobs:
       - name: net3d image
         run: docker build -t net3d:ci .
 
+      - name: The net3d image does not run as root
+        run: |
+          uid=$(docker run --rm --entrypoint id net3d:ci -u)
+          echo "net3d runs as uid $uid"
+          test -n "$uid" && test "$uid" != "0"
+
+      - name: The net3d image reports healthy
+        run: |
+          docker run -d --name net3d-ci-smoke \
+            -e NETBOX_URL=http://netbox.invalid -e NETBOX_TOKEN=ci -e SKIP_SOT_CHECK=1 \
+            net3d:ci
+          trap 'docker rm -f net3d-ci-smoke >/dev/null 2>&1 || true' EXIT
+          status=starting
+          for _ in $(seq 1 30); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' net3d-ci-smoke)
+            [ "$status" = healthy ] && exit 0
+            sleep 2
+          done
+          echo "Expected healthy after 60s, got: $status"
+          docker logs net3d-ci-smoke
+          exit 1
+
       - name: Collector image
         run: docker build -t netstatex:ci ./services/netstatex
 
