@@ -20,6 +20,12 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: services/netstatex/go.mod
+          cache-dependency-path: services/netstatex/go.sum
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -46,6 +52,13 @@ jobs:
 
       - name: Documentation links
         run: node --test scripts/check-docs.test.mjs && node scripts/check-docs.mjs
+
+      - name: Download Go modules
+        working-directory: services/netstatex
+        run: go mod download
+
+      - name: Licenses and third-party notices
+        run: node --test scripts/check-licenses.test.mjs && pnpm check:licenses
 
       - name: Wiki publish script
         run: bash scripts/publish-wiki.test.sh

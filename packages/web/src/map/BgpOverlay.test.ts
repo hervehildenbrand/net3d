@@ -11,7 +11,7 @@ const { Marker, Polyline, Pane, divIconMock } = vi.hoisted(() => ({
   divIconMock: vi.fn((opts: Record<string, unknown>) => opts),
 }))
 
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletReact', () => ({
   Marker,
   Polyline,
   Pane,

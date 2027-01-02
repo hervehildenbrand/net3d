@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest'
 
 vi.mock('leaflet', () => ({ divIcon: vi.fn((o: Record<string, unknown>) => o) }))
-vi.mock('react-leaflet', () => ({ Marker: vi.fn(() => null) }))
+vi.mock('./leafletReact', () => ({ Marker: vi.fn(() => null) }))
 
 import { patchMarkerHtmlInPlace } from './StableHtmlMarker'
 

@@ -20,6 +20,8 @@ RUN CGO_ENABLED=0 go build -trimpath \
 # Run
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 COPY --from=build /out/netstatex /usr/local/bin/netstatex
+COPY --from=build /src/LICENSE /LICENSE
+COPY --from=build /src/THIRD_PARTY_NOTICES.md /THIRD_PARTY_NOTICES.md
 USER nonroot:nonroot
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/netstatex"]

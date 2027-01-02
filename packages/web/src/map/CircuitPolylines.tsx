@@ -1,5 +1,5 @@
 import { Fragment, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Pane, Polyline, Tooltip, useMap, useMapEvents } from 'react-leaflet'
+import { Pane, Polyline, Tooltip, useMap, useMapEvents } from './leafletReact'
 import type { LeafletMouseEvent } from 'leaflet'
 import {
   FLAPPING_THRESHOLD,
@@ -808,7 +808,7 @@ export function isAdditiveClick(ev: Pick<MouseEvent, 'shiftKey' | 'metaKey' | 'c
 const HIT_PATH_OPTIONS = { opacity: 0, weight: mapHitSizes(false).lineHitWeight } as const
 const MOBILE_HIT_PATH_OPTIONS = { opacity: 0, weight: mapHitSizes(true).lineHitWeight } as const
 
-/** Memoized stroke Polyline so unchanged pathOptions skip react-leaflet setStyle() DOM mutations on 5s polls. */
+/** Memoized stroke Polyline so unchanged pathOptions skip leafletReact setStyle() DOM mutations on 5s polls. */
 const ArcStrokePolyline = memo(function ArcStrokePolyline({
   piece,
   color,

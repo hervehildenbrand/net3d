@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react'
-import { Pane, Polyline, Tooltip, useMap, useMapEvents } from 'react-leaflet'
+import { Pane, Polyline, Tooltip, useMap, useMapEvents } from './leafletReact'
 import { StableHtmlMarker } from './StableHtmlMarker'
 import {
   formatBps,

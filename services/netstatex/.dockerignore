@@ -5,6 +5,7 @@ specs
 testdata
 examples
 *.md
+!THIRD_PARTY_NOTICES.md
 # everything .gitignore lists, translated to Docker's root-anchored patterns
 # (cmd/netstatex/dockerignore_test.go keeps the two in step)
 netstatex

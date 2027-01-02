@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useMap, useMapEvents } from 'react-leaflet'
+import { useMap, useMapEvents } from './leafletReact'
 import { MOBILE_HEADER_CLEARANCE } from '../lib/mobileLayout'
 import { theme } from '../theme'
 import type { ArcLine, LatLng } from './arcLines'
@@ -133,7 +133,7 @@ export function OverlapPathPicker({
   return (
     <>
       <StableHtmlMarker position={anchor} interactive={false} html={ANCHOR_HTML} />
-      {/* portal: ArcLayer sits in a react-leaflet Pane, which pan transforms and z-index 399 caps */}
+      {/* portal: ArcLayer sits in a leafletReact Pane, which pan transforms and z-index 399 caps */}
       {createPortal(
       <div
         ref={ref}

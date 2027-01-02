@@ -1,5 +1,5 @@
 import { Fragment, useMemo } from 'react'
-import { CircleMarker, Pane, Tooltip } from 'react-leaflet'
+import { CircleMarker, Pane, Tooltip } from './leafletReact'
 import { StableHtmlMarker } from './StableHtmlMarker'
 import { theme } from '../theme'
 import { outwardLabel } from './arcLabels'

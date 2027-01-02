@@ -6,7 +6,7 @@ import type { ArcLine, LatLng } from './arcLines'
 import type { OverlapRowSummary } from './physicalOverlap'
 import { OverlapPathPicker, handlePickerKeyDown } from './OverlapPathPicker'
 
-// leaflet needs `window` at import and react-leaflet hooks need a MapContainer: neither exists in the node env.
+// leaflet needs `window` at import and leafletReact hooks need a MapContainer: neither exists in the node env.
 const { useMapEvents, Marker, divIconMock, mapMock, portalMock, CONTAINER } = vi.hoisted(() => ({
   CONTAINER: { leafletContainer: true },
   portalMock: vi.fn((node: unknown, _container: unknown) => node),
@@ -22,7 +22,7 @@ const { useMapEvents, Marker, divIconMock, mapMock, portalMock, CONTAINER } = vi
 // the server renderer can't portal: render the portal's children inline and record the target
 vi.mock('react-dom', async (importOriginal) => ({ ...(await importOriginal<typeof import('react-dom')>()), createPortal: portalMock }))
 vi.mock('leaflet', () => ({ divIcon: divIconMock }))
-vi.mock('react-leaflet', () => ({ Marker, useMap: () => mapMock, useMapEvents }))
+vi.mock('./leafletReact', () => ({ Marker, useMap: () => mapMock, useMapEvents }))
 
 const P: LatLng[] = [[52.37, 4.9], [50.11, 8.68]]
 const mkLine = (key: string): ArcLine => {
@@ -159,7 +159,7 @@ test('test_OverlapPathPicker_keyboardNavigation_cyclesPreviewSelectsOnEnterAndCl
 })
 
 test('test_OverlapPathPicker_portalsIntoMapContainerNotTheTransformedPane', () => {
-  // ArcLayer renders inside a react-leaflet Pane (moved by a CSS transform on pan, z-index 399):
+  // ArcLayer renders inside a leafletReact Pane (moved by a CSS transform on pan, z-index 399):
   // container-point coordinates are only right, and the popover only on top, in the map container itself
   const html = render()
   expect(portalMock).toHaveBeenCalledOnce()

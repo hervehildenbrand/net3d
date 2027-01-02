@@ -9,7 +9,7 @@ import { ArcLayer as Layer, effectiveLineStyle, isAdditiveClick, syncAlertClasse
 import { circuitLines } from './arcLines'
 import { MARKER_RADIUS } from './arcLabels'
 
-// leaflet needs `window` at import and react-leaflet hooks need a MapContainer: neither exists in the node env.
+// leaflet needs `window` at import and leafletReact hooks need a MapContainer: neither exists in the node env.
 const tooltipChildren: React.ReactNode[] = []
 const { useMapEvents, Polyline, Tooltip, Marker, divIconMock } = vi.hoisted(() => ({
   useMapEvents: vi.fn(),
@@ -22,7 +22,7 @@ const { useMapEvents, Polyline, Tooltip, Marker, divIconMock } = vi.hoisted(() =
   divIconMock: vi.fn((opts: { html?: string }) => opts),
 }))
 vi.mock('leaflet', () => ({ divIcon: divIconMock }))
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletReact', () => ({
   Marker,
   Pane: ({ children }: { children: React.ReactNode }) => children,
   Polyline,

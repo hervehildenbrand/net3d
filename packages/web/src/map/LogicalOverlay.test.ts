@@ -66,7 +66,7 @@ vi.mock('react', async (importOriginal) => {
 
 const { divIcon } = vi.hoisted(() => ({ divIcon: vi.fn((opts: { html?: string }) => opts) }))
 vi.mock('leaflet', () => ({ divIcon }))
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletReact', () => ({
   CircleMarker,
   Marker,
   Pane: ({ children }: { children?: React.ReactNode }) => children ?? null,

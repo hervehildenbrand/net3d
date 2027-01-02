@@ -20,6 +20,7 @@
     "test:watch": "vitest",
     "typecheck": "pnpm -r exec tsc --noEmit",
     "lint": "eslint packages",
+    "check:licenses": "node scripts/check-licenses.mjs --check",
     "perf:bundle": "node scripts/perf/bundle-report.mjs",
     "perf:runtime": "node scripts/perf/runtime-bench.mjs",
     "perf:parity": "node scripts/perf/visual-parity.mjs"
