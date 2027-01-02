@@ -1,5 +1,9 @@
 # net3d
 
+[![CI](https://github.com/hervehildenbrand/net3d/actions/workflows/ci.yml/badge.svg)](https://github.com/hervehildenbrand/net3d/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/demo-net3d.routingstate.com-brightgreen)](https://net3d.routingstate.com)
+
 **Zoom from the world map into a rack unit.** net3d turns your network source of truth,
 [NetBox](https://netbox.dev) or [Infrahub](https://opsmill.com), into an explorable
 visualization: a real-tile world map of your sites, 3D buildings with your racks, devices
@@ -29,6 +33,17 @@ at their true U-positions, connected by one continuous mouse-wheel journey.
 - 🔐 **Read-only by design**: net3d never writes to your source of truth or to devices.
 
 The full list is on the [Features](https://github.com/hervehildenbrand/net3d/wiki/Features) page.
+
+## The collector: NetStateX
+
+net3d bundles NetStateX in [`services/netstatex/`](services/netstatex/README.md), a read-only
+gNMI telemetry collector written in Go that runs on its own and needs no net3d server. It
+normalizes 18 telemetry domains across 6 platform adapters (Arista, Cisco, Juniper, and a
+generic OpenConfig fallback) and serves REST, WebSocket, and Prometheus outputs. Every
+vendor adapter is validated against real hardware rather than datasheets, backed by 84
+recorded JSON fixtures in `services/netstatex/testdata/`. See the
+[platform matrix](services/netstatex/docs/platforms.md) for tested OS versions and the
+[limitations page](services/netstatex/docs/limitations.md) for known gaps before adopting it.
 
 ## Quick start
 
@@ -65,6 +80,7 @@ Everything else is in the **[wiki](https://github.com/hervehildenbrand/net3d/wik
 | draw real cable routes | [Fiber Paths](https://github.com/hervehildenbrand/net3d/wiki/Fiber-Paths) |
 | fix a problem | [Troubleshooting](https://github.com/hervehildenbrand/net3d/wiki/Troubleshooting) |
 | understand the code | [Architecture](https://github.com/hervehildenbrand/net3d/wiki/Architecture) |
+| understand why it is built this way | [Design Decisions](https://github.com/hervehildenbrand/net3d/wiki/Design-Decisions) |
 
 The pages are kept in [`docs/wiki/`](docs/wiki/); to change one, open a pull request.
 

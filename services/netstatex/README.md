@@ -23,7 +23,7 @@ rate calculation, counter resets, reconnections and stale state.
 
 ## Status
 
-**Pre-alpha.** `main` carries the full capability set (tagged `v0.2.0`) plus
+**Pre-alpha.** `main` carries the full capability set plus
 interface, optics, routing, hardware, QoS, pipeline, forwarding and EVPN/VXLAN
 telemetry across 18 canonical domains.
 Capabilities: interface counters and rates (unicast/multicast/broadcast, pause,

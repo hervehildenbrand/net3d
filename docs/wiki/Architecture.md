@@ -35,3 +35,5 @@ services/
   `lf901`), so discovered links resolve even when naming conventions differ.
 - Sites without latitude/longitude don't appear on the map but stay reachable through
   the search box.
+
+For the reasoning behind these choices, see [Design Decisions](Design-Decisions.md).
