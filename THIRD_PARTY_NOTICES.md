@@ -32,7 +32,7 @@ Run `node scripts/check-licenses.mjs --write` after changing dependencies.
 | @fastify/rate-limit | 11.0.0 | MIT | Copyright (c) 2018-present The Fastify team <https://github.com/fastify/fastify#team> |
 | @fastify/send | 4.2.1 | MIT | Copyright (c) 2012 TJ Holowaychuk; Copyright (c) 2014-2022 Douglas Christopher Wilson; Copyright (c) 2023-present The Fastify team <https://github.com/fastify/fastify#team> |
 | @fastify/static | 10.1.12 | MIT | Copyright (c) 2017-present The Fastify team <https://github.com/fastify/fastify#team> |
-| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 | Copyright |
+| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 | No copyright line found in package metadata. |
 | @lukeed/ms | 2.0.2 | MIT | Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com) |
 | @mediapipe/tasks-vision | 0.10.17 | Apache-2.0 | Author: mediapipe@google.com |
 | @monogrid/gainmap-js | 3.4.0 | MIT | Copyright (c) 2023 MONOGRID |
@@ -41,7 +41,7 @@ Run `node scripts/check-licenses.mjs --write` after changing dependencies.
 | @react-three/fiber | 9.6.1 | MIT | Author: Paul Henschel |
 | @tanstack/query-core | 5.101.0 | MIT | Copyright (c) 2021-present Tanner Linsley |
 | @tanstack/react-query | 5.101.0 | MIT | Copyright (c) 2021-present Tanner Linsley |
-| @tweenjs/tween.js | 23.1.3 | MIT | Copyright (c) 2010-2012 Tween.js authors. |
+| @tweenjs/tween.js | 23.1.3 | MIT | Copyright (c) 2010-2012 Tween.js authors.; Easing equations Copyright (c) 2001 Robert Penner http://robertpenner.com/easing/ |
 | @types/draco3d | 1.4.10 | MIT | Copyright (c) Microsoft Corporation. |
 | @types/offscreencanvas | 2019.7.3 | MIT | Copyright (c) Microsoft Corporation. |
 | @types/react | 19.2.17 | MIT | Copyright (c) Microsoft Corporation. |
@@ -57,10 +57,10 @@ Run `node scripts/check-licenses.mjs --write` after changing dependencies.
 | ajv-formats | 3.0.1 | MIT | Copyright (c) 2020 Evgeny Poberezkin |
 | atomic-sleep | 1.0.0 | MIT | Copyright (c) 2020 David Mark Clements |
 | avvio | 9.2.0 | MIT | Copyright (c) 2016-2020 Matteo Collina; Copyright (c) 2020-present The Fastify team |
-| balanced-match | 4.0.4 | MIT | No copyright line found in package metadata. |
+| balanced-match | 4.0.4 | MIT | Original code Copyright Julian Gruber <julian@juliangruber.com>; Port to TypeScript Copyright Isaac Z. Schlueter <i@izs.me> |
 | base64-js | 1.5.1 | MIT | Copyright (c) 2014 Jameson Little |
 | bidi-js | 1.0.3 | MIT | Copyright (c) 2021 Jason Johnston |
-| brace-expansion | 5.1.5 | MIT | Copyright Julian Gruber <julian@juliangruber.com> |
+| brace-expansion | 5.1.5 | MIT | Copyright Julian Gruber <julian@juliangruber.com>; TypeScript port Copyright Isaac Z. Schlueter <i@izs.me> |
 | buffer | 6.0.3 | MIT | Copyright (c) Feross Aboukhadijeh, and other contributors. |
 | camera-controls | 3.1.2 | MIT | Copyright (c) 2017 @yomotsu |
 | content-disposition | 3.1.0 | MIT | Copyright (c) 2014-2017 Douglas Christopher Wilson |
@@ -87,7 +87,7 @@ Run `node scripts/check-licenses.mjs --write` after changing dependencies.
 | fflate | 0.6.11 | MIT | Copyright (c) 2020 Arjun Barrett |
 | fflate | 0.8.4 | MIT | Copyright (c) 2026 Arjun Barrett |
 | find-my-way | 9.10.2 | MIT | Copyright (c) 2017-2019 Tomas Della Vedova |
-| glob | 14.0.9 | BlueOak-1.0.0 | Copyright |
+| glob | 14.0.9 | BlueOak-1.0.0 | Author: Isaac Z. Schlueter |
 | glsl-noise | 0.0.0 | MIT | Copyright (C) 2011 by Ashima Arts (Simplex noise); Copyright (C) 2011 by Stefan Gustavson (Classic noise) |
 | helmet | 8.2.0 | MIT | Copyright (c) 2012-2026 Evan Hahn, Adam Baldwin |
 | hls.js | 1.6.16 | Apache-2.0 | Copyright (c) 2017 Dailymotion (http://www.dailymotion.com); Copyright (c) 2013-2015 Brightcove |
@@ -105,16 +105,16 @@ Run `node scripts/check-licenses.mjs --write` after changing dependencies.
 | leaflet | 1.9.4 | BSD-2-Clause | Copyright (c) 2010-2023, Volodymyr Agafonkin; Copyright (c) 2010-2011, CloudMade |
 | lie | 3.3.0 | MIT | Copyright (c) 2014-2018 Calvin Metcalf, Jordan Harband |
 | light-my-request | 6.6.0 | BSD-3-Clause | Copyright (c) 2017 The Fastify Team; Copyright (c) 2012-2017, Project contributors; Copyright (c) 2012-2014, Walmart |
-| lru-cache | 11.5.1 | BlueOak-1.0.0 | Copyright |
+| lru-cache | 11.5.1 | BlueOak-1.0.0 | Author: Isaac Z. Schlueter |
 | maath | 0.10.8 | MIT | No copyright line found in package metadata. |
 | meshline | 3.3.1 | MIT | Copyright (c) 2016 Jaume Sanchez |
 | meshoptimizer | 0.18.1 | MIT | Copyright (c) 2016-2022 Arseny Kapoulkine |
 | mime | 3.0.0 | MIT | Copyright (c) 2010 Benjamin Thomas, Robert Kieffer |
-| minimatch | 11.0.13 | BlueOak-1.0.0 | Copyright |
-| minipass | 7.1.3 | BlueOak-1.0.0 | Copyright |
+| minimatch | 11.0.13 | BlueOak-1.0.0 | Author: Isaac Z. Schlueter |
+| minipass | 7.1.3 | BlueOak-1.0.0 | Author: Isaac Z. Schlueter |
 | on-exit-leak-free | 2.1.2 | MIT | Copyright (c) 2021 Matteo Collina |
 | path-key | 3.1.1 | MIT | Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com) |
-| path-scurry | 3.0.3 | BlueOak-1.0.0 | Copyright |
+| path-scurry | 3.0.3 | BlueOak-1.0.0 | Author: Isaac Z. Schlueter |
 | pino | 10.3.1 | MIT | Copyright (c) 2016-2025 Matteo Collina, David Mark Clements and the Pino contributors listed at <https://github.com/pinojs/pino#the-team> and in the README file. |
 | pino-abstract-transport | 3.0.0 | MIT | Copyright (c) 2021 pino |
 | pino-std-serializers | 7.1.0 | MIT | Copyright Mateo Collina, David Mark Clements, James Sumners |

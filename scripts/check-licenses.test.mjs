@@ -457,6 +457,51 @@ test('extractNoticeSummary_filtersBoilerplateAndSanitizesEmDash', (t) => {
   )
 })
 
+test('extractNoticeSummary_extractsMidLineCopyrightAndFiltersProseAndHeadings', (t) => {
+  const dir = makeTree(t, {
+    'LICENSE.md': [
+      '(MIT)',
+      'Original code Copyright Julian Gruber <julian@juliangruber.com>',
+      'Port to TypeScript Copyright Isaac Z. Schlueter <i@izs.me>',
+      'Easing equations Copyright (c) 2001 Robert Penner http://robertpenner.com/easing/',
+      '2. Grant of Copyright License. Subject to the terms and conditions of',
+      'submitted to Licensor for inclusion in the Work by the copyright owner',
+      'That work is also covered by the Apache 2 License, following copyright:',
+      'A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT',
+    ].join('\n'),
+  })
+
+  const summary = extractNoticeSummary(dir, { name: 'balanced-match' })
+  assert.equal(
+    summary,
+    [
+      'Original code Copyright Julian Gruber <julian@juliangruber.com>',
+      'Port to TypeScript Copyright Isaac Z. Schlueter <i@izs.me>',
+      'Easing equations Copyright (c) 2001 Robert Penner http://robertpenner.com/easing/',
+    ].join('; '),
+  )
+})
+
+test('extractNoticeSummary_blueOakHeading_fallsBackToAuthorOrMetadataMessage', (t) => {
+  const dir = makeTree(t, {
+    'LICENSE.md': [
+      '# Blue Oak Model License',
+      'Version 1.0.0',
+      '## Copyright',
+      'Each contributor licenses you to do everything with this software that would otherwise infringe that contributor copyright in it.',
+    ].join('\n'),
+  })
+
+  assert.equal(
+    extractNoticeSummary(dir, { name: 'lru-cache', author: 'Isaac Z. Schlueter <i@izs.me>' }),
+    'Author: Isaac Z. Schlueter',
+  )
+  assert.equal(
+    extractNoticeSummary(dir, { name: 'no-author' }),
+    'No copyright line found in package metadata.',
+  )
+})
+
 test('extractNoticeSummary_noLicenseFile_fallsBackToPackageAuthor', (t) => {
   const dir = makeTree(t, {
     'package.json': JSON.stringify({ name: 'demo', author: 'Jane Doe <jane@example.com>' }),

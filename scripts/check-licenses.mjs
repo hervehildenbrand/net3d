@@ -307,18 +307,20 @@ function formatAuthor(author) {
   return sanitizeText(raw.replace(/\s*<[^>]*>/g, '').replace(/\s*\([^)]*\)/g, ''))
 }
 
+const COPYRIGHT_BOILERPLATE_RE =
+  /\b(?:above copyright|copyright (?:license|notice|holders?|owners?|law|staring|starting|claims?|protection|statement|in it)|grant of copyright|copyright,\s*patent|in no event shall)\b|\[yyyy\]|\[name of copyright owner\]/i
+
 function isUsefulCopyrightLine(line) {
-  if (/\[yyyy\]|\[name of copyright owner\]/i.test(line)) return false
+  if (!line || COPYRIGHT_BOILERPLATE_RE.test(line)) return false
+  if (/^copyright\s*:?$/i.test(line) || /:$/.test(line)) return false
   if (
-    /^copyright\s+(?:license|notice|holder|owner|law|staring|starting|claims?|protection|statement)\b/i.test(
+    /^(?:Copyright\b|COPYRIGHT\b|copyright(?:\s+(?:\(c\)|©))?\s+\d{4}\b|\(c\)\s*\d{4}|©\s*\d{4})/.test(
       line,
     )
   ) {
-    return false
+    return true
   }
-  return /^(?:Copyright\b|COPYRIGHT\b|copyright(?:\s+(?:\(c\)|©))?\s+\d{4}\b|\(c\)\s*\d{4}|©\s*\d{4})/.test(
-    line,
-  )
+  return /\bCopyright\s+(?:\(c\)\s*|©\s*)?(?:\d{4}\b|[A-Z])/.test(line)
 }
 
 export function extractNoticeSummary(dir, pkgJson = undefined) {
