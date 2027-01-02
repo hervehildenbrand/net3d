@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import { loadSitesMenuOpen, saveSitesMenuOpen } from './sitesMenuStorage'
+import { hasSitesMenuChoice, loadSitesMenuOpen, saveSitesMenuOpen } from './sitesMenuStorage'
 
 describe('sites menu open persistence', () => {
   const store: Record<string, string> = {}
@@ -37,5 +37,19 @@ describe('sites menu open persistence', () => {
     saveSitesMenuOpen(false)
     saveSitesMenuOpen(true)
     expect(loadSitesMenuOpen()).toBe(true)
+  })
+
+  test('test_hasSitesMenuChoice_unsetStoredAndError_reportsWhetherSaved', () => {
+    expect(hasSitesMenuChoice()).toBe(false)
+    saveSitesMenuOpen(true)
+    expect(hasSitesMenuChoice()).toBe(true)
+    saveSitesMenuOpen(false)
+    expect(hasSitesMenuChoice()).toBe(true)
+    ;(globalThis as unknown as { localStorage: Storage }).localStorage = {
+      getItem: () => {
+        throw new Error('storage blocked')
+      },
+    } as unknown as Storage
+    expect(hasSitesMenuChoice()).toBe(false)
   })
 })

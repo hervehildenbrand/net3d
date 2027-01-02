@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { lldpDiff } from '../src/lldp'
+import { lldpDiff, portsConflict } from '../src/lldp'
 
 const cables = [
   {
@@ -71,8 +71,8 @@ describe('lldpDiff', () => {
     expect(diff.lldpOnly.map((l) => l.neighbor)).toContain('wrong-device')
   })
 
-  const cable = (id: string, port: string, remote: string) => ({
-    id, a: { deviceName: 'lf601', name: port }, b: { deviceName: remote, name: 'ethernet1' },
+  const cable = (id: string, port: string, remote: string, remotePort = 'ethernet1') => ({
+    id, a: { deviceName: 'lf601', name: port }, b: { deviceName: remote, name: remotePort },
   })
   const ids = (d: ReturnType<typeof lldpDiff>) => ({
     ok: d.matches.map((m) => m.cableId),
@@ -86,7 +86,7 @@ describe('lldpDiff', () => {
         'Ethernet49/1': [{ hostname: 'sp601', port: 'Ethernet1/1' }],
         Management1: [{ hostname: 'oob1', port: 'Ethernet7' }],
       },
-      [cable('c1', 'ethernet49', 'sp601'), cable('c2', 'management1', 'oob1')],
+      [cable('c1', 'ethernet49', 'sp601'), cable('c2', 'management1', 'oob1', 'ethernet7')],
       'lf601',
     )
     expect(ids(diff)).toEqual({ ok: ['c1', 'c2'], notSeen: [], undocumented: [] })
@@ -116,5 +116,71 @@ describe('lldpDiff', () => {
     const lldp = { 'Ethernet49/1': [{ hostname: 'sp601', port: 'Ethernet1/1' }, { hostname: 'rogue', port: 'eth0' }] }
     const diff = lldpDiff(lldp, [cable('c1', 'ethernet49', 'sp601')], 'lf601')
     expect(diff.lldpOnly).toEqual([{ localInterface: 'Ethernet49/1', neighbor: 'rogue', neighborPort: 'eth0' }])
+  })
+
+  const fabric = [{ id: 'f1', a: { deviceName: 'lf1', name: 'Ethernet49' }, b: { deviceName: 'sp1', name: 'Ethernet7' } }]
+  const seen = (port: string) => lldpDiff({ Ethernet49: [{ hostname: 'sp1', port }] }, fabric, 'lf1')
+
+  test('test_lldpDiff_sameDeviceOtherPort_isPortMismatch', () => {
+    const diff = seen('Ethernet8')
+    expect(diff.portMismatches).toEqual([
+      { cableId: 'f1', localInterface: 'Ethernet49', neighbor: 'sp1', neighborPort: 'Ethernet8', documentedPort: 'Ethernet7' },
+    ])
+    expect(diff.matches).toEqual([])
+    expect(diff.cableOnly).toEqual([])
+    expect(diff.lldpOnly).toEqual([])
+  })
+
+  test.each(['Ethernet7', 'ethernet7', 'Ethernet7/1'])('test_lldpDiff_samePortWrittenAs_%s_staysMatch', (port) => {
+    expect(seen(port).matches).toHaveLength(1)
+    expect(seen(port).portMismatches).toEqual([])
+  })
+
+  test.each(['', '00:1c:73:aa:bb:cc', '517', 'Et7', 'uplink to core'])(
+    'test_lldpDiff_remotePortNotComparable_staysMatch (%s)',
+    (port) => {
+      expect(seen(port).matches).toHaveLength(1)
+      expect(seen(port).portMismatches).toEqual([])
+    },
+  )
+
+  test.each(['et-0/0/0.0', 'et-0/0/0:0'])('test_lldpDiff_junosUnitOrChannelSuffix_%s_staysMatch', (port) => {
+    const diff = lldpDiff({ 'et-0/0/0': [{ hostname: 'rt2', port }] }, cables, 'rt1')
+    expect(diff.matches).toHaveLength(1)
+    expect(diff.portMismatches).toEqual([])
+  })
+
+  test('test_lldpDiff_otherLaneOfTheDocumentedPort_isPortMismatch', () => {
+    expect(seen('Ethernet7/2').portMismatches).toHaveLength(1)
+  })
+
+  test('test_lldpDiff_twoNeighboursOneOnTheDocumentedPort_isMatch', () => {
+    const diff = lldpDiff(
+      { Ethernet49: [{ hostname: 'sp1', port: 'Ethernet8' }, { hostname: 'sp1', port: 'Ethernet7' }] },
+      fabric,
+      'lf1',
+    )
+    expect(diff.matches.map((m) => m.neighborPort)).toEqual(['Ethernet7'])
+    expect(diff.portMismatches).toEqual([])
+  })
+
+  test('test_lldpDiff_portMismatchPlusStranger_reportsEachOnce', () => {
+    const diff = lldpDiff(
+      { Ethernet49: [{ hostname: 'sp1', port: 'Ethernet8' }, { hostname: 'rogue', port: 'eth0' }] },
+      fabric,
+      'lf1',
+    )
+    expect(diff.portMismatches).toHaveLength(1)
+    expect(diff.lldpOnly).toEqual([{ localInterface: 'Ethernet49', neighbor: 'rogue', neighborPort: 'eth0' }])
+  })
+
+  test('test_portsConflict_table', () => {
+    expect(portsConflict('Ethernet7', 'Ethernet8')).toBe(true)
+    expect(portsConflict('et-0/0/7', 'et-0/0/8')).toBe(true)
+    expect(portsConflict('ethernet49', 'Ethernet49/1')).toBe(false)
+    expect(portsConflict('xe-0/0/1', 'ge-0/0/1')).toBe(false)
+    expect(portsConflict('Ethernet7', '')).toBe(false)
+    expect(portsConflict('et-0/0/7', 'et-0/0/7:0')).toBe(false)
+    expect(portsConflict('et-0/0/7:0', 'et-0/0/7:1')).toBe(true)
   })
 })

@@ -1443,4 +1443,76 @@ describe('applyNavRoute', () => {
       Object.defineProperty(globalThis, 'localStorage', { value: prevStorage, configurable: true, writable: true })
     }
   })
+
+  function withViewportAndStorage(
+    width: number,
+    stored: string | null,
+    run: (setItem: ReturnType<typeof vi.fn>) => void,
+  ): void {
+    const setItem = vi.fn()
+    const prevWindow = globalThis.window
+    const prevStorage = globalThis.localStorage
+    Object.defineProperty(globalThis, 'window', {
+      value: { innerWidth: width },
+      configurable: true,
+      writable: true,
+    })
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: { getItem: () => stored, setItem, removeItem: vi.fn() },
+      configurable: true,
+      writable: true,
+    })
+    try {
+      run(setItem)
+    } finally {
+      Object.defineProperty(globalThis, 'window', { value: prevWindow, configurable: true, writable: true })
+      Object.defineProperty(globalThis, 'localStorage', { value: prevStorage, configurable: true, writable: true })
+    }
+  }
+
+  test('test_resolveInitialSitesMenuOpen_compactViewportNoSavedChoice_startsClosed', async () => {
+    const mod = await import('./useAppStore')
+    withViewportAndStorage(1024, null, () => {
+      expect(mod.resolveInitialSitesMenuOpen()).toBe(false)
+    })
+  })
+
+  test('test_resolveInitialSitesMenuOpen_compactViewportWithSavedChoice_keepsTheChoice', async () => {
+    const mod = await import('./useAppStore')
+    withViewportAndStorage(1024, 'true', () => {
+      expect(mod.resolveInitialSitesMenuOpen()).toBe(true)
+    })
+    withViewportAndStorage(1024, 'false', () => {
+      expect(mod.resolveInitialSitesMenuOpen()).toBe(false)
+    })
+  })
+
+  test('test_resolveInitialSitesMenuOpen_wideViewportNoSavedChoice_startsOpen', async () => {
+    const mod = await import('./useAppStore')
+    withViewportAndStorage(1440, null, () => {
+      expect(mod.resolveInitialSitesMenuOpen()).toBe(true)
+    })
+  })
+
+  test('test_resolveInitialSitesMenuOpen_compactViewport_doesNotWriteStorage', async () => {
+    const mod = await import('./useAppStore')
+    withViewportAndStorage(1024, null, (setItem) => {
+      mod.resolveInitialSitesMenuOpen()
+      expect(setItem).not.toHaveBeenCalled()
+    })
+  })
+
+  test('test_resolveInitialAlarmsPanelOpen_compactViewport_startsClosed', async () => {
+    const mod = await import('./useAppStore')
+    withViewportAndStorage(1024, null, () => {
+      expect(mod.resolveInitialAlarmsPanelOpen()).toBe(false)
+    })
+  })
+
+  test('test_resolveInitialAlarmsPanelOpen_wideViewport_startsOpen', async () => {
+    const mod = await import('./useAppStore')
+    withViewportAndStorage(1280, null, () => {
+      expect(mod.resolveInitialAlarmsPanelOpen()).toBe(true)
+    })
+  })
 })

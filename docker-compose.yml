@@ -22,7 +22,7 @@ services:
         # watermark. Free key: https://carto.com/basemaps/apikey
         VITE_CARTO_KEY: ${VITE_CARTO_KEY:-}
     ports:
-      - "${NET3D_PORT:-8080}:8080"
+      - "${NET3D_BIND:-127.0.0.1}:${NET3D_PORT:-8080}:8080"
     environment:
       NETBOX_URL: ${NETBOX_URL:?set NETBOX_URL in .env (see .env.example)}
       NETBOX_TOKEN: ${NETBOX_TOKEN:?set NETBOX_TOKEN in .env (see .env.example)}

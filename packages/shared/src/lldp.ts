@@ -38,6 +38,16 @@ export interface LldpMatch {
   neighborPort: string
 }
 
+export interface LldpPortMismatch {
+  cableId: string
+  localInterface: string
+  neighbor: string
+  /** The port the neighbour reports over LLDP. */
+  neighborPort: string
+  /** The port the inventory documents on that neighbour. */
+  documentedPort: string
+}
+
 export interface LldpOnly {
   localInterface: string
   neighbor: string
@@ -52,8 +62,23 @@ export interface CableOnly {
 
 export interface LldpDiffResult {
   matches: LldpMatch[]
+  portMismatches: LldpPortMismatch[]
   lldpOnly: LldpOnly[]
   cableOnly: CableOnly[]
+}
+
+/** True only when both names are of the same kind and differ. */
+export function portsConflict(documented: string, seen: string): boolean {
+  const a = canonicalPortName(documented)
+  const b = canonicalPortName(seen)
+  if (!a || !b || a === b) return false
+  const kindA = /^\D*/.exec(a)?.[0] ?? ''
+  const kindB = /^\D*/.exec(b)?.[0] ?? ''
+  if (!kindA || !kindB || kindA !== kindB) return false
+  const [shorter, longer] = a.length < b.length ? [a, b] : [b, a]
+  // Junos channel suffix (e.g. et-0/0/7:0) against its documented parent (et-0/0/7) cannot be judged.
+  if (longer.startsWith(`${shorter}:`) && /^\d+$/.test(longer.slice(shorter.length + 1))) return false
+  return true
 }
 
 /**
@@ -67,6 +92,7 @@ export function lldpDiff(
   deviceName: string,
 ): LldpDiffResult {
   const matches: LldpMatch[] = []
+  const portMismatches: LldpPortMismatch[] = []
   const cableOnly: CableOnly[] = []
   const neighborsByPort = new Map<string, LldpNeighbor[]>()
   for (const [port, neighbors] of Object.entries(lldp)) {
@@ -80,17 +106,28 @@ export function lldpDiff(
     if (!local || !isNetworkPortEnd(local)) continue
     const remote = c.a === local ? c.b : c.a
     const remoteName = remote?.deviceName ? shortName(remote.deviceName) : null
-    const hit = remoteName
-      ? neighborsByPort
+    const candidates = remoteName
+      ? (neighborsByPort
           .get(canonicalPortName(local.name))
-          ?.find((n) => resolveRemote(n.hostname, { [remoteName]: true }) === remoteName)
-      : undefined
-    if (hit) {
+          ?.filter((n) => resolveRemote(n.hostname, { [remoteName]: true }) === remoteName) ?? [])
+      : []
+    const documentedPort = remote?.name ?? ''
+    const match = candidates.find((n) => !portsConflict(documentedPort, n.port))
+    if (match) {
       matches.push({
         cableId: c.id,
         localInterface: local.name,
-        neighbor: hit.hostname,
-        neighborPort: hit.port,
+        neighbor: match.hostname,
+        neighborPort: match.port,
+      })
+    } else if (candidates.length > 0) {
+      const first = candidates[0]!
+      portMismatches.push({
+        cableId: c.id,
+        localInterface: local.name,
+        neighbor: first.hostname,
+        neighborPort: first.port,
+        documentedPort,
       })
     } else {
       cableOnly.push({
@@ -104,10 +141,11 @@ export function lldpDiff(
 
   const lldpOnly: LldpOnly[] = []
   for (const [localInterface, neighbors] of Object.entries(lldp)) {
+    const portKey = canonicalPortName(localInterface)
     for (const n of neighbors) {
-      const documented = matches.some(
+      const documented = [...matches, ...portMismatches].some(
         (m) =>
-          canonicalPortName(m.localInterface) === canonicalPortName(localInterface) &&
+          canonicalPortName(m.localInterface) === portKey &&
           shortName(m.neighbor) === shortName(n.hostname),
       )
       if (!documented) {
@@ -116,5 +154,5 @@ export function lldpDiff(
     }
   }
 
-  return { matches, lldpOnly, cableOnly }
+  return { matches, portMismatches, lldpOnly, cableOnly }
 }

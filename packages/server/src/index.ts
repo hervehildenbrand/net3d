@@ -15,6 +15,7 @@ import { bgpPolicyFromEnv } from './bgp'
 import { authFromEnv } from './auth/config'
 import { loadCircuitRouteData } from './circuit-routes'
 import { trustProxyFromEnv } from './trust-proxy'
+import { unwritableDirs } from './writable'
 
 const {
   PORT,
@@ -61,12 +62,13 @@ async function main() {
 
   // Persist topology across restarts, isolated by backend instance and branch.
   const cacheKeyUrl = config.backend === 'netbox' ? config.netbox.url! : config.infrahub.url!
+  // default lives next to the server package, stable across cwd + tsx-watch restarts
+  const cacheDir = CACHE_DIR ? resolve(CACHE_DIR) : fileURLToPath(new URL('../.cache/net3d/', import.meta.url))
   const persist =
     CACHE_PERSIST === '0' || CACHE_PERSIST === 'false'
       ? undefined
       : createDiskCacheStore({
-          // default lives next to the server package, stable across cwd + tsx-watch restarts
-          baseDir: CACHE_DIR ? resolve(CACHE_DIR) : fileURLToPath(new URL('../.cache/net3d/', import.meta.url)),
+          baseDir: cacheDir,
           netboxUrl: cacheKeyUrl,
           backend: config.backend,
           branch: config.backend === 'infrahub' ? config.infrahub.branch : undefined,
@@ -145,6 +147,15 @@ async function main() {
   // Durable disk-backed reliability & WAN outage history (enabled whenever netstatex is configured).
   const reliabilityDir = RELIABILITY_DIR ? resolve(RELIABILITY_DIR) : join(layoutDir, 'reliability')
   const outageHistoryDir = OUTAGE_HISTORY_DIR ? resolve(OUTAGE_HISTORY_DIR) : join(layoutDir, 'outages')
+  for (const dir of unwritableDirs([
+    layoutDir,
+    ...(netstatex ? [reliabilityDir, outageHistoryDir] : []),
+    ...(persist ? [cacheDir] : []),
+  ])) {
+    console.warn(
+      `cannot write ${dir}: nothing will be saved there. If you upgraded from an image that ran as root, see Self-Hosting, "Upgrading".`,
+    )
+  }
   const reliabilityStore = netstatex
     ? createReliabilityStore({ dir: reliabilityDir, onWarn: (msg) => console.warn(msg) })
     : undefined

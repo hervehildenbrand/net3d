@@ -1360,7 +1360,7 @@ export function eventsAt(sites, nowMs = Date.now(), monitoredRoles = MONITORED_R
       type: 'alarm',
       device: devices[0],
       domain: 'alarms',
-      neighbor_id: '0/RP0/CPU0:PSU_FAULT',
+      neighbor_id: 'CHASSIS:PSU_FAULT',
       change: 'appeared',
       field: 'severity',
       to: 'MAJOR',
@@ -1599,8 +1599,8 @@ export function alarmsAt(inv, nowMs = Date.now()) {
   if (devices[0]) {
     out.push({
       device: devices[0],
-      id: '0/RP0/CPU0:PSU_FAULT',
-      resource: '0/PM0',
+      id: 'CHASSIS:PSU_FAULT',
+      resource: isCoreDevice(devices[0]) ? 'PSM0' : 'PowerSupply1',
       severity: 'MAJOR',
       text: 'Power supply input feed degraded',
       type_id: 'EQPT',
@@ -1610,11 +1610,12 @@ export function alarmsAt(inv, nowMs = Date.now()) {
       last_update: ts,
     })
   }
-  if (devices[1]) {
+  const opticPort = devices[1] ? inv.get(devices[1])?.keys().next().value : undefined
+  if (opticPort) {
     out.push({
       device: devices[1],
       id: 'CHASSIS:OPTIC_WARN',
-      resource: 'Ethernet49',
+      resource: opticPort,
       severity: 'MINOR',
       text: 'Transceiver RX power approaching low warning threshold',
       type_id: 'ENV',
@@ -1628,7 +1629,7 @@ export function alarmsAt(inv, nowMs = Date.now()) {
     out.push({
       device: devices[2],
       id: 'CHASSIS:TEMP_RESOLVED',
-      resource: 'TempSensor1',
+      resource: isCoreDevice(devices[2]) ? 'CHASSIS0:CB0:EXHAUST' : 'TempSensor1',
       severity: 'WARNING',
       text: 'Intake temperature returned to normal',
       type_id: 'ENV',

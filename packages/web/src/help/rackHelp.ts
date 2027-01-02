@@ -119,7 +119,7 @@ export const RACK_HELP: HelpTopic[] = [
     needs: ['discovery'],
     lines: [
       'The **LLDP audit** section compares the cables in the inventory with the neighbours the device actually sees on its ports (LLDP).',
-      '✓ means they match. ⚠ means a cable is recorded but the neighbour is not seen. ＋ means a neighbour is seen but no cable is recorded.',
+      "✓ means they match. ⚠ means a cable is recorded but the neighbour is not seen. A warning with 'documented port' means the right device answers, but on another port than the inventory says. ＋ means a neighbour is seen but no cable is recorded.",
     ],
   },
 ]

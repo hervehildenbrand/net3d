@@ -8,6 +8,7 @@ import {
   DevicePanel,
   DEVICE_PANEL_HEADER_STYLE,
   formatDevicePosition,
+  lldpPortMismatchLabel,
   MemoDeviceAlarmsSection,
   MemoDeviceBgpSection,
   MemoDeviceEvpnSection,
@@ -341,5 +342,17 @@ describe('Port allocation peer navigation', () => {
       legendOpen: false,
       layersOpen: false,
     })
+  })
+
+  test('test_lldpPortMismatchLabel_fqdnNeighbour_showsShortNameAndBothPorts', () => {
+    expect(
+      lldpPortMismatchLabel({
+        cableId: 'f1',
+        localInterface: 'Ethernet49',
+        neighbor: 'sp1.example.net',
+        neighborPort: 'Ethernet8',
+        documentedPort: 'Ethernet7',
+      }),
+    ).toBe('sees sp1:Ethernet8, documented port Ethernet7')
   })
 })

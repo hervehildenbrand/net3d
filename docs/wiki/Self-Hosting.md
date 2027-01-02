@@ -9,6 +9,9 @@ docker compose up --build     # then open http://localhost:8080
 ```
 
 - Change the published port with `NET3D_PORT` (e.g. `NET3D_PORT=9000 docker compose up`).
+- By default Docker publishes the port on `127.0.0.1` (this machine only). On a remote
+  Docker host, set `NET3D_BIND` to publish it on another address (e.g.
+  `NET3D_BIND=0.0.0.0`), and only behind a reverse proxy that handles sign-in.
 - Pre-warm caches for snappier first loads with `PREWARM=1` in `.env`.
 - Topology requests time out after 120 seconds by default. Override this for either
   backend with a positive integer `TOPOLOGY_TIMEOUT_MS` value in milliseconds.
@@ -33,6 +36,24 @@ WEB_DIST="$PWD/packages/web/dist" \
 
 `pnpm start` runs the Fastify server; with `WEB_DIST` set it also serves the built UI.
 Put it behind your own TLS / reverse proxy.
+
+## Upgrading
+
+The container image now runs as the unprivileged `node` user (uid 1000, gid 1000) instead
+of `root`. If your layout volume was created by an older image, its files are still owned
+by `root` and need a one-time ownership fix before starting the new version:
+
+```sh
+docker compose run --rm --user root --entrypoint chown net3d -R 1000:1000 /app/packages/server/.data
+```
+
+The numeric IDs are used because a host usually has no `node` user. If you mount host
+folders instead of a named volume (`LAYOUT_DIR`, `CACHE_DIR`), run `chown -R 1000:1000`
+on those folders.
+
+If you skip this step, the server still starts and answers `/api/health`, but logs
+`cannot write` for each unwritable folder. Saving a layout then returns an error, and the
+disk cache and history are not kept.
 
 ## Security
 

@@ -19,3 +19,4 @@
 **Reference**
 - [Telemetry Contract](Telemetry-Contract.md)
 - [Architecture](Architecture.md)
+- [Design Decisions](Design-Decisions.md)

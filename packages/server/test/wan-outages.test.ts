@@ -1530,7 +1530,8 @@ describe('damaged outage file', () => {
     expect([warnings, kept]).toEqual([[], []])
   })
 
-  it('test_wanOutageStore_fileCannotBeMoved_saysSoAndStartsEmpty', () => {
+  // chmod does not deny root: this cannot fail for the right reason as root
+  it.skipIf(process.getuid?.() === 0)('test_wanOutageStore_fileCannotBeMoved_saysSoAndStartsEmpty', () => {
     const dir = makeTempDir()
     writeFileSync(join(dir, 'wan-outages.json'), '{', 'utf8')
     chmodSync(dir, 0o555)
