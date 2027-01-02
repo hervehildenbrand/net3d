@@ -1263,8 +1263,13 @@ describe('ReliabilityStore', () => {
     })
     expect(verWarnings.length).toBe(1)
     expect(badVerStore.knownLinks().size).toBe(0)
+  })
 
-    // 2. Make directory read-only at runtime -> recordSample, recordCollectorOutage, flush, compact must not throw
+  // chmod does not deny root: this cannot fail for the right reason as root
+  it.skipIf(process.getuid?.() === 0)('test_reliabilityStore_readOnlyDir_degradesToInMemoryWithoutCrashing', () => {
+    const baseMs = Date.parse('2026-12-08T10:00:00.000Z')
+
+    // Make directory read-only at runtime -> recordSample, recordCollectorOutage, flush, compact must not throw
     const roDir = makeTempDir('net3d-reliability-ro-')
     const roWarnings: string[] = []
     const roStore = createReliabilityStore({
