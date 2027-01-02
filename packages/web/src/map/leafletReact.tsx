@@ -178,6 +178,81 @@ function useEventHandlers(
   }, [target, eventKeys])
 }
 
+function attachLayerWithTeardown<T extends Layer>(
+  map: LeafletMap,
+  instance: T,
+  paneTeardown: ((fn: () => void) => () => void) | undefined,
+  setLayer: (layer: T | null) => void,
+): () => void {
+  instance.addTo(map)
+  let removed = false
+  const teardown = () => {
+    if (removed) return
+    removed = true
+    if (map.hasLayer(instance)) {
+      map.removeLayer(instance)
+    }
+  }
+  const unregister = paneTeardown?.(teardown)
+  setLayer(instance)
+  return () => {
+    setLayer(null)
+    unregister?.()
+    teardown()
+  }
+}
+
+interface BoundOverlayConfig<TOptions extends object, TBound> {
+  caller: string
+  pane: string | undefined
+  options: TOptions
+  bind: (layer: Layer, el: HTMLDivElement, opts: Partial<TOptions>) => void
+  getBound: (layer: Layer) => TBound | undefined
+  unbind: (layer: Layer) => void
+  onBind?: (options: TOptions) => void
+}
+
+function useBoundOverlay<TOptions extends object, TBound>({
+  caller,
+  pane,
+  options,
+  bind,
+  getBound,
+  unbind,
+  onBind,
+}: BoundOverlayConfig<TOptions, TBound>): { layer: Layer; container: HTMLDivElement | null } {
+  const { layer } = useLeafletContext(caller)
+  if (!layer) {
+    throw new Error(`${caller} must be rendered inside a Leaflet layer`)
+  }
+  const optionsRef = useRef(options)
+  optionsRef.current = options
+  const bindRef = useRef({ bind, getBound, unbind, onBind })
+  bindRef.current = { bind, getBound, unbind, onBind }
+  const [container, setContainer] = useState<HTMLDivElement | null>(null)
+
+  useLayoutEffect(() => {
+    const el = document.createElement('div')
+    // Leave `pane` unset unless explicitly provided so Leaflet uses its default overlay pane.
+    const opts = compactDefined({
+      ...optionsRef.current,
+      ...(pane !== undefined ? { pane } : {}),
+    })
+    bindRef.current.bind(layer, el, opts)
+    const bound = bindRef.current.getBound(layer)
+    bindRef.current.onBind?.(optionsRef.current)
+    setContainer(el)
+    return () => {
+      setContainer(null)
+      if (bound && bindRef.current.getBound(layer) === bound) {
+        bindRef.current.unbind(layer)
+      }
+    }
+  }, [layer, pane])
+
+  return { layer, container }
+}
+
 export interface MapContainerProps extends MapOptions {
   className?: string
   style?: CSSProperties
@@ -243,8 +318,9 @@ export interface TileLayerProps extends TileLayerOptions {
 /** Mounts a Leaflet tile layer and updates url, opacity, and zIndex in place. */
 export function TileLayer({ url, pane, opacity, zIndex, ...rest }: TileLayerProps) {
   const ctx = useLeafletContext('TileLayer')
-  const { map, registerPaneTeardown } = ctx
-  const effectivePane = pane ?? ctx.pane
+  const { map, pane: ctxPane, registerPaneTeardown } = ctx
+  const effectivePane = pane ?? ctxPane
+  const paneTeardown = effectivePane === ctxPane ? registerPaneTeardown : undefined
   const latestUrlRef = useRef(url)
   const latestOptionsRef = useRef<TileLayerOptions>({ ...rest, opacity, zIndex })
   latestUrlRef.current = url
@@ -265,23 +341,8 @@ export function TileLayer({ url, pane, opacity, zIndex, ...rest }: TileLayerProp
     prevUrlRef.current = startUrl
     prevOpacityRef.current = startOptions.opacity
     prevZIndexRef.current = startOptions.zIndex
-    instance.addTo(map)
-    let removed = false
-    const teardown = () => {
-      if (removed) return
-      removed = true
-      if (map.hasLayer(instance)) {
-        map.removeLayer(instance)
-      }
-    }
-    const unregister = registerPaneTeardown?.(teardown)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
-      unregister?.()
-      teardown()
-    }
-  }, [map, effectivePane, registerPaneTeardown])
+    return attachLayerWithTeardown(map, instance, paneTeardown, setLayer)
+  }, [map, effectivePane, paneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || url === prevUrlRef.current) return
@@ -318,8 +379,9 @@ export interface PaneProps {
  */
 export function Pane({ name, pane, style, className, children }: PaneProps) {
   const ctx = useLeafletContext('Pane')
-  const { map, registerPaneTeardown: registerParentTeardown } = ctx
-  const parentPane = pane ?? ctx.pane
+  const { map, pane: ctxPane, registerPaneTeardown: registerParentTeardown } = ctx
+  const parentPane = pane ?? ctxPane
+  const parentTeardown = parentPane === ctxPane ? registerParentTeardown : undefined
   const paneElRef = useRef<HTMLElement | null>(null)
   const styleRef = useRef<CSSProperties | undefined>(style)
   const classNameRef = useRef<string | undefined>(className)
@@ -380,7 +442,7 @@ export function Pane({ name, pane, style, className, children }: PaneProps) {
         }
       }
     }
-    const unregister = registerParentTeardown?.(teardown)
+    const unregister = parentTeardown?.(teardown)
     setReadyPane(name)
 
     return () => {
@@ -391,7 +453,7 @@ export function Pane({ name, pane, style, className, children }: PaneProps) {
       prevClassRef.current = undefined
       paneElRef.current = null
     }
-  }, [map, name, parentPane, registerParentTeardown])
+  }, [map, name, parentPane, parentTeardown])
 
   useLayoutEffect(() => {
     const el = paneElRef.current
@@ -443,8 +505,9 @@ export function CircleMarker({
   ref,
 }: CircleMarkerProps) {
   const ctx = useLeafletContext('CircleMarker')
-  const { map, registerPaneTeardown } = ctx
-  const effectivePane = pane ?? ctx.pane
+  const { map, pane: ctxPane, registerPaneTeardown } = ctx
+  const effectivePane = pane ?? ctxPane
+  const paneTeardown = effectivePane === ctxPane ? registerPaneTeardown : undefined
   const latestCenterRef = useRef(center)
   const latestRadiusRef = useRef(radius)
   const latestPathOptionsRef = useRef(pathOptions)
@@ -479,23 +542,8 @@ export function CircleMarker({
     prevRadiusRef.current = startRadius
     prevPathOptionsRef.current = startPathOptions
     prevClassRef.current = startClass
-    instance.addTo(map)
-    let removed = false
-    const teardown = () => {
-      if (removed) return
-      removed = true
-      if (map.hasLayer(instance)) {
-        map.removeLayer(instance)
-      }
-    }
-    const unregister = registerPaneTeardown?.(teardown)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
-      unregister?.()
-      teardown()
-    }
-  }, [map, effectivePane, interactive, bubblingMouseEvents, registerPaneTeardown])
+    return attachLayerWithTeardown(map, instance, paneTeardown, setLayer)
+  }, [map, effectivePane, interactive, bubblingMouseEvents, paneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || !latLngChanged(prevCenterRef.current, center)) return
@@ -560,8 +608,9 @@ export function Marker({
   ref,
 }: MarkerProps) {
   const ctx = useLeafletContext('Marker')
-  const { map, registerPaneTeardown } = ctx
-  const effectivePane = pane ?? ctx.pane
+  const { map, pane: ctxPane, registerPaneTeardown } = ctx
+  const effectivePane = pane ?? ctxPane
+  const paneTeardown = effectivePane === ctxPane ? registerPaneTeardown : undefined
   const latestPosRef = useRef(position)
   const latestIconRef = useRef(icon)
   const latestOpacityRef = useRef(opacity)
@@ -593,23 +642,8 @@ export function Marker({
     prevIconRef.current = startIcon
     prevOpacityRef.current = startOpacity
     prevZIndexOffsetRef.current = startZIndexOffset
-    instance.addTo(map)
-    let removed = false
-    const teardown = () => {
-      if (removed) return
-      removed = true
-      if (map.hasLayer(instance)) {
-        map.removeLayer(instance)
-      }
-    }
-    const unregister = registerPaneTeardown?.(teardown)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
-      unregister?.()
-      teardown()
-    }
-  }, [map, effectivePane, interactive, registerPaneTeardown])
+    return attachLayerWithTeardown(map, instance, paneTeardown, setLayer)
+  }, [map, effectivePane, interactive, paneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || !latLngChanged(prevPosRef.current, position)) return
@@ -673,8 +707,9 @@ export function Polyline({
   ref,
 }: PolylineProps) {
   const ctx = useLeafletContext('Polyline')
-  const { map, registerPaneTeardown } = ctx
-  const effectivePane = pane ?? ctx.pane
+  const { map, pane: ctxPane, registerPaneTeardown } = ctx
+  const effectivePane = pane ?? ctxPane
+  const paneTeardown = effectivePane === ctxPane ? registerPaneTeardown : undefined
   const latestPositionsRef = useRef(positions)
   const latestPathOptionsRef = useRef(pathOptions)
   const latestClassRef = useRef(className)
@@ -703,23 +738,8 @@ export function Polyline({
     prevPositionsRef.current = startPositions
     prevPathOptionsRef.current = startPathOptions
     prevClassRef.current = startClass
-    instance.addTo(map)
-    let removed = false
-    const teardown = () => {
-      if (removed) return
-      removed = true
-      if (map.hasLayer(instance)) {
-        map.removeLayer(instance)
-      }
-    }
-    const unregister = registerPaneTeardown?.(teardown)
-    setLayer(instance)
-    return () => {
-      setLayer(null)
-      unregister?.()
-      teardown()
-    }
-  }, [map, effectivePane, interactive, bubblingMouseEvents, registerPaneTeardown])
+    return attachLayerWithTeardown(map, instance, paneTeardown, setLayer)
+  }, [map, effectivePane, interactive, bubblingMouseEvents, paneTeardown])
 
   useLayoutEffect(() => {
     if (!layer || positions === prevPositionsRef.current) return
@@ -760,34 +780,18 @@ export interface TooltipProps extends TooltipOptions {
 
 /** Binds a detached DOM node as the parent layer's tooltip and portals React children into it. */
 export function Tooltip({ children, pane, opacity, ...rest }: TooltipProps) {
-  const ctx = useLeafletContext('Tooltip')
-  const { layer } = ctx
-  if (!layer) {
-    throw new Error('Tooltip must be rendered inside a Leaflet layer')
-  }
-  const optionsRef = useRef<TooltipOptions>({ ...rest, opacity })
   const prevOpacityRef = useRef(opacity)
-  const [container, setContainer] = useState<HTMLDivElement | null>(null)
-  optionsRef.current = { ...rest, opacity }
-
-  useLayoutEffect(() => {
-    const el = document.createElement('div')
-    // Leave `pane` unset unless explicitly provided so Leaflet uses its default `tooltipPane`.
-    const opts = compactDefined({
-      ...optionsRef.current,
-      ...(pane !== undefined ? { pane } : {}),
-    })
-    layer.bindTooltip(el, opts)
-    const bound = layer.getTooltip?.()
-    prevOpacityRef.current = optionsRef.current.opacity
-    setContainer(el)
-    return () => {
-      setContainer(null)
-      if (bound && layer.getTooltip?.() === bound) {
-        layer.unbindTooltip()
-      }
-    }
-  }, [layer, pane])
+  const { layer, container } = useBoundOverlay({
+    caller: 'Tooltip',
+    pane,
+    options: { ...rest, opacity } as TooltipOptions,
+    bind: (target, el, opts) => target.bindTooltip(el, opts),
+    getBound: (target) => target.getTooltip?.(),
+    unbind: (target) => target.unbindTooltip(),
+    onBind: (opts) => {
+      prevOpacityRef.current = opts.opacity
+    },
+  })
 
   useLayoutEffect(() => {
     if (opacity === prevOpacityRef.current) return
@@ -804,32 +808,17 @@ export interface PopupProps extends PopupOptions {
 
 /** Binds a detached DOM node as the parent layer's popup and portals React children into it. */
 export function Popup({ children, pane, ...rest }: PopupProps) {
-  const ctx = useLeafletContext('Popup')
-  const { layer } = ctx
-  if (!layer) {
-    throw new Error('Popup must be rendered inside a Leaflet layer')
-  }
-  const optionsRef = useRef<PopupOptions>(rest)
-  const [container, setContainer] = useState<HTMLDivElement | null>(null)
-  optionsRef.current = rest
-
-  useLayoutEffect(() => {
-    const el = document.createElement('div')
-    // Leave `pane` unset unless explicitly provided so Leaflet uses its default `popupPane`.
-    const opts = compactDefined({
-      ...optionsRef.current,
-      ...(pane !== undefined ? { pane } : {}),
-    })
-    layer.bindPopup(el, opts)
-    const bound = layer.getPopup?.()
-    setContainer(el)
-    return () => {
-      setContainer(null)
-      if (bound && layer.getPopup?.() === bound) {
-        layer.unbindPopup()
-      }
-    }
-  }, [layer, pane])
+  const { container } = useBoundOverlay({
+    caller: 'Popup',
+    pane,
+    options: rest as PopupOptions,
+    bind: (target, el, opts) => target.bindPopup(el, opts),
+    getBound: (target) => target.getPopup?.(),
+    unbind: (target) => {
+      target.closePopup?.()
+      target.unbindPopup()
+    },
+  })
 
   return container ? createPortal(children, container) : null
 }

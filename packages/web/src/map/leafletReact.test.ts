@@ -255,6 +255,7 @@ class MockLayer extends MockEvented {
     return this
   })
   getPopup = vi.fn(() => this._popup)
+  closePopup = vi.fn(() => this)
   unbindPopup = vi.fn(() => {
     this._popup = null
     return this
@@ -1181,6 +1182,84 @@ describe('leafletReact', () => {
     )
     expect(cm.unbindTooltip).toHaveBeenCalledTimes(1)
     expect(cm.unbindPopup).toHaveBeenCalledTimes(1)
+  })
+
+  test('test_popup_unmount_callsClosePopupBeforeUnbindPopup', () => {
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(
+          CircleMarker,
+          { center: [0, 0], radius: 6 },
+          React.createElement(Popup, null, React.createElement('div', null, 'Details')),
+        ),
+      ),
+    )
+
+    const cm = mockState.circleMarkers[0]!
+    const calls: string[] = []
+    cm.closePopup.mockImplementation(() => {
+      calls.push('closePopup')
+      return cm
+    })
+    cm.unbindPopup.mockImplementation(() => {
+      calls.push('unbindPopup')
+      cm._popup = null
+      return cm
+    })
+
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(CircleMarker, { center: [0, 0], radius: 6 }),
+      ),
+    )
+
+    expect(calls).toEqual(['closePopup', 'unbindPopup'])
+  })
+
+  test('test_pane_childrenPinnedToAnotherPane_notTornDownByAncestorPane', () => {
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(
+          Pane,
+          { name: 'circuits', style: { zIndex: 399 } },
+          React.createElement(Pane, { name: 'endLabels', pane: 'mapPane', style: { zIndex: 402 } }),
+          React.createElement(Marker, { position: [1, 2], pane: 'routerPods' }),
+          React.createElement(CircleMarker, { center: [0, 0], radius: 5 }),
+        ),
+      ),
+    )
+
+    const map = mockState.maps[0]!
+    const endLabelsPane = map.getPane('endLabels')!
+    const pinnedMarker = mockState.markers[0]!
+    const inheritedCircle = mockState.circleMarkers[0]!
+
+    // Reparent the ancestor pane so its useLayoutEffect teardown runs while children stay mounted.
+    render(
+      React.createElement(
+        MapContainer,
+        null,
+        React.createElement(
+          Pane,
+          { name: 'circuits', pane: 'mapPane', style: { zIndex: 399 } },
+          React.createElement(Pane, { name: 'endLabels', pane: 'mapPane', style: { zIndex: 402 } }),
+          React.createElement(Marker, { position: [1, 2], pane: 'routerPods' }),
+          React.createElement(CircleMarker, { center: [0, 0], radius: 5 }),
+        ),
+      ),
+    )
+
+    expect(map.getPane('endLabels') === endLabelsPane).toBe(true)
+    expect(endLabelsPane.parentNode === map.getPane('mapPane')).toBe(true)
+    expect(map.removeLayer).not.toHaveBeenCalledWith(pinnedMarker)
+    expect(map.hasLayer(pinnedMarker)).toBe(true)
+    expect(map.removeLayer).toHaveBeenCalledWith(inheritedCircle)
   })
 
   test('test_marker_paneChangeAndStrictMode_preservesLatestPropsWithoutLeaking', () => {
