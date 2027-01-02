@@ -23,7 +23,9 @@ Its API and bundled UI are **unauthenticated by default**: it is meant to run on
 
 Hardening built in:
 
-- **Binds to `127.0.0.1`** unless `HOST=0.0.0.0` is set explicitly.
+- **Binds to `127.0.0.1`** unless `HOST` is set explicitly. The container sets
+  `HOST=0.0.0.0` inside its own network, and Compose publishes it on `127.0.0.1`
+  unless `NET3D_BIND` says otherwise.
 - **Optional LDAP authentication (`LDAP_URL`)**: when configured with `LDAP_URL`,
   `LDAP_BASE_DN`, `LDAP_BIND_USER_DN`, `LDAP_BIND_USER_PASSWORD`, and `SESSION_SECRET`
   (plus optional `LDAP_SUPER_ADMIN_GROUPS` / `LDAP_ADMIN_GROUPS` for elevated roles),

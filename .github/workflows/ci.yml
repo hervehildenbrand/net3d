@@ -104,3 +104,9 @@ jobs:
         env:
           NETBOX_URL: http://netbox.example.com
           NETBOX_TOKEN: ci
+
+      - name: The quick start publishes on loopback only
+        run: docker compose config --format json | jq -e '.services.net3d.ports[0].host_ip == "127.0.0.1"'
+        env:
+          NETBOX_URL: http://netbox.example.com
+          NETBOX_TOKEN: ci

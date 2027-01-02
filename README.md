@@ -70,9 +70,11 @@ The pages are kept in [`docs/wiki/`](docs/wiki/); to change one, open a pull req
 
 ## Security
 
-net3d's API is **unauthenticated by default**. It binds to `127.0.0.1` and is meant to sit
-**behind a TLS reverse proxy that handles authentication**. Exposed without one, anyone who can
-reach it can read all the data the server fetches. LDAP sign-in is optional. See
+net3d's API is **unauthenticated by default**. The server binds to `127.0.0.1` unless `HOST`
+is set. The container sets `HOST=0.0.0.0` inside its own network, and Compose publishes it on
+`127.0.0.1` unless `NET3D_BIND` says otherwise. It is meant to sit **behind a TLS reverse
+proxy that handles authentication**. Exposed without one, anyone who can reach it can read
+all the data the server fetches. LDAP sign-in is optional. See
 [Self-Hosting](https://github.com/hervehildenbrand/net3d/wiki/Self-Hosting#security) and [SECURITY.md](SECURITY.md).
 
 ## Contributing

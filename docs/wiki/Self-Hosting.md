@@ -9,6 +9,9 @@ docker compose up --build     # then open http://localhost:8080
 ```
 
 - Change the published port with `NET3D_PORT` (e.g. `NET3D_PORT=9000 docker compose up`).
+- By default Docker publishes the port on `127.0.0.1` (this machine only). On a remote
+  Docker host, set `NET3D_BIND` to publish it on another address (e.g.
+  `NET3D_BIND=0.0.0.0`), and only behind a reverse proxy that handles sign-in.
 - Pre-warm caches for snappier first loads with `PREWARM=1` in `.env`.
 - Topology requests time out after 120 seconds by default. Override this for either
   backend with a positive integer `TOPOLOGY_TIMEOUT_MS` value in milliseconds.
